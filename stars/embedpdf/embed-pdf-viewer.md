@@ -1,6 +1,6 @@
 ---
 project: embed-pdf-viewer
-stars: 4583
+stars: 4641
 description: A PDF viewer that seamlessly integrates with any JavaScript project
 url: https://github.com/embedpdf/embed-pdf-viewer
 ---
@@ -19,27 +19,31 @@ EmbedPDF is a PDF viewer you add to any web app, in plain HTML, React, Vue, Svel
 Three ways to use it
 --------------------
 
-What it is
+### Viewer
 
-Start here
+A complete viewer, toolbar  
+and panels included: one tag,  
+made yours with plain config.
 
-**Viewer**
+**Viewer docs →**
 
-A complete viewer, toolbar and panels included: one tag, made yours with plain config
+### Headless components
 
-Quick start
+The same plugins without the  
+UI, to build your own viewer in  
+React, Vue, Svelte or Angular.
 
-**Headless components**
+**Headless docs →**
 
-The same plugins without the UI, to build your own viewer in React, Vue, Svelte or Angular
+### Engine
 
-Headless
+Open, read, change and render  
+PDFs from your own code, in  
+the browser or in Node.
 
-**Engine**
+**Engine docs →**
 
-Open, read, change and render PDFs from your own code, in the browser or in Node
-
-Engine
+  
 
 Quick start
 -----------
@@ -85,39 +89,33 @@ EmbedPDF and CloudPDF
 
 EmbedPDF is made by CloudPDF. Both are the same viewer, added to your app as a package. What differs is the engine behind it:
 
-EmbedPDF
+The engine runs **in the browser**, as  
+WebAssembly. The PDF is opened on  
+the user's computer.
 
-CloudPDF
+**Packages:** `@embedpdf/viewer`,  
+`@embedpdf/viewer-react`, …  
+**License:** open source
 
-**The engine**
+**EmbedPDF docs →**
 
-Local: runs in the browser, as WebAssembly
+The engine runs **on a CloudPDF**  
+**server**. The PDF stays there; the  
+viewer gets the pages it shows.
 
-Cloud: runs on a CloudPDF server
+**Packages:** `@cloudpdf/viewer`,  
+`@cloudpdf/viewer-react`, …  
+**License:** open source, not the server
 
-**The PDF**
+**CloudPDF docs →**
 
-Opened on the user's computer
+  
 
-Stays on the server; the viewer gets the pages it shows
+### What CloudPDF adds
 
-**The packages**
-
-`@embedpdf/viewer`, `@embedpdf/viewer-react`, …
-
-`@cloudpdf/viewer`, `@cloudpdf/viewer-react`, …
-
-**License**
-
-Open source
-
-Open source, except the server (see License)
-
-Keeping the file on a server is what CloudPDF adds:
-
--   **Access control.** Your backend gives each user a short-lived token for one document, saying what they may do: view, annotate, fill in, sign or download. The server checks every call against it. Someone who may only view never receives the file, only its pages.
--   **Collaboration.** Annotations and comments are saved on the server as people make them, and everyone with the document open sees each other's changes live, with who made them.
--   **Sharing.** Public links that can expire, ask for a passphrase or work only on your sites, with one shared copy for everyone or a copy of their own for each visitor.
+-   **Access control.** Each user gets a token that says what they may do. View-only users never receive the file.
+-   **Collaboration.** Annotations and comments are saved as people make them, and everyone sees them live.
+-   **Sharing.** Public links that can expire, ask for a passphrase or work only on your sites.
 -   **Large files.** The first page shows at once, without downloading the whole PDF.
 
 CloudPDF runs hosted, or on your own servers with its Docker image or Helm chart. See the CloudPDF docs.

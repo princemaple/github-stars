@@ -1,6 +1,6 @@
 ---
 project: spacedrive
-stars: 39460
+stars: 39515
 description: Spacedrive is an open source cross-platform file explorer, powered by a virtual distributed filesystem written in Rust.
 url: https://github.com/spacedriveapp/spacedrive
 ---
@@ -18,7 +18,7 @@ Important
 
 **Spacedrive 2.0 Beta is planned for November 15, 2026.**
 
-Beta commits to Spacedrive's data model and to preserving your library as it evolves. The release makes self-owned storage practical across your devices. It brings portable source indexes, private remote access, mounts, history, extensions, and one API for people and software.
+Beta commits to Spacedrive's data model and to preserving your library as it evolves. The release makes self-owned storage practical across your devices. It brings portable source indexes, private remote access, mounts, history, and one API for people and software. beta.1 supports macOS and Linux; Windows builds stay in the nightly.
 
 Nightly CLI and daemon builds are available now from the nightly release. They are unsigned, move with every push to `main`, and can break, so keep backups of any library you point them at. See Install a nightly. The beta will appear on the releases page when it ships.
 

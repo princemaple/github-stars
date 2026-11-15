@@ -1,6 +1,6 @@
 ---
 project: self-hosted
-stars: 720
+stars: 726
 description: Self-hosted version of webtor.io implemented as an all-in-one Docker image
 url: https://github.com/webtor-io/self-hosted
 ---
@@ -23,7 +23,7 @@ Features
 -   **Subtitles from OpenSubtitles:** Matching subtitle tracks are found and offered in the player automatically (needs a free OpenSubtitles API key, see "Configuring OpenSubtitles").
 -   **AI subtitles:** Translate subtitle tracks -- embedded, uploaded or found on OpenSubtitles -- into your language on the fly, right in the player (needs an AI API key, see "Configuring AI features").
 -   **Stremio integration** Just install the addon using the link from profile and start watching your library on TV with Stremio.
--   **Developer-friendly** With the SDK you can provide your users with the ability to watch torrent-videos online on your website.
+-   **Developer-friendly** With the SDK you can provide your users with the ability to watch torrent-videos online on your website. Embeds are served by your own instance: point the SDK's `baseUrl` at it (webtor.io does not serve embeds).
 
 Quick Setup
 -----------
@@ -60,6 +60,8 @@ Once a password is set, the web interface requires authentication for every page
 Embedding is handled separately, because a third-party `<iframe>` has no session with your instance — redirecting it to a login form would only render a broken player. Which sites may embed is decided by the embed domain list on your profile page: add a domain there and the player works on it. A site that is not on the list shows a short "not authorized" message inside the player instead. Your own domain, `localhost` and `127.0.0.1` are always on the list. To let any site embed from your instance, set `EMBED_ONLY_AUTHORIZED=false`.
 
 Embedding on another site — and `localhost` and `127.0.0.1` count as different sites — needs the instance served over https with `DOMAIN=https://…` (see Setting a Custom Domain). Over plain http the browser keeps no session in a cross-site frame, so the player there cannot start.
+
+The domain list keeps honest sites in order; it is not access control. The domain is the one the embedding page reports about itself, so a page that wants to can claim a listed domain (or `localhost`). Turn embedding off entirely with `USE_EMBED=false`: the player's Embed button and the domain list disappear, and frames already placed on other sites show a short "not available" message.
 
 API Access
 ----------
@@ -125,14 +127,14 @@ The container writes to three directories, and losing each one costs something d
 
 -   **`/data`** — the torrent download cache. Disposable: Webtor re-downloads whatever it needs from the swarm, so losing it costs time and bandwidth, not data.
 -   **`/pgdata`** — the embedded PostgreSQL database (accounts, your library, settings). Not disposable — there is nothing to re-fetch it from.
--   **`/storage`** — the embedded S3 store. Part of it is a cache (posters, thumbnails) as disposable as `/data`; part of it is user-uploaded subtitles and content saved to Vault, both not disposable — nobody else has your copy, and Vault exists specifically so that content outlives the torrent's swarm. `/storage` grows as you save things to Vault; that growth is expected, not a leak — see Configuring Vault.
+-   **`/storage`** — the embedded S3 store. Part of it is a cache (posters, thumbnails) as disposable as `/data`; part of it is user-uploaded subtitles, the `.torrent` files added to the instance (the `torrent-store` bucket) and content saved to Vault, none of them disposable — nobody else has your copy, and Vault exists specifically so that content outlives the torrent's swarm. `/storage` grows as you save things to Vault and add torrents (`.torrent` files are kept with no expiry); that growth is expected, not a leak — see Configuring Vault.
 
 Mount all three as real volumes:
 
 docker run -d -p 8080:8080 -v data:/data -v pgdata:/pgdata -v storage:/storage \\
   --name webtor --restart=always ghcr.io/webtor-io/self-hosted:latest
 
-`/storage` specifically must be a **named Docker volume**, not a bind mount to a host directory. The embedded S3 store keeps object metadata — etag, content type, checksums, multipart state — in filesystem extended attributes, and bind mounts from macOS and Windows (and some network filesystems on Linux) do not support them. When that's the case the store logs a clear error and idles instead of crash-looping — check `docker logs webtor` for a `[s3]`\-prefixed message if it never comes up.
+`/storage` specifically must be a **named Docker volume**, not a bind mount to a host directory. The embedded S3 store keeps object metadata — etag, content type, checksums, multipart state — in filesystem extended attributes, and bind mounts from macOS and Windows (and some network filesystems on Linux) do not support them. When that's the case the store logs a clear error and idles instead of crash-looping — check `docker logs webtor` for a `[s3]`\-prefixed message if it never comes up. Until it does, adding torrents fails too: torrent-store keeps `.torrent` files in that store.
 
 If you ever need to copy `/storage` elsewhere (backup, moving to another host), use a tool that preserves extended attributes — `rsync -X`, `cp -a`, or `tar --xattrs`. A plain `cp -r`, or an archiver that drops xattrs, silently throws away the object metadata the store depends on.
 
@@ -141,7 +143,7 @@ To move any of these paths, set `DATA_DIR`, `PGDATA_DIR` or `STORAGE_DIR` and po
 Configuring S3 Storage
 ----------------------
 
-By default Webtor runs an embedded S3-compatible store (versitygw over a local directory, see Storage Layout above for the volume requirements) for the poster cache, user-uploaded subtitles and thumbnails. Credentials are generated on first boot and persisted, so they survive container restarts. They live on the container's own filesystem, not in a volume, so replacing the container — an image upgrade, for instance — mints a new pair. Stored objects stay readable, but anything outside the instance that held the old key needs the new one. Set `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` yourself to pin them across upgrades. You can configure it using the following environment variables:
+By default Webtor runs an embedded S3-compatible store (versitygw over a local directory, see Storage Layout above for the volume requirements) for the poster cache, user-uploaded subtitles, thumbnails and the `.torrent` files torrent-store keeps. Credentials are generated on first boot and persisted, so they survive container restarts. They live on the container's own filesystem, not in a volume, so replacing the container — an image upgrade, for instance — mints a new pair. Stored objects stay readable, but anything outside the instance that held the old key needs the new one. Set `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` yourself to pin them across upgrades. You can configure it using the following environment variables:
 
 -   **USE\_LOCALS3** - use the built-in S3 store (default: true)
 -   **STORAGE\_DIR** - directory backing the built-in S3 store (default: /storage)
@@ -152,8 +154,11 @@ By default Webtor runs an embedded S3-compatible store (versitygw over a local d
 -   **AWS\_POSTER\_CACHE\_BUCKET** - bucket for the poster cache (default: posters)
 -   **AWS\_USER\_SUBTITLE\_BUCKET** - bucket for user-uploaded subtitles (default: subtitles)
 -   **AWS\_THUMBNAIL\_BUCKET** - bucket for thumbnails (default: thumbnails)
+-   **TORRENT\_STORE\_AWS\_BUCKET** - bucket torrent-store keeps `.torrent` files in (default: torrent-store)
 
 To use an external S3 instead of the built-in store, set `USE_LOCALS3=false`, `AWS_ENDPOINT` and the credentials; the bucket variables above still apply — plus `VAULT_AWS_BUCKET` (see Configuring Vault below) — and point at buckets on that external store (which you must create yourself).
+
+**Upgrading an instance that already runs on an external S3:** create the `torrent-store` bucket there (or set `TORRENT_STORE_AWS_BUCKET` to a bucket you have) before you start the new image. torrent-store writes every added torrent to that bucket first, so while the bucket is missing, or the credentials cannot write to it, adding torrents fails. An instance with no S3 at all (`USE_LOCALS3=false` and no `AWS_ENDPOINT`) keeps torrent-store on its local cache, as before.
 
 Configuring Vault
 -----------------
@@ -167,6 +172,28 @@ Self-hosted instances have no subscription tiers, so Vault Points are unlimited:
 -   **VAULT\_AWS\_BUCKET** - bucket Vault stores content in (default: vault); with the built-in store this is a directory under `/storage`, with an external S3 (`USE_LOCALS3=false`) it is a bucket on that store which you must create yourself
 
 Vault keeps its schema in its own database, never `PG_DATABASE` (web-ui's). With the embedded PostgreSQL (`USE_LOCALPG=true`, the default) this database is created for you alongside the main one. With `USE_LOCALPG=false` you must create it yourself on your external PostgreSQL server before starting the container — the default name is `vault`.
+
+Private torrents
+----------------
+
+A private torrent (one whose `.torrent` sets `private`, as private trackers' do) only works through its tracker, under the account of whoever uploaded it. Webtor keeps the tracker URLs of each upload — passkey included — as a record of that account, encrypted, in the torrent-store bucket, and nobody else's request ever uses them:
+
+-   **Private torrents need accounts.** Each account gets its own record, and other accounts are refused until they upload the `.torrent` themselves. On an open instance (no `ADMIN_PASSWORD`, see Administrator Password) every visitor is the same administrator account, so everyone shares one record.
+    
+-   Webtor announces with the key from the uploaded `.torrent`, and a stream downloads under that tracker account, so it counts in your ratio there. The links it hands out (download, stream, player) are signed to your account and that torrent, and work for at most 24 hours; whoever holds one can use it until then.
+    
+-   The record key is generated on the first start into `/etc/webtor/secrets/private-trackers.env`, which lives in the container, not in a volume. Recreating the container (every image upgrade) or losing that file makes every record unreadable, and users have to upload their `.torrent` files again. The log says so with a `[generate-private-trackers-key] WARNING`. Set the key once and keep it:
+    
+    docker run ... -e PRIVATE\_TRACKERS\_KEY=$(openssl rand -hex 32) ...
+    
+    It is 64 hex digits; any other value keeps torrent-store from starting. Save the value: the same `-e` on every later `docker run` keeps the records readable.
+    
+-   Records live in S3 only. Without one for torrent-store (`USE_LOCALS3=false` and no `AWS_ENDPOINT`) private torrents are off: an upload is refused with `422 private_unavailable`, public torrents work as before. With S3 every `.torrent` is kept in the `TORRENT_STORE_AWS_BUCKET` bucket (default `torrent-store`, see Configuring S3 Storage) and no longer expires after an hour.
+    
+-   A tracker on your local network (a private address) is refused unless you set `ALLOW_LOCAL_NETWORKS=true`.
+    
+-   **PRIVATE\_ACCESS\_ENFORCE** (default: false; temporary, it will go away once enforcing is the only mode) — `true` refuses every account without its own record right away. `false` only counts those refusals, so private torrents added before this release keep playing as they did until their users upload them again.
+    
 
 Notifications
 -------------

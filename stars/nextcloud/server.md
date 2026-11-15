@@ -1,6 +1,6 @@
 ---
 project: server
-stars: 37439
+stars: 37520
 description: ☁️ Nextcloud server, a safe home for all your data
 url: https://github.com/nextcloud/server
 ---

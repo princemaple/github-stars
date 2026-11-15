@@ -1,6 +1,6 @@
 ---
 project: btop
-stars: 35288
+stars: 35402
 description: A monitor of resources
 url: https://github.com/aristocratos/btop
 ---

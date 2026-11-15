@@ -1,6 +1,6 @@
 ---
 project: digler
-stars: 1495
+stars: 1504
 description: Digler is a tool for forensic disk analysis and file recovery. It's designed to help you unearth lost or deleted data from various disk images and raw devices.
 url: https://github.com/ostafen/digler
 ---
@@ -83,11 +83,11 @@ This mounts a FUSE filesystem allowing you to browse and access recovered files 
 
 ### 3\. Recover Files Based on Scan Report
 
-foo@bar$ digler recover <image\_or\_device\> <report\_file.xml\> --dir /path/to/dir
+foo@bar$ digler recover <image\_or\_device\> <report\_file.xml\> --output-dir /path/to/dir
 
 Example:
 
-foo@bar$ digler recover dfrws-2006-challenge.raw report.xml --dir ./recover
+foo@bar$ digler recover dfrws-2006-challenge.raw report.xml --output-dir ./recover
 
 ### Test Datasets
 

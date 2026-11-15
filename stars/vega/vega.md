@@ -1,6 +1,6 @@
 ---
 project: vega
-stars: 12037
+stars: 12045
 description: A visualization grammar.
 url: https://github.com/vega/vega
 ---

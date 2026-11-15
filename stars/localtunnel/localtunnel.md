@@ -1,6 +1,6 @@
 ---
 project: localtunnel
-stars: 22495
+stars: 22500
 description: expose yourself
 url: https://github.com/localtunnel/localtunnel
 ---

@@ -1,6 +1,6 @@
 ---
 project: platform
-stars: 28071
+stars: 28121
 description: Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)
 url: https://github.com/hcengineering/platform
 ---
@@ -14,13 +14,11 @@ Important
 
 **This repository is frozen and is no longer actively maintained.**
 
-Development continues in Platform-Collective/platform. Please use the new repository for current source code, issues, and pull requests.
-
 Important
 
 **Hosted Huly has shut down.**
 
-The hosted Huly service has been discontinued because its hosting is no longer funded. The hosted platform is no longer available.
+The hosted platform is no longer available.
 
 You can continue using Huly with a self-hosted setup or another hosted option. For backup and restoration instructions, see the backup & restore guide.
 

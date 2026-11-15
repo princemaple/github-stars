@@ -1,6 +1,6 @@
 ---
 project: pgdog
-stars: 5601
+stars: 5614
 description: PostgreSQL connection pooler, load balancer and database sharder.
 url: https://github.com/pgdogdev/pgdog
 ---

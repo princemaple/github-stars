@@ -1,6 +1,6 @@
 ---
 project: flexsearch
-stars: 13818
+stars: 13821
 description: Next-generation full-text search library for Browser and Node.js
 url: https://github.com/nextapps-de/flexsearch
 ---

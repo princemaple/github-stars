@@ -1,6 +1,6 @@
 ---
 project: Termix
-stars: 15878
+stars: 16007
 description: Self-hosted, plugin-based server management.
 url: https://github.com/Termix-SSH/Termix
 ---
@@ -47,31 +47,15 @@ What every install has, with or without plugins:
 Plugins
 -------
 
-Plugins add everything else. The official ones ship with Termix, and admins can install, update or remove plugins from the Plugins tab. Each plugin has its own repo.
+Plugins add everything else. Admins can install, update or remove plugins from the Plugins tab, and each plugin has its own repo. These ship in the default image:
 
 Plugin
 
 What it does
 
-ACME Certificates
-
-Gets the Termix HTTPS certificate from Let's Encrypt or any ACME provider and renews it for you.
-
-AI Assistant
-
-An AI assistant that reads your setup and proposes changes for you to approve.
-
 Alerts
 
 One inbox for every alert in Termix, with delivery to webhooks, ntfy, Discord and email.
-
-Audit Tools
-
-Send the audit log to your SIEM and export it as CSV or NDJSON.
-
-Automations
-
-Run steps on your hosts on a schedule or when something happens.
 
 Classic Layout
 
@@ -81,17 +65,9 @@ Classic Themes
 
 Light, dark and seven more color themes for Termix.
 
-Cloud Providers
-
-Add hosts from AWS, Azure, Google Cloud, DigitalOcean, Hetzner and other clouds, and keep them in sync.
-
 Credential Tools
 
 Generate SSH keys, check them and copy a public key to a host.
-
-Databases
-
-Browse and edit MySQL, MariaDB, PostgreSQL and SQLite databases on your hosts from one tab.
 
 Docker
 
@@ -101,18 +77,6 @@ File Manager
 
 Browse, edit and move files over SFTP, including straight from one server to another.
 
-Fleets
-
-Group hosts into fleets and run commands, package actions and file transfers on all of them at once.
-
-HashiCorp Vault
-
-Connect to hosts with short-lived SSH certificates signed by HashiCorp Vault.
-
-Homepage
-
-A drag and drop widget page for your servers and services, plus service links for the dashboard.
-
 Host Metrics
 
 Live CPU, memory, disk, network and GPU stats, plus tools to manage your hosts.
@@ -121,77 +85,25 @@ Host Status
 
 Shows if each host is online with a dot in the host list, checked by connecting to its port.
 
-Hosts Config
-
-Keep hosts, folders and sharing in a YAML or JSON file. Termix loads them as read only hosts and reloads when the file changes.
-
 Import and Export
 
 Import hosts from a JSON file or an SSH config file and export them to share or back up.
 
-Kubernetes
+Operations Center
 
-Manage Kubernetes clusters from your hosts over SSH, with logs, metrics, YAML and a shell.
-
-LDAP
-
-Sign in with your LDAP or Active Directory username and password.
-
-Login Security
-
-Sign people out when idle, limit session length, turn off remember me and require a second factor at login.
-
-Network Topology
-
-Draws your hosts and the links between them as a live, interactive graph.
-
-OPKSSH
-
-Connect to hosts with short-lived OpenPubkey SSH certificates after signing in with your identity provider.
+Run, roll out, approve and track every plugin action across your hosts, with a page per host and tables across all of them.
 
 Passkeys
 
 Sign in with a passkey or security key instead of a password.
 
-Proxmox
-
-Import Proxmox VE guests as hosts, keep them in sync and watch node stats.
-
 Remote Desktop
 
-RDP, VNC and Telnet sessions in your browser, with clipboard, file transfer, sharing and recording.
-
-Reverse Proxy
-
-Reverse proxy for TCP, UDP, HTTP and HTTPS with free certificates and Termix login, managed per host.
-
-Samba Shares
-
-Create and manage Samba (SMB) file shares, users and permissions on your hosts from one tab.
-
-Secret Sources
-
-Pull host passwords and keys from 1Password when you connect instead of storing them in Termix.
+RDP, VNC, Apple Remote Desktop, RustDesk and Telnet sessions in your browser, with clipboard, file transfer, sharing and recording.
 
 Serial
 
 Open a serial console to a router, switch or other device plugged into your computer.
-
-Services
-
-Manage services, timers and logs on your hosts over SSH.
-
-Session Recording
-
-Record terminal and remote desktop sessions and play them back or download them later.
-
-Session Sharing
-
-Share live sessions by link or with another user, and present sessions to a group in meeting rooms.
-
-Simple Layout
-
-A simple Termix layout for small setups with a top bar, a Home screen and only the basics.
 
 Single sign-on
 
@@ -205,13 +117,201 @@ SSH Terminal
 
 SSH terminal sessions with tabs, split screen, history, macros and a local terminal in the desktop app.
 
+Sync
+
+Sync the desktop app with one or more servers, and manage other Termix servers as remote sites from a master.
+
+TOTP
+
+Two-factor sign in with a code from an authenticator app, with backup codes.
+
+Tunnels
+
+SSH port forwarding that reconnects on its own, WireGuard gateways that publish private services, and client tunnels from the desktop app.
+
+Usage Statistics
+
+Sends a small anonymous daily report so we can see how Termix is used.
+
+Workspaces
+
+Save your open tabs and split layouts and reopen them in one click.
+
+All other official plugins (54)
+
+These ship in the `-full` image tags (like `latest-full`) and the full desktop builds. On any other install, add them from the Plugins tab.
+
+Plugin
+
+What it does
+
+ACME Certificates
+
+Gets the Termix HTTPS certificate from Let's Encrypt or any ACME provider and renews it for you.
+
+AI Assistant
+
+An AI assistant that reads your setup and proposes changes for you to approve.
+
+Ansible
+
+Run Ansible playbooks and ad-hoc commands from a control host, with an inventory made from your Termix hosts.
+
+Audit Tools
+
+Send the audit log to your SIEM and export it as CSV or NDJSON.
+
+Automations
+
+Run steps on your hosts on a schedule or when something happens.
+
+Backups
+
+Back up folders, databases and Docker data on your hosts with restic, then browse, download and restore.
+
+Certificates
+
+See, issue and renew TLS certificates on your hosts with certbot and acme.sh, and get an alert before they expire.
+
+Cloud Providers
+
+Add hosts from AWS, Azure, Google Cloud, DigitalOcean, Hetzner and other clouds, and keep them in sync.
+
+Cron
+
+See, add and run cron jobs on your hosts, with a schedule preview and the system cron files.
+
+Databases
+
+Browse and edit MySQL, MariaDB, PostgreSQL and SQLite databases on your hosts from one tab.
+
+DNS
+
+Manage DNS records and domains across Cloudflare, Route 53, Namecheap and other providers.
+
+Firewall
+
+Manage UFW, firewalld, nftables and iptables rules on your hosts over SSH, with lockout protection.
+
+Fleets
+
+Group hosts into fleets and run commands, package actions and file transfers on all of them at once.
+
+Git
+
+See, pull, commit and push git repos on your hosts, and keep them up to date with auto pull.
+
+Homepage
+
+A drag and drop widget page for your servers and services, plus service links for the dashboard.
+
+Hosts Config
+
+Keep hosts, folders and sharing in a YAML or JSON file. Termix loads them as read only hosts and reloads when the file changes.
+
+IP-KVM
+
+See and control machines through PiKVM, NanoKVM and JetKVM devices.
+
+Kubernetes
+
+Manage Kubernetes clusters from your hosts over SSH, with logs, metrics, YAML and a shell.
+
+LDAP
+
+Sign in with your LDAP or Active Directory username and password.
+
+Log Search
+
+Search logs from the journal, log files and Docker containers across many hosts at once.
+
+Login Security
+
+Sign people out when idle, limit session length, turn off remember me and require a second factor at login.
+
+Network Devices
+
+See and manage routers, switches and access points over SNMP and router APIs.
+
+Network Topology
+
+Draws your hosts and the links between them as a live, interactive graph.
+
+Notes
+
+Write markdown notes for each host, folder or yourself, with commands you can copy or send to the terminal.
+
+Object Storage
+
+Browse and manage S3-compatible object storage buckets and files.
+
+OPKSSH
+
+Connect to hosts with short-lived OpenPubkey SSH certificates after signing in with your identity provider.
+
+Out-of-band
+
+Power, sensors, event logs and consoles for server BMCs over Redfish, IPMI and Intel AMT.
+
+Packages
+
+See and install updates on your hosts, search, install and remove packages, and read the package history.
+
+Privileged Access
+
+Ask for approval before anyone connects to a privileged host, with access that ends on its own and a full audit trail.
+
+Process Manager
+
+See and control running processes, pm2 and supervisor apps on your hosts, read their logs and get alerts when they fail.
+
+Proxmox
+
+Import Proxmox VE guests as hosts, keep them in sync and watch node stats.
+
+Reverse Proxy
+
+Reverse proxy for TCP, UDP, HTTP and HTTPS with free certificates and Termix login, managed per host.
+
+Samba Shares
+
+Create and manage Samba (SMB) file shares, users and permissions on your hosts from one tab.
+
+Secret Sources
+
+Pull host passwords and keys from 1Password, Bitwarden, Infisical or HashiCorp Vault when you connect instead of storing them in Termix.
+
+Security Center
+
+Audit SSH keys, rotate them and scan hosts for known vulnerabilities over SSH.
+
+Services
+
+Manage services, timers and logs on your hosts over SSH.
+
+Session Recording
+
+Record terminal and remote desktop sessions, watch them live, and keep an audited, encrypted record of who did what.
+
+Session Sharing
+
+Share live sessions by link or with another user, and present sessions to a group in meeting rooms.
+
+Simple Layout
+
+A simple Termix layout for small setups with a top bar, a Home screen and only the basics.
+
+SSH Certificate Signer
+
+Connect to hosts with short-lived SSH certificates signed by HashiCorp Vault or OpenBao.
+
 Step CA
 
 Connect to hosts with short-lived SSH certificates from a smallstep step-ca server.
 
-Sync
+Storage Health
 
-Sync the desktop app with one or more servers, and manage other Termix servers as remote sites from a master.
+Watch drive and array health over SSH: SMART, NVMe, ZFS, mdadm, btrfs and LVM, with history, alerts and self tests.
 
 Tailscale
 
@@ -225,21 +325,25 @@ Tmux Monitor
 
 Browse and control tmux sessions, windows and panes across your hosts.
 
-TOTP
+UPS Manager
 
-Two-factor sign in with a code from an authenticator app, with backup codes.
+Watch your UPS devices over NUT, apcupsd or SNMP, with history, alerts and self tests.
 
-Tunnels
+Uptime
 
-SSH port forwarding that reconnects on its own, plus client tunnels from the desktop app.
+Watch websites, ports, hosts and services, get alerts when they go down, and publish status pages.
 
-Usage Statistics
+Users
 
-Sends a small anonymous daily report so we can see how Termix is used.
+Manage the user accounts, groups, passwords and SSH keys on your hosts.
+
+Virtual Machines
+
+Create and manage KVM virtual machines on your Linux hosts over SSH with libvirt.
 
 Wake-on-LAN
 
-Wake sleeping machines by sending a Wake-on-LAN packet to their MAC address.
+Wake, shut down and track your machines from one power dashboard.
 
 Warpgate
 
@@ -249,9 +353,13 @@ Web Endpoint
 
 Open a host's web UI inside Termix, directly or over an SSH tunnel.
 
-Workspaces
+Web Servers
 
-Save your open tabs and split layouts and reopen them in one click.
+Manage nginx, Apache and Caddy on your hosts: sites, config, logs and HTTPS, with every change tested first.
+
+WireGuard
+
+Install WireGuard on your hosts and manage interfaces, clients and configs from one tab.
 
 Want to build your own? Start from the plugin template. Plugins you can install are listed in the registry. Turn on the community registry in Plugins, Registries to install plugins made by other people, or add your own registry. See submitting a plugin and hosting your own registry.
 
@@ -295,6 +403,8 @@ Installation
 
 See the docs for install steps on every platform.
 
+On macOS, Termix, Menu Bar Icon picks a monochrome icon (the default), a color icon or no icon. The choice is saved on this device. With the icon hidden, open Termix from the Dock to change it back, and closing the last window quits the app.
+
 Sample Docker Compose file. Remote desktop (RDP, VNC and Telnet) is built in, so nothing else needs to run next to it:
 
 services:
@@ -336,7 +446,7 @@ Sponsors
 For a paid sponsor spot, email mail@termix.site.
 
   
-                       
+                           
 
   
 

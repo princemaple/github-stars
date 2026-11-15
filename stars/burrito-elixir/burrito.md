@@ -1,6 +1,6 @@
 ---
 project: burrito
-stars: 1451
+stars: 1450
 description: Wrap your application in a BEAM Burrito!
 url: https://github.com/burrito-elixir/burrito
 ---

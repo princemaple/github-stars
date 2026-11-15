@@ -1,6 +1,6 @@
 ---
 project: html-to-image
-stars: 7274
+stars: 7275
 description: ✂️ Generates an image from a DOM node using HTML5 canvas and SVG.
 url: https://github.com/bubkoo/html-to-image
 ---
@@ -69,7 +69,9 @@ const renderer \= createRenderer({
   }\],
 })
 
-For a change tied to each source element, use `onCloneNode(original, copy)`. It runs synchronously after that element's children, computed styles, pseudo elements and form state have been copied. Children run before parents. It runs before `onClone`, plugins, and resource embedding, so edit `copy`, not `original`. Filtered nodes and text nodes do not call it. A thrown error rejects the capture.
+For a change tied to each source element, use `onCloneNode(original, copy)`. It runs synchronously after that element's children, computed styles, pseudo elements and form state have been copied. Children run before parents. For the captured source tree, it runs before `onClone`, plugins, and resource embedding, so edit `copy`, not `original`. Filtered nodes and text nodes do not call it. A thrown error rejects the capture.
+
+SVG references are resolved after `onClone` and plugin transforms. Added or changed references are embedded; removed references are not requested by the library. Local SVG definitions outside the captured tree are imported during resource discovery and call `onCloneNode` at that point. Already copied source nodes are reused without calling the callback again.
 
 const png \= await htmlToImage.toPng(node, {
   onCloneNode(original, copy) {
@@ -77,9 +79,49 @@ const png \= await htmlToImage.toPng(node, {
   },
 })
 
+The copy belongs to a private document without a browsing window (`copy.ownerDocument.defaultView === null`). Create added nodes through `copy.ownerDocument`; read layout and computed styles from `original`. The private document prevents WebKit from making native image requests while styles and image attributes are copied. Relative image addresses are resolved before embedding, including images added by clone callbacks.
+
+To add CSS to the snapshot, append a style element in `onClone`:
+
+onClone({ root }) {
+  const style \= root.ownerDocument.createElement('style')
+  style.textContent \= '.export-badge::before { background-image: url("/badge.png") }'
+  root.append(style)
+}
+
+URL values directly declared in background and mask properties are embedded from inline styles and style rules, including generated `::before`/`::after` rules and nested groups. They use the capture's resource resolver and cache. Other CSS URL properties and imported stylesheets are not expanded by this step; font faces retain the existing font-embedding policy. Custom selectors and media conditions run in the serialized SVG and do not replace copied computed styles.
+
 `stylePropertiesForNode(source)` chooses computed CSS properties before they are copied. Its array applies to that element and its pseudo elements; `[]` copies none, and `undefined` copies the full computed style even when a global `includeStyleProperties` list exists. Inline styles already on the DOM clone remain. Include `content` if a selected pseudo element needs its generated text. The callback runs synchronously and must return an array or `undefined`.
 
+Accessible iframe documents keep their own CSS font faces when captured as an iframe or inside a larger subtree. Relative font URLs use the owning document's base URL, and document-local family names remain separate in the exported copy. Font faces introduced by clone transforms are collected too; source styles stay unchanged. Local-only `src: local(...)` faces retain their local lookup.
+
+`getFontEmbedCSS()` includes reachable iframe fonts. When its result contains iframe fonts, reuse it for the same capture subtree and live iframe documents; collect it again after frame navigation or replacement. Explicit custom `fontEmbedCSS` with ordinary family names continues to apply those names globally.
+
 Each capture has its own cancellation signal and resource cache. `capture.dispose()` releases the snapshot; `renderer.dispose()` cancels outstanding work and releases its captures. Per-call `signal` and `timeout` are supported. `exclude` accepts CSS selectors for subtrees. See v2 architecture for extension order, migration details, and current limits.
+
+Returned canvases belong to the document where the library runs, including when capturing content from an iframe. A completed snapshot can render after its source iframe is removed; it does not need that source document for canvas creation.
+
+The library keeps resource promises only within each capture; a later capture fetches again subject to the browser's HTTP cache. To request revalidation, use `fetchRequestInit: { cache: 'no-cache' }`. Disposal releases library-owned references; it does not clear the browser's HTTP cache or force garbage collection.
+
+For different credentials by URL, let a resolver handle selected resources and return `undefined` for the normal fetch policy:
+
+const renderer \= createRenderer({
+  fetchRequestInit: { credentials: 'include' },
+  resources: {
+    resolve: async ({ url }, { signal }) \=> {
+      if (new URL(url).origin !== 'https://public-assets.example.com') {
+        return undefined
+      }
+      const response \= await fetch(url, { credentials: 'omit', signal })
+      if (!response.ok) throw new Error(\`Asset request failed: ${response.status}\`)
+      return response.blob()
+    },
+  },
+})
+
+Resolvers own their fetch options, status checks and cancellation. Global `fetchRequestInit` applies to the normal fetch path. Servers must permit the chosen CORS and credential policy; `include` is not a general Safari fix.
+
+Cloning large trees yields to browser tasks after roughly 16 ms of work so the page can respond during capture. Set `cloneTimeSliceMs` to another non-negative number to adjust this interval, or `0` to disable yielding. Keep the source DOM stable until capture finishes if other page tasks can modify it.
 
 On WebKit, a large embedded image can be blank on the first rasterization. If affected, opt into repeated rasterization of the same snapshot:
 
@@ -146,12 +188,41 @@ Get a PNG image blob and download it (using FileSaver):
 htmlToImage
   .toBlob(document.getElementById('my-node'))
   .then(function (blob) {
+    if (!blob) throw new Error('PNG encoding returned no Blob');
     if (window.saveAs) {
       window.saveAs(blob, 'my-node.png');
     } else {
-     FileSaver.saveAs(blob, 'my-node.png');
-   }
+      FileSaver.saveAs(blob, 'my-node.png');
+    }
   });
+
+To preview the PNG in a new tab, create a link the user can click:
+
+async function createPreviewLink(node, container) {
+  const blob \= await htmlToImage.toBlob(node);
+  if (!blob) throw new Error('PNG encoding returned no Blob');
+
+  const url \= URL.createObjectURL(blob);
+  const link \= document.createElement('a');
+  link.href \= url;
+  link.target \= '\_blank';
+  link.rel \= 'noopener';
+  link.textContent \= 'Open PNG preview';
+  container.appendChild(link);
+
+  return () \=> {
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+}
+
+const discardPreview \= await createPreviewLink(
+  document.getElementById('my-node'),
+  document.getElementById('preview-links'),
+);
+// Call discardPreview() when the link and its opened preview are no longer needed.
+
+Keep the object URL alive while the link or opened preview is in use. The returned cleanup function removes the link and releases the URL; it does not close a preview tab. See the File API lifetime rules.
 
 #### toCanvas
 
@@ -242,13 +313,17 @@ A string value for the background color, any valid CSS color value.
 
 Width and height in pixels to be applied to node before rendering.
 
+Omit a dimension to measure it from the source node. Explicit `0` is preserved in SVG output; raster output rejects zero-sized captures. Negative or non-finite dimensions reject capture creation.
+
 ### canvasWidth, canvasHeight
 
-Allows to scale the canva's size including the elements inside to a given width and height (in pixels).
+Scale the captured image to this canvas size in CSS pixels. The pixel buffer's width and height are multiplied by `pixelRatio` (and may be reduced by automatic canvas size limiting).
 
 ### style
 
 An object whose properties to be copied to node's style before rendering. You might want to check this reference for JavaScript names of CSS properties.
+
+Computed font sizes, including fractional pixels, are preserved on the copy. Capture does not automatically round down or shrink text. Font kerning follows the source element's computed value.
 
 ### quality
 
@@ -272,13 +347,21 @@ A data URL for a placeholder image that will be used when fetching an image fail
 
 Defaults to an empty string and will render empty areas for failed images.
 
+### onImageErrorHandler
+
+Handle an image load or decode failure. The callback runs with the failed detached image as `this`; changes to that copy leave the source unchanged. Capture waits for a returned Promise before serializing the snapshot. A thrown error or rejected Promise rejects capture. Without a handler, image errors reject capture. Custom resource resolver errors also reject capture.
+
 ### pixelRatio
 
 The pixel ratio of the captured image. Default use the actual pixel ratio of the device. Set `1` to use as initial-scale `1` for the image.
 
 ### stabilizationAttempts
 
-Rasterize the frozen SVG this many times and use the last result. This can help when Safari/WebKit produces a blank embedded image on an initial draw. Set an integer from `1` to `10`; the default is `1`. It does not re-read the source DOM. Extra attempts cost time and remain subject to `timeout`.
+Rasterize the frozen SVG this many times and use the last result. This can help when Safari/WebKit produces a blank embedded image on an initial draw. Set an integer from `1` to `10`; the default is `1`. It does not re-read the source DOM. Each extra attempt uses a fresh SVG image decode context so the browser cannot keep reusing the first incomplete decode. The frozen SVG returned by `capture.toSvg()` stays unchanged. Extra attempts cost time and remain subject to `timeout`; they do not guarantee complete rendering.
+
+### cloneTimeSliceMs
+
+Maximum uninterrupted clone time in milliseconds. The default is `16`; `0` disables yielding. Smaller values improve page responsiveness but may increase total capture time. This applies to DOM cloning, not SVG serialization or rasterization.
 
 ### preferredFontFormat
 

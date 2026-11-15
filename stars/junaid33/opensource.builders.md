@@ -1,6 +1,6 @@
 ---
 project: opensource.builders
-stars: 1319
+stars: 1326
 description: Find and build open-source alternatives
 url: https://github.com/junaid33/opensource.builders
 ---

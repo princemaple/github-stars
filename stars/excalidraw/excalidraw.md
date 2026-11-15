@@ -1,6 +1,6 @@
 ---
 project: excalidraw
-stars: 135303
+stars: 135685
 description: Virtual whiteboard for sketching hand-drawn like diagrams
 url: https://github.com/excalidraw/excalidraw
 ---

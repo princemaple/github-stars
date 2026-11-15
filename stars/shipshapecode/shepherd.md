@@ -1,6 +1,6 @@
 ---
 project: shepherd
-stars: 13825
+stars: 13832
 description: Guide your users through a tour of your app
 url: https://github.com/shipshapecode/shepherd
 ---
@@ -44,6 +44,26 @@ See Shepherd Live on our website by clicking on the image:
 
 Using Shepherd
 ==============
+
+npm install shepherd.js
+
+import Shepherd from 'shepherd.js';
+import 'shepherd.js/dist/css/shepherd.css';
+
+const tour \= new Shepherd.Tour({ useModalOverlay: true });
+
+tour.addStep({
+  title: 'Welcome',
+  text: 'This step points at the save button.',
+  attachTo: { element: '#save', on: 'bottom' },
+  buttons: \[{ text: 'Done', action: 'complete' }\]
+});
+
+tour.start();
+
+Steps position themselves with a small built-in engine. Tune the gap, edge distance and flipping with `positionOptions: { offset, padding, strategy, flip }`. Upgrading from Shepherd 15, which took Floating UI middleware in `floatingUIOptions`? See the upgrade notes.
+
+Coding agents: read `shepherd.js/AGENTS.md`, which is also in the npm package.
 
 ### Shepherd Open Source Library
 

@@ -70,6 +70,8 @@ changeset
 
 _Read more about Ecto integration in the WaffleEcto documentation._ _WaffleEcto supports changeset integration and versioned URLs for cache busting._
 
+Check out `Waffle.LiveView` on how to integrate Waffle with LiveView uploads.
+
 More Examples
 -------------
 

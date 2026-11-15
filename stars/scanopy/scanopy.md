@@ -1,6 +1,6 @@
 ---
 project: scanopy
-stars: 5942
+stars: 5961
 description: Network diagrams that update themselves
 url: https://github.com/scanopy/scanopy
 ---
@@ -59,7 +59,7 @@ Services and their dependencies, grouped by application.
 **Discovery**
 
 -   **No agent per device**: A daemon on Linux, macOS, Windows, or Docker scans the networks it can reach. Deploy as many as your segments need, each on its own schedule, at the rate and subnet scope you set.
--   **Integrations**: Docker, Aruba Instant On, Podman, Proxmox VE, UniFi Controller, Wake-on-LAN, SNMP, SSH, and gNMI.
+-   **Integrations**: Docker, Aruba Instant On, Podman, Proxmox VE, UniFi Controller, Wake-on-LAN, libvirt (KVM), SNMP, SSH, and gNMI.
 -   **Multi-user + RBAC**: Admin, member, and viewer roles, scoped per site.
 
 🎯 Built for teams that manage infrastructure

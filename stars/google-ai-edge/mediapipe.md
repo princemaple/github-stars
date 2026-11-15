@@ -1,27 +1,9 @@
 ---
 project: mediapipe
-stars: 37596
+stars: 37694
 description: Cross-platform, customizable ML solutions for live and streaming media.
 url: https://github.com/google-ai-edge/mediapipe
 ---
-
-layout
-
-forward
-
-target
-
-https://developers.google.com/edge/mediapipe
-
-title
-
-Home
-
-nav\_order
-
-1
-
-* * *
 
 **Attention:** _See https://developers.google.com/edge/mediapipe for the primary developer documentation site for MediaPipe._
 
@@ -100,7 +82,7 @@ MediaPipe Tasks APIs send metrics about the performance and utilization of the A
 
 **You are responsible for obtaining informed consent from your app users about Google's processing of MediaPipe metrics data as required by applicable law.**
 
-###Publications
+### Publications
 
 -   Bring multimodal semantic search to the edge with EmbeddingGemma 2 in Google Developers Blog
 -   Bringing artworks to life with AR in Google Developers Blog

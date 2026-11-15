@@ -1,6 +1,6 @@
 ---
 project: happy
-stars: 24533
+stars: 24645
 description: Orchestrate Claude, Codex and Grok in one app. Open-source (MIT), reuses the subscriptions you already pay for.
 url: https://github.com/slopus/happy
 ---

@@ -1,6 +1,6 @@
 ---
 project: dopamine
-stars: 10930
+stars: 10933
 description: Dopamine is a research framework for fast prototyping of reinforcement learning algorithms. 
 url: https://github.com/google/dopamine
 ---
@@ -12,6 +12,8 @@ Getting Started | Docs | Baseline Results | Changelist
 
   
   
+
+**Note: Dopamine is currently in (best effort) maintenance mode.** We will do our best to address issues that come up, but due to lack of bandwidth we can't guarantee issues will be resolved promptly. We apologize for this!
 
 Dopamine is a research framework for fast prototyping of reinforcement learning algorithms. It aims to fill the need for a small, easily grokked codebase in which users can freely experiment with wild ideas (speculative research).
 

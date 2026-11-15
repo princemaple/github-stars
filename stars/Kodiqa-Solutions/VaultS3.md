@@ -1,6 +1,6 @@
 ---
 project: VaultS3
-stars: 1700
+stars: 1731
 description: Lightweight, S3-compatible object storage server with built-in web dashboard. Single binary, low memory, encryption at rest.
 url: https://github.com/Kodiqa-Solutions/VaultS3
 ---
@@ -52,7 +52,7 @@ GitHub stars³
 
 36k
 
-4.8k
+4.9k
 
 License
 
@@ -112,7 +112,7 @@ Components to run
 
 > ¹ MinIO removed the admin console from its Community Edition in 2025 and archived the open-source repository in February 2026, so its star count reflects a project that is no longer developed in the open. Full management now requires the paid AIStor product. ² Measured August 2026 on one host, all six idle with no traffic, Docker working set after a 110 second settle, second reading taken to confirm the figures had stopped moving. **Memory under load is higher for every one of them**: VaultS3 peaks around 185 MiB writing 64 MiB objects at concurrency 16. Reproduce it with `docker stats --no-stream`.
 
-> ³ Star counts read from each project's repository on 7 November 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
+> ³ Star counts read from each project's repository on 9 November 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
 
 ### When to pick something else
 
@@ -123,7 +123,7 @@ Components to run
 
 ### When VaultS3 is the answer
 
-One binary, the smallest footprint of the six, and the things you would otherwise assemble or pay for already in the box: a full dashboard, IAM with policies and OIDC, versioning with diff and rollback, per-bucket encryption with rotation and crypto-shredding, erasure coding, Raft clustering, active-active replication, lifecycle, notifications, a FUSE mount, full-text and vector search, virus scanning, tiering and scheduled backups. No paid tier holds any of it back, and there is no telemetry.
+One binary, the smallest footprint of the six, and the things you would otherwise assemble or pay for already in the box: a full dashboard, IAM with policies and OIDC, versioning with diff and rollback, per-bucket encryption with rotation and crypto-shredding, erasure coding, Raft clustering, active-active replication, lifecycle, notifications, a FUSE mount, full-text and vector search, virus scanning and scheduled backups. No paid tier holds any of it back, and there is no telemetry.
 
 ### How this compares to Amazon S3
 
@@ -170,7 +170,7 @@ S3 API
 Quick start
 -----------
 
-docker run -d --name vaults3 -p 9000:9000 \\
+docker run -d --name vaults3 -p 9000:9000 --stop-timeout 35 \\
   -e VAULTS3\_ACCESS\_KEY=myadmin \\
   -e VAULTS3\_SECRET\_KEY=mysupersecret \\
   -v vaults3-data:/data -v vaults3-meta:/metadata \\
@@ -191,11 +191,11 @@ docker exec vaults3 vaults3-cli key create alice --bucket my-bucket   # prints t
 
 Prefer a package or a plain binary? Every release ships `.deb`, `.rpm` and `.apk` packages, static binaries for Linux, macOS and Windows, a `checksums.txt` signed with the project's release key, an SPDX SBOM per platform, and a Sigstore provenance bundle you can verify offline:
 
-sudo apt install ./vaults3\_5.0.8\_amd64.deb
+sudo apt install ./vaults3\_5.0.16\_amd64.deb
 sudo systemctl enable --now vaults3
-gh attestation verify vaults3\_5.0.8\_amd64.deb --repo Kodiqa-Solutions/VaultS3
+gh attestation verify vaults3\_5.0.16\_amd64.deb --repo Kodiqa-Solutions/VaultS3
 
-Building from source is `make build`. Kubernetes is a Helm chart or a single manifest. All of it, plus the disk layout to use in production, is in the **installation guide**.
+Building from source is `make build`. Kubernetes is a Helm chart (`helm install vaults3 oci://ghcr.io/kodiqa-solutions/charts/vaults3`) or a single manifest. Unraid has a template, and on any NAS whose folders are owned by root, `PUID`/`PGID` let the container take them over. All of it, plus the disk layout to use in production, is in the **installation guide**.
 
 Features
 --------
@@ -204,7 +204,7 @@ The short version. Each row links to the guide that covers it, and the full list
 
 **S3 API**
 
-80+ operations, SigV4, multipart, range requests, conditional requests, checksums, presigned URLs. Operation list
+80+ operations, SigV4, multipart, range requests, conditional requests, checksums, presigned URLs and presigned POST. Operation list
 
 **Web dashboard**
 
@@ -228,11 +228,11 @@ Raft-replicated metadata, consistent-hash placement, failover routing, optional 
 
 **Replication**
 
-One-way async and bidirectional active-active with vector-clock conflict resolution. Guide
+One-way async and bidirectional active-active with vector-clock conflict resolution, including buckets with versioning. Guide
 
 **Data management**
 
-Versioning with diff and rollback, object lock, lifecycle, compression, tiering, scheduled backups. Guide
+Versioning with diff and rollback, object lock, lifecycle, compression, cold tiering, scheduled backups. Guide
 
 **Integrations**
 
@@ -275,9 +275,9 @@ Reed-Solomon encode/reconstruct and the background healer have fault-injection t
 
 **Tiering & backup**
 
-✅ Stable
+🟡 Beta
 
-Hot/cold migration, transparent promotion, and full/incremental backup are tested. Restore is a manual file copy.
+Full/incremental backup is tested; restore is a manual file copy. Tiering moves objects to a cold directory and reads them from there (from 5.0.12); single node only, not with erasure coding or packing, and not for versioned objects.
 
 **Multi-node Raft clustering**
 
@@ -295,11 +295,11 @@ Splits object metadata across independent Raft groups so metadata capacity grows
 
 🟡 Beta
 
-Vector-clock conflict resolution is unit-tested. The cross-site sync worker is less exercised in the wild.
+Vector-clock conflict resolution is unit-tested. The cross-site sync was refused on every version from 4.4.56 to 5.0.10; since 5.0.11 the endpoint and the worker are tested, and two sites were checked syncing in Docker before release. Buckets with versioning replicate from 5.0.12.
 
 **Security:** VaultS3 was reviewed by an external white-box security assessment in August 2026, which reported 14 findings. All are fixed in 4.4.56. See SECURITY.md for the summary and CHANGELOG.md for each finding. If you run an earlier version, upgrade and read the upgrade notes. Container images for versions before 4.4.56 have been withdrawn from Docker Hub, so those tags no longer pull.
 
-Defaults are chosen to be safe on a public network: authentication is required, policy evaluation is default-deny, and as of 4.4.65 rate limiting is on out of the box, at a ceiling far above real client traffic so it bounds a flood without throttling legitimate use. See the hardening guide.
+Defaults are chosen to be safe on a public network: authentication is required, policy evaluation is default-deny, and as of 4.4.65 rate limiting is on out of the box, at a ceiling far above real client traffic so it bounds a flood without throttling legitimate use. As of 5.0.9 the body of every signed upload is checked against its signature and checksums before anything is stored (signed chunks, trailers and CRC64NVME included), every `x-amz-*` header must be signed, and clients that send their headers too slowly are cut off. 5.0.11 closes a Deny bypass in policy matching (keys containing `*`), public buckets exposing tags and old versions, and keys with `./` or `//` reaching another object past object lock and IAM Deny. See the hardening guide.
 
 **S3 compatibility:** VaultS3 is measured against ceph/s3-tests, the suite the rest of the object-storage world is tested with, rather than only against its own idea of the spec. CI gates on the tests it is expected to pass, and a weekly sweep runs the whole suite to find more to promote. The harness and the current baseline are in scripts/s3-tests/.
 

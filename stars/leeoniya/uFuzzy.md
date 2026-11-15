@@ -1,6 +1,6 @@
 ---
 project: uFuzzy
-stars: 3043
+stars: 3044
 description: A tiny, efficient fuzzy search that doesn't suck
 url: https://github.com/leeoniya/uFuzzy
 ---

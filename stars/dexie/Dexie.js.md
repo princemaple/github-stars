@@ -1,6 +1,6 @@
 ---
 project: Dexie.js
-stars: 14672
+stars: 14690
 description: A Minimalistic Wrapper for IndexedDB
 url: https://github.com/dexie/Dexie.js
 ---

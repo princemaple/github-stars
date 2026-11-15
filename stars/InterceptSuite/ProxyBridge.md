@@ -1,7 +1,7 @@
 ---
 project: ProxyBridge
-stars: 7033
-description: Force Proxy to any Windows/MacOS/Linux Application TCP and UDP traffic
+stars: 7123
+description: Simple Proxy Client to force proxy to any Windows/MacOS/Linux Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
 
@@ -100,9 +100,9 @@ macOS 13.0+ ARM/x64 (Ventura or later)
 
 **Download Tarball**
 
-`.tar.gz`
+`.tar.gz` (x64 and arm64)
 
-x64 Kernel with NFQUEUE support
+x64 or arm64, kernel 5.11+ with BTF and cgroup v2, root to install
 
 #### Linux One-Command Quick Install:
 
@@ -221,18 +221,21 @@ _ProxyBridge CLI Interface_
 _ProxyBridge GUI - Main Interface_
 
   
-_Proxy Settings Configuration_
+_Proxy Settings Configuration and the five-step proxy test_
 
   
 _Proxy Rules Management_
 
   
-_Add/Edit Proxy Rule_
+_Add/Edit Proxy Rule - IP networks and domain names in one list_
+
+  
+_Live Connections - proxied connections and UDP flows right now_
 
 #### CLI
 
   
-_ProxyBridge CLI Interface_
+_ProxyBridge CLI running a profile_
 
 Use Cases
 ---------
@@ -280,4 +283,4 @@ The Windows GUI and CLI are written in native C using the Win32 API, keeping the
 
 **macOS Implementation:** Built using Apple's Network Extension framework for transparent proxy capabilities on macOS.
 
-**Linux Implementation:** Built using Linux Netfilter NFQUEUE for kernel-level packet interception and iptables for traffic redirection. The GUI uses GTK3 for native Linux desktop integration.
+**Linux Implementation:** Built on eBPF: programs attached to the root cgroup hook the socket calls of applications (`connect`, `sendmsg`, `recvmsg`) and send only the connections your rules select to a local relay, which talks SOCKS5 or HTTP to your proxy. No packets are queued and no iptables rules are added; if ProxyBridge stops, traffic simply goes direct. A root service owns the engine and the window runs as the normal user. The GUI uses GTK3 for native Linux desktop integration. See Linux/README.md.

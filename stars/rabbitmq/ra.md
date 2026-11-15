@@ -1,6 +1,6 @@
 ---
 project: ra
-stars: 977
+stars: 978
 description: A Multi-Raft implementation for Erlang and Elixir that strives to be efficient and make it easier to use multiple Raft clusters in a single system.
 url: https://github.com/rabbitmq/ra
 ---
@@ -36,8 +36,9 @@ Supported Erlang/OTP Versions
 
 Ra supports the following Erlang/OTP versions:
 
+-   `29.x`
+-   `28.x`
 -   `27.x`
--   `26.x`
 
 Modern Erlang releases provide distribution traffic fragmentation which algorithms such as Raft significantly benefit from.
 

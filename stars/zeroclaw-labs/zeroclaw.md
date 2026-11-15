@@ -1,6 +1,6 @@
 ---
 project: zeroclaw
-stars: 33216
+stars: 33367
 description: Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀
 url: https://github.com/zeroclaw-labs/zeroclaw
 ---

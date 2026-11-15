@@ -1,6 +1,6 @@
 ---
 project: fzf
-stars: 84064
+stars: 84205
 description: :cherry_blossom: A command-line fuzzy finder
 url: https://github.com/junegunn/fzf
 ---

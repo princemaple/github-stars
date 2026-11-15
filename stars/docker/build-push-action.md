@@ -1,6 +1,6 @@
 ---
 project: build-push-action
-stars: 5432
+stars: 5437
 description: GitHub Action to build and push Docker images with Buildx
 url: https://github.com/docker/build-push-action
 ---

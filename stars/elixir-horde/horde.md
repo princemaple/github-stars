@@ -1,6 +1,6 @@
 ---
 project: horde
-stars: 1509
+stars: 1508
 description: Horde is a distributed Supervisor and Registry backed by Postgres
 url: https://github.com/elixir-horde/horde
 ---

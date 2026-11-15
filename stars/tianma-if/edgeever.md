@@ -1,18 +1,18 @@
 ---
 project: edgeever
-stars: 3151
-description: AI-native knowledge base & Evernote/Obsidian alternative with instant sync & native MCP. Free on Cloudflare or self-hosted via Docker.
+stars: 3243
+description: AI-native knowledge base & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.
 url: https://github.com/tianma-if/edgeever
 ---
 
 EdgeEver
 ========
 
-**AI-native knowledge base & Evernote/Obsidian alternative with instant sync & native MCP. Free on Cloudflare or self-hosted via Docker.**
+**AI-native knowledge base & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.**
 
 简体中文 | 繁體中文 | **English** | Español | Deutsch | Français | 日本語 | Polski | Русский
 
-Telegram Group  |  🌐 Live Demo  |  📱 Clients & Extension  |  Feature Matrix & Capabilities  |  📥 Note Migration
+Telegram Group  |  🌐 Live Demo  |  🗺️ Roadmap  |  📱 Clients & Extension  |  Feature Matrix & Capabilities  |  📥 Note Migration
 
 EdgeEver is a modern, open-source notes and knowledge base workspace. It preserves the classic, high-efficiency three-pane productivity workflow (Tree View · Note List · Editor) while offering an open data architecture and seamless AI Agent integration for complete ownership and smart productivity.
 
@@ -76,7 +76,8 @@ Advanced Features
 
 • **Native Poster Notes**: Canvas-based structured visual card layouts, double-click to edit  
 • **WeChat Official Account Formatter**: One-click copy with inline CSS to newsletters/blogs  
-• **Poster Image Export**: Curated themes, Monogram avatars; export to MD, HTML, or PDF
+• **Poster Image Export**: Curated themes, Monogram avatars; export to MD, HTML, or PDF  
+• **Desktop Productivity Tools**: Global shortcut screen-region capture to notes, automatic writeback for externally edited attachments, and multi-window note editing
 
 **Organization & Search**
 
@@ -85,6 +86,7 @@ Advanced Features
 • Millisecond-level full-text search with historical filtering
 
 • **Standalone Knowledge Base Publishing**: One-click publish entire notebooks as static documentation sites with tree navigation & password protection  
+• **One-Click Third-Party Migration**: Native GUI import for flomo, Evernote, Obsidian, and Joplin with full notes, hierarchies, and attachments  
 • Multi-user spaces & physical tenant data isolation
 
 **Capture & Media**
@@ -94,8 +96,9 @@ Advanced Features
 • Mobile system share sheet to save photos & articles
 
 • **Deep Multi-Platform Structured Clipping**: Deeply adapted for Xiaohongshu, X (Twitter), Zhihu, Reddit, GitHub, YouTube, Bilibili, and 20+ sources  
-• **WeChat Chat History Archiving**: One-click full transcript import on macOS with timestamps, quotes, emojis, and media  
-• **Client-Side Image Compression**: Automatic 50%–90% silent size reduction; chunked streaming safely supports up to 1 GiB files
+• **WeChat Chat History Archiving**: One-click full transcript import with timestamps, quotes, emojis, and media  
+• **Client-Side Image Compression**: Automatic 50%–90% silent size reduction; chunked streaming safely supports up to 1 GiB files  
+• **OSS Object Storage & Desktop Image Hosting**: S3-compatible object storage per instance; direct desktop uploads via PicGo / PicList and CloudFlare ImgBed
 
 **Data & Visuals**
 
@@ -112,8 +115,8 @@ Advanced Features
 • BYOK (Bring Your Own Key): compatible with OpenAI, Claude, Gemini & custom endpoints
 
 • **Native Agent Protocols (MCP & ACP)**: Built-in MCP for external agent read/write; ACP in desktop app to drive local agents such as Codex, Claude Code and CodeBuddy directly  
-• **AI RSS Daily Digest**: Automated feed aggregation, AI noise filtering, and structured digest generation  
-• Extensible Plugin Development API
+• **AI Audio & Video Transcription**: Client-side audio extraction and chunking, connecting directly to OpenAI-compatible speech models to transcribe and insert text into notes  
+• **Open Plugin API & Theme Ecosystem**: One-click install from marketplace or GitHub with cross-device sync; supports reading/writing notes and editor interactions, custom panels and commands, AI invocation, desktop scheduled tasks, and codeless theme customization
 
 **Multi-Device Sync & Foundation**
 
@@ -124,7 +127,8 @@ Advanced Features
 
 • **Zero Server Cost for Life**: 100% runnable on Cloudflare Free tier (~150k short notes & ~50k images)  
 • **Flexible Docker Self-Hosting**: One-click deployment for VPS, NAS, or home server with millions of notes & instant sync  
-• Server-side brute-force protection and tenant security
+• **Desktop Auto-Backup**: Scheduled local backups with multi-snapshot retention, optional password encryption, and automatic WebDAV off-site copies  
+• Server-side brute-force protection, TOTP two-factor authentication (2FA), active device session management, and tenant isolation
 
 Deployment
 ----------
@@ -201,6 +205,7 @@ Advanced Configuration & Management
 Whether for routine data backups, seamless cross-instance migration, or switching from existing note platforms, EdgeEver provides reliable, complete data mobility:
 
 -   **EdgeEver Native Backup & Restore**: In the app, go to **Profile** -> **Import and export** to export or import an EdgeEver ZIP archive at any time. The extracted `notes/` directory keeps clean plaintext Markdown files and attachments for local archival or direct reading, while internal structured metadata enables lossless full restoration across different EdgeEver instances. Importing preserves existing unrelated data on the target instance and automatically overwrites records with matching IDs.
+-   **Desktop Scheduled Auto-Backup & Off-Site Copy**: Under **Backup & Import** in the desktop app, you can enable scheduled local backups (weekly or monthly) with a custom folder, snapshot retention count, and automatic creation of standard ZIP or encrypted `.edgeever.enc` archives whenever content changes, plus automatic WebDAV uploads to a NAS or compatible storage after each local backup.
 -   **Smooth Migration from Third-Party Apps**: Whether importing via the native one-click GUI (supporting complete notes, hierarchies, and attachments from Evernote, Obsidian, and Joplin) or migrating from Notion, flomo, Memos, and other platforms via AI Agent & MCP, EdgeEver provides seamless, verified data mobility. See the Third-Party Notes Migration Guide.
 
 ### AI & MCP Protocol Integration
@@ -221,7 +226,7 @@ The instance administrator can create, disable, or reset member accounts in **Pr
 
 -   **OSS Object Storage**: The instance owner can configure S3-compatible object storage under **Settings → Advanced → OSS object storage**. Changing storage does not migrate or affect existing attachments.
 -   **Desktop PicGo integration**: The desktop app can hand inserted images to a PicGo or PicList server on this computer or on another machine you trust, such as a NAS. That server uploads them to GitHub, SM.MS, Upyun, Qiniu, or a custom image host. The address only needs to end with `/upload`, so a PicList behind a reverse proxy works too.
--   **Desktop CloudFlare ImgBed**: The desktop app can also upload inserted images straight to your self-hosted CloudFlare ImgBed with an API token. The upload folder accepts PicList-style placeholders such as `{Y}/{m}/{d}` and `{memoId}`.
+-   **CloudFlare ImgBed on desktop and web**: Upload inserted images directly to your self-hosted CloudFlare ImgBed using an API token. Folder templates support `{Y}/{m}/{d}` and `{memoId}`. Web access requires HTTPS and CORS allowing your EdgeEver origin and the `Authorization` header. Credentials stay in the current browser or desktop app; images are excluded from EdgeEver backups.
 
 ### Plugins and Themes
 

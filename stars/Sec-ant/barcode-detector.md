@@ -1,6 +1,6 @@
 ---
 project: barcode-detector
-stars: 241
+stars: 242
 description: A Barcode Detection API ponyfill/polyfill that uses ZXing-C++ WebAssembly under the hood.
 url: https://github.com/Sec-ant/barcode-detector
 ---

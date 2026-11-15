@@ -1,6 +1,6 @@
 ---
 project: scalar
-stars: 16384
+stars: 16405
 description: Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support
 url: https://github.com/scalar/scalar
 ---
@@ -333,13 +333,16 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **AbdelhamidKhald**
 
   
-**alonfaraj**
-
-  
 **charan-rathore**
 
   
+**alonfaraj**
+
+  
 **gevann**
+
+  
+**AdzerKI**
 
   
 **federicobond**
@@ -349,9 +352,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **ahmedrangel**
-
-  
-**AdzerKI**
 
   
 **matthyk**
@@ -477,58 +477,58 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **handrews**
 
   
-**kou029w**
-
-  
-**luke-hagar-sp**
-
-  
-**luc122c**
-
-  
-**mason-at-pieces**
-
-  
 **cyphercodes**
-
-  
-**mouhannad-sh**
 
   
 **PrinceManfred**
 
   
-**ryux1**
+**mouhannad-sh**
 
   
-**rmp135**
+**mason-at-pieces**
 
   
-**roryschadler**
+**luc122c**
 
   
-**rpmccarter**
+**luke-hagar-sp**
 
   
-**hrynevychroman**
+**kou029w**
 
   
-**rbange**
-
-  
-**rcollas**
-
-  
-**bobheadxi**
-
-  
-**robert-dean**
+**foxfriends**
 
   
 **rickihastings**
 
   
-**MarioGK**
+**robert-dean**
+
+  
+**bobheadxi**
+
+  
+**rcollas**
+
+  
+**rbange**
+
+  
+**hrynevychroman**
+
+  
+**rpmccarter**
+
+  
+**roryschadler**
+
+  
+**rmp135**
+
+  
+**ryux1**
 
   
 **mirismaili**
@@ -564,6 +564,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **smoores-dev**
 
   
+**soGit**
+
+  
 **not-my-profile**
 
   
@@ -577,6 +580,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **MaxBreida**
+
+  
+**MeladKamari**
 
   
 **mvt147**
@@ -633,9 +639,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **rhuanbarreto**
 
   
-**soGit**
-
-  
 **Chinlinlee**
 
   
@@ -685,6 +688,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **dunklesToast**
+
+  
+**trleo**
 
   
 **tsiwek-piwik**
@@ -744,6 +750,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Mai0313**
 
   
+**b84330808**
+
+  
 **Ma-ve**
 
   
@@ -763,12 +772,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **bingbeann**
-
-  
-**abdulamite**
-
-  
-**foxfriends**
 
   
 **carstenlebek**
@@ -835,6 +838,12 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **facus26**
+
+  
+**filiabel**
+
+  
+**abdulamite**
 
   
 **MathurAditya724**
@@ -906,12 +915,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **cactyx**
 
   
-**JacobCoffee**
-
-  
-**jan-krueger**
-
-  
 **Tholdrim**
 
   
@@ -925,6 +928,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **Joab0**
+
+  
+**joeseverino**
 
   
 **jonataw**
@@ -946,6 +952,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **KevSlashNull**
+
+  
+**kunalgoesbyken**
 
   
 **krcm0209**
@@ -975,7 +984,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **marikaner**
 
   
-**filiabel**
+**MarioGK**
 
   
 **flovouin**
@@ -1042,3 +1051,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **andthexi**
+
+  
+**JacobCoffee**
+
+  
+**jan-krueger**

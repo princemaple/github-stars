@@ -1,6 +1,6 @@
 ---
 project: docker-android
-stars: 16100
+stars: 16136
 description: Android in docker solution with noVNC supported, video recording, mcp server and AI-agent
 url: https://github.com/budtmo/docker-android
 ---
@@ -9,6 +9,8 @@ Docker-Android is a docker image built to be used for everything related to Andr
 
 Sponsors
 --------
+
+Webshare **offers premium residential, ISP, and datacenter proxies at the lowest prices**, with HTTP(S) and SOCKS5 support. 80M+ IPs in 195 countries, a 99.97% success rate, and 10 free proxies to start (no card required). **Get 20% off your first purchase with code BUDTMO20**. Try this now!.
 
 Proxy-Seller gives you reliable proxy infrastructure for any workflow: private residential, mobile (4G/5G/LTE), ISP, and datacenter IPv4/IPv6 proxies, all with HTTP(S) and SOCKS5 support. Tap into 47M+ residential IPs across 220+ locations, target exactly the country, city, or ISP you need, and count on 99.7% uptime backed by 24/7 support. Get 15% off with promo code **BUDTMO**.
 
@@ -284,13 +286,13 @@ No
 
 \-
 
-ai-agent
+AI-Agent
 
 No
 
 Yes
 
-Currently supported local-LLM server: Ollama, VLLM
+Currently supported local-LLM server: Ollama, VLLM, It can also control emulator via REST-API
 
 proxy
 

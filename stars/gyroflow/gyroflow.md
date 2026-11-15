@@ -1,6 +1,6 @@
 ---
 project: gyroflow
-stars: 9691
+stars: 9727
 description: Video stabilization using gyroscope data
 url: https://github.com/gyroflow/gyroflow
 ---
@@ -62,7 +62,7 @@ Supported gyro sources
 -   XTRA (Edge, Edge Pro)
 -   Blackmagic RAW (\*.braw)
 -   RED RAW (V-Raptor, KOMODO) (\*.r3d)
--   Canon (C50, C80, C400, R6 Mk3, R5 Mk2) (\*.mp4, \*.mov, \*.mxf)
+-   Canon (C50, C80, C400, R6 Mk3, R5 Mk2) (\*.mp4, \*.mov, \*.mxf, \*.crm)
 -   Freefly (Ember)
 -   Betaflight blackbox (\*.bfl, \*.bbl, \*.csv)
 -   ArduPilot logs (\*.bin, \*.log)

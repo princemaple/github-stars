@@ -1,26 +1,11 @@
 ---
 project: lazydocker
-stars: 53290
+stars: 53331
 description: The lazier way to manage everything docker
 url: https://github.com/jesseduffield/lazydocker
 ---
 
 Special thanks to:  
-  
-
-**Warp, the intelligent terminal**  
-**Available for MacOS and Linux**  
-
-Visit warp.dev to learn more.
-
-  
-
-* * *
-
-**Tuple, the premier screen sharing app for developers on macOS and Windows.**  
-
-* * *
-
   
 
 **Click here to learn more**  

@@ -1,6 +1,6 @@
 ---
 project: firecrawl
-stars: 199532
+stars: 201832
 description: Supercharge your AI agents with data from the web and beyond. Building the library for superintelligence. 🔥
 url: https://github.com/firecrawl/firecrawl
 ---
@@ -82,6 +82,10 @@ Scrape thousands of URLs asynchronously
 **Monitor**
 
 Get notified when content on a website changes
+
+**Alexandria**
+
+Give your agent 400+ data providers and specialized indexes (via Firecrawl Cloud)
 
 * * *
 
@@ -284,6 +288,17 @@ Are you an AI agent? Fetch this skill to sign up your user, get an API key, and 
 curl -s https://firecrawl.dev/agent-onboarding/SKILL.md
 
 See the Skill + CLI documentation for all available commands. For MCP, see firecrawl-mcp-server.
+
+* * *
+
+Alexandria
+----------
+
+Alexandria gives your agents 400+ data providers and specialized indexes through one API, MCP, or CLI. Agents discover a tool alongside their web results, inspect its inputs and pricing, then run it to get structured data. Discovery is free; execution uses the credits listed on the tool.
+
+Install it in your agent from alexandria.firecrawl.dev, or see the Alexandria documentation for CLI, MCP, SDK, and API usage.
+
+> **Note:** Alexandria runs on Firecrawl Cloud. Firecrawl Local can use it once you sign in with `firecrawl-local login`. The self-hosted server does not include it.
 
 * * *
 

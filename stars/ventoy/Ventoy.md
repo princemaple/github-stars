@@ -1,6 +1,6 @@
 ---
 project: Ventoy
-stars: 80645
+stars: 80895
 description: A new bootable USB solution.
 url: https://github.com/ventoy/Ventoy
 ---

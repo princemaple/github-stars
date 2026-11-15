@@ -1,6 +1,6 @@
 ---
 project: cloudflare_temp_email
-stars: 12075
+stars: 12104
 description: CloudFlare free temp domain email 免费收发 临时域名邮箱 支持附件 IMAP SMTP TelegramBot
 url: https://github.com/dreamhunter2333/cloudflare_temp_email
 ---

@@ -1,6 +1,6 @@
 ---
 project: corsica
-stars: 538
+stars: 537
 description: Elixir library for dealing with CORS requests. 🏖
 url: https://github.com/whatyouhide/corsica
 ---

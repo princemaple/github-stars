@@ -1,6 +1,6 @@
 ---
 project: Pake
-stars: 62877
+stars: 63603
 description: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 url: https://github.com/tw93/Pake
 ---

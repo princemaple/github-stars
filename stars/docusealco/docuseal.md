@@ -1,6 +1,6 @@
 ---
 project: docuseal
-stars: 19015
+stars: 19053
 description: Open source DocuSign alternative. Create, fill, and sign digital documents ✍️
 url: https://github.com/docusealco/docuseal
 ---
@@ -29,10 +29,11 @@ Features
 -   Automatic PDF eSignature
 -   PDF signature verification
 -   User management
--   Mobile-optimized
+-   Mobile-optimized signing
 -   7 UI languages with signing available in 14 languages
 -   API and Webhooks for integrations
 -   Easy to deploy in minutes
+-   Mobile apps for iOS and Android
 
 Pro Features
 ------------

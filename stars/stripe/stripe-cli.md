@@ -1,6 +1,6 @@
 ---
 project: stripe-cli
-stars: 2227
+stars: 2234
 description: A command-line tool for Stripe
 url: https://github.com/stripe/stripe-cli
 ---

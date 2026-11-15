@@ -1,6 +1,6 @@
 ---
 project: oban
-stars: 4003
+stars: 4002
 description: 💎 Robust job processing in Elixir, backed by modern PostgreSQL, SQLite3, and MySQL
 url: https://github.com/oban-bg/oban
 ---

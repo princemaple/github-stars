@@ -1,6 +1,6 @@
 ---
 project: libcimbar
-stars: 6534
+stars: 6538
 description: Optimized implementation for color-icon-matrix barcodes
 url: https://github.com/sz3/libcimbar
 ---

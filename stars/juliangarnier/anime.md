@@ -1,6 +1,6 @@
 ---
 project: anime
-stars: 74401
+stars: 74679
 description: JavaScript animation engine
 url: https://github.com/juliangarnier/anime
 ---

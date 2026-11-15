@@ -1,6 +1,6 @@
 ---
 project: caddy-waf
-stars: 883
+stars: 884
 description: Caddy WAF (Regex Rules, IP and DNS filtering, Rate Limiting, GeoIP, Tor, Anomaly Detection)
 url: https://github.com/fabriziosalmi/caddy-waf
 ---
@@ -12,7 +12,7 @@ A Web Application Firewall middleware for the Caddy web server, written in Go.
 
 -   **Module ID**: `http.handlers.waf` — registered in Caddy's package registry, so the module is selectable on the download page
 -   **Go module path**: `github.com/fabriziosalmi/caddy-waf`
--   **Current version**: `v0.4.16` (see `caddywaf.go` — `const wafVersionDefault`)
+-   **Current version**: `v0.4.18` (see `caddywaf.go` — `const wafVersionDefault`)
 -   **License**: AGPL-3.0 — note this is a copyleft licence; check it suits your deployment before integrating
 
 * * *
@@ -119,7 +119,7 @@ A representative provisioning log:
 ```
 INFO  Provisioning WAF middleware     {"log_level":"info","log_path":"debug.json","log_json":true,"anomaly_threshold":5}
 INFO  http.handlers.waf  Tor exit nodes updated  {"count":1093}
-INFO  WAF middleware version  {"version":"v0.4.16"}
+INFO  WAF middleware version  {"version":"v0.4.18"}
 INFO  Rate limit configuration  {"requests":100,"window":10,"cleanup_interval":300,"paths":["/api/v1/.*"],"match_all_paths":false}
 WARN  GeoIP database not found. Country blacklisting/whitelisting will be disabled  {"path":"GeoLite2-Country.mmdb"}
 INFO  IP blacklist loaded     {"path":"ip_blacklist.txt","valid_entries":223770,"invalid_entries":0,"total_lines":223770}
@@ -162,12 +162,6 @@ xcaddy build --with github.com/fabriziosalmi/caddy-waf=./
 
 ### Method 4 — `caddy add-package`
 
-Important
-
-**Prefer `xcaddy` or the container image.** Caddy's maintainers have proposed moving `add-package`, `remove-package` and `upgrade` out of Caddy's core to discourage their use (caddyserver/caddy#7010): the commands call Caddy's shared build server, and using them in CI/CD is an anti-pattern. Raised for this project in #138 by a Caddy maintainer.
-
-The command works today and the module remains registered, so this section stays accurate. Treat it as a convenience for one-off, hand-operated installs — not as the way to build or deploy caddy-waf.
-
 The module is registered in Caddy's package registry, so an existing Caddy v2.7+ binary can pull it in without a Go toolchain:
 
 caddy add-package github.com/fabriziosalmi/caddy-waf
@@ -175,14 +169,20 @@ caddy list-modules | grep waf   # expect: http.handlers.waf
 
 It is also selectable on caddyserver.com/download. See `docs/add-package-guide.md` for version pinning, removal, and when to prefer `xcaddy` instead.
 
+Caddy's maintainers are discussing whether to move `add-package`, `remove-package` and `upgrade` out of Caddy's core (caddyserver/caddy#7010, open since May 2025). The commands still ship in Caddy 2.11 and rely on Caddy's shared build server, so use `xcaddy` or Docker for anything you deploy or automate.
+
 ### Method 5 — Docker
 
 Images are published to GitHub Container Registry on every release tag, for `linux/amd64` and `linux/arm64`:
 
-docker pull ghcr.io/fabriziosalmi/caddy-waf:0.4.16
-docker run --rm -p 8080:8080 ghcr.io/fabriziosalmi/caddy-waf:0.4.16
+docker pull ghcr.io/fabriziosalmi/caddy-waf:0.4.18
+docker run --rm -p 8080:8080 ghcr.io/fabriziosalmi/caddy-waf:0.4.18
 
-Tags are `0.4.16`, `0.4` and `latest` — note there is **no `v` prefix**, unlike the Go module version. Pin an exact version in anything you deploy. See `docs/docker.md` for volumes, Compose, and hot reload.
+Tags are `0.4.18`, `0.4` and `latest` — note there is **no `v` prefix**, unlike the Go module version. Pin an exact version in anything you deploy. See `docs/docker.md` for volumes, Compose, and hot reload.
+
+### Method 6 — Prebuilt binary
+
+From v0.4.18, releases attach a Caddy binary with caddy-waf compiled in for linux and macOS (amd64, arm64) and Windows (amd64), with `SHA256SUMS` and a build provenance attestation. The archives on v0.4.17 and earlier are not runnable. See `docs/installation.md` for download and verification.
 
 * * *
 

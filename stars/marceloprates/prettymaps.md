@@ -1,6 +1,6 @@
 ---
 project: prettymaps
-stars: 14328
+stars: 14339
 description: Draw pretty maps from OpenStreetMap data! Built with osmnx +matplotlib + shapely
 url: https://github.com/marceloprates/prettymaps
 ---

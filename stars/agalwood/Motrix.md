@@ -1,6 +1,6 @@
 ---
 project: Motrix
-stars: 57941
+stars: 58272
 description: A full-featured download manager.
 url: https://github.com/agalwood/Motrix
 ---
@@ -24,10 +24,10 @@ The same core powers two ways to run Motrix:
 -   **Desktop app:** Runs on macOS, Windows, and Linux
 -   **Headless server:** Runs without a desktop environment, either directly on Node.js or in Docker, and includes a web UI for NAS devices and home servers
 
-Motrix 2.3.0
+Motrix 2.4.1
 ------------
 
-Motrix 2.3.0 refreshes the application artwork, restores cloud-drive directory downloads with aria2 1.37.0-motrix.23, and improves Server media tools, settings and update checks. It also introduces native fnOS integration; FPK packages follow a separate verified publication workflow. Download v2.3.0 from GitHub Releases and read the full release notes.
+On Windows, downloads now try the remaining resolved server addresses when a connection fails. This release also updates the translation libraries used by the desktop app, Web UI and Server CLI. Download v2.4.1 from GitHub Releases and read the full release notes.
 
 Back up your existing Motrix profile and downloads before upgrading. The bundled engine upgrades its SQLite database to schema 6 and keeps a pre-upgrade backup; older engines cannot open schema 6. Keep that backup if you may need to downgrade. The desktop Migration Assistant imports selected v1 tasks as paused records and preserves the original files. Resuming downloads requires a separate explicit action. Windows in-place BitTorrent activation requires a supported local NTFS volume and explicit authorization. See the migration guide for supported volumes, file permissions, and recovery. Keep the original v1 profile.
 
@@ -221,7 +221,7 @@ Tagged releases publish a multi-architecture Server image to Docker Hub and GHCR
 
 mkdir -p motrix-data downloads
 sudo chown 1000:1000 motrix-data downloads
-export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.3.0'
+export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.4.1'
 export MOTRIX\_PUBLIC\_URL='http://nas.example.lan:8080'
 docker compose pull server
 docker compose up -d --wait

@@ -1,6 +1,6 @@
 ---
 project: sing-box
-stars: 39725
+stars: 39972
 description: The universal proxy platform
 url: https://github.com/SagerNet/sing-box
 ---

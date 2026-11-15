@@ -1,6 +1,6 @@
 ---
 project: erpnext
-stars: 41068
+stars: 41296
 description: Free and Open Source Enterprise Resource Planning (ERP)
 url: https://github.com/frappe/erpnext
 ---

@@ -1,6 +1,6 @@
 ---
 project: croc
-stars: 40881
+stars: 40937
 description: Easily and securely send things from one computer to another :crocodile: :package:
 url: https://github.com/schollz/croc
 ---
@@ -73,28 +73,6 @@ scoop install croc
 
 choco install croc
 
-### Using nix-env
-
-You can install the latest release with Nix:
-
-nix-env -i croc
-
-### On NixOS
-
-You can add this to your configuration.nix:
-
-environment.systemPackages \= \[
-  pkgs.croc
-\];
-
-### On Alpine Linux
-
-Enable the community repository for your Alpine release, then install:
-
-apk add croc
-
-Check the Alpine package index for your branch's version. Stable branches can carry older releases; see the distribution status before selecting one.
-
 ### On Debian and Ubuntu
 
 The pkg.haus archive provides third-party Debian packages. Follow its repository setup and supported-release instructions before running:
@@ -129,12 +107,6 @@ Install with `pkg`:
 
 pkg install croc
 
-### On FreeBSD
-
-Install with `pkg`:
-
-pkg install croc
-
 ### On Linux, macOS, and Windows via Conda
 
 You can install from conda-forge globally with `pixi`:
@@ -159,21 +131,11 @@ If you prefer, you can install Go and build from source (requires Go 1.27.3+):
 
 go install github.com/schollz/croc/v11@latest
 
-### On Android
-
-There are F-Droid apps available:
-
--   crocgui — original port (Go, basic UI)
--   croc-app — native Kotlin/Jetpack Compose client with a modern, mobile-first interface
--   FlCroc — cross-platform Flutter GUI (Android, Windows, Linux) that wraps the `croc` binary as its transfer core.
-
 ### On Desktop
 
 Community made desktop apps:
 
--   Croc GUI — unofficial desktop GUI for macOS, Windows, and Linux that bundles the `croc` binary for drag-and-drop transfers, QR codes, LAN mode, and relay/proxy options.
--   croc-desktop — unofficial desktop GUI for Linux, macOS, and Windows (experimental iOS/Android) built with Wails v3; embeds croc in-process for send/receive, QR codes, history, logs, and optional relay hosting.
--   Swamp Swap — unofficial PyQt6 GUI desktop app for macOS, Windows, and Linux, requires installing `croc` on its own normally in order to use. Made to be compact and simple.
+-   CrocApp — unofficial native SwiftUI app for Mac, iPhone and iPad (App Store); embeds croc in-process for send/receive, QR codes, the share sheet and relay hosting.
 
 Usage
 -----
@@ -300,7 +262,7 @@ To show QR code (for mobile devices), use:
 
 croc send --qr \[file(s)-or-folder\]
 
-The QR code opens `https://getcroc.com/?code=...`, where the web client automatically connects in receive-only mode.
+The QR code opens `https://getcroc.com/?code=...`, where the web client automatically connects in receive-only mode. `croc send` prints that same address as "Or open". `--web-url` or `CROC_WEB_URL` replaces `https://getcroc.com` with the origin of a self-hosted croc-web site. This is not `CROC_STORE_URL`.
 
 #### Use a Proxy
 
@@ -363,6 +325,10 @@ Users behind the same NAT or proxy share a source allowance, including browser u
 To send files using your relay:
 
 croc --relay "myrelay.example.com:9009" send \[filename\]
+
+Point the printed receive link and QR code at your croc-web site with `--web-url` or `CROC_WEB_URL`. This is the website origin, not `CROC_STORE_URL`.
+
+croc --relay "myrelay.example.com:9009" --web-url "https://mycroc.example.com" send \[filename\]
 
 #### Self-host Relay with Docker
 

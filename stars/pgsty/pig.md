@@ -1,6 +1,6 @@
 ---
 project: pig
-stars: 206
+stars: 205
 description: PostgreSQL Extension Package Manager
 url: https://github.com/pgsty/pig
 ---
@@ -10,16 +10,16 @@ PIG - Postgres Install Genius
 
 **pig** is an open-source PostgreSQL and extension package manager for mainstream (EL/Debian/Ubuntu) Linux.
 
-Install PostgreSQL 14–18 and explore a catalog of 626 packaged entries on `amd64` or `arm64` hosts through the native OS package manager.
+Install PostgreSQL 14–18 and explore a catalog of 625 packaged entries on `amd64` or `arm64` hosts through the native OS package manager.
 
-PIG-owned commands can emit self-describing structured results with `-o json` or `-o yaml`, making it an **Agent-Friendly** PostgreSQL CLI tool. Native passthrough commands retain their own interaction and output contract. Also explore the full **PGEXT.CLOUD directory** of 2,703 catalogued PostgreSQL extensions.
+PIG-owned commands can emit self-describing structured results with `-o json` or `-o yaml`, making it an **Agent-Friendly** PostgreSQL CLI tool. Native passthrough commands retain their own interaction and output contract. Also explore the full **PGEXT.CLOUD directory** of 2,733 catalogued PostgreSQL extensions.
 
 Current catalog snapshot
 ------------------------
 
-The current source catalog contains **626 packaged catalog records**: **624** are marked available and **2** are retained as removed records. They map to **518** distinct package names when PostgreSQL contrib modules are included; the package view used for availability reports covers **457** non-contrib package families. The full PGEXT.CLOUD directory contains **2,703** ecosystem entries, including packaged, source-only, and provider-specific extensions.
+The current public catalog metric is **625 packaged entries**. The entries map to **518** distinct package names when PostgreSQL contrib modules are included, and the package view used for availability reports covers **457** non-contrib package families. The full PGEXT.CLOUD directory contains **2,733** ecosystem entries, including packaged, source-only, and provider-specific extensions.
 
-The count follows the catalog directory-entry contract: it measures coverage, while package names, platform availability, PostgreSQL-major support, and database enablement remain separate properties. The `v1.10.4` release includes the **2026-11-06 626-record** catalog snapshot; later catalog data can be loaded with `pig ext reload`.
+The count follows the catalog directory-entry contract: it measures coverage, while package names, platform availability, PostgreSQL-major support, and database enablement remain separate properties. The `v1.11.0` release uses the **2026-11-10 625-entry** public metric; later catalog data can be loaded with `pig ext reload`.
 
 * * *
 
@@ -36,7 +36,7 @@ $ pig repo add pgsql -u       # add pgdg & pigsty repo, then update repo cache
 $ pig install pg18              # install PostgreSQL 18 kernel packages
 $ pig ext add pg\_duckdb -v 18   # install the pg\_duckdb extension (for current pg18)
 
-These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the advanced usage for details and the full list of 626 catalog entries.
+These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the advanced usage for details and the full list of 625 catalog entries.
 
 * * *
 
@@ -198,6 +198,7 @@ pg<ver>-mini             pg<ver>-core
 pg<ver>-full             pg<ver>-main
 pg<ver>-client           pg<ver>-server
 pg<ver>-devel            pg<ver>-basic
+pg<ver>-contrib
 ```
 
 Dynamic category aliases (`pg18-gis`, `pg17-rag`, `pgsql-olap`, ...):
@@ -259,7 +260,8 @@ Take el for examples:
 "agensgraph":          "agensgraph-$v"
 "pgedge":              "pgedge-$v"
 "polardb":             "polardb-$v"
-"orioledb":            "orioledb-$v"
+"orioledb":            "orioledb\_$v"
+"orioledb-server":     "orioledb-$v"
 "openhalodb":          "openhalodb-$v"
 "percona-core":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg\_tde18"
 "percona-main":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg\_tde18,percona-postgis35\_18,percona-postgis35\_18-client,percona-postgis35\_18-utils,percona-pgvector\_18,percona-wal2json18,percona-pg\_repack18,percona-pgaudit18,percona-pgaudit18\_set\_user,percona-pg\_stat\_monitor18,percona-pg\_gather"
@@ -338,7 +340,7 @@ vagrant@meta:~$ pig ext avail
 ✓ Found 444 packages available on u24.arm64
 
 Extension Availability on u24.aarch64 : https://pigsty.io/ext/os/u24.aarch64
-Showing 457 packages with 626 extensions  (green = PIGSTY, blue = PGDG)
+Showing 457 packages with 625 extensions  (green = PIGSTY, blue = PGDG)
 
 Pkg                     18          17          16          15          14
 timescaledb             2.31.0      2.31.0      2.31.0      2.28.3      2.19.3
@@ -556,7 +558,7 @@ RUN pig repo set && pig install -y -v 18 pgsql pg\_duckdb timescaledb postgis pg
 
 **Build Extension**
 
-You can even build RPM / DEB packages directly with the `pig build` subcommand. Source builds use Go 1.27.3 or later for the PIG CLI, and the default cargo-pgrx version is 0.19.3.
+You can even build RPM / DEB packages directly with the `pig build` subcommand. Source builds use Go 1.27.4 or later for the PIG CLI, and the default cargo-pgrx version is 0.19.3.
 
 Build targets are explicit extension or package names. Debug packages are produced by default; pass `--nodbg` when they are not wanted. `pig build proxy` installs or verifies Xray, while `pig build proxy client --from ./client.uri` configures an HTTP/SOCKS client and `pig build proxy server --host ... --target ... --export ./client.uri` configures a VLESS/REALITY server. The legacy `id@host:port` client form remains available.
 

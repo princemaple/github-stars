@@ -1,6 +1,6 @@
 ---
 project: desktop
-stars: 45647
+stars: 45805
 description: Welcome to a calmer internet
 url: https://github.com/zen-browser/desktop
 ---
@@ -10,11 +10,6 @@ url: https://github.com/zen-browser/desktop
 Zen is a firefox-based browser with the aim of pushing your productivity to a new level!
 
 Download • Website • Documentation • Release Notes
-
-### Firefox Versions
-
--   `Release` - Is currently built using Firefox version `158.0`!
--   `Twilight` - Is currently built using Firefox version `RC 158.0`!
 
 ### Contributing
 

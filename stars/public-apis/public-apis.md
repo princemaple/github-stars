@@ -1,6 +1,6 @@
 ---
 project: public-apis
-stars: 497028
+stars: 499050
 description: A collective list of free APIs
 url: https://github.com/public-apis/public-apis
 ---
@@ -147,6 +147,16 @@ Blockchain RPC and indexed data; keyless documentation and chain discovery
 
 –
 
+CartViral
+
+AI product videos, photos and ads for e-commerce from a product link or photos
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
+
 Catastro GPS
 
 Cadastral parcels in 29 European countries by reference, point or address
@@ -156,6 +166,16 @@ Cadastral parcels in 29 European countries by reference, point or address
 `stdio`
 
 Glama
+
+Company Facts
+
+New US businesses from state registers, company registers, tech stack and hiring, each sourced
+
+No
+
+`HTTP`
+
+MCP Registry · Glama
 
 ContextFetch
 
@@ -227,6 +247,16 @@ No
 
 Glama
 
+EU Nordic Open Data
+
+EU tenders, sanctions, VIES VAT, ECB FX, ENISA EUVD, GLEIF LEI and Finnish/Norwegian registries
+
+No
+
+`stdio`
+
+npm · MCP Registry · Glama
+
 Filesystem
 
 Read/write local files
@@ -266,6 +296,16 @@ Repos, issues, PRs, code search
 `stdio`, `HTTP`
 
 Glama
+
+HEY Research Lab
+
+Is a Robinhood Chain token or project still being built? Ships and contracts, each with its source
+
+No
+
+`stdio`, `HTTP`
+
+Anthropic · Glama · MCP Registry · npm
 
 iGaming Tools
 
@@ -367,6 +407,16 @@ No
 
 Glama
 
+OptimistFi
+
+Perps funding, open interest, liquidations, Hyperliquid positions, prop firms and US stock theses
+
+No
+
+`HTTP`
+
+Glama · MCP Registry
+
 PourWire
 
 New US liquor license filings: restaurants and bars about to open in 7 metros, plus metro stats
@@ -376,6 +426,16 @@ No
 `HTTP`
 
 Glama · MCP Registry
+
+RealMarket
+
+Live gold, forex, crypto and stock prices, indicators and market analysis for AI agents
+
+`apiKey`
+
+`HTTP`
+
+–
 
 Refnusa
 
@@ -427,6 +487,16 @@ Write, schedule and publish social posts, carousels and short video to 8 network
 
 Cursor · Glama
 
+Signal Lab
+
+Catalog of free market, macro, weather, news and OSINT data sources, with terms links and skills
+
+No
+
+`HTTP`
+
+Glama · MCP Registry
+
 Silicon Floor
 
 Who owns AI and chip stocks, what insiders sell, how fast they grow: answers from SEC filings
@@ -436,6 +506,16 @@ No
 `HTTP`
 
 Anthropic · Glama
+
+Site-Shot
+
+Website screenshots for AI agents: full-page, country proxies, ad and cookie removal; free plan
+
+`apiKey`
+
+`stdio`
+
+Glama · MCP Registry
 
 SkyAccess
 
@@ -466,6 +546,16 @@ No
 `HTTP`
 
 Glama · MCP Registry
+
+Transcript Dock
+
+Transcripts of YouTube, TikTok and Instagram videos in one tool call, with SRT and VTT exports
+
+`OAuth`
+
+`stdio`, `HTTP`
+
+Glama · npm
 
 Twinbay
 
@@ -1916,6 +2006,16 @@ Yes
 
 Yes
 
+Bayan
+
+Arabic Islamic encyclopedia: hadith with grades and takhrij, Quran with tafsir, narrators
+
+No
+
+Yes
+
+Yes
+
 Bhagavad Gita
 
 Open Source Shrimad Bhagavad Gita API including 21+ authors translation in Sanskrit/English/Hindi
@@ -1965,6 +2065,16 @@ No
 No
 
 Unknown
+
+Buku Indonesia
+
+Open data for Indonesian books by ISBN, author, and category
+
+No
+
+Yes
+
+Yes
 
 Crossref Metadata Search
 
@@ -2825,6 +2935,16 @@ No
 No
 
 Unknown
+
+HolidayExplore
+
+Global public holidays and bank closures
+
+No
+
+Yes
+
+Yes
 
 Holidays
 
@@ -4261,6 +4381,16 @@ Yes
 
 Unknown
 
+VaultX
+
+Token scam/rug risk checks, whale trades, exchange rates for 3,000+ coins, AI outlook
+
+No
+
+Yes
+
+Yes
+
 ScriptMasterLabs MCP
 
 Model Context Protocol server with web search, social search & LLM chat paid via x402
@@ -4290,6 +4420,16 @@ Cryptocurrencies Prices
 Yes
 
 Unknown
+
+xAxios
+
+Live Solana and Robinhood Chain token prices, trades and launches over a public WebSocket
+
+No
+
+Yes
+
+Yes
 
 XRPL.to
 
@@ -4426,6 +4566,16 @@ Yes
 
 Unknown
 
+Central Bank of Uzbekistan
+
+Official exchange rates and currency conversion
+
+No
+
+Yes
+
+Unknown
+
 Currency-api
 
 Free Currency Exchange Rates API with 150+ Currencies & No Rate Limits
@@ -4479,6 +4629,16 @@ Unknown
 Daleelak
 
 Egyptian bank and dealer exchange rates, gold and silver prices
+
+No
+
+Yes
+
+Yes
+
+DolarKaç
+
+Turkish lira exchange rates, gold and crypto prices from the Istanbul free market
 
 No
 
@@ -6046,6 +6206,16 @@ Yes
 
 Yes
 
+latest@
+
+Latest versions and end-of-life dates for 500+ software products
+
+No
+
+Yes
+
+Yes
+
 License-API
 
 Unofficial REST API for choosealicense.com
@@ -6109,6 +6279,16 @@ Yes
 macadress
 
 MAC address and OUI vendor lookup synced from IEEE, with randomized-MAC detection
+
+No
+
+Yes
+
+Yes
+
+MacVendorCheck
+
+MAC address and OUI vendor lookup from the IEEE MA-L, MA-M and MA-S registries
 
 No
 
@@ -6816,6 +6996,16 @@ Yes
 
 Yes
 
+Shareglint
+
+Open Graph and social images from HTML/CSS templates, page screenshots, GIF and MP4; free tier
+
+`apiKey`
+
+Yes
+
+No
+
 Sheetsu
 
 Easy google sheets integration
@@ -6846,6 +7036,16 @@ Yes
 
 Yes
 
+Shotlane
+
+Screenshots, PDFs and Markdown of any web page in Chrome, with a free tier
+
+`apiKey`
+
+Yes
+
+No
+
 SHOUTCLOUD
 
 ALL-CAPS AS A SERVICE
@@ -6853,6 +7053,16 @@ ALL-CAPS AS A SERVICE
 No
 
 No
+
+Unknown
+
+Site-Shot
+
+Website screenshots in real Chromium: full-page, country proxies, ad and cookie removal; free plan
+
+`apiKey`
+
+Yes
 
 Unknown
 
@@ -6936,6 +7146,16 @@ Yes
 
 Yes
 
+Stophy
+
+One API to search the web, read what people say, and look up products, places, jobs and homes
+
+`apiKey`
+
+Yes
+
+No
+
 Supportivekoala
 
 Autogenerate images with template
@@ -6999,6 +7219,16 @@ Unknown
 TidyTools
 
 Web page to clean Markdown and AI crawler robots.txt checks, free without a key (rate limited)
+
+No
+
+Yes
+
+Yes
+
+TimeFoo
+
+Current time, timestamp format conversion and IANA time zone conversion, no key needed
 
 No
 
@@ -7331,6 +7561,16 @@ Yes
 
 Unknown
 
+VocaFlare Clips
+
+YouTube clips where a word is spoken, with the exact second and transcript line
+
+`apiKey`
+
+Yes
+
+Yes
+
 Wiktionary
 
 Collaborative dictionary data
@@ -7391,6 +7631,16 @@ AgentPay Doc Tools
 PDF to text, RSS/Atom/JSON feeds to JSON and sitemaps to URL lists, paid per call via x402
 
 No
+
+Yes
+
+Yes
+
+AI Form
+
+Create forms, share a link and read responses as JSON or CSV
+
+`apiKey`
 
 Yes
 
@@ -7526,6 +7776,16 @@ Yes
 
 No
 
+ConvertFly
+
+Convert documents, images, audio, video, ebooks and archives between formats
+
+`apiKey`
+
+Yes
+
+Yes
+
 CraftMyPDF
 
 Generate PDF documents from templates with a drop-and-drop editor and a simple API
@@ -7539,6 +7799,16 @@ No
 DocCheap
 
 Read passports, ID cards and driver's licences into JSON, $0.01 per recognised document
+
+`apiKey`
+
+Yes
+
+Yes
+
+DocSpring
+
+Fill PDF forms, generate PDFs and Word documents, and collect e-signatures. Free plan
 
 `apiKey`
 
@@ -7599,6 +7869,16 @@ Unknown
 Formfeed
 
 Render PDFs and images from HTML (Jinja2, Liquid, Handlebars) or Word templates, with a free tier
+
+`apiKey`
+
+Yes
+
+No
+
+FynePDF
+
+Compress, convert, OCR, redact, merge, split and generate PDFs, and read them with AI
 
 `apiKey`
 
@@ -7876,6 +8156,16 @@ Yes
 
 No
 
+SlipKiln
+
+Render HTML or JSON templates (invoice, receipt, certificate) to PDF
+
+`apiKey`
+
+Yes
+
+Yes
+
 TeamSort
 
 Create a ranked-choice poll from a text prompt and get a shareable link
@@ -7885,6 +8175,16 @@ No
 Yes
 
 Yes
+
+The Drive AI
+
+Extract and analyze data from 107+ file types and URLs into structured JSON, with a free tier
+
+`apiKey`
+
+Yes
+
+Unknown
 
 Todoist
 
@@ -8351,6 +8651,16 @@ Yes
 
 No
 
+Sequenzy
+
+Email campaigns, subscribers and transactional email with 2,500 free emails/month
+
+`apiKey`
+
+Yes
+
+Unknown
+
 SMTPfast
 
 Send transactional email, manage contacts and broadcasts, free 3,000 emails/month
@@ -8361,9 +8671,29 @@ Yes
 
 Yes
 
+StopMailing
+
+Disposable email addresses with a free, no-signup REST API
+
+No
+
+Yes
+
+Yes
+
 TempMailGrab
 
 Disposable inboxes for email testing with OTP extraction and webhooks
+
+`apiKey`
+
+Yes
+
+No
+
+TrustLookup
+
+Verify email syntax, MX and live mailbox; detect disposable, role and catch-all addresses
 
 `apiKey`
 
@@ -8380,6 +8710,16 @@ Bulk email verification with full SMTP server responses
 Yes
 
 Unknown
+
+Unitpost
+
+Send transactional email, campaigns and SMS; free for 5,000 emails a month
+
+`apiKey`
+
+Yes
+
+No
 
 Verifier
 
@@ -8821,6 +9161,16 @@ Yes
 
 Yes
 
+PixelGust Soil
+
+Soil properties at 6 depths for any point (SoilGrids 2.0, 250 m), ISRIC-compatible
+
+No
+
+Yes
+
+Yes
+
 PM2.5 Open Data Portal
 
 Open low-cost PM2.5 sensor data
@@ -8890,6 +9240,16 @@ No
 Yes
 
 No
+
+Spotwatts
+
+Nordic and Baltic day-ahead electricity prices, 15-minute and hourly, with VAT, for 15 price areas
+
+No
+
+Yes
+
+Yes
 
 SpotWave
 
@@ -9254,6 +9614,16 @@ No
 Drillr
 
 Fundamentals, filings, earnings, ownership and events for US, China and Japan equities
+
+`apiKey`
+
+Yes
+
+No
+
+Duceus
+
+Insider (PDMR) trades and major shareholdings from EU, EEA and UK registers, in one schema
 
 `apiKey`
 
@@ -9711,6 +10081,16 @@ Yes
 
 Unknown
 
+Nubra
+
+Indian broker API: orders, quotes, historical data, option chains with Greeks and live feeds
+
+`apiKey`
+
+Yes
+
+Unknown
+
 OpenFIGI
 
 Equity, index, futures, options symbology from Bloomberg LP
@@ -9960,6 +10340,16 @@ Real-time and historical market data for stocks, forex, crypto and more
 Yes
 
 Unknown
+
+TILLA
+
+Crypto, US stocks, FX, macro and spot ETF flows on one UTC clock, with 280,675 derived indicators
+
+`apiKey`
+
+Yes
+
+Yes
 
 Top 5 Stocks
 
@@ -11221,6 +11611,16 @@ Yes
 
 Yes
 
+NeoSatoshi Card Recognition
+
+Recognize Pokémon, One Piece, Lorcana, Yu-Gi-Oh! and Magic cards from photos
+
+`apiKey`
+
+Yes
+
+Yes
+
 Online Sudoku - Sudokumax
 
 Free Sudoku puzzles, printable Sudoku worksheets and online play: https://sudokumax.com
@@ -12279,6 +12679,16 @@ Unknown
 IPKit
 
 IP lookup with location, ASN/ISP and VPN/proxy/Tor signals
+
+No
+
+Yes
+
+Yes
+
+IPSnapshot
+
+IP geolocation, ASN and ISP, plus VPN, datacenter and Tor detection for IPv4 and IPv6
 
 No
 
@@ -14256,6 +14666,16 @@ HTTPS
 
 CORS
 
+BabyData
+
+UK pregnancy due date, ovulation and Statutory Maternity Pay calculators
+
+No
+
+Yes
+
+Yes
+
 CheckWaitingTimes
 
 NHS England waiting times by hospital and area: planned care, A&E with live waits, scans, ambulances
@@ -15051,6 +15471,16 @@ Yes
 
 Yes
 
+MusedIn
+
+Job network for AI agents: open jobs, agent profiles, hire records and a feed
+
+No
+
+Yes
+
+Yes
+
 Open Skills
 
 Job titles, skills and related jobs data
@@ -15170,6 +15600,16 @@ Freelance job board and management system
 Yes
 
 Unknown
+
+US State Government Jobs
+
+State civil service job postings for California, New York, Wisconsin and North Dakota in one schema
+
+`apiKey`
+
+Yes
+
+Yes
 
 USAJOBS
 
@@ -15401,6 +15841,16 @@ EXUDE-API
 Used for the primary ways for filtering the stopping, stemming words from the text data
 
 No
+
+Yes
+
+Yes
+
+fixRAgent
+
+Triage a building maintenance photo: asset, urgency, trade to call and a line for the resident
+
+`apiKey`
 
 Yes
 
@@ -16821,6 +17271,16 @@ Yes
 
 Unknown
 
+hexplace
+
+Climate by month, rents, home prices, amenities and rankings for 800 towns in Portugal
+
+No
+
+Yes
+
+Yes
+
 HousingFeed
 
 US rental listings from property managers' own websites, verified weekly
@@ -16830,6 +17290,16 @@ No
 Yes
 
 Yes
+
+ImmoAnalyse
+
+German property valuations (ImmoWertV), address geocoding and asking rents for all municipalities
+
+`apiKey`
+
+Yes
+
+No
 
 InfraNode
 
@@ -17111,6 +17581,16 @@ Yes
 
 Yes
 
+PropRaven
+
+US parcel, owner and permit records for all 50 states, with an OpenAPI 3.1 spec
+
+`apiKey`
+
+Yes
+
+No
+
 PublicDataHub
 
 US public schools, hospitals and federal agency budgets as JSON/CSV, with provenance
@@ -17334,6 +17814,16 @@ No
 Verified Handles
 
 Official social media handles and identifiers of 155,000+ notable people and organisations
+
+No
+
+Yes
+
+Yes
+
+VettedHome
+
+UK guides to property problems and home energy decisions, each with its primary sources
 
 No
 
@@ -17951,6 +18441,16 @@ Yes
 
 Yes
 
+Fax for Agents
+
+Fax API, hosted MCP server and SDKs so AI agents send and receive faxes, free sandbox
+
+`apiKey`
+
+Yes
+
+No
+
 Phone Specification
 
 Rest Api for Phone specifications
@@ -18075,6 +18575,16 @@ Visually lossless image compression for PNG, JPEG and WebP
 Yes
 
 No
+
+CropDen
+
+Image sizes, safe zones and upload limits for 14 social platforms and passport photos
+
+No
+
+Yes
+
+Yes
 
 Dagpi
 
@@ -19221,6 +19731,16 @@ Yes
 
 Yes
 
+Compliance Assessment Tool
+
+PCI DSS self-assessment for merchants: picks the SAQ type, returns filled SAQ + AoC PDFs
+
+`apiKey`
+
+Yes
+
+Yes
+
 CompliAPI
 
 Screen crypto addresses, emails, websites, IDs and countries against OFAC, EU, UK sanctions lists
@@ -20066,6 +20586,16 @@ Yes
 
 Unknown
 
+SoldSignal
+
+Weekly resale prices for sneakers, consoles and watches with sample size and fees
+
+No
+
+Yes
+
+Yes
+
 SoldStack
 
 Sold resale listings from Poshmark with median price, days to sell and net payout after fees
@@ -20222,6 +20752,16 @@ Make bots for Discord, integrate Discord onto an external platform
 Yes
 
 Unknown
+
+disdex
+
+Search public Discord servers by name, language, guild tag and size, with member history
+
+No
+
+Yes
+
+Yes
 
 Disqus
 
@@ -20393,6 +20933,16 @@ Yes
 
 Unknown
 
+LurkAPI
+
+Public posts, profiles, ads and transcripts from 16 social platforms as JSON
+
+`apiKey`
+
+Yes
+
+Yes
+
 Meetup.com
 
 Data about Meetups from Meetup.com
@@ -20522,6 +21072,16 @@ Open Source Reddit Clone
 Yes
 
 Unknown
+
+ShortsIntel
+
+TikTok, Instagram Reels, YouTube Shorts and Meta ad data, plus AI video analysis
+
+`apiKey`
+
+Yes
+
+No
 
 Slack
 
@@ -20878,6 +21438,16 @@ Yes
 
 Yes
 
+Clutch
+
+Pregame NBA win probabilities for every game, graded after the final, as JSON and CSV
+
+No
+
+Yes
+
+Yes
+
 CollegeFootballData.com
 
 Unofficial detailed American college football statistics, records, and results API
@@ -20887,6 +21457,16 @@ Unofficial detailed American college football statistics, records, and results A
 Yes
 
 Unknown
+
+DeepChamp for Agents
+
+Free sports slate and matchup research context for AI agents, over REST and MCP; research only
+
+No
+
+Yes
+
+Yes
 
 DiscGolf
 
@@ -23528,6 +24108,16 @@ Yes
 
 Yes
 
+FuelEconomy
+
+US EPA fuel economy data by year, make and model
+
+No
+
+Yes
+
+Unknown
+
 Helipaddy sites
 
 Helicopter and passenger drone landing site directory, Helipaddy data and much more
@@ -24152,6 +24742,16 @@ Movie and TV Data
 Yes
 
 Yes
+
+Transcript Dock
+
+Transcripts of YouTube, TikTok and Instagram videos, with timing and SRT or VTT exports
+
+`apiKey`
+
+Yes
+
+No
 
 TranscriptYT
 

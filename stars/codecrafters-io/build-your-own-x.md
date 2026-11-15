@@ -1,6 +1,6 @@
 ---
 project: build-your-own-x
-stars: 560800
+stars: 562542
 description: Master programming by recreating your favorite technologies from scratch.
 url: https://github.com/codecrafters-io/build-your-own-x
 ---
@@ -158,6 +158,7 @@ Tutorials
 -   **Python**: _Write your own miniature Redis with Python_
 -   **Ruby**: _Build your own fast, persistent KV store in Ruby_
 -   **Rust**: _Build your own Redis client and server_
+-   **Rust**: _Vector Database from Scratch_
 
 #### Build your own `Docker`
 

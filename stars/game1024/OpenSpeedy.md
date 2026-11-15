@@ -1,6 +1,6 @@
 ---
 project: OpenSpeedy
-stars: 20821
+stars: 20962
 description: 🎮 An open-source game speed modifier.
 url: https://github.com/game1024/OpenSpeedy
 ---

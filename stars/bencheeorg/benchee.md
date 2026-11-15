@@ -1,6 +1,6 @@
 ---
 project: benchee
-stars: 1523
+stars: 1522
 description: Easy and extensible benchmarking in Elixir providing you with lots of statistics!
 url: https://github.com/bencheeorg/benchee
 ---

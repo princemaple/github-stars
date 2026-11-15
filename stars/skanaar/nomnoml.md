@@ -1,6 +1,6 @@
 ---
 project: nomnoml
-stars: 2840
+stars: 2839
 description: The sassy UML diagram renderer
 url: https://github.com/skanaar/nomnoml
 ---

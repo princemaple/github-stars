@@ -1,6 +1,6 @@
 ---
 project: v2ray-agent
-stars: 22305
+stars: 22351
 description: Xray、Tuic、hysteria2、sing-box 八合一一键脚本
 url: https://github.com/mack-a/v2ray-agent
 ---

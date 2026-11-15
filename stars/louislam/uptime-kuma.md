@@ -1,6 +1,6 @@
 ---
 project: uptime-kuma
-stars: 93356
+stars: 94259
 description: A fancy self-hosted monitoring tool
 url: https://github.com/louislam/uptime-kuma
 ---
@@ -18,6 +18,10 @@ Try it!
 Demo Server (Location: Frankfurt - Germany): https://demo.kuma.pet/start-demo
 
 It is a temporary live demo, all data will be deleted after 10 minutes. Sponsored by Uptime Kuma Sponsors.
+
+Warning
+
+Be careful - the top result in Google, uptimekuma.co, is not our official website, we don't control the website. I recommend following the installation guide in this GitHub repo.
 
 ⭐ Features
 ----------

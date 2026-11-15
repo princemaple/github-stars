@@ -1,6 +1,6 @@
 ---
 project: dragonfly
-stars: 31846
+stars: 31875
 description: A modern replacement for Redis and Memcached
 url: https://github.com/dragonflydb/dragonfly
 ---
@@ -9,7 +9,7 @@ url: https://github.com/dragonflydb/dragonfly
 
 Other languages: 简体中文 日本語 한국어 Português ภาษาไทย
 
-Website • Docs • Quick Start • Community Discord • Dragonfly User Conference • Join the Dragonfly Community
+Website • Docs • Quick Start • Community Slack • Dragonfly User Conference • Join the Dragonfly Community
 
 GitHub Discussions • GitHub Issues • Contributing • AI Agents Guide • Dragonfly Cloud
 

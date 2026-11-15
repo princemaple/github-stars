@@ -1,6 +1,6 @@
 ---
 project: healthicons
-stars: 882
+stars: 883
 description: A collection of free, open source icons for health projects.
 url: https://github.com/resolvetosavelives/healthicons
 ---

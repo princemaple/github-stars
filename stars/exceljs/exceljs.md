@@ -1,6 +1,6 @@
 ---
 project: exceljs
-stars: 15511
+stars: 15517
 description: Excel Workbook Manager
 url: https://github.com/exceljs/exceljs
 ---

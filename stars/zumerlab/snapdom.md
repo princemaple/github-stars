@@ -1,6 +1,6 @@
 ---
 project: snapdom
-stars: 8229
+stars: 8244
 description: High-performance engine for capturing, modifying, and converting DOM elements into any format.
 url: https://github.com/zumerlab/snapdom
 ---
@@ -12,7 +12,7 @@ SnapDOM
 
 SnapDOM is a high-performance DOM engine that captures a rendered element in the browser and exports it as PNG, SVG or canvas. Plugins turn the same capture into self-contained HTML, PDF, editable vectors, GIF, video or context for agents. Everything runs in the page, with no core dependencies.
 
-Documentation and demos · Technical features · Official plugins · 简体中文
+Documentation and demos · Technical features · Official plugins · SnapStudio for Chrome · 简体中文
 
 Why SnapDOM
 -----------
@@ -65,6 +65,12 @@ Canvas plus capture geometry
 
 Core
 
+Prepare the capture before export
+
+Redacted fields, replaced text, CSS filter effects or a timestamp label
+
+`redact-inputs`, `replace-text`, `filter` and `timestamp-overlay` plugins
+
 Save a page fragment for later display
 
 HTML with captured styles and fonts
@@ -83,13 +89,42 @@ Searchable, paginated PDF, animated GIF or browser-encoded video
 
 `pdf` / `gif-export` / `video-export` plugins
 
+Stream a live element into a WebGL texture or a video overlay
+
+Canvas that repaints only what changed
+
+`stream` plugin
+
 Export editable artwork or paste into Figma
 
 Native SVG shapes and text, or a Figma clipboard payload
 
 `vector` plugin
 
-Image, HTML and context exports use the captured state. GIF and video plugins record the live element over time.
+Image, HTML and context exports use the captured state. GIF and video plugins record the live element over time; Stream keeps following it.
+
+Ecosystem
+---------
+
+Products, each with its own landing page and reference:
+
+-   PDF: a searchable, paginated PDF export with selectable text, links and optional form fields.
+-   Vector: editable SVG and Figma clipboard export.
+-   Stream: a live element as a canvas that repaints only what changed, for WebGL textures and video overlays.
+
+Toolbox: the twelve smaller plugins are `redact-inputs`, `timestamp-overlay`, `replace-text`, `filter`, `color-tint`, `html-export`, `ascii-export`, `jxl`, `gif-export`, `video-export`, `context-export` and `agent-map`.
+
+Browser extension:
+
+-   SnapStudio: SnapDOM and its plugins in a Chrome side panel. Click any part of a page and save it as an image, a PDF, an editable SVG, a GIF or a video, with no code. It can also show the capture as SnapDOM code to paste into your project. Free, and nothing leaves the browser.
+
+Tools built on SnapDOM:
+
+-   SnapDiff: visual regression testing in the browser with baselines, diff views and a Vitest suite (zumerlab/snapdiff).
+-   SnapEye: capture, compare and record a local app for coding agents through a CLI and a page API (zumerlab/snapeye).
+-   SnapSurf (experimental): web navigation and verification for agents as an MCP server and CLI (zumerlab/snapsurf).
+
+Community plugins are listed on the plugins page; CONTRIBUTING\_PLUGINS.md explains how to add yours.
 
 Installation
 ------------
@@ -97,8 +132,9 @@ Installation
 Install the core and, when you need them, the official plugins:
 
 npm i @zumer/snapdom@latest @zumer/snapdom-plugins@latest
+npm i @zumer/snapdom-pdf@latest   # or @zumer/snapdom-vector, @zumer/snapdom-stream
 
-Plugins 4.x require SnapDOM 3.3.0 or newer within 3.x. They include the PDF and Vector exporters, MIT licensed like the core. Their sources live in `packages/plugins/`.
+Every plugin package requires SnapDOM 3.4.0 or newer within 3.x. `@zumer/snapdom-plugins` 5.x is the toolbox of twelve smaller plugins; PDF, Vector and Stream are their own packages. All MIT, with sources under `packages/`.
 
 Or load it in a browser:
 
@@ -331,8 +367,8 @@ The same plugin system supports overlays, redaction and custom exporters. Local 
 PDF returns a `Blob` with searchable, selectable text, links, pagination and optional form fields. Vector returns an SVG string without `<foreignObject>`, preserving supported shapes and editable text.
 
 import { snapdom } from '@zumer/snapdom';
-import { pdf } from '@zumer/snapdom-plugins/pdf';
-import { vector } from '@zumer/snapdom-plugins/vector';
+import { pdf } from '@zumer/snapdom-pdf';
+import { vector } from '@zumer/snapdom-vector';
 
 const documentCapture \= await snapdom(element, { plugins: \[pdf()\] });
 const blob \= await documentCapture.toPdf({ page: 'a4', margin: 36 });
@@ -341,7 +377,7 @@ const artwork \= await snapdom(element, { plugins: \[vector()\] });
 const svg \= await artwork.toVector();
 copyButton.addEventListener('click', () \=> artwork.toFigma());
 
-Pass PDF capture settings to `pdf()` and paper, margin and download settings to `toPdf()`. `toFigma()` returns `Promise<void>` and needs the async clipboard API on HTTPS or localhost, called from a user action. Vector requires a connected source element; unsupported paint is diagnosed by the engine. See the PDF reference and Vector contract.
+Pass PDF capture settings to `pdf()` and paper, margin and download settings to `toPdf()`. `toFigma()` returns `Promise<void>` and needs the async clipboard API on HTTPS or localhost, called from a user action. Vector requires a connected source element; unsupported paint is diagnosed by the engine. See the PDF options and the Vector contract.
 
 ### Capture HTML strings
 
@@ -527,12 +563,28 @@ For a useful comparison, use the same scene, output format, scale and DPR. Compa
 Documentation
 -------------
 
--   Plugin demos, PDF demos and Vector demos
+-   Plugins: one page per plugin with options and a live demo; PDF, Vector and Stream landings
+-   Ecosystem: SnapDiff, SnapEye and SnapSurf
 -   v2 source
 -   API and options
 -   Framework guides and how-to examples
 -   Official plugins, plugin specification and contributing plugins
 -   Architecture and technical features
+
+AI agents
+---------
+
+SnapDOM ships an agent skill, `skills/snapdom/`, that teaches coding agents the v3 API so they capture with the real options instead of html2canvas habits. Install it with the skills CLI:
+
+npx skills add zumerlab/snapdom
+
+In Claude Code it is a plugin:
+
+```
+/plugin install snapdom --marketplace zumerlab/orbit
+```
+
+From the next release after 3.7.4 it is also in the npm package, at `node_modules/@zumer/snapdom/skills/snapdom/`. Other ways to install it, and what it covers, are on the AI agents page. For any other assistant, llms.txt is a short reference and llms-full.txt the complete one.
 
 Development
 -----------
@@ -570,20 +622,20 @@ Shipping something built with SnapDOM? Add the badge to your README:
 
 Projects using SnapDOM include:
 
--   LobeHub — platform for operating AI agents
--   Hugging Face Chat UI — HuggingChat interface with artifact preview captures
--   Sealos — AI-native cloud operating system
--   Tencent tmagic-editor — low-code page editor
--   Playroom — JSX design tool by SEEK
--   GPT-Vis — AI-friendly data viz by Ant Group's AntV
--   Rabby Wallet — browser wallet for EVM chains
--   uMap — OpenStreetMap map builder
--   ListenBrainz — music tracker by MetaBrainz
--   Mind Elixir — mind-map core; recommends SnapDOM for image export
--   Kong UI Components — Kong's dashboard renderer exports PDFs with SnapDOM
--   SnapDIFF — in-browser visual regression testing _(by Zumerlab)_
+-   LobeHub: platform for operating AI agents
+-   Hugging Face Chat UI: HuggingChat interface with artifact preview captures
+-   Sealos: AI-native cloud operating system
+-   Tencent tmagic-editor: low-code page editor
+-   Playroom: JSX design tool by SEEK
+-   GPT-Vis: AI-friendly data viz by Ant Group's AntV
+-   Rabby Wallet: browser wallet for EVM chains
+-   uMap: OpenStreetMap map builder
+-   ListenBrainz: music tracker by MetaBrainz
+-   Mind Elixir: mind-map core; recommends SnapDOM for image export
+-   Kong UI Components: Kong's dashboard renderer exports PDFs with SnapDOM
+-   SnapDiff: in-browser visual regression testing _(by Zumerlab)_
 
-See the full gallery at **snapdom.dev/made-with**. Shipping SnapDOM? Open a PR to add your project — real, verifiable projects only.
+See the full gallery at **snapdom.dev/made-with**. Shipping SnapDOM? Open a PR to add your project. Real, verifiable projects only.
 
 License
 -------

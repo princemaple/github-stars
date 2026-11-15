@@ -1,6 +1,6 @@
 ---
 project: tridactyl
-stars: 6391
+stars: 6403
 description: A Vim-like interface for Firefox, inspired by Vimperator/Pentadactyl.
 url: https://github.com/tridactyl/tridactyl
 ---

@@ -1,6 +1,6 @@
 ---
 project: pdfmake
-stars: 12366
+stars: 12367
 description: Client/server side PDF printing in pure JavaScript
 url: https://github.com/bpampuch/pdfmake
 ---

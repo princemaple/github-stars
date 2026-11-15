@@ -1,8 +1,8 @@
 ---
-project: pglite
-stars: 16246
+project: electric-pglite
+stars: 16276
 description: Embeddable Postgres with real-time, reactive bindings.
-url: https://github.com/electric-sql/pglite
+url: https://github.com/electric-sql/electric-pglite
 ---
 
 PGlite - the WASM build of Postgres from Electric.  

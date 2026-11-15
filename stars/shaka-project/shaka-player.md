@@ -1,6 +1,6 @@
 ---
 project: shaka-player
-stars: 8271
+stars: 8279
 description: JavaScript player library / DASH & HLS client / MSE-EME player
 url: https://github.com/shaka-project/shaka-player
 ---
@@ -535,7 +535,7 @@ MOQT Streaming Format (MSF) (Experimental)
 
 Features supported:
 
--   Media over QUIC Transport draft-18, draft-20, draft-21 and draft-22
+-   Media over QUIC Transport draft-18, draft-20, draft-21, draft-22 and draft-23
 -   MSF draft-1 and CMSF draft-1
 -   Audio, Video and Text
 -   ABR

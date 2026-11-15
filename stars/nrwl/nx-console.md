@@ -1,6 +1,6 @@
 ---
 project: nx-console
-stars: 1415
+stars: 1414
 description: Nx Console is the user interface for Nx & Lerna.
 url: https://github.com/nrwl/nx-console
 ---

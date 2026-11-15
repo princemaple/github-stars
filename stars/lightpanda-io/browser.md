@@ -1,6 +1,6 @@
 ---
 project: browser
-stars: 41571
+stars: 42045
 description: Lightpanda: the headless browser designed for AI and automation
 url: https://github.com/lightpanda-io/browser
 ---

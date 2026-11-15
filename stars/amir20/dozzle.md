@@ -1,6 +1,6 @@
 ---
 project: dozzle
-stars: 14840
+stars: 14933
 description: Realtime log viewer for containers.  Supports Docker, Swarm and K8s. 
 url: https://github.com/amir20/dozzle
 ---
@@ -200,15 +200,15 @@ Want to contribute? Great! Dozzle has two parts: a **Go backend** that talks to 
 
 ### 1\. Install the prerequisites
 
-You'll need Go (1.25+), Node.js, Bun, and protoc.
+You'll need Go (1.25+), Node.js, Bun, just, and protoc.
 
 On macOS, you can install everything in one go:
 
-brew install go node oven-sh/bun/bun protobuf
+brew install go node oven-sh/bun/bun just protobuf
 
 On Linux (Debian/Ubuntu):
 
-sudo apt install golang nodejs protobuf-compiler
+sudo apt install golang nodejs just protobuf-compiler
 curl -fsSL https://bun.com/install | bash
 
 On Windows, we recommend using WSL2 and following the Linux instructions.
@@ -219,11 +219,11 @@ git clone https://github.com/amir20/dozzle.git
 cd dozzle
 bun install                 # installs frontend dependencies
 go install tool             # installs Go build tools listed in go.mod (air, protoc-gen-go, etc.)
-make generate               # generates TLS certificates and protobuf code (only needed once)
+just generate               # generates TLS certificates and protobuf code (only needed once)
 
 ### 3\. Start the dev server
 
-make dev
+just dev
 
 Open http://localhost:3100 — you should see the Dozzle UI connected to your local Docker. Both the frontend and backend reload automatically when you save a file.
 
@@ -234,7 +234,7 @@ Try editing `assets/pages/index.vue` and saving — the browser updates instantl
 ### Troubleshooting
 
 -   **Nothing shows up at localhost:3100** — make sure Docker is running and the socket is accessible at `/var/run/docker.sock`.
--   **`make generate` fails** — confirm `protoc` is on your PATH (`protoc --version`).
+-   **`just generate` fails** — confirm `protoc` is on your PATH (`protoc --version`).
 -   **Still stuck?** Open a question in GitHub Discussions — we're happy to help.
 
 Adding App Icons

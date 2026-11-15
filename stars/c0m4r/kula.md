@@ -1,6 +1,6 @@
 ---
 project: kula
-stars: 1339
+stars: 1344
 description: Lightweight, self-contained Linux® server monitoring tool
 url: https://github.com/c0m4r/kula
 ---
@@ -93,7 +93,7 @@ Monitoring NVIDIA GPUs might require additional setup — see GPU troubleshootin
 -   **AI assistant** — optional chat about your metrics, powered by a local Ollama model.
 -   **Authentication** — optional Argon2id login, with multiple users.
 -   **Backups** — scheduled snapshots of the storage tiers.
--   **Secure by default** — strict headers, CSRF protection and rate limits, and a Landlock sandbox that confines file and network access. See the security model.
+-   **Secure by default** — strict headers, CSRF protection, rate limits, DNS rebinding protection, and a Landlock sandbox that confines file and network access. See the security model.
 
 ⚙️ How It Works
 ---------------
@@ -147,47 +147,60 @@ Note: Never thoughtlessly paste commands into the terminal. Even checking the ch
 
 ### Guided
 
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install\_v2.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install\_v3.sh)"
 
 ### Guided (verify installer)
 
 KULA\_INSTALL=$(mktemp)
-curl -o ${KULA\_INSTALL} -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install\_v2.sh
-echo "bad61ee9eed4595d20fa7e613bd27c3b8700c67f8a5fcac756d282a811705398 ${KULA\_INSTALL}" | sha256sum -c || rm -f ${KULA\_INSTALL}
-bash ${KULA\_INSTALL}
-rm -f ${KULA\_INSTALL}
+curl -o "${KULA\_INSTALL}" -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install\_v3.sh
+echo "1f90556010a7e427525b2c919f9bcedc406a7de1a81a78bcd6baeefb5852494e ${KULA\_INSTALL}" | sha256sum -c && bash "${KULA\_INSTALL}"
+rm -f "${KULA\_INSTALL}"
 
 ### Standalone
 
-wget https://github.com/c0m4r/kula/releases/download/0.21.0/kula-0.21.0-amd64.tar.gz
-echo "270f63ce70262f1c21c0c27ea599fa793c4e6b0a43d404644a551bcd6dafe106 kula-0.21.0-amd64.tar.gz" | sha256sum -c || rm -f kula-0.21.0-amd64.tar.gz
-tar -xvf kula-0.21.0-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.22.0/kula-0.22.0-amd64.tar.gz
+echo "5faada3a6a187b7f850c0556cd4e3dc0b6df56ddfb9c9a460b3cccd12e35405d kula-0.22.0-amd64.tar.gz" | sha256sum -c && tar -xvf kula-0.22.0-amd64.tar.gz
 cd kula
 ./kula
 
 ### Docker
 
+Kula needs the host's PID and network namespaces and a read-only `/proc`, and no capabilities.
+
 Temporary, no persistent storage:
 
-docker run --rm -it --name kula --pid host --network host -v /proc:/proc:ro c0m4r/kula:latest
+docker run --rm -it --name kula --pid host --network host \\
+  --cap-drop ALL --security-opt no-new-privileges:true \\
+  -v /proc:/proc:ro c0m4r/kula:latest
 
 With persistent storage:
 
-docker run -d --name kula --pid host --network host -v /proc:/proc:ro -v kula\_data:/app/data c0m4r/kula:latest
+docker run -d --name kula --pid host --network host \\
+  --read-only --cap-drop ALL --security-opt no-new-privileges:true \\
+  -v /proc:/proc:ro -v kula\_data:/app/data c0m4r/kula:latest
 docker logs -f kula
+
+To count logged-in users, also mount the host's utmp or systemd-logind sessions, whichever it has, read-only. `--mount` refuses a source the host does not have (`-v` would create it as a directory); drop that line instead:
+
+docker run -d --name kula --pid host --network host \\
+  --read-only --cap-drop ALL --security-opt no-new-privileges:true \\
+  -v /proc:/proc:ro -v kula\_data:/app/data \\
+  --mount type=bind,source=/run/utmp,target=/run/utmp,readonly \\
+  --mount type=bind,source=/run/systemd/sessions,target=/run/systemd/sessions,readonly \\
+  c0m4r/kula:latest
+
+More in Installation → Docker.
 
 ### Debian / Ubuntu (.deb)
 
-wget https://github.com/c0m4r/kula/releases/download/0.21.0/kula-0.21.0-amd64.deb
-echo "db84f205eb4e0d17a7d2863d83a4a1ea2f801f7b579bbb04a0929c4b5e606a58 kula-0.21.0-amd64.deb" | sha256sum -c || rm -f kula-0.21.0-amd64.deb
-sudo dpkg -i kula-0.21.0-amd64.deb
+wget https://github.com/c0m4r/kula/releases/download/0.22.0/kula-0.22.0-amd64.deb
+echo "d5e06e1f6e58d35fa245163e70571d61c2b601ba79038955dc9d980425372b8e kula-0.22.0-amd64.deb" | sha256sum -c && sudo dpkg -i kula-0.22.0-amd64.deb
 journalctl -f -t kula
 
 ### RHEL / Fedora / CentOS / Rocky / Alma (.rpm)
 
-wget https://github.com/c0m4r/kula/releases/download/0.21.0/kula-0.21.0-x86\_64.rpm
-echo "f244579293d35b185fec59eba3e5ae40073a1bc57061487fa1279ad7faf0bad4 kula-0.21.0-x86\_64.rpm" | sha256sum -c || rm -f kula-0.21.0-x86\_64.rpm
-sudo rpm -i kula-0.21.0-x86\_64.rpm
+wget https://github.com/c0m4r/kula/releases/download/0.22.0/kula-0.22.0-x86\_64.rpm
+echo "81c98938afc722e446cd07832f3f5cd0629e65337f0df0801d3a896c56de8792 kula-0.22.0-x86\_64.rpm" | sha256sum -c && sudo rpm -i kula-0.22.0-x86\_64.rpm
 journalctl -f -t kula
 
 ### Arch Linux / Manjaro (AUR)
@@ -202,7 +215,7 @@ makepkg -si
 
 sudo snap install kula
 
-The snap uses **strict sandbox** so by default Kula features will be limited to the basics, which can be extended with snap connect.
+The snap uses **strict sandbox** so by default Kula features will be limited to the basics, which can be extended with snap connect. Its daemon runs as root, bounded by that sandbox rather than an unprivileged user.
 
 See Snap Wiki for the full guide.
 

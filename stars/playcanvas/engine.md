@@ -1,6 +1,6 @@
 ---
 project: engine
-stars: 17237
+stars: 17296
 description: Powerful web graphics runtime built on WebGL, WebGPU, WebXR and glTF
 url: https://github.com/playcanvas/engine
 ---
@@ -92,6 +92,11 @@ PlayCanvas is a fully-featured game engine.
 -   🔊 **Sound** - 3D positional sounds built on the Web Audio API
 -   📦 **Assets** - Asynchronous streaming system built on glTF 2.0, Draco and Basis compression
 -   📜 **Scripts** - Write game behaviors in TypeScript or JavaScript
+
+Developing with AI
+------------------
+
+Coding agents: start from the Engine guides index and the Engine API index, which link a Markdown version of every page. Developing with AI explains how to set up an agent on a project.
 
 Ecosystem
 ---------

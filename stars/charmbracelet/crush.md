@@ -1,6 +1,6 @@
 ---
 project: crush
-stars: 28993
+stars: 29089
 description: Glamourous agentic coding for all 💘
 url: https://github.com/charmbracelet/crush
 ---

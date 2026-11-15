@@ -1,6 +1,6 @@
 ---
 project: pocket-tts
-stars: 10229
+stars: 10304
 description: A TTS that fits in your CPU (and pocket)
 url: https://github.com/kyutai-labs/pocket-tts
 ---
@@ -12,13 +12,7 @@ A lightweight text-to-speech (TTS) application designed to run efficiently on CP
 
 Supports Python 3.10, 3.11, 3.12, 3.13 and 3.14. Requires PyTorch 2.5+. Does not require the gpu version of PyTorch.
 
-🔊 Demo | 🐱‍💻GitHub Repository | 🤗 Hugging Face Model Card | ⚙️ Tech report | 📄 Paper | 📚 Documentation
-
-Note
-
-**New (October 2026):** Small English models with 18.2M, 6.9M and 1.9M parameters (decoder included), up to 25x faster than real time on one CPU thread. Try them with `--language english_18m_2026-10`, `english_7m_2026-10` or `english_2m_2026-10`; see the blog post for how they were made.
-
-**New (August 2026):** We've released the training code! Check out `training/` to start training your own models. Open a PR to add your model to the Models trained by the community section.
+🔊 Demo | 🐱‍💻GitHub Repository | 🤗 Hugging Face Model Card | 📄 Paper
 
 Main takeaways
 --------------
@@ -36,6 +30,13 @@ Main takeaways
 -   Can run on client-side in the browser
 
 Additional languages may be added in the future.
+
+Tech reports
+------------
+
+-   Pocket TTS: a high-quality TTS with voice cloning that runs on CPU (January 2026)
+-   Building a Pocket TTS with a drifting objective (September 2026)
+-   The tiny TTS was actually 10x too big (October 2026)
 
 Trying it from the website, without installing anything
 -------------------------------------------------------
@@ -112,6 +113,8 @@ Each release comes with a `pocket-tts` binary for Linux and macOS (x86 and ARM) 
 
 tar xzf pocket-tts-\*\-x86\_64-unknown-linux-gnu.tar.gz
 ./pocket-tts-\*/pocket-tts generate --text "Hello world." --voice marius
+
+The x86 binaries need a CPU with AVX2 (Intel Haswell, AMD Zen, or newer). For older CPUs, the Linux and Windows releases also have a `-v2` archive (e.g. `pocket-tts-*-x86_64-unknown-linux-gnu-v2.tar.gz`), which only needs SSE4.2: it is as fast in the default mode, but slower with `--quantize`, so prefer the regular one when your CPU supports it.
 
 It is a Rust port built on xn-ptts, whose sources are in `rust/`. It runs on the CPU only, cannot load training checkpoints (`--checkpoint`), and its audio is not bit-identical to the Python package's, as the sampling noise differs.
 

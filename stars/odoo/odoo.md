@@ -1,6 +1,6 @@
 ---
 project: odoo
-stars: 55628
+stars: 55798
 description: Odoo. Open Source Apps To Grow Your Business.
 url: https://github.com/odoo/odoo
 ---

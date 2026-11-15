@@ -1,6 +1,6 @@
 ---
 project: Tone.js
-stars: 14891
+stars: 14905
 description: A Web Audio framework for making interactive music in the browser.
 url: https://github.com/Tonejs/Tone.js
 ---
@@ -24,10 +24,6 @@ npm install tone@next // Or, alternatively, use the 'next' version
 Add Tone.js to a project using the JavaScript `import` syntax:
 
 import \* as Tone from "tone";
-
-Tone.js is also hosted at unpkg.com. It can be added directly within an HTML document, as long as it precedes any project scripts. See the example here for more details.
-
-<script src\="http://unpkg.com/tone"\></script\>
 
 Hello Tone
 ==========
@@ -150,9 +146,8 @@ Sound generation is not limited to synthesized sounds. You can also load a sampl
 const player \= new Tone.Player(
 	"https://tonejs.github.io/audio/berklee/gong\_1.mp3"
 ).toDestination();
-Tone.loaded().then(() \=> {
-	player.start();
-});
+await Tone.loaded();
+player.start();
 
 `Tone.loaded()` returns a promise which resolves when _all_ audio files are loaded. It's a helpful shorthand instead of waiting on each individual audio buffer's `onload` event to resolve.
 
@@ -173,10 +168,8 @@ const sampler \= new Tone.Sampler({
 	release: 1,
 	baseUrl: "https://tonejs.github.io/audio/salamander/",
 }).toDestination();
-
-Tone.loaded().then(() \=> {
-	sampler.triggerAttackRelease(\["Eb4", "G4", "Bb4"\], 4);
-});
+await Tone.loaded();
+sampler.triggerAttackRelease(\["Eb4", "G4", "Bb4"\], 4);
 
 Effects
 =======
@@ -229,11 +222,6 @@ AudioContext
 ============
 
 Tone.js creates an AudioContext when it loads and shims it for maximum browser compatibility using standardized-audio-context. The AudioContext can be accessed at `Tone.getContext`. Or set your own AudioContext using `Tone.setContext(audioContext)`.
-
-MIDI
-====
-
-To use MIDI files, you'll first need to convert them into a JSON format which Tone.js can understand using Midi.
 
 Performance
 ===========

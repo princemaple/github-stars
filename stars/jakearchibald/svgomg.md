@@ -1,6 +1,6 @@
 ---
 project: svgomg
-stars: 6209
+stars: 6213
 description: Web GUI for SVGO
 url: https://github.com/jakearchibald/svgomg
 ---

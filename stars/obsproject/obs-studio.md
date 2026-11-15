@@ -1,6 +1,6 @@
 ---
 project: obs-studio
-stars: 79125
+stars: 79568
 description: OBS Studio - Free and open source software for live streaming and screen recording
 url: https://github.com/obsproject/obs-studio
 ---

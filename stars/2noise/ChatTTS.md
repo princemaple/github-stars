@@ -1,6 +1,6 @@
 ---
 project: ChatTTS
-stars: 39994
+stars: 40007
 description: A generative speech model for daily dialogue.
 url: https://github.com/2noise/ChatTTS
 ---

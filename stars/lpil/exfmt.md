@@ -1,6 +1,6 @@
 ---
 project: exfmt
-stars: 430
+stars: 429
 description: 🌸 An opinionated Elixir source code formatter
 url: https://github.com/lpil/exfmt
 ---

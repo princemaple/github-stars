@@ -1,6 +1,6 @@
 ---
 project: cs-video-courses
-stars: 84652
+stars: 84848
 description: List of Computer Science courses with video lectures.
 url: https://github.com/Developer-Y/cs-video-courses
 ---
@@ -137,6 +137,7 @@ Courses
 -   CS2 - Data Structures and Algorithms Sim-Mautner - UNSW
 -   Data Structures - Pepperdine University
 -   CS 161 - Design and Analysis of Algorithms, Prof. Tim Roughgarden, Stanford University
+-   COMP 3711H - Honors Design and Analysis of Algorithms - Spring 2024, HKUST
 -   6.046J - Introduction to Algorithms - Fall 2005, MIT OCW
 -   Introduction to Algorithms (Spring 2020), MIT OCW
 -   6.046 - Design and Analysis of Algorithms, Spring 2015 - MIT OCW
@@ -149,6 +150,7 @@ Courses
 -   ECS 122A - Algorithm Design and Analysis, UC Davis
 -   CSE 373 - Data Structures and Algorithms, Winter 2024 - University of Washington (Winter 2024, Youtube) (Spring 2023, Notes) (Spring 2023, Youtube)
 -   CSEP 521 - Applied Algorithms, Winter 2013 - University of Washington (Videos)
+-   Oxford Algorithms and Data Structures (ADS), Hilary 2026 - University of Oxford
 -   Data Structures And Algorithms - IIT Delhi
 -   Design and Analysis of Algorithms - IIT Bombay
 -   Programming, Data Structures and Algorithms - IIT Madras
@@ -161,6 +163,7 @@ Courses
 -   COP 5536 Advanced Data Structures, Prof Sahni - UFL (Videos)
 -   CS 261 - A Second Course in Algorithms, Stanford University (Youtube)
 -   CS 224 - Advanced Algorithms, Harvard University (Lecture Videos) (Youtube)
+-   COMP 526 - Applied Algorithmics (Spring 2022), Marburg University
 -   COMP 526 - Efficient Algorithms, Marburg University (Videos - Fa 2023)
 -   CS 627 - Advanced Algorithms, Marburg University (Videos - Su 2025)
 -   CS 650 - Advanced Data Structures, Marburg University (Videos - Su 2026)

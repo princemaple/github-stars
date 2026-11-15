@@ -1,6 +1,6 @@
 ---
 project: postal
-stars: 16934
+stars: 16958
 description: 📮 A fully featured open source mail delivery platform for incoming & outgoing e-mail
 url: https://github.com/postalserver/postal
 ---

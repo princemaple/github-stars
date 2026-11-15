@@ -1,6 +1,6 @@
 ---
 project: pgbouncer
-stars: 4439
+stars: 4449
 description: lightweight connection pooler for PostgreSQL
 url: https://github.com/pgbouncer/pgbouncer
 ---

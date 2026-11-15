@@ -1,6 +1,6 @@
 ---
 project: rrweb
-stars: 20359
+stars: 20375
 description: record and replay the web
 url: https://github.com/rrweb-io/rrweb
 ---

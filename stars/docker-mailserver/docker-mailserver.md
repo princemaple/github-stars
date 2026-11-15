@@ -1,6 +1,6 @@
 ---
 project: docker-mailserver
-stars: 19730
+stars: 19752
 description: Production-ready fullstack but simple mail server (SMTP, IMAP, LDAP, Antispam, Antivirus, etc.) running inside a container.
 url: https://github.com/docker-mailserver/docker-mailserver
 ---

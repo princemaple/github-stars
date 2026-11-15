@@ -1,6 +1,6 @@
 ---
 project: gitpod
-stars: 13800
+stars: 13797
 description: The developer platform for on-demand cloud development environments to create software faster and more securely.
 url: https://github.com/gitpod-io/gitpod
 ---

@@ -1,6 +1,6 @@
 ---
 project: nanoid
-stars: 27125
+stars: 27130
 description: A tiny (118 bytes), secure, URL-friendly, unique string ID generator for JavaScript
 url: https://github.com/ai/nanoid
 ---

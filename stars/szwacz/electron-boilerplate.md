@@ -1,6 +1,6 @@
 ---
 project: electron-boilerplate
-stars: 3105
+stars: 3104
 description: Boilerplate application for Electron runtime
 url: https://github.com/szwacz/electron-boilerplate
 ---

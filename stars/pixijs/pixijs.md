@@ -1,6 +1,6 @@
 ---
 project: pixijs
-stars: 48646
+stars: 48716
 description: The HTML5 Creation Engine: Create beautiful digital content with the fastest, most flexible 2D WebGL renderer.
 url: https://github.com/pixijs/pixijs
 ---
@@ -113,6 +113,15 @@ This content is released under the MIT License.
 
 Releases
 
-### Support
+  
 
-We're passionate about making PixiJS the best graphics library possible. Our dedication comes from our love for the project and community. If you'd like to support our efforts, please consider contributing to our open collective.
+PixiJS Sponsors
+---------------
+
+We're passionate about making PixiJS the best graphics library possible. Our dedication comes from our love for the project and community.
+
+  
+
+  
+
+If you'd like to support our efforts, please consider **becoming a sponsor**.

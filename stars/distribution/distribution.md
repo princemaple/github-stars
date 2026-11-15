@@ -1,6 +1,6 @@
 ---
 project: distribution
-stars: 10680
+stars: 10688
 description: The toolkit to pack, ship, store, and deliver container content
 url: https://github.com/distribution/distribution
 ---

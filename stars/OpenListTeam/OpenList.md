@@ -1,6 +1,6 @@
 ---
 project: OpenList
-stars: 25528
+stars: 25630
 description: A new AList Fork to Anti Trust Crisis
 url: https://github.com/OpenListTeam/OpenList
 ---

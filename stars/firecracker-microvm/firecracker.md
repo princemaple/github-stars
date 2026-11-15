@@ -1,6 +1,6 @@
 ---
 project: firecracker
-stars: 37893
+stars: 38025
 description: Secure and fast microVMs for serverless computing.
 url: https://github.com/firecracker-microvm/firecracker
 ---
@@ -17,7 +17,7 @@ Firecracker is an open source virtualization technology that is purpose-built fo
 Overview
 --------
 
-The main component of Firecracker is a virtual machine monitor (VMM) that uses the Linux Kernel Virtual Machine (KVM) to create and run microVMs. Firecracker has a minimalist design. It excludes unnecessary devices and guest-facing functionality to reduce the memory footprint and attack surface area of each microVM. This improves security, decreases the startup time, and increases hardware utilization. Firecracker has also been integrated in container runtimes, for example Kata Containers and Flintlock.
+The main component of Firecracker is a virtual machine monitor (VMM) that uses the Linux Kernel Virtual Machine (KVM) to create and run microVMs. Firecracker can also run a guest as a Nitro Sandbox, isolated by the AWS Nitro System instead of KVM. Firecracker has a minimalist design. It excludes unnecessary devices and guest-facing functionality to reduce the memory footprint and attack surface area of each microVM. This improves security, decreases the startup time, and increases hardware utilization. Firecracker has also been integrated in container runtimes, for example Kata Containers and Flintlock.
 
 Firecracker was developed at Amazon Web Services to accelerate the speed and efficiency of services like AWS Lambda and AWS Fargate. Firecracker is open sourced under Apache version 2.0.
 
@@ -81,6 +81,7 @@ The **API endpoint** can be used to:
 -   Add a pmem device to the microVM.
 -   Configure and manage memory hotplugging.
 -   `[Developer Preview]` Hot-plug and hot-unplug virtio PCI devices while the VM is running.
+-   Run the guest as a Nitro Sandbox on an EC2 instance, isolated by the AWS Nitro System rather than by KVM, with optional attestation.
 -   Start the microVM using a given kernel image, root file system, and boot arguments.
 -   \[x86\_64 only\] Stop the microVM.
 

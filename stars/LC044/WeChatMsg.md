@@ -1,6 +1,6 @@
 ---
 project: WeChatMsg
-stars: 42332
+stars: 42356
 description: null
 url: https://github.com/LC044/WeChatMsg
 ---

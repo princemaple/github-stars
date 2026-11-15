@@ -1,6 +1,6 @@
 ---
 project: beekeeper-studio
-stars: 23860
+stars: 23891
 description: Modern and easy to use database GUI & SQL client for MySQL, Postgres, SQLite, SQL Server, ClickHouse, and more. Linux, MacOS, and Windows.
 url: https://github.com/beekeeper-studio/beekeeper-studio
 ---

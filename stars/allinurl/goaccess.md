@@ -1,6 +1,6 @@
 ---
 project: goaccess
-stars: 21121
+stars: 21131
 description: GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through your browser.
 url: https://github.com/allinurl/goaccess
 ---
@@ -57,7 +57,7 @@ GoAccess parses the specified web log file and outputs the data to the X termina
     Reports the negotiated protocol, cipher suite and key exchange group when `%K`, `%k` and `%g` are part of the log format.
     
 -   **ASN (Autonomous System Number mapping)**  
-    Great for detecting malicious traffic patterns and block them accordingly. Whole networks can also be dropped as they are parsed with `--exclude-asn`.
+    Great for detecting malicious traffic patterns and block them accordingly. Whole networks can also be dropped as they are parsed with `--exclude-asn`, or the report can be limited to specific networks with `--include-asn`.
     
 -   **Color Scheme Customizable**  
     Tailor GoAccess to suit your own color taste/schemes. Either through the terminal, or by simply applying the stylesheet on the HTML output.
@@ -550,6 +550,12 @@ With a GeoIP2 ASN database in place, all traffic from a given network can be dro
 
 ```
 # goaccess access.log --geoip-database=/usr/local/share/GeoIP/GeoLite2-ASN.mmdb --exclude-asn=AS8075 --exclude-asn=15169
+```
+
+To do the opposite and only keep traffic from specific networks, use `--include-asn`. Requests from any other ASN, or from addresses that don't resolve to an ASN at all, are dropped:
+
+```
+# goaccess access.log --geoip-database=/usr/local/share/GeoIP/GeoLite2-ASN.mmdb --include-asn=AS15169
 ```
 
 Exclusions apply to records as they are read, so they won't remove matching records already restored from persistent storage.

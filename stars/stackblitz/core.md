@@ -1,6 +1,6 @@
 ---
 project: core
-stars: 10891
+stars: 10896
 description: Online IDE powered by Visual Studio Code ⚡️
 url: https://github.com/stackblitz/core
 ---

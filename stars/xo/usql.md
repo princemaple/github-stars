@@ -1,6 +1,6 @@
 ---
 project: usql
-stars: 10167
+stars: 10170
 description: Universal command-line interface for SQL databases
 url: https://github.com/xo/usql
 ---
@@ -266,7 +266,7 @@ Apache Hive
 
 `hi`, `hive2`
 
-github.com/beltran/gohive/v2
+github.com/xo/dbimp/hive
 
 Apache Impala
 
@@ -274,7 +274,7 @@ Apache Impala
 
 `im`
 
-github.com/sclgo/impala-go
+github.com/xo/dbimp/hive
 
 Apache Pinot
 
@@ -668,6 +668,8 @@ Flags:
   -o, --out FILE                            output file
   -W, --password\[\=true|false\]               force password prompt (should happen automatically)
   -1, --single-transaction\[\=true|false\]     execute as a single transaction (if non-interactive)
+  -D, --dump\[\=true|false\]                   write the database as a usql script to standard output or to the file of -o, then exit
+  -O, --option NAME=VALUE                   set configuration option NAME (SECTION.NAME) to VALUE (see \\config command)
   -v, --set NAME=VALUE                      set script variable NAME to VALUE (see \\set command, aliases: --var --variable)
   -U, --uset NAME=VALUE                     set setting NAME of usql to VALUE (see \\uset command)
   -N, --cset NAME=DSN                       set named connection NAME to DSN (see \\cset command)
@@ -958,27 +960,29 @@ Type "help" for help.
 General
   \\q                                quit usql
   \\copyright                        show usage and distribution terms for usql
+  \\errverbose                       show most recent error message at maximum verbosity
   \\drivers                          show database drivers available to usql
 
 Help
-  \\? \[commands\]                     show help on usql's meta (backslash) commands
+  \\?                                show help on usql's meta (backslash) commands
+  \\? commands                       as \\?, but shows all command aliases
   \\? options                        show help on usql command-line options
   \\? variables                      show help on special usql variables
+  \\? styles                         show usql syntax highlighting styles
 Connection
   \\c DSN or \\c NAME                 connect to dsn or named database connection
   \\c DRIVER PARAMS...               connect to database with driver and parameters
-  \\Z                                close (disconnect) database connection
-  \\password \[USER\]                  change password for user
   \\conninfo \[-password\]             display information about the current database connection,
                                     with the password when -password is given
-  \\k\[+\] \[OPTIONS\] \[SCOPE\]           list databases in Kubernetes, with the URL for \\c (OPTIONS:
-                                    -A, -n NAMESPACE, --context NAME)
+  \\Z                                close (disconnect) database connection
+  \\password \[USER\]                  change password for user
 Query Execute
   \\g \[(OPTIONS)\] \[FILE\] or ;        execute query (and send results to file or |pipe)
   \\G \[(OPTIONS)\] \[FILE\]             as \\g, but forces vertical output mode
   \\gx \[(OPTIONS)\] \[FILE\]            as \\g, but forces expanded output mode
   \\gexec                            execute query and execute each value of the result
   \\gset \[PREFIX\]                    execute query and store results in usql variables
+  \\gdesc                            describe result of query, without executing it
   \\bind \[PARAM\]...                  set query parameters
   \\timing \[on|off\]                  toggle timing of commands
 Query View
@@ -986,80 +990,85 @@ Query View
   \\chart CHART \[(OPTIONS)\]          execute query and display results as a chart
   \\watch \[(OPTIONS)\] \[INTERVAL\]     execute query every specified interval
 Query Buffer
-  \\e \[-raw|-exec\] \[FILE\] \[LINE\]     edit the query buffer, raw (non-interpolated) buffer, the
-                                    exec buffer, or a file with external editor
-  \\p \[-raw|-exec\]                   show the contents of the query buffer, the raw
-                                    (non-interpolated) buffer or the exec buffer
-  \\w \[-raw|-exec\] FILE              write the contents of the query buffer, raw
-                                    (non-interpolated) buffer, or exec buffer to file
-  \\r                                reset (clear) the query buffer
+  \\e \[-raw\] \[FILE\] \[LINE\]           edit the query buffer (or file) with external editor (-raw
+                                    for the non-interpolated buffer)
   \\ef \[FUNCNAME \[LINE\]\]             edit function definition with external editor
   \\ev \[VIEWNAME \[LINE\]\]             edit view definition with external editor
+  \\p \[-raw\]                         show the contents of the query buffer (-raw for the
+                                    non-interpolated buffer)
+  \\raw                              as \\p, but forces raw mode
+  \\w \[-raw\] FILE                    write the query buffer to file (-raw for the
+                                    non-interpolated buffer)
+  \\r                                reset (clear) the query buffer
+  \\s \[FILE\]                         display history or save it to file
+  \\hist \[COUNT\]                     show the history, or its last COUNT entries
 Informational
-  \\d\[S+\] \[NAME\]                     list tables, views, and sequences or describe table, view,
+  (options: S = show system objects, x = expanded mode, + = additional detail)
+  \\d\[Sx+\] \[NAME\]                    list tables, views, and sequences or describe table, view,
                                     sequence, or index
-  \\da\[S+\] \[PATTERN\]                 list aggregates
-  \\dA\[+\] \[PATTERN\]                  list access methods
-  \\dAc\[+\] \[AMPTRN \[PATTERN\]\]        list operator classes
-  \\dAf\[+\] \[AMPTRN \[PATTERN\]\]        list operator families
-  \\dAo\[+\] \[AMPTRN \[PATTERN\]\]        list operators of operator families
-  \\dAp\[+\] \[AMPTRN \[PATTERN\]\]        list support functions of operator families
-  \\db\[+\] \[PATTERN\]                  list tablespaces
-  \\dc\[S+\] \[PATTERN\]                 list conversions
-  \\dconfig\[+\] \[PATTERN\]             list configuration parameters
-  \\dC\[+\] \[PATTERN\]                  list casts
-  \\dd\[S\] \[PATTERN\]                  show object descriptions not displayed elsewhere
-  \\dD\[S+\] \[PATTERN\]                 list domains
-  \\ddp \[PATTERN\]                    list default privileges
-  \\dE\[S+\] \[PATTERN\]                 list foreign tables
-  \\des\[+\] \[PATTERN\]                 list foreign servers
-  \\det\[+\] \[PATTERN\]                 list foreign tables and their servers
-  \\deu\[+\] \[PATTERN\]                 list user mappings
-  \\dew\[+\] \[PATTERN\]                 list foreign-data wrappers
-  \\df\[anptw\]\[S+\] \[PATTERN\]          list \[only agg/normal/procedure/trigger/window\] functions
-  \\dF\[+\] \[PATTERN\]                  list text search configurations
-  \\dFd\[+\] \[PATTERN\]                 list text search dictionaries
-  \\dFp\[+\] \[PATTERN\]                 list text search parsers
-  \\dFt\[+\] \[PATTERN\]                 list text search templates
-  \\dg\[S+\] \[PATTERN\]                 list roles
-  \\di\[S+\] \[PATTERN\]                 list indexes
-  \\dl\[+\]                            list large objects, same as \\lo\_list
-  \\dL\[S+\] \[PATTERN\]                 list procedural languages
-  \\dm\[S+\] \[PATTERN\]                 list materialized views
-  \\dn\[S+\] \[PATTERN\]                 list schemas
-  \\do\[S+\] \[PATTERN\]                 list operators
-  \\dO\[S+\] \[PATTERN\]                 list collations
-  \\dp\[S\] \[PATTERN\]                  list table, view, and sequence access privileges
-  \\dP\[itn+\] \[PATTERN\]               list \[only index/table\] partitioned relations \[n=nested\]
-  \\drds \[ROLEPTRN \[DBPTRN\]\]         list per-database role settings
-  \\drg\[S\] \[PATTERN\]                 list role grants
-  \\dRp\[+\] \[PATTERN\]                 list replication publications
-  \\dRs\[+\] \[PATTERN\]                 list replication subscriptions
-  \\ds\[S+\] \[PATTERN\]                 list sequences
-  \\dt\[S+\] \[PATTERN\]                 list tables
-  \\dT\[S+\] \[PATTERN\]                 list data types
-  \\du\[S+\] \[PATTERN\]                 list roles
-  \\dv\[S+\] \[PATTERN\]                 list views
-  \\dx\[+\] \[PATTERN\]                  list extensions
-  \\dX \[PATTERN\]                     list extended statistics
-  \\dy\[+\] \[PATTERN\]                  list event triggers
-  \\l\[+\] \[PATTERN\]                   list databases
-  \\z\[S\] \[PATTERN\]                   same as \\dp
+  \\da\[Sx+\] \[PATTERN\]                list aggregates
+  \\dA\[x+\] \[PATTERN\]                 list access methods
+  \\dAc\[x+\] \[AMPTRN \[PATTERN\]\]       list operator classes
+  \\dAf\[x+\] \[AMPTRN \[PATTERN\]\]       list operator families
+  \\dAo\[x+\] \[AMPTRN \[PATTERN\]\]       list operators of operator families
+  \\dAp\[x+\] \[AMPTRN \[PATTERN\]\]       list support functions of operator families
+  \\db\[x+\] \[PATTERN\]                 list tablespaces
+  \\dc\[Sx+\] \[PATTERN\]                list conversions
+  \\dconfig\[x+\] \[PATTERN\]            list configuration parameters
+  \\dC\[x+\] \[PATTERN\]                 list casts
+  \\dd\[Sx\] \[PATTERN\]                 show object descriptions not displayed elsewhere
+  \\dD\[Sx+\] \[PATTERN\]                list domains
+  \\ddp\[x\] \[PATTERN\]                 list default privileges
+  \\dE\[Sx+\] \[PATTERN\]                list foreign tables
+  \\des\[x+\] \[PATTERN\]                list foreign servers
+  \\det\[x+\] \[PATTERN\]                list foreign tables and their servers
+  \\deu\[x+\] \[PATTERN\]                list user mappings
+  \\dew\[x+\] \[PATTERN\]                list foreign-data wrappers
+  \\df\[anptw\]\[Sx+\] \[NAME \[TYPES\]\]    list \[only agg/normal/procedure/trigger/window\] functions
+  \\dF\[x+\] \[PATTERN\]                 list text search configurations
+  \\dFd\[x+\] \[PATTERN\]                list text search dictionaries
+  \\dFp\[x+\] \[PATTERN\]                list text search parsers
+  \\dFt\[x+\] \[PATTERN\]                list text search templates
+  \\dg\[Sx+\] \[PATTERN\]                list roles
+  \\di\[Sx+\] \[PATTERN\]                list indexes
+  \\dl\[x+\]                           list large objects, same as \\lo\_list
+  \\dL\[Sx+\] \[PATTERN\]                list procedural languages
+  \\dm\[Sx+\] \[PATTERN\]                list materialized views
+  \\dn\[Sx+\] \[PATTERN\]                list schemas
+  \\do\[Sx+\] \[NAME \[TYPES\]\]           list operators
+  \\dO\[Sx+\] \[PATTERN\]                list collations
+  \\dp\[Sx\] \[PATTERN\]                 list table, view, and sequence access privileges
+  \\dP\[itn\]\[x+\] \[PATTERN\]            list \[only index/table\] partitioned relations \[n=nested\]
+  \\drds\[x\] \[ROLEPTRN \[DBPTRN\]\]      list per-database role settings
+  \\drg\[Sx\] \[PATTERN\]                list role grants
+  \\dRp\[x+\] \[PATTERN\]                list replication publications
+  \\dRs\[x+\] \[PATTERN\]                list replication subscriptions
+  \\ds\[Sx+\] \[PATTERN\]                list sequences
+  \\dt\[Sx+\] \[PATTERN\]                list tables
+  \\dT\[Sx+\] \[PATTERN\]                list data types
+  \\du\[Sx+\] \[PATTERN\]                list roles
+  \\dv\[Sx+\] \[PATTERN\]                list views
+  \\dx\[x+\] \[PATTERN\]                 list extensions
+  \\dX\[x\] \[PATTERN\]                  list extended statistics
+  \\dy\[x+\] \[PATTERN\]                 list event triggers
+  \\l\[x+\] \[PATTERN\]                  list databases
+  \\z\[Sx\] \[PATTERN\]                  same as \\dp
   \\sf\[+\] FUNCNAME                   show a function's definition
   \\sv\[+\] VIEWNAME                   show a view's definition
   \\ss\[+\] TABLE \[k\]                  show stats for the columns of a table
-Variables
-  \\set \[NAME \[VALUE\]\]               set script variable, or show all script variables if no
-                                    parameters
-  \\uset \[NAME \[VALUE\]\]              set a setting of usql, show it if there is no value, or
-                                    show all settings if no parameters
-  \\unset NAME                       unset (delete) script variable
+  \\k\[+\] \[OPTIONS\] \[SCOPE\]           list databases in Kubernetes, with the URL for \\c (OPTIONS:
+                                    -A, -n NAMESPACE, --context NAME)
+Settings
+  \\config \[OPTIONS\] \[NAME \[VALUE\]\]  set configuration option NAME (SECTION.NAME), or show the
+                                    settings of usql and print if no parameters (OPTIONS: -all
+                                    shows every section, -password shows passwords)
   \\pset \[NAME \[VALUE\]\]              set table print formatting option, or show all print
                                     formatting options if no parameters
+  \\uset \[NAME \[VALUE\]\]              set usql configuration option, or show all usql settings if
+                                    no parameters
   \\cset \[NAME \[URL\]\]                set named connection, or show all named connections if no
                                     parameters
   \\cset NAME DRIVER PARAMS...       set named connection for driver and parameters
-  \\prompt \[-TYPE\] VAR \[PROMPT\]      prompt user to set application variable
 Input/Output
   \\echo \[-n\] \[MESSAGE\]...           write message to standard output (-n for no newline)
   \\qecho \[-n\] \[MESSAGE\]...          write message to \\o output stream (-n for no newline)
@@ -1069,14 +1078,25 @@ Input/Output
                                     destination database
   \\copy SRC DST QUERY TABLE(A,...)  copy results of query from source database into table's
                                     columns on destination database
+  \\dump \[OPTIONS\] \[FILE\]            write the database as a usql script to the output, a file
+                                    or |pipe (OPTIONS: -target DRIVER, -schema-only,
+                                    -data-only, -schema PATTERN, -exclude-schema PATTERN,
+                                    -table PATTERN, -exclude-table PATTERN, -allow-lossy,
+                                    -allow-text, -restrict-key KEY)
 
 Control/Conditional
+  \\set \[NAME \[VALUE\]\]               set script variable, or show all script variables if no
+                                    parameters
+  \\unset NAME                       unset (delete) script variable
+  \\prompt \[-TYPE\] VAR \[PROMPT\]      prompt user to set script variable
   \\i FILE                           execute commands from file
   \\ir FILE                          as \\i, but relative to location of current script
   \\if EXPR                          begin conditional block
   \\elif EXPR                        alternative within current conditional block
   \\else                             final alternative within current conditional block
   \\endif                            end conditional block
+  \\restrict RESTRICT\_KEY            enter restricted mode with provided key
+  \\unrestrict RESTRICT\_KEY          exit restricted mode if key matches
 
 Transaction
   \\begin \[-read-only \[ISOLATION\]\]   begin transaction, with optional isolation level
@@ -1087,7 +1107,8 @@ Operating System/Environment
   \\! \[COMMAND\]                      execute command in shell or start interactive shell
   \\cd \[DIR\]                         change the current working directory
   \\getenv VARNAME ENVVAR            fetch environment variable
-  \\setenv NAME \[VALUE\]              set or unset environment variable
+  \\setenv NAME \[VALUE\]              set or unset environment variable of the commands that usql
+                                    runs
 (not connected)\=>
 
 Parameters passed to commands can be backticked.
@@ -1101,6 +1122,7 @@ An overview of `usql`'s features, functionality, and compatibility with `psql`:
 -   Variables
 -   Backticks
 -   Copying Between Databases
+-   Dumping a Database
 -   Syntax Highlighting
 -   Time Formatting
 -   Context Completion
@@ -1112,19 +1134,90 @@ The `usql` project's goal is to support as much of `psql`'s core features and fu
 
 #### Configuration
 
-During its initialization phase, `usql` reads a standard YAML configuration file `config.yaml`. It reads the first of these:
+Every setting of `usql` has a name with a section in front of it, as in `print.border`. The sections are:
+
+Section
+
+What it holds
+
+Command
+
+`usql`
+
+the settings of `usql`, such as the pager and the prompts
+
+`\uset`
+
+`print`
+
+the display formatting settings
+
+`\pset`
+
+`vars`
+
+the script variables
+
+`\set`
+
+`charts`
+
+the settings of `\chart`: `charts.path` names the directory of charts
+
+`\config`
+
+`env`
+
+variables of the environment of the commands that `usql` runs
+
+`\setenv`
+
+`connections`
+
+the named connections
+
+`\cset`
+
+`aliases`
+
+meta commands of the user, set only in `config.yaml`
+
+The `\config` meta command shows and sets any setting by its full name. Each command in the table sets only its own section. On the command line, `--option NAME=VALUE`, or `-O NAME=VALUE`, sets a setting by its full name. `-v`, `-U`, `-N` and `-P` set the sections `vars`, `usql`, `connections` and `print`.
+
+(not connected)=\> \\config print.border 2
+Border style is 2.
+(not connected)=\> \\config print.border
+print.border 2
+(not connected)=\> \\config vars
+vars.FOO 'bar'
+(not connected)=\>
+
+`\config` with no arguments shows the sections `usql` and `print`. `\config -all` shows every section, and `\config SECTION` shows one section. The password of a connection URL shows as `xxxxx`, unless `-password` is given. Nothing that `\config` sets is saved.
+
+##### The `config.yaml` File
+
+`usql` reads its settings from a YAML file, `config.yaml`, when it starts. It reads the first of these:
 
 1.  The file that `--config` names.
 2.  The file that the `USQL_CONFIG` environment variable names.
-3.  `usql/config.yaml` in the configuration directory of the system: `%AppData%/usql/config.yaml` on Windows, `$HOME/Library/Application Support/usql/config.yaml` on macOS, and `$XDG_CONFIG_HOME/usql/config.yaml` on Linux and other Unix systems, which is `$HOME/.config/usql/config.yaml` when `XDG_CONFIG_HOME` is not set. macOS does not read `XDG_CONFIG_HOME`. Set `USQL_CONFIG` to use another file there.
+3.  `usql/config.yaml`, or `usql/config.yml`, in the configuration directory of the system: `%AppData%\usql\config.yaml` on Windows, `$HOME/Library/Application Support/usql/config.yaml` on macOS, and `$XDG_CONFIG_HOME/usql/config.yaml` on Linux and other Unix systems, which is `$HOME/.config/usql/config.yaml` when `XDG_CONFIG_HOME` is not set. macOS does not read `XDG_CONFIG_HOME`. Set `USQL_CONFIG` to use another file there.
 
-##### `connections:`
+Each section of the file is a map of names and values:
 
-Named connection DSNs can be defined under `connections:` as a string or as a map:
-
+usql:
+  pager: less -S
+  on\_error\_stop: on
+print:
+  border: 2
+  null: (null)
+vars:
+  SCHEMA: public
+charts:
+  path: charts
+env:
+  PGAPPNAME: usql
 connections:
   my\_couchbase\_conn: couchbase://Administrator:P4ssw0rd@localhost
-  my\_clickhouse\_conn: clickhouse://clickhouse:P4ssw0rd@localhost
   my\_oracle\_conn:
     protocol: oracle
     username: system
@@ -1132,8 +1225,23 @@ connections:
     hostname: localhost
     port: 1521
     database: free
+aliases:
+  tables: '\\dt+'
 
-Defined `connections:` can be used on the command-line with `\connect`, `\c`, `\copy`, and other commands:
+A value keeps the text that it is written with, so `on` stays `on` and `0123` keeps its zero. Loading the file prints nothing. A setting that `usql` cannot set is an error that names the file, the line and the setting, and `usql` goes on with the other settings. A key at the top of the file that is not a section is an error that names the section where it belongs.
+
+The settings apply in this order, and a later one wins over an earlier one:
+
+1.  The defaults of `usql`, which read `PAGER`, `EDITOR`, `VISUAL`, `SSLMODE` and `NO_COLOR`, and `TERM_GRAPHICS` at a terminal.
+2.  `config.yaml`.
+3.  The `USQL_PAGER`, `USQL_EDITOR`, `USQL_SSLMODE`, `USQL_SHOW_HOST_INFORMATION` and `USQL_TERM_GRAPHICS` environment variables.
+4.  The command line, in the order of its options.
+5.  `init.sql`.
+6.  The commands of the session.
+
+##### `connections:`
+
+Named connection DSNs are defined under `connections:` as a URL, as a list of a driver and its parameters, or as a map of the parts of a URL, as above. A named connection can be used on the command-line, and with `\connect`, `\c`, `\copy`, and other commands:
 
 $ usql my\_oracle\_conn
 Connected with driver oracle (Oracle Database 23.0.0.0.0)
@@ -1141,13 +1249,17 @@ Type "help" for help.
 
 or:system@localhost/free=\>
 
-##### Other Options
+##### `env:`
 
-Please see `_samples/config.yaml` for an overview of available configuration options.
+The settings of `env` are added to the environment of each command that `usql` runs: a shell command of `\!`, a backtick, `\g |command`, `\o |command`, the pager and the editor. They do not change the environment of `usql` itself, so `env.USQL_PAGER` does not set the pager. `\setenv NAME VALUE` sets `env.NAME`, and `\setenv NAME` removes `NAME` from the environment of the commands.
+
+##### `aliases:`
+
+An alias is a meta command of the user. With the alias `tables: '\dt+'`, the input `\tables` runs `\dt+`. The text of an alias can be meta commands, SQL, or several lines, and runs as the text of `-c` does. A statement that it leaves in the query buffer stays there. An alias takes no arguments, and cannot take the name of a meta command of `usql`. Only `config.yaml` sets an alias. `\? commands` lists the aliases after the meta commands.
 
 #### Variables
 
-`usql` has script variables, connection variables, display formatting variables, and settings of its own. They are set with `\set`, `\cset`, `\pset` and `\uset` respectively, and `\set` is only for scripts: a setting such as `pager` is not a variable, and `\set pager less` is an error that says to use `\uset`.
+`usql` has script variables, connection variables, display formatting variables, and settings of its own. They are set with `\set`, `\cset`, `\pset` and `\uset` respectively, or with `\config` by their full names, such as `vars.FOO` and `print.border`. `\set` is only for scripts: a setting such as `pager` is not a variable, and `\set pager less` is an error that says to use `\uset`.
 
 ##### Runtime Variables
 
@@ -1225,7 +1337,7 @@ Connection variables are not interpolated into queries. See the configuration se
 Connection variables can be displayed with `\cset`:
 
 (not connected)=\> \\cset
-my\_conn = 'postgres://user:pass@localhost'
+my\_conn 'postgres://user:xxxxx@localhost'
 (not connected)=\>
 
 ##### Display Formatting (Print) Variables
@@ -1267,6 +1379,7 @@ tuples\_only              off
 unicode\_border\_linestyle single
 unicode\_column\_linestyle single
 unicode\_header\_linestyle single
+xheader\_width            full
 (not connected)=\>
 
 ##### Settings
@@ -1296,7 +1409,7 @@ syntax\_hl\_style       monokai
 term\_graphics
 (not connected)=\>
 
-A setting can also be given on the command line with `--uset NAME=VALUE`, or `-U NAME=VALUE`, and `-q` is `--uset quiet=on`. The environment variables `USQL_PAGER`, `PAGER`, `USQL_EDITOR`, `EDITOR`, `VISUAL`, `USQL_SSLMODE`, `USQL_SHOW_HOST_INFORMATION` and `USQL_TERM_GRAPHICS` give the first value of their settings.
+A setting can also be given on the command line with `--uset NAME=VALUE`, or `-U NAME=VALUE`, or `-O usql.NAME=VALUE`, and `-q` is `--uset quiet=on`. The environment variables `PAGER`, `EDITOR` and `VISUAL` give the default value of their settings, which `config.yaml` can change. The environment variables `USQL_PAGER`, `USQL_EDITOR`, `USQL_SSLMODE`, `USQL_SHOW_HOST_INFORMATION` and `USQL_TERM_GRAPHICS` win over `config.yaml`.
 
 A script read with `-f`, `\i`, `\ir`, `init.sql` or from a pipe is UTF-8 unless it starts with the byte order mark of UTF-16 or UTF-32, as a file that Windows Notepad or PowerShell saved can. For a script in another encoding, set `encoding` to its name in the WHATWG Encoding Standard, such as `windows-1252`, `shift_jis`, `euc-kr` or `gb18030`:
 
@@ -1316,7 +1429,7 @@ Backslash (`\`) meta commands support backticks on parameters:
 Welcome user -- running on: ( Linux )
 (not connected)=\>
 
-Backticked parameters will be passed to the user's `SHELL`, exactly as written, and can be combined with `\set`:
+`usql` passes a backticked parameter, exactly as written, to the shell that `USQL_SHELL` or else `SHELL` names. A backticked parameter can be combined with `\set`:
 
 (not connected)=\> \\set MYVAR \`uname -s\`
 (not connected)=\> \\set
@@ -1335,7 +1448,7 @@ Linux
 
 As demonstrated above, the `\copy` command does not require being connected to a database, and will not modify or change the current open database connection or state.
 
-Any valid URL or DSN name maybe used for the source and destination database:
+Any valid URL or DSN name can be used for the source and destination database:
 
 (not connected)=\> \\cset MYDSN mysql://user:pass@localhost
 (not connected)=\> \\copy postgres://user:pass@localhost MYDSN 'select book\_id, author\_id from books' 'books(id, author\_id)'
@@ -1370,7 +1483,7 @@ The usual rules for variables, interpolation, and quoting apply to `\copy`'s par
 `QUERY` and `TABLE` **_must_** be quoted when containing spaces:
 
 $ usql
-(not connected)=\> echo :SOURCE\_DSN :DESTINATION\_DSN
+(not connected)=\> \\echo :SOURCE\_DSN :DESTINATION\_DSN
 pg://postgres:P4ssw0rd@localhost/ mysql://localhost
 (not connected)=\> \\copy :SOURCE\_DSN :DESTINATION\_DSN 'select \* from mySourceTable' 'myDestination(colA, colB)'
 COPY 2
@@ -1477,6 +1590,68 @@ Type "help" for help.
 (not connected)=\> \\copy pglocal orlocal 'select staff\_id, first\_name from staff' 'staff(staff\_id, first\_name)'
 COPY 18
 
+#### Dumping a Database
+
+`usql` writes a database as a `usql` script, which `usql -f` runs to make the database again. The script holds the schema and the rows, in the order that pg\_dump writes them. `--target` writes it for another database, such as DuckDB.
+
+On the command line, `--dump`, or `-D`, writes the dump to standard output, or to the file that `-o` names, and then exits. Inside `usql`, `\dump` writes it to the output, to a file, or to a command after `|`:
+
+$ usql pg://localhost/app --dump -o app.sql
+$ usql pg://localhost/app --dump --target duckdb --exclude-table 'audit%'
+(not connected)=\> \\c pg://localhost/app
+pg:user@localhost/app=\> \\dump -schema-only schema.sql
+pg:user@localhost/app=\> \\dump -table 'app.%' |gzip \> app.sql.gz
+
+`--dump` and `\dump` take the same options. The command line writes them as `--NAME`, and `\dump` as `-NAME`:
+
+Option
+
+What it does
+
+`target DRIVER`
+
+write the dump for another database, such as `duckdb`
+
+`schema-only`
+
+dump the schema and no rows
+
+`data-only`
+
+dump the rows and no schema
+
+`schema PATTERN`
+
+dump the schemas that match the pattern, which can repeat
+
+`exclude-schema PATTERN`
+
+do not dump the schemas that match the pattern, which can repeat
+
+`table PATTERN`
+
+dump the tables that match the pattern, which can repeat
+
+`exclude-table PATTERN`
+
+do not dump the tables that match the pattern, which can repeat
+
+`allow-lossy`
+
+allow a type of the target that holds less than the source type
+
+`allow-text`
+
+allow the string type of the target for a type that it does not have
+
+`restrict-key KEY`
+
+the key of the `\restrict` line of the dump, random by default
+
+A pattern is a pattern of SQL `LIKE`. A table pattern with a dot, such as `app.%`, matches the schema and the table together.
+
+The dump reads the schema and the rows in one transaction, so that they agree. Inside a transaction that `\begin` started, `\dump` reads in that transaction, and so it includes the changes that are not committed yet. Outside such a transaction, the dump goes to a temporary file that only its owner can read, and its destination gets the dump only when it is complete. So standard output or a command gets a whole script or nothing. When the database fails to read the rows, the dump waits and starts again in a new transaction, at most three times. A value that the dump cannot write stops it at once. Oracle refuses to read a table that was made a few seconds before the transaction started, and a new try a little later reads it. A file is written whole or not at all, and only its owner can read it. `--dump` runs no `init.sql`. Neither form reads its options from `config.yaml`, `-O` or a `USQL_` variable, so that a setting cannot change what a dump writes.
+
 #### Syntax Highlighting
 
 Interactive input is highlighted as you type it. `usql` parses the input with the grammar of transit, and the SQL of each statement with the grammar of the dialect of the connection. The colors come from a style of transit, which has the styles of Chroma. The settings that control highlighting are:
@@ -1521,7 +1696,7 @@ style name
 
 the name of a style
 
-They are set with `\uset`. A terminal with no color, or a `NO_COLOR` variable, turns highlighting off by default:
+They are set with `\uset`. `\? styles` lists the names of the styles, and names the style in use. A terminal with no color, or a `NO_COLOR` variable, turns highlighting off by default:
 
 $ usql
 Type "help" for help.
@@ -1552,9 +1727,9 @@ Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9,
 Type "help" for help.
 
 ms:sa@localhost/master=\> \\g
- 1 \\g        4 \\gset
- 2 \\go       5 \\gexec
- 3 \\gx       6 \\getenv
+ 1 \\g        4 \\gset     7 \\getenv
+ 2 \\go       5 \\gdesc
+ 3 \\gx       6 \\gexec
 
 Not all commands, contexts, or databases support completion. To help improve it, see the section below on contributing.
 
@@ -1712,11 +1887,11 @@ ms:sa@localhost/master=\>
 
 #### Terminal Graphics
 
-`usql` supports terminal graphics for Kitty, iTerm, and Sixel enabled terminals using the `github.com/kenshaw/rasterm` package. Terminal graphics are only available when using the interactive shell.
+`usql` supports terminal graphics for Kitty, iTerm, and Sixel enabled terminals using the `github.com/kenshaw/rasterm` package. Terminal graphics are on only in an interactive session, unless the command line turns them on, as described below.
 
 ##### Detection and Support
 
-`usql` will attempt to detect when terminal graphics support is available using the `USQL_TERM_GRAPHICS`, `TERM_GRAPHICS` and other environment variables unique to various terminals.
+When it starts at a terminal, `usql` asks the terminal which graphics it draws, and waits up to 250 ms for the answer. In tmux, it asks tmux for the terminal of its client. When the terminal does not answer, `usql` reads `TERM`, `TERM_PROGRAM` and the other environment variables of the terminal. `USQL_TERM_GRAPHICS` and `TERM_GRAPHICS` choose the graphics with no query. Keys typed while `usql` waits for the answer go to the line editor.
 
 When support is available, the logo will be displayed at the start of an interactive session:
 
@@ -1724,9 +1899,9 @@ When support is available, the logo will be displayed at the start of an interac
 
 The `\chart` command can be used to display a chart directly in the terminal:
 
-See the section on the `\chart` meta command for details.
+At a terminal with graphics, `\chart help` lists the charts and their options. See `_samples/chart.sql` for a sample that makes a PostgreSQL table and draws it.
 
-The renderer runs Apache ECharts in a JavaScript engine and rasterizes the result with an SVG renderer, which together add about 12 MiB to the binary. Every build has it, unless its build tags leave it out. The tag `no_charts` leaves it out, and so does `no_drivers` unless the tag `charts` is also given. A build without it reports that it has no chart renderer.
+The renderer is zuzu, which draws charts in pure Go, so a build with `CGO_ENABLED=0` has the renderer too. The text of a chart uses the IBM Plex Sans font that zuzu holds, so a chart looks the same on every machine. Every build has it, unless its build tags leave it out. The tag `no_charts` leaves it out, and so does `no_drivers` unless the tag `charts` is also given. A build without it reports that it has no chart renderer.
 
 ##### Enabling/Disabling Terminal Graphics
 
@@ -1738,21 +1913,25 @@ $ USQL\_TERM\_GRAPHICS=none usql
 # force iterm graphics
 $ TERM\_GRAPHICS=iterm usql
 
-Variable
+Name
 
 Default
 
 Values
 
-Description
+`USQL_TERM_GRAPHICS`, `TERM_GRAPHICS`
 
-`TERM_GRAPHICS`
+found out at a terminal, and `none` otherwise
 
-\`\`
+empty, `kitty`, `iterm`, `sixel`, `none`
 
-\`\`, `kitty`, \`iterm\`, \`sixel\`, \`none\`
+the setting `usql.term_graphics`
 
-enables/disables term graphics
+the value of the variables
+
+the same
+
+`USQL_TERM_GRAPHICS` wins over `TERM_GRAPHICS`. An empty value finds out what the terminal draws. Outside a terminal, only the command line can turn the graphics on, as in `-O usql.term_graphics=kitty`.
 
 ##### Terminals with Graphics Support
 
@@ -1783,7 +1962,7 @@ $ cat $HOME/.config/usql/init.sql
 \\echo WELCOME TO THE JUNGLE \`date\`
 \\uset syntax\_hl\_style paraiso-dark
 
--- set color prompt (default is prompt is "%S%m%/%R%#" )
+-- set a color prompt (the default prompt is "%S%N%m%/%R%# ")
 \\uset prompt1 "\\033\[32m%S%m%/%R%#\\033\[0m"
 $ usql
 WELCOME TO THE JUNGLE Thu Jun 14 02:36:53 WIB 2018

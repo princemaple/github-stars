@@ -1,6 +1,6 @@
 ---
 project: ng-icons
-stars: 602
+stars: 604
 description: The ultimate icon library for Angular
 url: https://github.com/ng-icons/ng-icons
 ---
@@ -8,7 +8,7 @@ url: https://github.com/ng-icons/ng-icons
 Ng Icons
 ========
 
-The all-in-one icon library for Angular. This allows you to use icons from multiple icon sets with a single icon component. Containing over 116,500 icons for you to use in your projects.
+The all-in-one icon library for Angular. This allows you to use icons from multiple icon sets with a single icon component. Containing over 116,800 icons for you to use in your projects.
 
 📖 Documentation · 🔍 Browse icons · 📦 Icon sets
 
@@ -52,7 +52,8 @@ Currently, we support the following libraries:
 -   Lucide Icons
 -   Coolicons
 -   Fluent UI
--   PrimeIcons
+-   PrimeIcons (frozen at 7.0.0, see #268)
+-   OpenNG Icons (MIT continuation of PrimeIcons)
 -   Keyline Icons
 -   Reicon
 
@@ -297,6 +298,10 @@ CC-BY-4.0
 MIT
 
 `@ng-icons/primeicons`
+
+MIT (frozen at primeicons 7.0.0)
+
+`@ng-icons/openng-icons`
 
 MIT
 

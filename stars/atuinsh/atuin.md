@@ -1,93 +1,65 @@
 ---
 project: atuin
-stars: 32233
+stars: 32355
 description: ✨ Making your shell magical
 url: https://github.com/atuinsh/atuin
 ---
 
-_magical shell history_
+_making your terminal magical_
 
 * * *
 
-Atuin replaces your existing shell history with a SQLite database, and records additional context for your commands. Additionally, it provides optional and _fully encrypted_ synchronisation of your history between machines, via an Atuin server.
+Atuin captures everything you do in your terminal, from **all your agentic AI work**, to all your **terminal history**, enabling you to:
 
-_exit code, duration, time and command shown_
+-   Let your agents see things you've worked on today, yesterday, a month or a year ago.
+-   Gain context on any work you've ever done in the terminal. If it happened in a terminal, Atuin lets you see it!
+-   Optionally, securely, sync your shell history and AI sessions across all your machines.
 
-As well as the search UI, it can do things like this:
+Atuin is secure by design, even when syncing: everything it syncs is end-to-end encrypted, and nobody (including you, if you forget the key) can decrypt it. We're very careful around secrets and avoid storing data with secrets.
 
-```
-# search for all successful `make` commands, recorded after 3pm yesterday
+Quick Start
+===========
+
+curl --proto '\=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+
+Then, **restart your shell**.
+
+History
+-------
+
+Atuin captures everything you do in the terminal, storing it into a SQLite database. Hitting CTRLr opens a pretty pane with all your bash history. Atuin logs your _exit codes_, _working directories_, _hostnames_, _command duration_ and much much more. You can hit Return to execute a command, Tab to edit any highlighted command.
+
+Agents can search your history too:
+
+As well as the search UI, `atuin` has a CLI interface for searching commands:
+
+# search for all successful \`make\` commands, recorded after 3pm yesterday
 atuin search --exit 0 --after "yesterday 3pm" make
-```
 
-You may use either the server I host, or host your own! Or just don't use sync at all. As all history sync is encrypted, I couldn't access your data even if I wanted to. And I **really** don't want to.
+Threads
+-------
 
-Features
---------
+Atuin captures what your agents do. Automatically move your context and thread history from one machine to another, or from one harness to another.
 
--   rebind `ctrl-r` and `up` (configurable) to a full screen history search UI
--   store shell history in a sqlite database
--   back up and sync **encrypted** shell history
--   the same history across terminals, across sessions, and across machines
--   log exit code, cwd, hostname, session, command duration, etc
--   calculate statistics such as "most used command"
--   old history file is not replaced
--   quick-jump to previous items with Alt-<num>
--   switch filter modes via ctrl-r; search history just from the current session, directory, or globally
--   enter to execute a command, tab to edit
+With _Atuin Threads_, your agent has access to your full history, and the built-in Atuin MCP gives your agent context on everything you've ever done.
 
-Documentation
--------------
+You can take a session you started on your personal computer in Claude Code, and `$ atuin resume` it in a remote machine inside Codex.
 
--   Quickstart
--   Install
--   Setting up sync
--   Import history
--   Basic usage
+Similarly to the _history_ index, you can search through your _threads_:
 
-Supported platforms
--------------------
+atuin threads search 'c++'
 
-Atuin supports zsh, bash, fish, nushell, xonsh, and PowerShell. See Supported platforms for the full matrix and what each tier means.
+Sync
+----
 
-Community
----------
+Atuin syncs all your AI threads, your shell sessions across all your computers (even ephemeral VMs!). You can either use the official Atuin Service or you can self-host the sync server. **Everything it syncs is end-to-end encrypted.**
 
-### Forum
+Atuin supports `zsh`, `bash`, `fish`, `nushell`, `xonsh` and `PowerShell` as well as `Claude Code`, `Codex`, Opencode, Copilot, Grok, Hermes, and many more.
 
-Atuin has a community forum, please ask here for help and support: https://forum.atuin.sh/
-
-### IRC
-
-We're also available via #atuin on libera.chat
-
-### Discord
-
-Atuin also has a community Discord, available here
-
-Quickstart
-==========
-
-This will sign you up for the Atuin Cloud sync server. Everything is end-to-end encrypted, so your secrets are safe!
-
-Read the docs for an offline setup, self-hosted server, and more.
-
-```
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
-
-atuin register -u <USERNAME> -e <EMAIL>
-atuin import auto
-atuin sync
-```
-
-Then restart your shell!
-
-Note
-
-**For Bash users**: The above sets up `bash-preexec` for necessary hooks, but `bash-preexec` has limitations. For details, please see the Bash section of the shell plugin documentation.
+Atuin does so much more and we have extensive documentation! If you ever need help, reach out to us through our communities.
 
 Related projects
-================
+----------------
 
 -   Catpuccin for Atuin
 -   eshell-atuin
@@ -95,7 +67,12 @@ Related projects
 
 Please open a PR for any others!
 
-Contributors
-============
+Community
+=========
 
-Made with contrib.rocks.
+Contributors
+------------
+
+We are very grateful to all our contributors!
+
+_Made with contrib.rocks._

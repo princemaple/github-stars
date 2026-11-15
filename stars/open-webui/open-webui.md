@@ -1,6 +1,6 @@
 ---
 project: open-webui
-stars: 158043
+stars: 158668
 description: User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
 url: https://github.com/open-webui/open-webui
 ---
@@ -18,8 +18,10 @@ Explore Open WebUI →
 
 #### Python
 
-Requires Python 3.12.
+# With uv installed (macOS/Linux)
+DATA\_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve
 
+# Or install and run with pip (Python 3.12)
 pip install open-webui
 open-webui serve
 

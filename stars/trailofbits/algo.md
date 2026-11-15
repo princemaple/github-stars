@@ -1,6 +1,6 @@
 ---
 project: algo
-stars: 30457
+stars: 30471
 description: Set up a personal VPN in the cloud
 url: https://github.com/trailofbits/algo
 ---
@@ -15,7 +15,7 @@ See our release announcement for more information.
 Features
 --------
 
--   Supports only IKEv2 with strong crypto (AES-GCM, SHA2, and P-256) for iOS, MacOS, and Linux
+-   Supports only IKEv2 with strong crypto (AES-GCM, SHA2, and P-384) for iOS, MacOS, and Linux
 -   Supports WireGuard for all of the above, in addition to Android and Windows 11
 -   Generates .conf files and QR codes for iOS, macOS, Android, and Windows WireGuard clients
 -   Generates Apple profiles to auto-configure iOS and macOS devices for IPsec - no client software required
@@ -44,7 +44,7 @@ The easiest way to get an Algo server running is to run it on your local system 
     
 2.  **Get a copy of Algo.** The Algo scripts will be run from your local system. There are two ways to get a copy:
     
-    -   Download the ZIP file. Unzip the file to create a directory named `algo-master` containing the Algo scripts.
+    -   Download the ZIP file. Unzip the file to create a directory named `algo-main` containing the Algo scripts.
         
     -   Use `git clone` to create a directory named `algo` containing the Algo scripts:
         
@@ -62,7 +62,7 @@ The easiest way to get an Algo server running is to run it on your local system 
     
     .\\algo.ps1
     
-    The first time you run the script, it will automatically install the required Python environment (Python 3.11+). On subsequent runs, it starts immediately and works on all platforms (macOS, Linux, Windows via WSL). The Windows PowerShell script automatically uses WSL when needed, since Ansible requires a Unix-like environment. There are several optional features available, none of which are required for a fully functional VPN server. These optional features are described in the deployment documentation.
+    The first time you run the script, it will automatically install the required Python environment (Python 3.12+). On subsequent runs, it starts immediately and works on all platforms (macOS, Linux, Windows via WSL). The Windows PowerShell script automatically uses WSL when needed, since Ansible requires a Unix-like environment. There are several optional features available, none of which are required for a fully functional VPN server. These optional features are described in the deployment documentation.
     
 
 That's it! You can now set up clients to connect to your VPN. Proceed to Configure the VPN Clients below.
@@ -144,7 +144,7 @@ ssh -D 127.0.0.1:1080 -f -q -C -N <user\>@algo -i configs/<ip\>/ssh-tunnel/<user
 SSH into Algo Server
 --------------------
 
-Your Algo server is configured for key-only SSH access for administrative purposes. Open the Terminal app, `cd` into the `algo-master` directory where you originally downloaded Algo, and then use the command listed on the success message:
+Your Algo server is configured for key-only SSH access for administrative purposes. Open the Terminal app, `cd` into the `algo-main` directory where you originally downloaded Algo, and then use the command listed on the success message:
 
 ```
 ssh -F configs/<ip>/ssh_config <hostname>
@@ -201,7 +201,7 @@ Privacy is controlled by two main settings in `config.cfg`:
 -   `strongswan_log_level: -1` - Controls StrongSwan connection logging (-1 = disabled, 2 = debug)
 -   `privacy_enhancements_enabled: true` - Master switch for log rotation, history clearing, log filtering, and cleanup
 
-To enable full debugging when troubleshooting, set both `strongswan_log_level: 2` and `privacy_enhancements_enabled: false`. This will capture detailed connection logs and disable all privacy features. Remember to revert these changes after debugging.
+For a new deployment with debug logging, set `strongswan_log_level: 2` and `privacy_enhancements_enabled: false`. On an existing server, changing the privacy flag does not remove settings applied by an earlier deployment. Review those settings before troubleshooting.
 
 After deployment, verify your privacy settings:
 

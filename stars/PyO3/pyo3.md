@@ -1,6 +1,6 @@
 ---
 project: pyo3
-stars: 16306
+stars: 16327
 description: Rust bindings for the Python interpreter
 url: https://github.com/PyO3/pyo3
 ---

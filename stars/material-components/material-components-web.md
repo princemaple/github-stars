@@ -1,6 +1,6 @@
 ---
 project: material-components-web
-stars: 17030
+stars: 17027
 description: Modular and customizable Material Design UI components for the web
 url: https://github.com/material-components/material-components-web
 ---

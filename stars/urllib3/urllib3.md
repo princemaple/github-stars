@@ -1,6 +1,6 @@
 ---
 project: urllib3
-stars: 4082
+stars: 4085
 description: urllib3 is a user-friendly HTTP client library for Python
 url: https://github.com/urllib3/urllib3
 ---

@@ -1,6 +1,6 @@
 ---
 project: imagor
-stars: 4059
+stars: 4062
 description: Fast, secure image processing server and Go library, using libvips
 url: https://github.com/cshum/imagor
 ---

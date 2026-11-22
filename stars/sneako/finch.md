@@ -1,6 +1,6 @@
 ---
 project: finch
-stars: 1364
+stars: 1365
 description: Elixir HTTP client, focused on performance
 url: https://github.com/sneako/finch
 ---
@@ -154,7 +154,7 @@ The package can be installed by adding `finch` to your list of dependencies in `
 
 def deps do
   \[
-    {:finch, "~> 0.24"}
+    {:finch, "~> 0.25"}
   \]
 end
 

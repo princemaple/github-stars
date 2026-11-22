@@ -1,6 +1,6 @@
 ---
 project: TurboDiffusion
-stars: 3864
+stars: 3871
 description: TurboDiffusion: 100–200× Acceleration for Video Diffusion Models
 url: https://github.com/thu-ml/TurboDiffusion
 ---

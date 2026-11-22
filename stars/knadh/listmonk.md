@@ -1,6 +1,6 @@
 ---
 project: listmonk
-stars: 24302
+stars: 24411
 description: High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.
 url: https://github.com/knadh/listmonk
 ---

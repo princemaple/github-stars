@@ -1,13 +1,15 @@
 ---
 project: netdata
-stars: 81418
-description: The fastest path to AI-powered full stack observability, even for lean teams.
+stars: 81576
+description: Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations
 url: https://github.com/netdata/netdata
 ---
 
-### X-Ray Vision for your infrastructure!
+### Full-stack observability: the AI SRE that learns your stack!
 
-#### Every Metric, Every Second. No BS.
+**Metrics · Logs · Traces · Flows · Topology**  
+Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI  
+OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2,000+ integrations
 
   
 
@@ -30,29 +32,23 @@ People **get addicted to Netdata.** Once you use it on your systems, _there's no
 WHO WE ARE
 ----------
 
-Netdata is an open-source, real-time infrastructure monitoring platform. Monitor, detect, and act across your entire infrastructure.
+Netdata is a full-stack observability platform: infrastructure, application performance monitoring (OpenTelemetry traces, service maps, RED), digital experience (real user monitoring, synthetic monitoring), network performance monitoring (SNMP, topology, NetFlow/IPFIX/sFlow, traps, BGP), databases, logs (monitoring and management) and cloud, with AI troubleshooting over all of it.
 
-**Core Advantages:**
+Netdata is distributed and real-time. Netdata Agents collect, store and analyze data where it is generated, per second, with machine learning anomaly detection on every metric. Netdata Parents and Netdata Cloud combine them into one view, without centralizing the data. Netdata scales to 100,000+ nodes, and its Agent is open source.
 
--   **Instant Insights** – With Netdata you can access per-second metrics and visualizations.
--   **Zero Configuration** – You can deploy immediately without complex setup.
--   **ML-Powered** – You can detect anomalies, predict issues, and automate analysis.
--   **Efficient** – You can monitor with minimal resource usage and maximum scalability.
--   **Secure & Distributed** – You can keep your data local with no central collection needed.
+**Netdata Design:**
 
-With Netdata, you get real-time, per-second updates. Clear **insights at a glance**, no complexity.
+-   **Understanding over traffic lights** – Monitoring tells you that something is wrong; observability tells you why. Netdata gives you both, from the same data.
+-   **Everything, every second** – Netdata collects everything, every second, and engineers the cost down (about 0.6 bytes per sample) until choosing what to watch is no longer necessary.
+-   **Independent hubs, not a central database** – Data stays close to where it is created, in independent hubs you place where they make sense. Netdata Cloud unifies and correlates them, and Netdata scales to 100,000+ nodes.
+-   **Meaning at collection time** – Every piece of data gets its meaning when it is collected, so dashboards build themselves and every chart is correct.
+-   **Machine learning that models your entire stack** – Every metric is scored for anomalies every second. Clusters of anomalies reveal hidden dependencies, show how problems cascade across systems, networks and applications, can identify issues before they become outages, steer root cause analysis with data, and surface the actual impact of failures.
+-   **AI at the core** – Machine learning, a scoring engine and AI work together to deliver automated root-cause and impact analysis. MCP servers give any AI assistant the same evidence.
+-   **Expertise built in** – No query language and nothing to administer: the expertise is built into the product, so the whole team can investigate.
+-   **Configured your way** – Automatic first, then as code, from the dashboard, or both.
+-   **Open, and yours** – The engine is open source, speaks open standards and runs on your infrastructure.
 
-**All heroes have a great origin story. Click to discover ours.**  
-
-In 2013, at the company where Costa Tsaousis was COO, a significant percentage of their cloud-based transactions failed silently, severely impacting business performance.
-
-Costa and his team tried every troubleshooting tool available at the time. None could identify the root cause. As Costa later wrote:
-
-“_I couldn’t believe that monitoring systems provide so few metrics and with such low resolution, scale so badly, and cost so much to run._”
-
-Frustrated, he decided to build his own monitoring tool, starting from scratch.
-
-That decision led to countless late nights and weekends. It also sparked a fundamental shift in how infrastructure monitoring and troubleshooting are approached, both in method and in cost.
+Read Netdata Design for the reasoning behind each decision, and the Complete Product Description for every capability.
 
 ### Most Energy-Efficient Monitoring Tool
 
@@ -63,70 +59,68 @@ According to the University of Amsterdam study, Netdata is the most energy-effic
 Key Features
 ------------
 
-Feature
+Area
 
-Description
+What you get
 
-What Makes It Unique
+**Infrastructure monitoring**
 
-**Real-Time**
+Systems, containers, Kubernetes, virtualization and hardware through 2,000+ integrations, per second
 
-Per-second data collection and processing
+**Application performance monitoring**
 
-Works in a beat – click and see results instantly
+Find any trace by ID, filter traces by any attribute, and see latency percentiles and errors for any slice of traffic, with service maps and browser sessions linked to backend traces. Traces stay on your infrastructure.
 
-**Zero-Configuration**
+**Digital experience monitoring**
 
-Automatic detection and discovery
+Real user monitoring with Core Web Vitals and JavaScript errors, Playwright journeys, Lighthouse audits, uptime
 
-Auto-discovers everything on the nodes it runs
+**Network performance monitoring**
 
-**ML-Powered**
+Zero-configuration SNMP with 1,750+ device profiles, L2/L3 topology, NetFlow/IPFIX/sFlow, SNMP traps, BGP
 
-Unsupervised anomaly detection
+**Database monitoring**
 
-Trains multiple ML models per metric at the edge
+50+ databases and managed services, with live top-query views on 12 engines
 
-**Long-Term Retention**
+**Logs monitoring**
 
-High-performance storage
+systemd-journal, Windows Event Log and macOS unified logs queried in place on every node, with no shipping or extra storage
 
-~0.5 bytes per sample with tiered storage for archiving
+**Logs management**
 
-**Advanced Visualization**
+Collect logs from any source through OpenTelemetry and syslog, search every field, and explore with facets and histograms. Logs are acknowledged only once safely on disk and are searchable as they arrive, with retention and offload to your own S3 storage.
 
-Rich, interactive dashboards
+**Cloud monitoring**
 
-Slice and dice data without query language
+31 AWS services through CloudWatch, 38 Azure services through Azure Monitor, and Google Cloud
 
-**Extreme Scalability**
+**Endpoint and edge monitoring**
 
-Native horizontal scaling
+Windows, macOS, IoT and embedded devices with the same Agent
 
-Parent-Child centralization with multi-million samples/s
+**Alerting**
 
-**Complete Visibility**
+1,100+ stock alerts, your own alerts as code, from the UI or generated by AI, 30+ notification integrations
 
-From infrastructure to applications
+**Machine learning and AI**
 
-Simplifies operations and eliminates silos
+Anomaly detection on every metric, Netdata AI investigations, MCP servers for any AI assistant
 
-**Edge-Based**
+**Long-term retention**
 
-Processing at your premises
+About 0.6 bytes per sample, with tiered storage that keeps per-second, per-minute and per-hour history
 
-Distributes code instead of centralizing data
+**Scalability**
 
-Note
-
-Want to put Netdata to the test against Prometheus? Explore the full comparison.
+Independent hubs (Parents for metrics; Agents for devices, logs, traces and flows) unified by Netdata Cloud, 100,000+ nodes
 
 * * *
 
 Netdata Ecosystem
 -----------------
 
-This three-part architecture enables you to scale from single nodes to complex multi-cloud environments:
+This three-part architecture scales from a single node to fleets of 100,000+ nodes:
 
 Component
 
@@ -136,20 +130,21 @@ License
 
 **Netdata Agent**
 
-• Core monitoring engine  
-• Handles collection, storage, ML, alerts, exports  
-• Runs on servers, cloud, K8s, IoT  
-• Zero production impact
+• Core engine: collection, storage, machine learning, alerting, streaming, export  
+• Also a hub: Parents for metrics; Agents for SNMP, flows, traps, logs and traces  
+• Runs on servers, cloud, Kubernetes, Windows, macOS and edge devices  
+• MCP server built in
 
 GPL v3+
 
 **Netdata Cloud**
 
-• Enterprise features  
-• User management, RBAC, horizontal scaling  
-• Centralized alerts  
+• Unifies and correlates all hubs in one view  
+• Netdata AI, traces explorer, Network Monitor, digital experience and uptime views  
+• RBAC, SSO, SCIM  
+• SaaS or Enterprise On-Prem  
 • Free community tier  
-• No metric storage centralization
+• Data stays on your infrastructure
 
 **Netdata UI**
 
@@ -198,7 +193,7 @@ Yes
 Yes
 
 **Network**  
-Network Interfaces, Protocols, Firewall, etc
+Interfaces, Protocols, Firewall, etc
 
 Full
 
@@ -229,7 +224,8 @@ Yes
 
 \-
 
-\-
+Yes  
+`Windows Services`
 
 **Processes**  
 Resources, Performance, OOM, and more
@@ -242,20 +238,55 @@ Yes
 
 Yes
 
-System and Application **Logs**
+**Logs Monitoring**  
+Logs queried where the OS stores them
 
 Yes  
 `systemd`\-journal
 
 \-
 
-\-
+Yes  
+unified logs
 
 Yes  
 `Windows Event Log`, `ETW`
 
+**Logs Management**  
+OpenTelemetry logs and syslog, collected and indexed
+
+Yes
+
+\-
+
+Yes
+
+\-
+
 **Network Connections**  
 Live TCP and UDP sockets per PID
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+**Network Performance Monitoring**  
+SNMP devices, Topology, Traps, BGP
+
+Full
+
+Full
+
+Full
+
+Full
+
+**Network Flows**  
+NetFlow, IPFIX, sFlow
 
 Yes
 
@@ -312,8 +343,8 @@ Yes
 
 Yes
 
-**Cloud Provider Infrastructure**  
-AWS, GCP, Azure, and more
+**Cloud Services**  
+AWS, Azure and Google Cloud
 
 Yes
 
@@ -324,7 +355,7 @@ Yes
 Yes
 
 **Custom Applications**  
-OpenMetrics, StatsD and soon OpenTelemetry
+OpenMetrics and StatsD
 
 Yes
 
@@ -333,6 +364,17 @@ Yes
 Yes
 
 Yes
+
+**OpenTelemetry (OTLP)**  
+Metrics, logs and traces over gRPC and HTTP
+
+Yes
+
+\-
+
+Yes
+
+\-
 
 On Linux, you can continuously monitor all kernel features and hardware sensors for errors, including Intel/AMD/Nvidia GPUs, PCI AER, RAM EDAC, IPMI, S.M.A.R.T, Intel RAPL, NVMe, fans, power supplies, and voltage readings.
 
@@ -367,7 +409,7 @@ Netdata auto-discovers most metrics, but you can manually configure some collect
 
 ### 3\. Configure Alerts
 
-You can use hundreds of built-in alerts and integrate with:
+You can use 1,100+ stock alerts, add your own, and send notifications to:
 
 `email`, `Slack`, `Telegram`, `PagerDuty`, `Discord`, `Microsoft Teams`, and more.
 
@@ -412,22 +454,52 @@ _Choose the instance closest to you for the best performance._
 How It Works
 ------------
 
-With Netdata you can run a modular pipeline for metrics collection, processing, and visualization.
+Netdata Agents collect, store, analyze and alert where data is created. Hubs concentrate each kind of data where you choose, and Netdata Cloud unifies them into one view.
+
+flowchart LR
+  subgraph Sources\[What you monitor\]
+    S1\[Servers, VMs, containers, Kubernetes\]
+    S2\[Network devices: SNMP, flows, traps\]
+    S3\[Hardware: IPMI, Redfish\]
+    S4\[Applications: OpenTelemetry traces and logs\]
+    S5\[Browsers and synthetic checks\]
+  end
+  subgraph Hubs\[Hubs you place per site, region or team\]
+    H1\[Agents and Parents: metrics\]
+    H2\[Agents: network devices and hardware\]
+    H3\[Agents: logs, traces, flows, RUM\]
+  end
+  C\[Netdata Cloud: one view, correlated\]:::mainNode
+  S1 --> H1
+  S2 --> H2
+  S3 --> H2
+  S4 --> H3
+  S5 --> H3
+  H1 <--> C
+  H2 <--> C
+  H3 <--> C
+
+  classDef mainNode fill:#f0f0f0,stroke:#333,stroke-width:1px,color:#333
+
+Loading
+
+-   **Agents** run on every system and collect, store, analyze and alert where the data is created.
+-   **Hubs** concentrate each kind of data where you choose. They are independent: capacity grows by adding hubs, and a problem in one hub stays in that hub.
+-   **Netdata Cloud** routes every query to the hubs that hold the answer and correlates the results into one view. It is not in the data path.
+
+### Inside every Agent
 
 flowchart TB
-  A\[Netdata Agent\]:::mainNode
-  A1(Collect):::green --> A
-  A2(Store):::green --> A
-  A3(Learn):::green --> A
-  A4(Detect):::green --> A
-  A5(Check):::green --> A
-  A6(Stream):::green --> A
-  A7(Archive):::green --> A
-  A8(Query):::green --> A
-  A9(Score):::green --> A
-
-  classDef green fill:#bbf3bb,stroke:#333,stroke-width:1px,color:#000
-  classDef mainNode fill:#f0f0f0,stroke:#333,stroke-width:1px,color:#333
+  A\[Netdata Agent\]
+  A1(Collect) --> A
+  A2(Store) --> A
+  A3(Learn) --> A
+  A4(Detect) --> A
+  A5(Check) --> A
+  A6(Stream) --> A
+  A7(Archive) --> A
+  A8(Query) --> A
+  A9(Score) --> A
 
 Loading
 
@@ -456,60 +528,82 @@ Capability
 
 Description
 
-**Comprehensive Collection**
+**Collection**
 
-• 800+ integrations  
+• 2,000+ integrations  
 • Systems, containers, VMs, hardware sensors  
-• OpenMetrics, StatsD, and logs  
-• OpenTelemetry support coming soon
+• SNMP devices, NetFlow/IPFIX/sFlow, SNMP traps  
+• OpenMetrics, StatsD, and OpenTelemetry (OTLP metrics, logs and traces)  
+• Real user monitoring and synthetic checks
 
-**Performance & Precision**
+**Resolution**
 
 • Per-second collection  
 • Real-time visualization with 1-second latency  
 • High-resolution metrics
 
-**Edge-Based ML**
+**Machine Learning**
 
 • ML models trained at the edge  
 • Automatic anomaly detection per metric  
-• Pattern recognition based on historical behavior
+• Scoring engine that ranks what changed in any time window
 
-**Advanced Log Management**
+**Logs Monitoring**
 
-• Direct systemd-journald and Windows Event Log integration  
-• Process logs at the edge  
+• systemd-journal, Windows Event Log and macOS unified logs queried in place  
+• No log shipping, pipelines or extra storage  
 • Rich log visualization
 
-**Observability Pipeline**
+**Logs Management**
+
+• OpenTelemetry logs and syslog from any source  
+• Every field searchable, with facets and histograms  
+• Acknowledged only once safely on disk  
+• Searchable as logs arrive  
+• Retention by size, age and count; offload to your own S3 storage
+
+**APM and Traces**
+
+• Find any trace by ID  
+• Filter by any attribute  
+• Latency percentiles and errors for any slice of traffic  
+• Per-service request rate, errors and duration  
+• Service map
+
+**Streaming and Replication**
 
 • Parent-Child relationships  
 • Flexible centralization  
 • Multi-level replication and retention
 
-**Automated Visualization**
+**Visualization**
 
 • NIDL data model  
 • Auto-generated dashboards  
 • No query language needed
 
-**Smart Alerting**
+**Alerting**
 
-• Pre-configured alerts  
+• 1,100+ stock alerts and your own  
 • Multiple notification methods  
-• Proactive detection
+• Evaluated on every Agent, without Netdata Cloud
 
-**Low Maintenance**
+**AI and MCP**
+
+• MCP server on every Agent and Parent  
+• Any AI assistant can query metrics, logs, alerts and live views
+
+**Operations**
 
 • Auto-detection  
 • Zero-touch ML  
-• Easy scalability  
+• Scales to 100,000+ nodes  
 • CI/CD friendly
 
-**Open & Extensible**
+**Extensibility**
 
 • Modular architecture  
-• Easy to customize  
+• Configurable as code, from the UI, or both  
 • Integrates with existing tools
 
 * * *
@@ -520,6 +614,23 @@ CNCF Membership
   
 Netdata actively supports and is a member of the Cloud Native Computing Foundation (CNCF).  
 It is one of the most starred projects in the CNCF landscape.
+
+* * *
+
+Our Story
+---------
+
+**All heroes have a great origin story. Click to discover ours.**  
+
+In 2013, at the company where Costa Tsaousis was COO, a significant percentage of their cloud-based transactions failed silently, severely impacting business performance.
+
+Costa and his team tried every troubleshooting tool available at the time. None could identify the root cause. As Costa later wrote:
+
+“_I couldn’t believe that monitoring systems provide so few metrics and with such low resolution, scale so badly, and cost so much to run._”
+
+Frustrated, he decided to build his own monitoring tool, starting from scratch.
+
+That decision led to countless late nights and weekends. It also sparked a fundamental shift in how infrastructure monitoring and troubleshooting are approached, both in method and in cost.
 
 * * *
 
@@ -537,9 +648,9 @@ Yes. Netdata follows OpenSSF best practices, has a security-first design, and is
 
 No. Even with ML and per-second metrics, Netdata uses minimal resources.
 
--   ~5% CPU and 150MiB RAM by default on production systems
--   <1% CPU and ~100MiB RAM when ML and alerts are disabled and using ephemeral storage
--   Parents scale to millions of metrics per second with appropriate hardware
+-   Under 5% of one CPU core and about 200 MB of RAM on a typical server, with machine learning enabled
+-   About 30 MiB of RAM on edge devices configured as a lightweight Child
+-   A Parent handles about 500 nodes or 2 million metrics per second; add Parents to grow
 
 > You can use the **Netdata Monitoring** section in the dashboard to inspect its resource usage.
 
@@ -559,11 +670,11 @@ These are queried automatically based on the zoom level.
 
 Yes. With Netdata you can:
 
--   Scale horizontally with many Agents
--   Scale vertically with powerful Parents
--   Scale infinitely via Netdata Cloud
+-   Scale out with independent hubs: Parents for metrics, and Agents for network devices, logs, traces and flows
+-   Add capacity by adding hubs; queries run in parallel where the data is
+-   Scale to 100,000+ nodes; Netdata Cloud SaaS serves more than 100,000 reachable nodes
 
-> You can use Netdata Cloud to merge many independent infrastructures into one logical view.
+> Netdata Cloud unifies and correlates all hubs into one view.
 
 **Is disk I/O a concern?**  
 
@@ -575,15 +686,13 @@ No. Netdata minimizes disk usage:
 
 > You can use `alloc` or `ram` mode for no disk writes.
 
-**How is Netdata different from Prometheus + Grafana?**  
+**Can Netdata replace my current monitoring stack?**  
 
-With Netdata you get a complete monitoring solution—not just tools.
+Yes. Netdata is one product for infrastructure, applications, digital experience, networks, databases, logs and cloud.
 
 -   No manual setup or dashboards needed
--   Built-in ML, alerts, dashboards, and correlations
--   More efficient and easier to deploy
-
-> Performance comparison
+-   Built-in machine learning, alerts, dashboards, correlations and AI
+-   Takes in Prometheus, OpenTelemetry, Nagios and StatsD data, so existing exporters and instrumentation keep working
 
 **How is Netdata different from commercial SaaS tools?**  
 
@@ -591,17 +700,7 @@ With Netdata you can store all metrics on your infrastructure—no sampling, no 
 
 -   High-resolution metrics by default
 -   ML per metric, not shared models
--   Unlimited scalability without skyrocketing cost
-
-**Can Netdata run alongside Nagios, Zabbix, etc.?**  
-
-Yes. You can use Netdata together with traditional tools.
-
-With Netdata you get:
-
--   Real-time, high-resolution monitoring
--   Zero configuration and auto-generated dashboards
--   Anomaly detection and advanced visualization
+-   Scales to 100,000+ nodes without skyrocketing cost
 
 **What if I feel overwhelmed?**  
 
@@ -650,7 +749,11 @@ You'll join users including:
 📖 Documentation
 ----------------
 
-Visit Netdata Learn for full documentation and guides.
+Visit Netdata Learn for full documentation and guides. Start with the core documents:
+
+-   Welcome to Netdata: what Netdata is and the outcomes it delivers
+-   Netdata Design: what Netdata believes about observability and how its design delivers it
+-   Complete Product Description: every capability
 
 Note
 

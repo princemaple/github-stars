@@ -1,6 +1,6 @@
 ---
 project: scalar
-stars: 16405
+stars: 16435
 description: Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support
 url: https://github.com/scalar/scalar
 ---
@@ -354,6 +354,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **ahmedrangel**
 
   
+**kunalgoesbyken**
+
+  
 **matthyk**
 
   
@@ -387,10 +390,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **RemcoGoy**
 
   
-**TheVaan**
+**mpminardi**
 
   
-**mpminardi**
+**TheVaan**
 
   
 **mcollina**
@@ -420,7 +423,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **ATREAY**
 
   
-**SebastianBienert**
+**Duncanma**
 
   
 **SimonVadier**
@@ -450,6 +453,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **trusta**
 
   
+**dinwwwh**
+
+  
 **hex0id**
 
   
@@ -459,16 +465,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **soulchild**
 
   
-**Duncanma**
-
-  
 **aqeelat**
 
   
-**WDaan**
+**silkfire**
 
   
-**silkfire**
+**WDaan**
 
   
 **gsmcdonald**
@@ -477,58 +480,61 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **handrews**
 
   
-**cyphercodes**
-
-  
-**PrinceManfred**
-
-  
-**mouhannad-sh**
-
-  
-**mason-at-pieces**
-
-  
-**luc122c**
+**kou029w**
 
   
 **luke-hagar-sp**
 
   
-**kou029w**
+**luc122c**
 
   
-**foxfriends**
+**mason-at-pieces**
 
   
-**rickihastings**
+**mouhannad-sh**
 
   
-**robert-dean**
+**PrinceManfred**
 
   
-**bobheadxi**
+**SebastianBienert**
 
   
-**rcollas**
+**cyphercodes**
 
   
-**rbange**
-
-  
-**hrynevychroman**
-
-  
-**rpmccarter**
-
-  
-**roryschadler**
+**ryux1**
 
   
 **rmp135**
 
   
-**ryux1**
+**roryschadler**
+
+  
+**rpmccarter**
+
+  
+**hrynevychroman**
+
+  
+**rbange**
+
+  
+**rcollas**
+
+  
+**bobheadxi**
+
+  
+**robert-dean**
+
+  
+**rickihastings**
+
+  
+**rhuanbarreto**
 
   
 **mirismaili**
@@ -564,13 +570,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **smoores-dev**
 
   
-**soGit**
-
-  
 **not-my-profile**
 
   
 **tinchoz49**
+
+  
+**dalkedev**
 
   
 **MatteoH2O1999**
@@ -636,7 +642,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Fjandin**
 
   
-**rhuanbarreto**
+**bingbeann**
 
   
 **Chinlinlee**
@@ -696,13 +702,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **tsiwek-piwik**
 
   
-**dinwwwh**
-
-  
 **zgcalebp**
 
   
 **Huliiiiii**
+
+  
+**soGit**
 
   
 **sidsri14**
@@ -771,7 +777,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **zakaria-shahen**
 
   
-**bingbeann**
+**foxfriends**
 
   
 **carstenlebek**
@@ -784,6 +790,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **jensenbox**
+
+  
+**chuckreynolds**
 
   
 **ClanEver**
@@ -838,9 +847,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **facus26**
-
-  
-**filiabel**
 
   
 **abdulamite**
@@ -915,6 +921,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **cactyx**
 
   
+**jan-krueger**
+
+  
 **Tholdrim**
 
   
@@ -954,9 +963,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **KevSlashNull**
 
   
-**kunalgoesbyken**
-
-  
 **krcm0209**
 
   
@@ -985,6 +991,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **MarioGK**
+
+  
+**filiabel**
 
   
 **flovouin**
@@ -1054,6 +1063,3 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **JacobCoffee**
-
-  
-**jan-krueger**

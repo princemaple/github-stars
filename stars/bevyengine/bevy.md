@@ -1,6 +1,6 @@
 ---
 project: bevy
-stars: 49751
+stars: 49920
 description: A refreshingly simple data-driven game engine built in Rust
 url: https://github.com/bevyengine/bevy
 ---

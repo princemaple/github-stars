@@ -1,6 +1,6 @@
 ---
 project: PowerToys
-stars: 140989
+stars: 141270
 description: Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows
 url: https://github.com/microsoft/PowerToys
 ---

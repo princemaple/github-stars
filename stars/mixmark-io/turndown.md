@@ -1,6 +1,6 @@
 ---
 project: turndown
-stars: 11511
+stars: 11517
 description: 🛏 An HTML to Markdown converter written in JavaScript
 url: https://github.com/mixmark-io/turndown
 ---

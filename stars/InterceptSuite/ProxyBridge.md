@@ -1,7 +1,7 @@
 ---
 project: ProxyBridge
-stars: 7123
-description: Simple Proxy Client to force proxy to any Windows/MacOS/Linux Application TCP and UDP traffic
+stars: 7220
+description: Proxy Client to force proxy to any Windows, MacOS, Linux, Android & iOS Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
 
@@ -10,36 +10,22 @@ ProxyBridge
 
  
 
-ProxyBridge is a lightweight, open-source universal proxy client (Proxifier alternative) that provides transparent proxy routing for applications on **Windows**, **macOS**, and **Linux**. It redirects TCP and UDP traffic from specific processes through SOCKS5 or HTTP proxies, with the ability to route, block, or allow traffic on a per-application basis. ProxyBridge fully supports both TCP and UDP proxy routing and works at the system level, making it compatible with proxy-unaware applications without requiring any configuration changes.
+ProxyBridge is a free, open-source proxy client (Proxifier alternative) for **Windows**, **macOS**, **Linux**, **iOS** and **Android**. It forces the applications you choose to use a SOCKS5 or HTTP proxy for their TCP and UDP traffic, even apps with no proxy settings or that ignore them, with no changes to the app.
 
 Tip
 
-**ProxyBridge routes your traffic - InterceptSuite lets you see inside it.** Full MITM proxy with SSL/TLS inspection, live request editing, scripting, and support for TCP, UDP, StartTLS, DTLS and more. Built by the same team. **Try InterceptSuite →**
+**ProxyBridge routes your traffic - InterceptSuite lets you see inside it.** Full MITM proxy with SSL/TLS inspection, live request editing, scripting, and support for TCP, UDP, StartTLS, DTLS, QUIC and more. Built by the same team. **Try InterceptSuite →**
 
 Table of Contents
 -----------------
 
--   ProxyBridge
-    -   Table of Contents
-    -   Download
-        -   🌐 Official Download Portal
-        -   📦 Release Packages
-            -   Linux One-Command Quick Install:
-    -   Features
-    -   Documentation
-    -   Screenshots
-        -   macOS
-        -   Windows
-            -   GUI
-            -   CLI
-        -   Linux
-            -   GUI
-            -   CLI
-    -   Use Cases
-    -   InterceptSuite
-    -   License
-    -   Author
-    -   Credits
+-   Download
+-   Features
+-   Screenshots
+-   Inspect redirected traffic with InterceptSuite
+-   License
+-   Author
+-   Credits
 
 **💖 Support ProxyBridge Development**  
 _If you find ProxyBridge useful, consider sponsoring to support ongoing development and new features!_  
@@ -66,201 +52,52 @@ Sponsored
 Download
 --------
 
-### 🌐 Official Download Portal
+**Download ProxyBridge**  
+Windows x64 · macOS (x64 & arm64) · Linux (x64 & ARM64)
 
-Visit our **Official Download Page** for the latest automated builds and platform detection.
+The Android and iOS are under testing right now, hence build version is not yet availabe till final release. The iOS and Android apps are in iOS and Android, with build steps in each README if you want to try.
 
-### 📦 Release Packages
+Older versions
 
-Platform
+Caution
 
-Download Link
-
-Package Type
-
-System Requirements
-
-**Windows**
-
-**Download Installer**
-
-`.exe`
-
-Windows 10+ (64-bit), Admin privileges
-
-**macOS**
-
-**Download Installer**
-
-`.pkg` (Universal)
-
-macOS 13.0+ ARM/x64 (Ventura or later)
-
-**Linux**
-
-**Download Tarball**
-
-`.tar.gz` (x64 and arm64)
-
-x64 or arm64, kernel 5.11+ with BTF and cgroup v2, root to install
-
-#### Linux One-Command Quick Install:
-
-curl -Lo deploy.sh https://raw.githubusercontent.com/InterceptSuite/ProxyBridge/refs/heads/master/Linux/deploy.sh && sudo bash deploy.sh
-
-#### macOS via Homebrew (official):
-
-brew install --cask proxybridge
-
-#### Windows via winget:
-
-winget install InterceptSuite.ProxyBridge
-
-Warning
-
-The winget package is **community-maintained and not official**. It may lag behind releases or be unverified. For guaranteed-latest, verified builds always use the Official Download Page.
-
-Note
-
-For historical versions, change logs, and direct access to raw assets, visit the GitHub Releases page.
+**Beware of fake ProxyBridge downloads.** Some unofficial sites distribute malware under the ProxyBridge name. Download only from this repository or interceptsuite.com/download/proxybridge, or build from source. ProxyBridge contacts no server except its update feed (`download.interceptsuite.com/proxybridge.json`), on launch or when you check for updates.
 
 Features
 --------
 
--   **Cross-platform** - Available for Windows, macOS and Linux
--   **Dual interface** - Feature-rich GUI and powerful CLI for all use cases
--   **Process-based traffic control** - Route, block, or allow traffic for specific applications
--   **Universal compatibility** - Works with proxy-unaware applications
--   **Multiple proxy protocols** - Supports SOCKS5 and HTTP proxies
--   **System-level interception** - Reliable packet capture at kernel/network extension level
--   **No configuration needed** - Applications work without any modifications
--   **Protocol agnostic** - Compatible with TCP and UDP protocols (HTTP/HTTPS, HTTP/3, databases, RDP, SSH, games, DTLS, DNS, etc.)
--   **Traffic blocking** - Block specific applications from accessing the internet or any network (LAN, localhost, etc.)
--   **Flexible rules** - Direct connection, proxy routing, or complete blocking per process
--   **Advanced rule configuration** - Target specific processes, IPs, ports, protocols (TCP/UDP), and hostnames with wildcard support - full IPv4 and IPv6 support on Windows
--   **Process exclusion** - Prevent proxy loops by excluding proxy applications
--   **Import/Export rules** - Share rule configurations across systems with JSON-based import/export
-
-Caution
-
-**Beware of Fake ProxyBridge Downloads**
-
-Multiple **fake ProxyBridge download sources** have been identified. Some of these sources distribute **unwanted binaries** and **malicious software**.
-
-❌ **Do NOT download ProxyBridge from any third-party or unofficial sources.**
-
-✅ **Official ProxyBridge sources (only):**
-
--   GitHub Repository: https://github.com/InterceptSuite/ProxyBridge/
--   Official Website: https://interceptsuite.com/download/proxybridge
-
-If you prefer not to use prebuilt binaries, you may safely build ProxyBridge yourself by following the **Contribution Guide** and compiling directly from the **official source code**.
-
-ProxyBridge does not communicate with any external servers except its own update feed at `https://download.interceptsuite.com/proxybridge.json` for update checks (triggered only on app launch or manual update checks);
-
-Documentation
--------------
-
-Important
-
-**📖 Full Documentation**
-
-Everything you need to get started and go deep:
-
--   Installation and setup guides
--   Proxy rules and rule configuration
--   CLI reference
--   UDP, IPv6, HTTP/3, DTLS setup
--   Troubleshooting and advanced usage
-
-**interceptsuite.com/docs/proxybridge**
+-   **Per-process routing** - send traffic from chosen applications through SOCKS5 or HTTP proxies, or direct, or block it
+-   **Works with proxy-unaware apps** - system-level interception, no changes to the application
+-   **TCP and UDP** - HTTP/HTTPS, HTTP/3, SSH, RDP, databases, games, DTLS, DNS and more
+-   **Flexible rules** - match processes, IPs, ports, protocols and host names, with wildcards and IPv4/IPv6
+-   **GUI and CLI** on Windows, macOS and Linux, with profiles and rule import/export
+-   **iOS and Android apps** - route a phone's traffic through a proxy by destination: domain, IP or CIDR, port and protocol
 
 Screenshots
 -----------
 
-### macOS
+-   macOS screenshots
+-   Windows screenshots
+-   Linux screenshots
+-   iOS screenshots
+-   Android app
 
-  
-_ProxyBridge GUI - Main Interface_
+Inspect redirected traffic with InterceptSuite
+----------------------------------------------
 
-  
-_Proxy Settings Configuration_
+**InterceptSuite** is a cross-platform MITM proxy for inspecting, intercepting, and modifying network traffic. Use ProxyBridge to redirect application or system traffic to InterceptSuite's SOCKS5 proxy and inspect supported protocols in real time.
 
-  
-_Proxy Rules Management_
+With InterceptSuite, you can:
 
-  
-_Add/Edit Proxy Rule_
+-   **Intercept TLS/SSL:** Decrypt and inspect encrypted connections using MITM.
+-   **Inspect multiple protocols:** Work with TCP, UDP, STARTTLS, DTLS, QUIC, and custom protocols.
+-   **Modify traffic live:** Edit requests and responses before forwarding them.
+-   **Analyze and replay:** Inspect traffic and replay captured data during testing.
+-   **Automate workflows:** Use scripting to customize traffic handling and analysis.
 
-### Windows
+**ProxyBridge gets the traffic to the proxy. InterceptSuite gives you the tools to inspect and work with it.**
 
-#### GUI
-
-  
-_ProxyBridge GUI - Main Interface_
-
-  
-_Proxy Settings Configuration_
-
-  
-_Proxy Rules Management_
-
-  
-_Live Connections - proxied connections and UDP flows right now_
-
-#### CLI
-
-  
-_ProxyBridge CLI Interface_
-
-### Linux
-
-#### GUI
-
-  
-_ProxyBridge GUI - Main Interface_
-
-  
-_Proxy Settings Configuration and the five-step proxy test_
-
-  
-_Proxy Rules Management_
-
-  
-_Add/Edit Proxy Rule - IP networks and domain names in one list_
-
-  
-_Live Connections - proxied connections and UDP flows right now_
-
-#### CLI
-
-  
-_ProxyBridge CLI running a profile_
-
-Use Cases
----------
-
--   Redirect proxy-unaware applications (games, desktop apps) through InterceptSuite/Burp Suite for security testing
--   Route specific applications through Tor, SOCKS5 or HTTP proxies
--   Intercept and analyze traffic from applications that don't support proxy configuration
--   Test application behavior under different network conditions
--   Analyze protocols and communication patterns
-
-InterceptSuite
---------------
-
-ProxyBridge is a **proxy client** - it routes your application traffic through any SOCKS5 or HTTP proxy. It does not inspect or modify the traffic itself.
-
-**InterceptSuite** is a **MITM SOCKS5 proxy server** built for traffic interception and analysis. Point ProxyBridge at InterceptSuite and you can inspect everything:
-
--   Full TLS/SSL interception and certificate spoofing
--   TCP, UDP, StartTLS, DTLS traffic analysis
--   Live request and response editing
--   Scripting and automation
-
-ProxyBridge routes the traffic in. InterceptSuite sees inside it.
-
-**Try InterceptSuite →**
+**Start your free trial — no credit card required →**
 
 License
 -------
@@ -270,7 +107,7 @@ MIT License - See LICENSE file for details
 Author
 ------
 
-Sourav Kalal / InterceptSuite
+Sourav Kalal (X, LinkedIn) / InterceptSuite (X, LinkedIn)
 
 Credits
 -------
@@ -283,4 +120,8 @@ The Windows GUI and CLI are written in native C using the Win32 API, keeping the
 
 **macOS Implementation:** Built using Apple's Network Extension framework for transparent proxy capabilities on macOS.
 
-**Linux Implementation:** Built on eBPF: programs attached to the root cgroup hook the socket calls of applications (`connect`, `sendmsg`, `recvmsg`) and send only the connections your rules select to a local relay, which talks SOCKS5 or HTTP to your proxy. No packets are queued and no iptables rules are added; if ProxyBridge stops, traffic simply goes direct. A root service owns the engine and the window runs as the normal user. The GUI uses GTK3 for native Linux desktop integration. See Linux/README.md.
+**Linux Implementation:** Built on eBPF with a GTK3 GUI. See Linux/README.md.
+
+**iOS Implementation:** Built on a Network Extension packet tunnel. The packet stack that turns the device's packets into TCP connections and UDP flows is hev-socks5-tunnel by heiher (MIT licence), which includes lwIP and other open-source libraries. Special thanks to the hev-socks5-tunnel project. See iOS/README.md.
+
+**Android Implementation:** Built on the Android `VpnService`. The packet stack that turns the device's packets into TCP connections and UDP flows is hev-socks5-tunnel by heiher (MIT licence), which includes lwIP and other open-source libraries. Special thanks to the hev-socks5-tunnel project. See Android/README.md.

@@ -1,6 +1,6 @@
 ---
 project: algo
-stars: 30471
+stars: 30477
 description: Set up a personal VPN in the cloud
 url: https://github.com/trailofbits/algo
 ---
@@ -48,7 +48,9 @@ The easiest way to get an Algo server running is to run it on your local system 
         
     -   Use `git clone` to create a directory named `algo` containing the Algo scripts:
         
+        ```
         git clone https://github.com/trailofbits/algo.git
+        ```
         
 3.  **Set your configuration options.** Open `config.cfg` in your favorite text editor. Specify the users you want to create in the `users` list. Create a unique user for each device you plan to connect to your VPN. You should also review the other options before deployment, as changing your mind about them later may require you to deploy a brand new server.
     
@@ -56,11 +58,15 @@ The easiest way to get an Algo server running is to run it on your local system 
     
     **macOS/Linux:**
     
+    ```
     ./algo
+    ```
     
     **Windows:**
     
-    .\\algo.ps1
+    ```
+    .\algo.ps1
+    ```
     
     The first time you run the script, it will automatically install the required Python environment (Python 3.12+). On subsequent runs, it starts immediately and works on all platforms (macOS, Linux, Windows via WSL). The Windows PowerShell script automatically uses WSL when needed, since Ansible requires a Unix-like environment. There are several optional features available, none of which are required for a fully functional VPN server. These optional features are described in the deployment documentation.
     
@@ -139,7 +145,9 @@ If you turned on the optional SSH tunneling role, local user accounts will be cr
 
 Use the example command below to start an SSH tunnel by replacing `<user>` and `<ip>` with your own. Once the tunnel is set up, you can configure a browser or other application to use 127.0.0.1:1080 as a SOCKS proxy to route traffic through the Algo server:
 
-ssh -D 127.0.0.1:1080 -f -q -C -N <user\>@algo -i configs/<ip\>/ssh-tunnel/<user\>.pem -F configs/<ip\>/ssh\_config
+```
+ssh -D 127.0.0.1:1080 -f -q -C -N <user>@algo -i configs/<ip>/ssh-tunnel/<user>.pem -F configs/<ip>/ssh_config
+```
 
 SSH into Algo Server
 --------------------
@@ -175,11 +183,15 @@ To add or remove users, first edit the `users` list in your `config.cfg` file. A
 
 **macOS/Linux:**
 
+```
 ./algo update-users
+```
 
 **Windows:**
 
-.\\algo.ps1 update-users
+```
+.\algo.ps1 update-users
+```
 
 After the process completes, new configuration files will be generated in the `configs` directory for any new users. The Algo VPN server will be updated to contain only the users listed in the `config.cfg` file. Removed users will no longer be able to connect, and new users will have fresh certificates and configuration files ready for use.
 
@@ -205,8 +217,10 @@ For a new deployment with debug logging, set `strongswan_log_level: 2` and `priv
 
 After deployment, verify your privacy settings:
 
-ssh -F configs/<server\_ip\>/ssh\_config <hostname\>
+```
+ssh -F configs/<server_ip>/ssh_config <hostname>
 sudo /usr/local/bin/privacy-monitor.sh
+```
 
 Perfect privacy is impossible with any VPN solution. Your cloud provider sees and logs network traffic metadata regardless of your server configuration. And of course, your ISP knows you're connecting to a VPN server, even if they can't see what you're doing through it.
 

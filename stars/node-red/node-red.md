@@ -1,6 +1,6 @@
 ---
 project: node-red
-stars: 23847
+stars: 23865
 description: Low-code programming for event-driven applications
 url: https://github.com/node-red/node-red
 ---

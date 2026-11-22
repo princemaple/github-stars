@@ -1,6 +1,6 @@
 ---
 project: Leaflet
-stars: 45925
+stars: 45965
 description: 🍃 number one JavaScript library for interactive maps 🇺🇦
 url: https://github.com/Leaflet/Leaflet
 ---

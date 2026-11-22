@@ -1,6 +1,6 @@
 ---
 project: opendataloader-pdf
-stars: 30298
+stars: 30355
 description: PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.
 url: https://github.com/opendataloader-project/opendataloader-pdf
 ---
@@ -790,7 +790,7 @@ Description
 
 `type`
 
-Element type: heading, paragraph, table, list, image, caption, formula
+Element type: heading, paragraph, table, list, image, caption, formula, form field
 
 `id`
 
@@ -812,6 +812,10 @@ Heading depth (1+)
 
 Extracted text
 
+`field role`, `checked`
+
+Form field (tagged PDF with `--use-struct-tree`): `check box` or `radio button`; `on`, `off`, or `neutral`
+
 Full JSON Schema
 
 Advanced Features
@@ -819,7 +823,7 @@ Advanced Features
 
 ### Tagged PDF Support
 
-When a PDF has structure tags, OpenDataLoader extracts the **exact layout** the author intended — no guessing, no heuristics. Headings, lists, tables, and reading order are preserved from the source.
+When a PDF has structure tags, OpenDataLoader extracts the **exact layout** the author intended — no guessing, no heuristics. Headings, lists, tables, and reading order are preserved from the source. Printed check boxes and radio buttons (`Form` elements with `PrintField` attributes) become `form field` elements in JSON and task list items (`- [x]`, `- [ ]`) in Markdown.
 
 > **Output quality depends on tag quality.** Not all tagged PDFs are well-tagged. For PDFs with sparse or incorrect tags, the default heuristic mode or `--hybrid docling-fast` often produces better results.
 
@@ -928,6 +932,23 @@ opendataloader\_pdf.convert(
 )
 
 Full CLI Options Reference
+
+### PDF Bytes In, String Out
+
+Convert a PDF that you have in memory, and get the output as a string:
+
+markdown \= opendataloader\_pdf.convert\_bytes(pdf\_bytes)                   \# format="markdown" (default)
+json\_text \= opendataloader\_pdf.convert\_bytes(pdf\_bytes, format\="json", password\="...")
+
+import { convertBytes } from '@opendataloader/pdf';
+
+const markdown \= await convertBytes(pdfBuffer);                     // format: 'markdown' (default)
+const jsonText \= await convertBytes(pdfBuffer, { format: 'json', pages: '1-3' });
+
+-   One format for each call: `markdown`, `text`, `json`, or `html`. The other options of `convert()` apply, except the output folder, `to_stdout`, and the image folder.
+-   Images are off by default. Use `image_output="embedded"` (`imageOutput: 'embedded'`) for Base64 images.
+-   The bytes go to a private temporary file, which is removed after the call. Each call starts one Java process: for many files, `convert()` with a list of paths is faster.
+-   For a file, `convert(..., format="markdown", to_stdout=True)` (`toStdout: true`) also returns the output as a string.
 
 PDF Accessibility & PDF/UA Conversion
 -------------------------------------

@@ -1,6 +1,6 @@
 ---
 project: electric
-stars: 10430
+stars: 10435
 description: The agent platform built on sync.
 url: https://github.com/neondatabase/electric
 ---

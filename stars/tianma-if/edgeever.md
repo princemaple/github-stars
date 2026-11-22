@@ -1,14 +1,14 @@
 ---
 project: edgeever
-stars: 3243
-description: AI-native knowledge base & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.
+stars: 3477
+description: AI-native note-taking app & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.
 url: https://github.com/tianma-if/edgeever
 ---
 
 EdgeEver
 ========
 
-**AI-native knowledge base & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.**
+**AI-native note-taking app & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.**
 
 简体中文 | 繁體中文 | **English** | Español | Deutsch | Français | 日本語 | Polski | Русский
 
@@ -26,10 +26,10 @@ Why EdgeEver
 Many users of **note-taking apps and personal knowledge bases** simply want a **reliable, open, and fast** personal knowledge base. However, existing mainstream solutions all present tradeoffs:
 
 -   **Evernote**: Offers the smoothest, most seamless multi-device cloud sync experience. Yet as it evolved into a full-featured commercial suite, ads and add-ons multiplied while system overhead climbed. Meanwhile, free-tier quotas tightened, premium AI subscriptions grew expensive, and it remains difficult to integrate into modern self-hosted and private AI workflows.
--   **Obsidian**: Open files, closed-source core. Official Sync is paid and third-party sync is tedious; relying entirely on flat local file scanning causes noticeable cold-start and search lag once notes reach thousands or heavy plugins are loaded; storing images and attachments alongside notes quickly bloats vaults, making mobile sync sluggish and leaving orphaned files behind; and it is overly heavy for lightweight, capture-anywhere use.
+-   **Obsidian**: Open Markdown files, closed-source core. Official Sync requires an ongoing subscription tiered by storage and vault count, while third-party sync (iCloud, WebDAV, Git, etc.) is tedious and conflict-prone; constrained by local-directory file sync and mobile background limits, it struggles to match the seamless, invisible sync of cloud-native note apps (and lacks a full web workspace). Relying on local file scanning causes noticeable cold-start and search lag once notes reach the thousands or plugins pile up; storing attachments alongside notes bloats vaults, slows mobile sync, and leaves orphaned files behind. Combined with an IDE-like UI and plugin-tinkering learning curve, it feels overly heavy for users used to out-of-the-box, capture-anywhere cloud note apps.
 -   **Joplin**: A veteran open-source three-pane note app, yet its UI design and editing experience feel stuck more than a decade in the past, lacking modern polish and fluidity. Fast official sync (Joplin Cloud) requires a paid subscription; free sync via WebDAV or cloud drives relies on file-by-file polling that becomes sluggish on mobile as notes and attachments grow, while self-hosting Joplin Server requires maintaining your own server with no zero-cost serverless option. It also lacks a full browser-based web workspace and native AI Agent capabilities (MCP/ACP).
 -   **Memos & Stream Notes**: Clean and simple, but their social-timeline layouts differ fundamentally from the structured productivity of a classic three-pane workflow.
--   **SiYuan & Block-based PKMs**: Powerful with self-hosting support, but their granular "block-level" architecture imposes noticeable cognitive overhead for quick daily capture and continuous prose writing. Furthermore, they lack a true zero-cost serverless deployment tier, and multi-device sync relies on paid official subscriptions or paying extra to unlock S3/WebDAV sync features with your own storage.
+-   **SiYuan & Block-based PKMs**: Powerful with self-hosting support, but their UI and interaction feel closer to heavy Obsidian-style PKMs than the intuitive three-pane experience of traditional commercial cloud note apps, and their granular "block-level" architecture also imposes noticeable cognitive overhead for quick daily capture and continuous prose writing. Furthermore, they lack a true zero-cost serverless deployment tier, and multi-device sync relies on paid official subscriptions or paying extra to unlock S3/WebDAV sync features with your own storage.
 
 **EdgeEver fills this gap**: The entire stack is open source, delivering truly **seamless, low-latency, instant multi-device cloud sync** with full self-hosting freedom. It keeps the three-pane layout you know, stays silky-smooth and lightweight even with 10,000+ notes, and ships native AI agents with zero-cost deployment.
 
@@ -53,82 +53,64 @@ All-Platform Clients & Browser Extension
 
      
 
--   Extract clean Markdown from web articles or clip selected text and images directly to your self-hosted instance.
--   Deep structured clipping for 20+ platforms: social (X, Xiaohongshu, WeChat, Jike, Douban, Threads, Bluesky), dev & reading communities (Zhihu, Reddit, GitHub, V2EX, Hacker News, Medium, Substack), and media/podcasts (Bilibili, YouTube, Xiaoyuzhou).
+-   Extract clean Markdown from web articles, clip selected text and images, or capture custom webpage regions directly to your self-hosted instance.
+-   Deep structured clipping for 20+ platforms: social (X, Xiaohongshu, Instagram, WeChat, Jike, Douban, Threads, Bluesky), dev & reading communities (Zhihu, Reddit, GitHub, V2EX, Hacker News, Medium, Substack), and media/podcasts (Bilibili, YouTube, Xiaoyuzhou).
 
 Feature Matrix & Capabilities
 -----------------------------
 
-An all-in-one workspace connecting inspiration capture, deep creation, and knowledge compounding (👉 **Explore 19 step-by-step showcases with screenshots**):
+An all-in-one workspace connecting inspiration capture, deep creation, and knowledge compounding (👉 **Explore 20 step-by-step showcases with screenshots**):
 
 Module
 
-Core Features
+Core Capabilities & Features
 
-Advanced Features
+**Writing, Organizing & Search**
 
-**Writing & Editing**
+• **Immersive Dual-Mode Editor**: Resizable 3-pane workspace, instant toggle between rich-text WYSIWYG and Markdown, built-in template gallery, math & chemical formulas, syntax highlighting, persistent outline folding, and revision history  
+• **Custom Typography**: Customize covers, chapter navigation, prose color palettes, Polaroid image frames, and spacing per notebook or note  
+• **Infinite Hierarchy & Millisecond Search**: Unlimited-depth folder trees, tags, drag-and-drop sorting, and batch note merging/moving, paired with instant full-text search and historical filters  
+• **Desktop Multi-Window & Large Attachments**: Multi-window editing and automatic writeback for externally edited files; automatic 50%–90% client-side image compression and chunked streaming up to 1 GiB
 
-• Classic 3-pane layout with resizable panel width  
-• Seamless toggle between rich-text WYSIWYG & raw Markdown  
-• Syntax highlighting, math formulas, task lists & Focus Mode  
-• Second-level auto-save, instant multi-device sync & revision history
+**Multi-Modal Rich Notes & Visuals**
 
-• **Native Poster Notes**: Canvas-based structured visual card layouts, double-click to edit  
-• **WeChat Official Account Formatter**: One-click copy with inline CSS to newsletters/blogs  
-• **Poster Image Export**: Curated themes, Monogram avatars; export to MD, HTML, or PDF  
-• **Desktop Productivity Tools**: Global shortcut screen-region capture to notes, automatic writeback for externally edited attachments, and multi-window note editing
+• **AI Multi-Dimensional Tables & Public Forms**: Prompt-to-database generation with named views, multi-condition filtering, multi-field sorting, and clickable cell links; publish login-free collection forms in one click  
+• **AI Mind Maps & Architecture Diagrams**: Interactive mind maps and live Mermaid flowcharts, sequence diagrams, and architecture diagrams with conversational AI generation  
+• **AI Infographics**: Conversational one-click generation of timelines, comparison matrices, quadrant charts, and structured visual cards  
+• **Native Canvas Poster Notes**: Built-in canvas-based visual card note type—double-click to edit covers and social visual cards
 
-**Organization & Search**
+**Omni-Channel Capture & Migration**
 
-• Infinite-depth notebooks & folder tree navigation  
-• Tagging system, drag-and-drop sorting, batch note merging/moving  
-• Millisecond-level full-text search with historical filtering
+• **Browser Clipping & 20+ Platform Parsers**: Extract clean articles, clip text/image selections, or capture custom webpage regions; purpose-built parsers for Xiaohongshu, X, Instagram, Zhihu, Reddit, GitHub, YouTube, Bilibili, and more  
+• **Mobile Share & Desktop Screen Capture**: Save photos and articles via the mobile share sheet; capture screen regions directly into notes via a global desktop shortcut  
+• **WeChat Chat History Archiving**: Import merged WeChat chat transcripts from mobile or desktop in one click, preserving timestamps, quotes, emojis, and media attachments  
+• **One-Click Third-Party Migration**: Native GUI import for Evernote, Obsidian, Notion, SiYuan, flomo, Joplin, and Markdown folders with full hierarchies and attachments
 
-• **Standalone Knowledge Base Publishing**: One-click publish entire notebooks as static documentation sites with tree navigation & password protection  
-• **One-Click Third-Party Migration**: Native GUI import for flomo, Evernote, Obsidian, and Joplin with full notes, hierarchies, and attachments  
-• Multi-user spaces & physical tenant data isolation
+**Styled Publishing & Knowledge Sharing**
 
-**Capture & Media**
+• **Standalone Knowledge Base Sites**: Publish entire notebooks as standalone static websites with folder tree navigation and optional password protection in one click  
+• **Single-Note Share Links**: Share individual notes with custom slugs, passwords, expiry dates, view counters, collapsible outlines, QR code downloads, and raw Markdown links  
+• **Copy as Rich Text**: Preserves formatting and images for pasting directly into WeChat, Zhihu, X Articles, Substack, blogs, and other editors  
+• **Curated Long-Image & Multi-Format Export**: Built-in long-image poster themes and Monogram avatars; export to high-res images, code cards, MD, HTML, or PDF
 
-• Universal attachment uploads (PDF, Office, audio/video, archives)  
-• Browser extension precision clipping for web text & images  
-• Mobile system share sheet to save photos & articles
+**AI & Agent Collaboration**
 
-• **Deep Multi-Platform Structured Clipping**: Deeply adapted for Xiaohongshu, X (Twitter), Zhihu, Reddit, GitHub, YouTube, Bilibili, and 20+ sources  
-• **WeChat Chat History Archiving**: One-click full transcript import with timestamps, quotes, emojis, and media  
-• **Client-Side Image Compression**: Automatic 50%–90% silent size reduction; chunked streaming safely supports up to 1 GiB files  
-• **OSS Object Storage & Desktop Image Hosting**: S3-compatible object storage per instance; direct desktop uploads via PicGo / PicList and CloudFlare ImgBed
+• **Companion AI Assistant & BYOK**: Sidebar AI for summaries, proofreading, translations, and multi-part long-form continuations; compatible with OpenAI, Anthropic, Gemini, and custom endpoints with output budget controls  
+• **Native Agent Protocols (MCP & ACP)**: Built-in Remote MCP with granular per-notebook read/write permissions; desktop ACP to drive local agents such as Codex, Claude Code, Antigravity, CodeBuddy, and WorkBuddy  
+• **AI Audio & Video Transcription**: Client-side audio extraction and chunking, connecting directly to OpenAI-compatible speech models to transcribe and insert text into notes
 
-**Data & Visuals**
+**Plugin & Theme Ecosystem**
 
-• Native table editing & Markdown table rendering  
-• Native Mermaid diagrams (flowcharts, sequence diagrams, architecture)
+• **Official Marketplace & Cross-Device Sync**: Install extensions in one click from the official marketplace, GitHub repositories, or a Manifest URL, syncing installed plugins and themes across web and desktop workspaces  
+• **Full-Featured Plugin API (`@edgeever/plugin-api`)**: Programmatic access to notes, templates, attachments, editor selections & custom embeds, sidebar panels, global commands, built-in AI, and desktop scheduled tasks  
+• **Codeless Themes & Host-Managed Settings**: Declarative JSON theme packages with zero script execution, plus host-rendered plugin settings forms, isolated key-value storage, and encrypted secrets management
 
-• **AI Multi-Dimensional Tables**: Prompt-to-database with automatic field typing (tags, dates, selects)  
-• **Public Online Collection Forms**: One-click shareable forms without login, syncing responses into tables in real time  
-• **AI Diagram & Infographic Generation**: In-place creation of timelines, comparison charts, quadrant matrices & mind maps
+**Multi-Device Sync & Self-Hosted Foundation**
 
-**AI & Ecosystem**
-
-• Companion sidebar AI assistant for summaries, proofreading & translations  
-• BYOK (Bring Your Own Key): compatible with OpenAI, Claude, Gemini & custom endpoints
-
-• **Native Agent Protocols (MCP & ACP)**: Built-in MCP for external agent read/write; ACP in desktop app to drive local agents such as Codex, Claude Code and CodeBuddy directly  
-• **AI Audio & Video Transcription**: Client-side audio extraction and chunking, connecting directly to OpenAI-compatible speech models to transcribe and insert text into notes  
-• **Open Plugin API & Theme Ecosystem**: One-click install from marketplace or GitHub with cross-device sync; supports reading/writing notes and editor interactions, custom panels and commands, AI invocation, desktop scheduled tasks, and codeless theme customization
-
-**Multi-Device Sync & Foundation**
-
-• Seamless, low-latency sync across desktop, mobile, and web with zero device limits  
-• Official client support across Web, macOS, Windows, Linux, iOS, and Android  
-• Offline-first with auto-sync queue: write smoothly offline, automatically resume and sync when reconnected  
-• Standard SQLite database, lossless ZIP backup & Markdown export/import
-
-• **Zero Server Cost for Life**: 100% runnable on Cloudflare Free tier (~150k short notes & ~50k images)  
-• **Flexible Docker Self-Hosting**: One-click deployment for VPS, NAS, or home server with millions of notes & instant sync  
-• **Desktop Auto-Backup**: Scheduled local backups with multi-snapshot retention, optional password encryption, and automatic WebDAV off-site copies  
-• Server-side brute-force protection, TOTP two-factor authentication (2FA), active device session management, and tenant isolation
+• **Cross-Platform Instant Sync & Offline-First**: Official apps for Web, macOS, Windows, Linux, iOS, and Android with no device limits; smooth offline writing with incremental sync, backed by SQLite and lossless ZIP import & export  
+• **Zero-Cost Serverless & Docker Self-Hosting**: Run 100% free on Cloudflare (~150k short notes & ~50k images), or deploy the exact same codebase on a private VPS / NAS with Docker in one click  
+• **Storage Extension & Image Hosting**: S3-compatible object storage (OSS) per instance; direct uploads via PicGo / PicList on desktop and CloudFlare ImgBed on web and desktop  
+• **Desktop Auto-Backup & Enterprise Security**: Scheduled local backups (multi-snapshot retention, optional `.edgeever.enc` encryption, and WebDAV off-site sync); multi-account physical workspace isolation, brute-force rate limiting, TOTP 2FA, and session management
 
 Deployment
 ----------
@@ -139,7 +121,7 @@ For Cloudflare, choose either of the following online deployment options:
 
 ### Option A: Deploy with an AI Agent (Recommended)
 
-Copy the prompt below directly into an AI Agent (such as Codex, Claude, Cursor, WorkBuddy, Antigravity, OpenClaw, Hermes Agent, etc.). During execution, if access to GitHub or Cloudflare is required, review the requested permissions and follow the prompts to authorize access.
+Copy the prompt below directly into an AI Agent (such as Codex, Claude Code, DeepSeek Harness, WorkBuddy, Antigravity, etc.). During execution, if access to GitHub or Cloudflare is required, review the requested permissions and follow the prompts to authorize access.
 
 ```
 Deploy EdgeEver entirely through GitHub and Cloudflare:
@@ -206,11 +188,11 @@ Whether for routine data backups, seamless cross-instance migration, or switchin
 
 -   **EdgeEver Native Backup & Restore**: In the app, go to **Profile** -> **Import and export** to export or import an EdgeEver ZIP archive at any time. The extracted `notes/` directory keeps clean plaintext Markdown files and attachments for local archival or direct reading, while internal structured metadata enables lossless full restoration across different EdgeEver instances. Importing preserves existing unrelated data on the target instance and automatically overwrites records with matching IDs.
 -   **Desktop Scheduled Auto-Backup & Off-Site Copy**: Under **Backup & Import** in the desktop app, you can enable scheduled local backups (weekly or monthly) with a custom folder, snapshot retention count, and automatic creation of standard ZIP or encrypted `.edgeever.enc` archives whenever content changes, plus automatic WebDAV uploads to a NAS or compatible storage after each local backup.
--   **Smooth Migration from Third-Party Apps**: Whether importing via the native one-click GUI (supporting complete notes, hierarchies, and attachments from Evernote, Obsidian, and Joplin) or migrating from Notion, flomo, Memos, and other platforms via AI Agent & MCP, EdgeEver provides seamless, verified data mobility. See the Third-Party Notes Migration Guide.
+-   **Smooth Migration from Third-Party Apps**: Whether importing via the native one-click GUI (supporting complete notes, hierarchies, and attachments from Evernote, Obsidian, Notion, SiYuan, flomo, Joplin, and generic Markdown files/folders) or migrating from Memos and other platforms via AI Agent & MCP, EdgeEver provides seamless, verified data mobility. See the Third-Party Notes Migration Guide.
 
 ### AI & MCP Protocol Integration
 
-Create an API token in **Profile** -> **API / MCP** and copy the Remote MCP configuration in one click to let AI Agents such as Claude Code, Cursor, Antigravity, and OpenClaw securely manage your knowledge base within account permissions. EdgeEver supports full CRUD for text notes, visual diagram notes (mind maps, flowcharts, and architecture diagrams), structured table notes, and native poster notes. Agents can also manage notebook hierarchies, tags, attachments, revision history, note templates, and AI instructions.
+Create an API token in **Profile** -> **API / MCP** (supporting full-workspace or granular per-notebook read/write permissions) and copy the Remote MCP configuration in one click to let AI Agents such as Claude Code, Codex, DeepSeek Harness, and Antigravity securely manage your knowledge base within granted permissions. EdgeEver supports full CRUD for text notes, visual diagram notes (mind maps, flowcharts, and architecture diagrams), structured table notes, and native poster notes. Agents can also manage notebook hierarchies, tags, attachments, revision history, note templates, and AI instructions.
 
 For client setup, token access levels, troubleshooting and suggested rules for agents, see Using EdgeEver with MCP clients.
 
@@ -250,7 +232,7 @@ Local development signs in automatically; fresh databases use `owner` / `edgeeve
 
 -   Bun workspace monorepo with Web, API, official site, and shared type package.
 -   Frontend: Vite, React, React Router, TanStack Query, Tailwind CSS, shadcn/ui, and Radix UI.
--   Editor: TipTap / ProseMirror with Markdown support; PWA uses vite-plugin-pwa, Workbox, and Dexie.
+-   Editor: TipTap / ProseMirror with Markdown support.
 -   Android app: Expo + React Native in `apps/mobile`, with SQLite local storage and incremental sync.
 -   iOS app: Native SwiftUI in `apps/ios` (iOS 17+), with a packaged TipTap EditorBundle, GRDB local mirror/outbox, and Android-aligned shell chrome.
 -   Native desktop app: Electron + Rust sidecar combines a consistent cross-platform experience with high-performance local data services; SQLite enables offline editing, incremental sync when back online, and local backups.
@@ -263,7 +245,7 @@ Local development signs in automatically; fresh databases use `owner` / `edgeeve
 📁 Expand to view: Monorepo Project Structure
 
 ```
-apps/web          Vite + React frontend, PWA, offline drafts, and sync queue
+apps/web          Vite + React frontend, offline drafts, and sync queue
 apps/extension    Chrome/Edge/Firefox Manifest V3 web clipper
 apps/api          Cloudflare Worker + Hono API, MCP endpoint
 apps/mobile       Expo + React Native Android app
@@ -294,7 +276,7 @@ content_text      Full-text search, summary generation, and indexing
 ### Core Mechanisms & Design Decisions
 
 -   **Client-Side Silent Compression**: To avoid consuming compute quota on serverless runtimes like Cloudflare Workers, image compression occurs in the Web client before upload (converting PNG/JPEG/WebP/AVIF to WebP when beneficial, max edge 2560px; original retained if compression does not reduce size). REST API and MCP endpoints store client-supplied binaries directly without additional server-side transcoding.
--   **Offline-First & Sync Timing**: Web, PWA, and desktop clients automatically upload memo edits after 30 seconds of typing inactivity, and poll for remote changes every 5 minutes while visible; window refocus and manual refresh remain immediate. Configurable via `DEFERRED_MEMO_SYNC_DELAY_MS` and `BACKGROUND_WORKSPACE_REFRESH_INTERVAL_MS` in `apps/web/src/lib/workspace-refresh.ts`.
+-   **Offline-First & Sync Timing**: Web and desktop clients automatically upload memo edits after 30 seconds of typing inactivity, and poll for remote changes every 5 minutes while visible; window refocus and manual refresh remain immediate. Configurable via `DEFERRED_MEMO_SYNC_DELAY_MS` and `BACKGROUND_WORKSPACE_REFRESH_INTERVAL_MS` in `apps/web/src/lib/workspace-refresh.ts`.
 
 ### Contributing Code
 

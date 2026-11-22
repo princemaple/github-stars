@@ -1,6 +1,6 @@
 ---
 project: karakeep
-stars: 30531
+stars: 30752
 description: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 url: https://github.com/karakeep-app/karakeep
 ---

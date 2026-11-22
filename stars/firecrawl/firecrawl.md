@@ -1,7 +1,7 @@
 ---
 project: firecrawl
-stars: 201832
-description: Supercharge your AI agents with data from the web and beyond. Building the library for superintelligence. 🔥
+stars: 206256
+description: Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.
 url: https://github.com/firecrawl/firecrawl
 ---
 
@@ -12,87 +12,123 @@ url: https://github.com/firecrawl/firecrawl
 **🔥 Firecrawl**
 ================
 
-**The API to search, scrape, and interact with the web at scale. Firecrawl is the context API for AI agents. 🔥** Open source and available as a hosted service.
+**Knowledge infrastructure to make your agents smarter. 🔥** You can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.
+
+-   **Firecrawl Local.** Run Firecrawl on your own machine as one binary that turns websites into clean markdown, plugs into your AI agent as an MCP server and serves the Firecrawl API on localhost.
+-   **Firecrawl Cloud.** Use the hosted service at firecrawl.dev for everything Local does at scale with nothing to run, plus search and the 550+ data providers in Firecrawl Alexandria for far more knowledge than scraping alone.
+-   **Self-hosting.** Deploy the full Firecrawl server from `apps/api` with its own queues, workers and databases on your own infrastructure.
 
 _Pst. Hey, you, join our stargazers :)_
 
 * * *
 
-Why Firecrawl?
---------------
+Firecrawl Local
+---------------
 
--   **Industry-leading reliability**: Covers 96% of the web, including JS-heavy pages — no proxy headaches, just clean data (see benchmarks)
--   **Blazingly fast**: P95 latency of 3.4s across millions of pages, built for real-time agents and dynamic apps
--   **LLM-ready output**: Clean markdown, structured JSON, screenshots, and more — spend fewer tokens, build better AI apps
--   **We handle the hard stuff**: Rotating proxies, orchestration, rate limits, JS-blocked content, and more — zero configuration
--   **Agent ready**: Connect Firecrawl to any AI agent or MCP client with a single command
--   **Document parsing**: Turn PDFs, DOCX, and other documents into clean Markdown or structured JSON
--   **Actions**: Click, scroll, write, wait, and press before extracting content
--   **Open source**: Developed transparently and collaboratively — join our community
+Firecrawl Local scrapes, crawls and maps from your own machine without a database, queue or container, and it reaches Firecrawl Cloud when your AI agents need search or Alexandria. It installs from crates.io. You need Rust and a C compiler, which on macOS means `xcode-select --install` and on Debian or Ubuntu means `build-essential`.
 
-* * *
+cargo install firecrawl-local
 
-Feature Overview
-----------------
+If you don't have Rust, Firecrawl Cloud runs the same scrape with nothing to build and no signup.
 
-**Core Endpoints**
+npx -y firecrawl-cli@latest scrape https://firecrawl.dev
 
-Feature
+Scrape a page and print its markdown.
 
-Description
+firecrawl-local scrape https://firecrawl.dev --markdown
 
-**Search**
+Crawl a site and save one markdown file per page.
 
-Search the web and get full page content from results
+firecrawl-local crawl https://docs.firecrawl.dev --limit 50 --out ./pages
 
-**Scrape**
+List every URL on a site.
 
-Convert any URL to markdown, HTML, screenshots, or structured JSON
+firecrawl-local map https://firecrawl.dev
 
-**Interact**
+Pages that need JavaScript render in the Chrome or Chromium already on your machine, and PDFs and Office documents are parsed locally too. Without a browser, static pages still work and a page that needed one comes back with a warning.
 
-Scrape a page, then interact with it using AI prompts or code
+### Add it to your AI agent
 
-**More**
+`init` finds Claude Code, Claude Desktop, Cursor, Windsurf, Gemini CLI and Codex on your machine and adds Firecrawl Local to each one as an MCP server. It backs up every config file first, and the MCP server itself needs Node.js 22 or newer.
 
-Feature
+firecrawl-local init
 
-Description
+Restart your AI tool afterwards. Its scrape, crawl, map and batch scrape tools run on your machine, and the other Firecrawl tools go to Firecrawl Cloud.
 
-**Parse**
+### Run the Firecrawl API on localhost
 
-Turn PDFs, DOCX, and other documents into clean Markdown or structured JSON
+`serve` answers the Firecrawl v2 API on port 3002, so code written for Firecrawl runs against it unchanged and local routes need no API key.
 
-**Agent**
+firecrawl-local serve
 
-Automated data gathering, just describe what you need
+Point any Firecrawl SDK at it by setting the API URL.
 
-**Crawl**
+from firecrawl import Firecrawl
 
-Scrape all URLs of a website with a single request
+app \= Firecrawl(api\_url\="http://localhost:3002")
+print(app.scrape("https://firecrawl.dev").markdown)
 
-**Map**
-
-Discover all URLs on a website instantly
-
-**Batch Scrape**
-
-Scrape thousands of URLs asynchronously
-
-**Monitor**
-
-Get notified when content on a website changes
-
-**Alexandria**
-
-Give your agent 400+ data providers and specialized indexes (via Firecrawl Cloud)
+The Firecrawl Local README covers every command and option, the security defaults for `serve` and running it in Docker. Move to Firecrawl Cloud when you need structured JSON, Interact, the Agent or scale beyond one machine.
 
 * * *
 
-Quick Start
------------
+What runs where
+---------------
 
-Sign up at firecrawl.dev to get your API key. Try the playground to test it out.
+Feature
+
+Firecrawl Local
+
+Firecrawl Cloud
+
+Scrape
+
+Markdown, HTML, raw HTML and links
+
+Adds structured JSON, summaries, screenshots and browser actions
+
+Crawl, Map and Batch Scrape
+
+✅
+
+✅
+
+PDFs and Office documents
+
+✅
+
+✅, plus Parse for uploaded files
+
+Search
+
+Through Firecrawl Cloud, no account needed
+
+✅
+
+Alexandria
+
+Through Firecrawl Cloud after `firecrawl-local login`
+
+✅
+
+Interact, Agent and Monitor
+
+✅
+
+Scraping, crawling and mapping run on your machine. By default a single-page scrape that won't load there is fetched by Firecrawl Cloud instead and marked `"source": "firecrawl-cloud"` in the result. Those Cloud calls work without an account at a limited rate, and `firecrawl-local login` puts them on your Firecrawl account. Set `FIRECRAWL_CLOUD=off` to keep everything on your machine.
+
+* * *
+
+Firecrawl Cloud
+---------------
+
+Firecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also gives your AI agents access to far more knowledge than scraping alone, with search, Alexandria, Interact and Agent all through a single API.
+
+-   **Works on the real web.** Covers 96% of the web, including JS-heavy pages and dynamic apps (see benchmarks).
+-   **Fast.** P95 latency of 3.4s across millions of pages, built for real-time AI agents and dynamic apps.
+-   **LLM-ready output.** Clean markdown, structured JSON, screenshots and more, so your AI agents spend fewer tokens.
+
+Firecrawl Keyless gives you 1,000 free credits a month with no API key or signup across MCP, the CLI and the API. For an API key, sign up at firecrawl.dev and try it in the playground.
 
 ### Search
 
@@ -128,8 +164,6 @@ curl -X POST 'https://api.firecrawl.dev/v2/search' \\
 
 firecrawl search "firecrawl" --limit 5
 
-Output:
-
 \[
   {
     "url": "https://firecrawl.dev",
@@ -145,7 +179,7 @@ Output:
 
 ### Scrape
 
-Get LLM-ready context from any website — markdown, JSON, screenshots, and more.
+Get LLM-ready context from any website as markdown, JSON, screenshots and more.
 
 from firecrawl import Firecrawl
 
@@ -176,8 +210,6 @@ curl -X POST 'https://api.firecrawl.dev/v2/scrape' \\
 
 firecrawl scrape https://firecrawl.dev
 firecrawl https://firecrawl.dev --only-main-content
-
-Output:
 
 ```
 # Firecrawl
@@ -242,74 +274,15 @@ firecrawl scrape https://amazon.com
 firecrawl interact exec --prompt "Search for 'mechanical keyboard'"
 firecrawl interact exec --prompt "Click the first result"
 
-Output:
-
 {
   "success": true,
   "output": "Keyboard available at $100",
   "liveViewUrl": "https://liveview.firecrawl.dev/..."
 }
 
-* * *
-
-Power Your Agent
-----------------
-
-Connect Firecrawl to any AI agent or MCP client in minutes.
-
-### Skill
-
-Give your agent easy access to real-time web data with one command.
-
-npx -y firecrawl-cli@latest init --all --browser
-
-Restart your agent after installing. Works with Claude Code, Antigravity, OpenCode, and more.
-
-### MCP
-
-Connect any MCP-compatible client to the web in seconds.
-
-{
-  "mcpServers": {
-    "firecrawl-mcp": {
-      "command": "npx",
-      "args": \["\-y", "firecrawl-mcp"\],
-      "env": {
-        "FIRECRAWL\_API\_KEY": "fc-YOUR\_API\_KEY"
-      }
-    }
-  }
-}
-
-### Agent Onboarding
-
-Are you an AI agent? Fetch this skill to sign up your user, get an API key, and start building with Firecrawl.
-
-curl -s https://firecrawl.dev/agent-onboarding/SKILL.md
-
-See the Skill + CLI documentation for all available commands. For MCP, see firecrawl-mcp-server.
-
-* * *
-
-Alexandria
-----------
-
-Alexandria gives your agents 400+ data providers and specialized indexes through one API, MCP, or CLI. Agents discover a tool alongside their web results, inspect its inputs and pricing, then run it to get structured data. Discovery is free; execution uses the credits listed on the tool.
-
-Install it in your agent from alexandria.firecrawl.dev, or see the Alexandria documentation for CLI, MCP, SDK, and API usage.
-
-> **Note:** Alexandria runs on Firecrawl Cloud. Firecrawl Local can use it once you sign in with `firecrawl-local login`. The self-hosted server does not include it.
-
-* * *
-
-More Endpoints
---------------
-
 ### Agent
 
-**The easiest way to get data from the web.** Describe what you need, and our AI agent searches, navigates, and retrieves it. No URLs required.
-
-Agent is the evolution of our `/extract` endpoint: faster, more reliable, and doesn't require you to know the URLs upfront.
+Describe what you need, and our AI agent searches, navigates and retrieves it with no URLs required.
 
 curl -X POST 'https://api.firecrawl.dev/v2/agent' \\
   -H 'Authorization: Bearer fc-YOUR\_API\_KEY' \\
@@ -317,8 +290,6 @@ curl -X POST 'https://api.firecrawl.dev/v2/agent' \\
   -d '{
     "prompt": "Find the pricing plans for Notion"
   }'
-
-Response:
 
 {
   "success": true,
@@ -328,9 +299,7 @@ Response:
   }
 }
 
-#### Agent with Structured Output
-
-Use a schema to get structured data:
+Pass a schema to get structured data back.
 
 from firecrawl import Firecrawl
 from pydantic import BaseModel, Field
@@ -352,55 +321,7 @@ result \= app.agent(
 
 print(result.data)
 
-{
-  "founders": \[
-    {"name": "Eric Ciarla", "role": "Co-founder"},
-    {"name": "Nicolas Camara", "role": "Co-founder"},
-    {"name": "Caleb Peffer", "role": "Co-founder"}
-  \]
-}
-
-#### Agent with URLs (Optional)
-
-Focus the agent on specific pages:
-
-result \= app.agent(
-    urls\=\["https://docs.firecrawl.dev", "https://firecrawl.dev/pricing"\],
-    prompt\="Compare the features and pricing information"
-)
-
-#### Effort Selection
-
-Set how much reasoning the agent spends on the task:
-
-Effort
-
-Best For
-
-`low`
-
-Simple lookups on one site
-
-`medium`
-
-Multi-step tasks on a few pages
-
-`high`
-
-Deep research, complex navigation, critical data
-
-result \= app.agent(
-    prompt\="Compare enterprise features across Firecrawl, Apify, and ScrapingBee",
-    effort\="high"
-)
-
-Every effort level runs the `spark-2` model. Effort changes the reasoning budget, not the model.
-
-#### Model
-
-Every agent run executes on `spark-2`, the default, so you don't need to set `model`. The retired `spark-1-pro` and `spark-1-mini` names are still accepted for backwards compatibility, but they are deprecated and run `spark-2`.
-
-Learn more about Spark models in our Agent documentation.
+The Agent documentation covers starting URLs, effort levels and the `spark-2` model.
 
 ### Crawl
 
@@ -417,7 +338,7 @@ curl -X POST 'https://api.firecrawl.dev/v2/crawl' \\
     }
   }'
 
-Returns a job ID:
+It returns a job ID, and the SDKs poll it for you until the crawl finishes.
 
 {
   "success": true,
@@ -425,49 +346,9 @@ Returns a job ID:
   "url": "https://api.firecrawl.dev/v2/crawl/123-456-789"
 }
 
-#### Check Crawl Status
-
-curl -X GET 'https://api.firecrawl.dev/v2/crawl/123-456-789' \\
-  -H 'Authorization: Bearer fc-YOUR\_API\_KEY'
-
-{
-  "status": "completed",
-  "total": 50,
-  "completed": 50,
-  "creditsUsed": 50,
-  "data": \[
-    {
-      "markdown": "\# Page Title\\n\\nContent...",
-      "metadata": {"title": "Page Title", "sourceURL": "https://..."}
-    }
-  \]
-}
-
-**Note:** The SDKs handle polling automatically for a better developer experience.
-
 ### Map
 
 Discover all URLs on a website instantly.
-
-curl -X POST 'https://api.firecrawl.dev/v2/map' \\
-  -H 'Authorization: Bearer fc-YOUR\_API\_KEY' \\
-  -H 'Content-Type: application/json' \\
-  -d '{"url": "https://firecrawl.dev"}'
-
-Response:
-
-{
-  "success": true,
-  "links": \[
-    {"url": "https://firecrawl.dev", "title": "Firecrawl", "description": "The context API for AI agents"},
-    {"url": "https://firecrawl.dev/pricing", "title": "Pricing", "description": "Firecrawl pricing plans"},
-    {"url": "https://firecrawl.dev/blog", "title": "Blog", "description": "Firecrawl blog"}
-  \]
-}
-
-#### Map with Search
-
-Find specific URLs within a site:
 
 from firecrawl import Firecrawl
 
@@ -478,7 +359,7 @@ result \= app.map("https://firecrawl.dev", search\="pricing")
 
 ### Batch Scrape
 
-Scrape multiple URLs at once:
+Scrape many URLs at once.
 
 from firecrawl import Firecrawl
 
@@ -493,16 +374,43 @@ job \= app.batch\_scrape(\[
 for doc in job.data:
     print(doc.metadata.source\_url)
 
-* * *
+### Alexandria
 
-SDKs
-----
+Firecrawl Alexandria gives your AI agents 550+ data providers in one library (250M+ people, 75M+ companies, 41M+ research papers), plus specialized indexes and the live web, through one API, MCP or CLI. AI agents discover a tool alongside their web results, inspect its inputs and pricing, then run it to get structured data. Discovery is free, and running a tool uses the credits listed on it.
 
-Our SDKs provide a convenient way to use all Firecrawl features and automatically handle polling for async operations.
+Install it in your AI agent from alexandria.firecrawl.dev, or see the Alexandria documentation for CLI, MCP, SDK and API usage. Alexandria runs on Firecrawl Cloud, and Firecrawl Local can use it once you sign in with `firecrawl-local login`.
 
-### Python
+### Connect your AI agent
 
-Install the SDK:
+The Firecrawl CLI gives your AI agent every Cloud tool with one command. It works with Claude Code, Antigravity, OpenCode and more, so restart your agent after installing.
+
+npx -y firecrawl-cli@latest init --all --browser
+
+Any MCP client can connect with this config.
+
+{
+  "mcpServers": {
+    "firecrawl-mcp": {
+      "command": "npx",
+      "args": \["\-y", "firecrawl-mcp"\],
+      "env": {
+        "FIRECRAWL\_API\_KEY": "fc-YOUR\_API\_KEY"
+      }
+    }
+  }
+}
+
+An AI agent can sign up its user and get an API key by fetching the onboarding skill.
+
+curl -s https://firecrawl.dev/agent-onboarding/SKILL.md
+
+See the Skill and CLI documentation for every command, and firecrawl-mcp-server for MCP.
+
+### SDKs
+
+The SDKs cover every Firecrawl feature and poll async jobs for you. They work with Firecrawl Cloud, and with Firecrawl Local once you set the API URL to `http://localhost:3002`.
+
+#### Python
 
 pip install firecrawl
 
@@ -527,9 +435,7 @@ for doc in docs.data:
 results \= app.search("best AI data tools 2024", limit\=10)
 print(results)
 
-### Node.js
-
-Install the SDK:
+#### Node.js
 
 npm install firecrawl
 
@@ -557,280 +463,65 @@ results.data.web.forEach(result \=> {
     console.log(\`${result.title}: ${result.url}\`);
 });
 
-### Go
-
-Install the SDK:
-
-go get github.com/firecrawl/firecrawl/apps/go-sdk
-
-package main
-
-import (
-	"context"
-	"fmt"
-	"log"
-
-	firecrawl "github.com/firecrawl/firecrawl/apps/go-sdk"
-	"github.com/firecrawl/firecrawl/apps/go-sdk/option"
-)
-
-func main() {
-	// Create a client (reads FIRECRAWL\_API\_KEY from environment)
-	client, err := firecrawl.NewClient(option.WithAPIKey("fc-YOUR\_API\_KEY"))
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	ctx := context.Background()
-
-	// Scrape a single URL
-	doc, err := client.Scrape(ctx, "https://firecrawl.dev", &firecrawl.ScrapeOptions{
-		Formats: \[\]string{"markdown"},
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(doc.Markdown)
-
-	// Use the Agent for autonomous data gathering
-	agent, err := client.Agent(ctx, &firecrawl.AgentOptions{
-		Prompt: "Find the founders of Stripe",
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(agent.Data)
-
-	// Crawl a website (automatically waits for completion)
-	job, err := client.Crawl(ctx, "https://docs.firecrawl.dev", &firecrawl.CrawlOptions{
-		Limit: firecrawl.Int(50),
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Printf("Crawled %d pages\\n", len(job.Data))
-
-	// Search the web
-	results, err := client.Search(ctx, "best AI data tools 2024", &firecrawl.SearchOptions{
-		Limit: firecrawl.Int(10),
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(results)
-}
-
-### Java
-
-Add the dependency (Gradle/Maven):
-
-repositories {
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    implementation 'com.github.firecrawl:firecrawl-java-sdk:2.0'
-}
-
-import dev.firecrawl.client.FirecrawlClient;
-import dev.firecrawl.model.\*;
-
-FirecrawlClient client = new FirecrawlClient(
-    System.getenv("FIRECRAWL\_API\_KEY"), null, null
-);
-
-// Scrape a single URL
-ScrapeParams scrapeParams = new ScrapeParams();
-scrapeParams.setFormats(new String\[\]{"markdown"});
-FirecrawlDocument doc = client.scrapeURL("https://firecrawl.dev", scrapeParams);
-System.out.println(doc.getMarkdown());
-
-// Use the Agent for autonomous data gathering
-AgentParams agentParams = new AgentParams("Find the founders of Stripe");
-AgentResponse start = client.createAgent(agentParams);
-AgentStatusResponse result = client.getAgentStatus(start.getId());
-System.out.println(result.getData());
-
-// Crawl a website (polls until completion)
-CrawlParams crawlParams = new CrawlParams();
-crawlParams.setLimit(50);
-CrawlStatusResponse job = client.crawlURL("https://docs.firecrawl.dev", crawlParams, null, 10);
-for (FirecrawlDocument page : job.getData()) {
-    System.out.println(page.getMetadata().get("sourceURL"));
-}
+#### More languages
 
-// Search the web
-SearchParams searchParams = new SearchParams("best AI data tools 2024");
-searchParams.setLimit(10);
-SearchResponse results = client.search(searchParams);
-for (SearchResult r : results.getResults()) {
-    System.out.println(r.getTitle() + ": " + r.getUrl());
-}
+Language
 
-### Elixir
+Install
 
-Add the dependency:
+Guide
 
-def deps do
-  \[
-    {:firecrawl, "~> 1.0"}
-  \]
-end
+Go
 
-\# Scrape a URL
-{:ok, response} \= Firecrawl.scrape\_and\_extract\_from\_url(
-  url: "https://firecrawl.dev",
-  formats: \["markdown"\]
-)
+`go get github.com/firecrawl/firecrawl/apps/go-sdk`
 
-\# Crawl a website
-{:ok, response} \= Firecrawl.crawl\_urls(
-  url: "https://docs.firecrawl.dev",
-  limit: 50
-)
+Go SDK
 
-\# Search the web
-{:ok, response} \= Firecrawl.search\_and\_scrape(
-  query: "best AI data tools 2024",
-  limit: 10
-)
+Java
 
-\# Map URLs
-{:ok, response} \= Firecrawl.map\_urls(url: "https://example.com")
+`com.firecrawl:firecrawl-java` from Maven Central
 
-### Rust
+Java SDK
 
-Add the dependency:
+Rust
 
-\[dependencies\]
-firecrawl = "2"
-tokio = { version = "1", features = \["macros", "rt-multi-thread"\] }
+`cargo add firecrawl`
 
-use firecrawl::{Client, ScrapeOptions, Format, CrawlOptions};
+Rust SDK
 
-#\[tokio::main\]
-async fn main() -> Result<(), Box<dyn std::error::Error\>\> {
-    let client = Client::new("fc-YOUR\_API\_KEY")?;
+Ruby
 
-    // Scrape a URL
-    let document = client.scrape("https://firecrawl.dev", None).await?;
-    println!("{:?}", document.markdown);
+`gem install firecrawl-sdk`
 
-    // Crawl a website
-    let options = CrawlOptions {
-        limit: Some(50),
-        ..Default::default()
-    };
-    let result = client.crawl("https://docs.firecrawl.dev", options).await?;
-    println!("Crawled {} pages", result.data.len());
+Ruby SDK
 
-    // Search the web
-    let response = client.search("best web scraping tools 2024", None).await?;
-    println!("{:?}", response.data);
+.NET
 
-    Ok(())
-}
+`dotnet add package firecrawl-sdk`
 
-### Ruby
+.NET SDK
 
-Install the SDK:
+PHP
 
-gem install firecrawl-sdk
+`composer require firecrawl/firecrawl-sdk`
 
-require "firecrawl"
+PHP SDK
 
-client \= Firecrawl::Client.new(api\_key: "fc-YOUR\_API\_KEY")
+Elixir
 
-\# Scrape a single URL
-doc \= client.scrape("https://firecrawl.dev",
-  Firecrawl::Models::ScrapeOptions.new(formats: \["markdown"\]))
-puts doc.markdown
+`{:firecrawl, "~> 1.0"}` in `mix.exs`
 
-\# Use the Agent for autonomous data gathering
-result \= client.agent(
-  Firecrawl::Models::AgentOptions.new(prompt: "Find the founders of Stripe"))
-puts result.data
+Elixir SDK
 
-\# Crawl a website (automatically waits for completion)
-job \= client.crawl("https://docs.firecrawl.dev",
-  Firecrawl::Models::CrawlOptions.new(limit: 50))
-job.data.each { |d| puts d.metadata.source\_url }
+### Integrations
 
-\# Search the web
-results \= client.search("best AI data tools 2024",
-  Firecrawl::Models::SearchOptions.new(limit: 10))
-puts results
+**AI agents and tools**
 
-### .NET
-
-Install the SDK:
-
-dotnet add package firecrawl-sdk
-
-using Firecrawl;
-using Firecrawl.Models;
-
-var client \= new FirecrawlClient("fc-YOUR\_API\_KEY");
-
-// Scrape a single URL
-var doc \= await client.ScrapeAsync("https://firecrawl.dev",
-    new ScrapeOptions { Formats \= new List<object\> { "markdown" } });
-Console.WriteLine(doc.Markdown);
-
-// Crawl a website (automatically waits for completion)
-var job \= await client.CrawlAsync("https://docs.firecrawl.dev",
-    new CrawlOptions { Limit \= 50 });
-Console.WriteLine($"Crawled {job.Data.Count} pages");
-
-// Search the web
-var results \= await client.SearchAsync("best AI data tools 2024",
-    new SearchOptions { Limit \= 10 });
-Console.WriteLine(results);
-
-### PHP
-
-Install the SDK:
-
-composer require firecrawl/firecrawl-sdk
-
-<?php
-
-use Firecrawl\\Client\\FirecrawlClient;
-use Firecrawl\\Models\\ScrapeOptions;
-use Firecrawl\\Models\\CrawlOptions;
-use Firecrawl\\Models\\SearchOptions;
-
-$client = FirecrawlClient::create(apiKey: 'fc-YOUR\_API\_KEY');
-
-// Scrape a single URL
-$doc = $client\->scrape('https://firecrawl.dev', ScrapeOptions::with(
-    formats: \['markdown'\],
-));
-echo $doc\->getMarkdown();
-
-// Crawl a website (automatically waits for completion)
-$job = $client\->crawl('https://docs.firecrawl.dev', CrawlOptions::with(limit: 50));
-foreach ($job\->getData() as $page) {
-    echo $page\->getMetadata()\['sourceURL'\] . "\\n";
-}
-
-// Search the web
-$results = $client\->search('best AI data tools 2024', SearchOptions::with(limit: 10));
-print\_r($results);
-
-* * *
-
-Integrations
-------------
-
-**Agents & AI Tools**
-
--   Firecrawl Skills Catalog — install with `npx skills add firecrawl/skills`
+-   Firecrawl Skills Catalog, installed with `npx skills add firecrawl/skills`
 -   Firecrawl CLI
 -   Firecrawl MCP
 
-The build skills (integrating Firecrawl into product code) are authored in this repo under `skills/` and mirrored into the catalog by CI. Contributing skills? CLI skills (including the research/developer index skills) → PR `firecrawl/cli`. Build/SDK skills → PR this repo (`skills/`). Workflow skills → PR `firecrawl/firecrawl-workflows`. The catalog (`firecrawl/skills`) is read-only — never PR it directly.
+The build skills for integrating Firecrawl into product code live in this repo under `skills/`, and CI mirrors them into the catalog. To contribute a skill, send CLI skills (including the research and developer index skills) to `firecrawl/cli`, build and SDK skills to this repo's `skills/` folder, and workflow skills to `firecrawl/firecrawl-workflows`. The catalog at `firecrawl/skills` is read-only, so never open a PR against it directly.
 
 **Platforms**
 
@@ -842,10 +533,7 @@ View all integrations →
 
 **Missing your favorite tool?** Open an issue and let us know!
 
-* * *
-
-Resources
----------
+### Resources
 
 -   Documentation
 -   API Reference
@@ -854,12 +542,14 @@ Resources
 
 * * *
 
-Open Source vs Cloud
---------------------
+Self-hosting
+------------
 
-Firecrawl is open source under the AGPL-3.0 license. The cloud version at firecrawl.dev includes additional features:
+Firecrawl Local is the easiest way to run Firecrawl yourself. If you really want the full Firecrawl server with its own queues, workers and databases, all of it still lives in this repo and you can run it on your own infrastructure. If you'd rather not run anything yourself, Firecrawl Cloud gives you every feature with no setup.
 
-To run locally, see the Contributing Guide. To self-host, see Self-Hosting Guide.
+The server runs with Docker Compose alongside Redis, PostgreSQL and a browser service, and the self-hosting guide takes you from checkout to your first scrape.
+
+SELF\_HOST.md lists the services and settings for the revision you checked out, and larger deployments can start from the Kubernetes manifests or the Helm chart. Alexandria runs on Firecrawl Cloud, so the self-hosted server does not include it.
 
 * * *
 

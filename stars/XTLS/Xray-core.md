@@ -1,6 +1,6 @@
 ---
 project: Xray-core
-stars: 42913
+stars: 43088
 description: Xray, Penetrates Everything. Also the best v2ray-core. Where the magic happens. An open platform for various uses.
 url: https://github.com/XTLS/Xray-core
 ---
@@ -120,6 +120,7 @@ GUI Clients
     -   GenyConnect
     -   OneXray
     -   XrayUI-dev
+    -   keqdroid
 -   Android
     -   v2rayNG
     -   X-flutter
@@ -129,6 +130,7 @@ GUI Clients
     -   AnyPortal
     -   OneXray
     -   AsteriskNG
+    -   keqdroid
 -   iOS & macOS arm64 & tvOS
     -   Happ | Happ RU | Happ tvOS
     -   Streisand
@@ -154,6 +156,7 @@ GUI Clients
     -   v2rayN
     -   GenyConnect
     -   OneXray
+    -   keqdroid
 -   HarmonyOS
     -   Hey
 
@@ -222,54 +225,40 @@ One-line Compilation
 
 ### Windows (PowerShell)
 
-```
-$env:CGO_ENABLED=0
-go build -o xray.exe -trimpath -buildvcs=false -ldflags="-s -w -buildid=" -v ./main
-```
+$env:CGO\_ENABLED\=0
+go build \-o xray.exe \-trimpath \-buildvcs\=false \-ldflags\="\-s -w -buildid=" \-v ./main
 
 ### Linux / macOS
 
-```
-CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="-s -w -buildid=" -v ./main
-```
+CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="\-s -w -buildid=" -v ./main
 
 ### Reproducible Releases
 
 Make sure that you are using the same Go version, and remember to set the git commit id (7 bytes):
 
-```
-CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-```
+CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
 
 For Windows (x86-64 and AArch64, not win7):
 
-```
-GOOS=windows GOARCH=amd64 GOAMD64=v2 CGO_ENABLED=0 go build -o xray.exe -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-GOOS=windows GOARCH=arm64 GOARM64=v8.2 CGO_ENABLED=0 go build -o xray.exe -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-```
+GOOS=windows GOARCH=amd64 GOAMD64=v2 CGO\_ENABLED=0 go build -o xray.exe -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
+GOOS=windows GOARCH=arm64 GOARM64=v8.2 CGO\_ENABLED=0 go build -o xray.exe -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
 
 For macOS:
 
-```
-GOOS=darwin GOARCH=amd64 GOAMD64=v2 CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-GOOS=darwin GOARCH=arm64 GOARM64=v8.4 CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-```
+GOOS=darwin GOARCH=amd64 GOAMD64=v2 CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
+GOOS=darwin GOARCH=arm64 GOARM64=v8.4 CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
 
 For Android:
 
-```
-GOOS=android GOARCH=arm64 CGO_ENABLED=1 CC=/path/to/aarch64-linux-android24-clang go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
-GOOS=android GOARCH=amd64 CGO_ENABLED=1 CC=/path/to/x86_64-linux-android24-clang go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
-```
+GOOS=android GOARCH=arm64 CGO\_ENABLED=1 CC=/path/to/aarch64-linux-android24-clang go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
+GOOS=android GOARCH=amd64 CGO\_ENABLED=1 CC=/path/to/x86\_64-linux-android24-clang go build -o xray -trimpath -buildvcs=false -gcflags="all=-l=4" -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid= -checklinkname=0 -extldflags=-Wl,--pack-dyn-relocs=android" -v ./main
 
 For Linux (MIPS32 and MIPS32LE):
 
-```
-GOOS=linux GOARCH=mips GOMIPS=hardfloat CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-GOOS=linux GOARCH=mips GOMIPS=softfloat CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-GOOS=linux GOARCH=mipsle GOMIPS=hardfloat CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-GOOS=linux GOARCH=mipsle GOMIPS=softfloat CGO_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
-```
+GOOS=linux GOARCH=mips GOMIPS=hardfloat CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
+GOOS=linux GOARCH=mips GOMIPS=softfloat CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
+GOOS=linux GOARCH=mipsle GOMIPS=hardfloat CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
+GOOS=linux GOARCH=mipsle GOMIPS=softfloat CGO\_ENABLED=0 go build -o xray -trimpath -buildvcs=false -ldflags="\-X github.com/xtls/xray-core/core.build=REPLACE -s -w -buildid=" -v ./main
 
 Stargazers over time
 --------------------

@@ -1,6 +1,6 @@
 ---
 project: claude-code-router
-stars: 38151
+stars: 38294
 description: One local control plane for every AI agent: route across models, fuse new capabilities, orchestrate tools, and stay fully in control.
 url: https://github.com/musistudio/claude-code-router
 ---
@@ -64,6 +64,8 @@ CCR supports OpenAI Chat / Responses, Anthropic Messages, Gemini Generate Conten
 Quick Start
 -----------
 
+In **v3.1.6**, the Codex desktop app shows the current model provider's balance and usage. Codex profiles can route native image generation and editing through a configured Images API provider. Release notes · Codex setup
+
 ### Desktop app (recommended)
 
 1.  **Download Claude Code Router for macOS, Windows, or Linux, then launch the app.**
@@ -95,7 +97,7 @@ Your agent is now connected to CCR. To add conditions, retries, request rewrites
 
 The npm CLI requires Node.js 22 or newer. It starts the same gateway and a browser-based management UI without Electron:
 
-npm install -g @musistudio/claude-code-router
+npm install -g @musistudio/claude-code-router@latest
 ccr ui
 
 Open `http://127.0.0.1:3458`, then follow the same **Providers → Server → Agent Profiles** flow above. The model gateway remains at `http://127.0.0.1:3456`. See the CLI reference for service modes, authentication, and profile commands.

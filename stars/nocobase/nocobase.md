@@ -1,6 +1,6 @@
 ---
 project: nocobase
-stars: 24928
+stars: 24977
 description: NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.
 url: https://github.com/nocobase/nocobase
 ---

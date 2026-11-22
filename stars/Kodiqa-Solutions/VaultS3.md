@@ -1,6 +1,6 @@
 ---
 project: VaultS3
-stars: 1731
+stars: 1741
 description: Lightweight, S3-compatible object storage server with built-in web dashboard. Single binary, low memory, encryption at rest.
 url: https://github.com/Kodiqa-Solutions/VaultS3
 ---
@@ -46,7 +46,7 @@ GitHub stars³
 
 61k¹
 
-4.6k
+4.7k
 
 36k
 
@@ -112,7 +112,7 @@ Components to run
 
 > ¹ MinIO removed the admin console from its Community Edition in 2025 and archived the open-source repository in February 2026, so its star count reflects a project that is no longer developed in the open. Full management now requires the paid AIStor product. ² Measured August 2026 on one host, all six idle with no traffic, Docker working set after a 110 second settle, second reading taken to confirm the figures had stopped moving. **Memory under load is higher for every one of them**: VaultS3 peaks around 185 MiB writing 64 MiB objects at concurrency 16. Reproduce it with `docker stats --no-stream`.
 
-> ³ Star counts read from each project's repository on 9 November 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
+> ³ Star counts read from each project's repository on 16 November 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
 
 ### When to pick something else
 

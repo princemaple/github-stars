@@ -1,6 +1,6 @@
 ---
 project: jsPDF
-stars: 31313
+stars: 31319
 description: Client-side JavaScript PDF generation for everyone.
 url: https://github.com/parallax/jsPDF
 ---

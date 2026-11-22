@@ -1,6 +1,6 @@
 ---
 project: city-roads
-stars: 9821
+stars: 9833
 description: Visualization of all roads within any city
 url: https://github.com/anvaka/city-roads
 ---
@@ -41,6 +41,8 @@ Support
 If you like this work and want to use it in your projects - you are more than welcome to do so!
 
 Please let me know how it goes. You can also sponsor my projects here - your funds will be dedicated to more awesome and free data visualizations.
+
+See my other projects at anvaka.com.
 
 Local development
 -----------------

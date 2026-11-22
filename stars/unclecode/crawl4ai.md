@@ -1,6 +1,6 @@
 ---
 project: crawl4ai
-stars: 87362
+stars: 87642
 description: Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it.
 url: https://github.com/unclecode/crawl4ai
 ---
@@ -92,7 +92,7 @@ claude mcp add --transport http crawl4ai https://api.crawl4ai.com/mcp \\
 Run Crawl4AI yourself
 ---------------------
 
-**Latest: v0.9.5 (14 Oct 2026)** · all releases →
+**Latest: v0.9.6 (20 Nov 2026)** · all releases →
 
 pip install -U crawl4ai
 crawl4ai-setup        # installs the browser, once
@@ -355,7 +355,7 @@ async def main():
         cache\_mode\=CacheMode.BYPASS,
         extraction\_strategy\=LLMExtractionStrategy(
             \# any provider LiteLLM supports, e.g. "ollama/llama3.3" with api\_token="no-token"
-            llm\_config\=LLMConfig(provider\="openai/gpt-4o-mini", api\_token\=os.getenv("OPENAI\_API\_KEY")),
+            llm\_config\=LLMConfig(provider\="openai/gpt-6-luna", api\_token\=os.getenv("OPENAI\_API\_KEY")),
             schema\=ModelFee.model\_json\_schema(),
             extraction\_type\="schema",
             instruction\="Extract every model name with its input and output token fee.",

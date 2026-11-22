@@ -1,6 +1,6 @@
 ---
 project: databasus
-stars: 9277
+stars: 9315
 description: PostgreSQL backup tool with Point-In-Time-Recovery and restore verification
 url: https://github.com/databasus/databasus
 ---
@@ -9,6 +9,7 @@ url: https://github.com/databasus/databasus
 
 Databasus is a free, open source and self-hosted tool to backup PostgreSQL. Make backups with different storages (S3, Azure Blob Storage, FTP, etc.) and notifications about progress (Slack, Discord, Telegram, etc.). With a focus on Point-in-Time Recovery at low RPO/RTO
 
+  
   
 
 **English** • Русский • Español • Português • 中文 • Français • Bahasa Indonesia
@@ -28,7 +29,7 @@ Features • Installation • Usage • License
     -   **Full**: a complete, self-contained copy of the cluster
     -   **Incremental**: stores only what changed since the previous full backup, so backups stay small and fast
     -   **WAL streaming**: continuously captures the database write stream, enabling Point-in-time recovery (PITR). Designed for disaster recovery and near-zero data loss
-    -   **High availability (HA)**: supports timeline changes after primary switches in Patroni and CloudNativePG (CNPG) clusters
+    -   **High availability (HA)**: supports timeline changes after primary switches in Patroni and CloudNativePG (CNPG) clusters without gaps: WAL and incremental chains continue on the new timeline
 -   **Logical**: native dump of the database in its engine-specific binary format (compressed, suitable for parallel restore)
 
 ### 🔄 **Scheduled backups**
@@ -238,9 +239,17 @@ docker exec -it databasus ./main --create-user --email="ops@example.com" --passw
 
 `--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. Running the command again for the same account changes nothing, so a deployment can run it on every rollout; rotate the password with `--new-password`.
 
-### 💾 Backuping Databasus itself
+### 💾 Backing up Databasus itself
 
-After installation, it is also recommended to backup your Databasus itself or, at least, to copy secret key used for encryption (30 seconds is needed). So you are able to restore from your encrypted backups if you lose access to the server with Databasus or it is corrupted.
+Databasus is built to stay recoverable even if its own server is lost or corrupted. It can back itself up and helps you keep the key safe:
+
+**Turn on Databasus backups** in **Databasus settings → Databasus backups**. Databasus then saves an encrypted copy of its internal database every hour to the storages you select. Until you turn them on, you will see a floating reminder once the first database or storage is added.
+
+**Save the master key separately.** Databasus asks you to download it on your first visit, and it is also stored in `./databasus-data/secret.key`. Without it, neither Databasus backups nor your database backups can be decrypted.
+
+Prefer a remote storage over a local disk on the same server.
+
+See how to back up and recover Databasus.
 
 * * *
 
@@ -255,7 +264,7 @@ Before each release, Databasus runs automated checks to reduce the risk of vulne
 -   **Restore tests** run full backup-and-restore cycles against real database containers for every supported engine and major version.
 -   **Release gates** require tests, builds and security checks to pass. Open critical CodeQL findings in the release analysis block publication.
 
-Regular Codex Security audits from OpenAI complement these release checks. Report vulnerabilities privately using SECURITY.md; security reports take priority.
+Regular Codex Security audits from OpenAI complement these release checks. Report vulnerabilities privately using SECURITY.md; security reports take priority. Fixed vulnerabilities are published as advisories, with CVEs where assigned, on the repository's Security page.
 
 * * *
 
@@ -267,4 +276,4 @@ This project is licensed under the Apache 2.0 License - see the LICENSE file for
 💬 Community
 ------------
 
-Join our large community of developers, DBAs and DevOps engineers on Telegram @databasus\_community.
+Join our large community of developers, DBAs and DevOps engineers. Chat with us on Telegram @databasus\_community and Discord.

@@ -1,6 +1,6 @@
 ---
 project: pgbouncer
-stars: 4449
+stars: 4460
 description: lightweight connection pooler for PostgreSQL
 url: https://github.com/pgbouncer/pgbouncer
 ---
@@ -21,7 +21,7 @@ PgBouncer can be built with either the Autoconf-based build system or the newer,
 
 -   Libevent 2.0+
 -   pkg-config
--   OpenSSL 1.0.1+ for TLS support
+-   OpenSSL 1.1.1+ for TLS support
 -   a C11-capable C compiler
 -   (optional) c-ares as alternative to Libevent's evdns
 -   (optional) LDAP libraries

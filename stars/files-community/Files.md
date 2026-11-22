@@ -1,6 +1,6 @@
 ---
 project: Files
-stars: 46654
+stars: 46751
 description: A modern file manager that helps users organize their files and folders.
 url: https://github.com/files-community/Files
 ---

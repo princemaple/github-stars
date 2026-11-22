@@ -1,6 +1,6 @@
 ---
 project: nimble_csv
-stars: 825
+stars: 827
 description: A simple and fast CSV parsing and dumping library for Elixir
 url: https://github.com/dashbitco/nimble_csv
 ---

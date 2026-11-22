@@ -1,6 +1,6 @@
 ---
 project: quiver
-stars: 3639
+stars: 3641
 description: A modern commutative diagram editor for the web.
 url: https://github.com/varkor/quiver
 ---

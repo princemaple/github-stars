@@ -1,6 +1,6 @@
 ---
 project: pytudes
-stars: 24424
+stars: 24430
 description: Python programs, usually short, of considerable difficulty, to perfect particular skills.
 url: https://github.com/norvig/pytudes
 ---
@@ -90,19 +90,13 @@ co nb
 
 2026
 
+Provably Shortest Portmantout Word
+
+co nb
+
+2026
+
 Truncatable Primes
-
-co nb
-
-2025
-
-Advent of Code 2025
-
-co nb
-
-2025
-
-Advent of Code 2025: AI LLM Edition
 
 Open
 
@@ -630,7 +624,13 @@ co nb
 
 2020
 
-World's Shortest Portmantout Word
+A Short Portmantout Word
+
+co nb
+
+2026
+
+Provably Shortest Portmantout Word
 
 co nb
 

@@ -1,6 +1,6 @@
 ---
 project: livebook
-stars: 5921
+stars: 5948
 description: Automate code & data workflows with interactive Elixir notebooks
 url: https://github.com/livebook-dev/livebook
 ---

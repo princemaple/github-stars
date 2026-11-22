@@ -1,6 +1,6 @@
 ---
 project: buildawesome
-stars: 20042
+stars: 20048
 description: A simpler site generator. Transforms a directory of templates (of varying types) into HTML.
 url: https://github.com/11ty/buildawesome
 ---

@@ -1,6 +1,6 @@
 ---
 project: goflyway
-stars: 4273
+stars: 4269
 description: An encrypted HTTP server
 url: https://github.com/coyove/goflyway
 ---

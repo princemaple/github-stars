@@ -1,6 +1,6 @@
 ---
 project: scikit-learn
-stars: 68178
+stars: 68283
 description: scikit-learn: machine learning in Python
 url: https://github.com/scikit-learn/scikit-learn
 ---

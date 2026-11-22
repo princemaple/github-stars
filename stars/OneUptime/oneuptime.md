@@ -1,6 +1,6 @@
 ---
 project: oneuptime
-stars: 7821
+stars: 7833
 description: Complete open-source monitoring and observability platform.
 url: https://github.com/OneUptime/oneuptime
 ---
@@ -32,7 +32,7 @@ Get started
 
 ### OneUptime Cloud
 
-Sign up and create a project. The free plan needs no credit card.
+Sign up and create a project. A project needs no card. On the Free plan, checking a website needs a payment method.
 
 ### Self-host with Docker Compose
 

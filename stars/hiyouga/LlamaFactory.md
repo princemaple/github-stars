@@ -1,6 +1,6 @@
 ---
 project: LlamaFactory
-stars: 76045
+stars: 76175
 description: Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)
 url: https://github.com/hiyouga/LlamaFactory
 ---
@@ -366,6 +366,18 @@ Hunyuan/Hunyuan1.5 (MT)
 
 hunyuan/hunyuan\_small
 
+InCoder-32B
+
+32B
+
+Tokenizer template (v1)
+
+InCoder-32B-Thinking
+
+32B
+
+Tokenizer template (v1)
+
 InternLM 2-3
 
 7B/8B/20B
@@ -383,6 +395,18 @@ Intern-S1-mini
 8B
 
 intern\_s1
+
+IQuest-Coder (V1 Instruct/Thinking)
+
+7B/14B/40B
+
+Tokenizer template (v1)
+
+IQuest-Q1
+
+320B-A15B
+
+Upstream template (fine-tuning unverified)
 
 Kimi-VL
 
@@ -545,6 +569,12 @@ Qwen3.6
 27B/35B
 
 qwen3\_6
+
+Qwen3.8
+
+27B/2.4T
+
+qwen3\_8
 
 Qwen2-Audio
 

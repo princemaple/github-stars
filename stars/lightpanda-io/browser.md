@@ -1,6 +1,6 @@
 ---
 project: browser
-stars: 42045
+stars: 42311
 description: Lightpanda: the headless browser designed for AI and automation
 url: https://github.com/lightpanda-io/browser
 ---
@@ -195,6 +195,8 @@ Add to your MCP configuration:
     }
   }
 }
+
+To keep the tool definitions out of the client's context, expose only the tools you need with `--tools goto,tree,click`. `lightpanda mcp --list-tools` prints every tool name in that format.
 
 #### HTTP transport and independent sessions
 

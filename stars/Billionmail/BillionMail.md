@@ -1,6 +1,6 @@
 ---
 project: BillionMail
-stars: 16312
+stars: 16446
 description: BillionMail gives you open-source MailServer, NewsLetter,  Email Marketing — fully self-hosted, dev-friendly, and free from monthly fees. Join the discord: https://discord.gg/asfXzBUhZr
 url: https://github.com/Billionmail/BillionMail
 ---

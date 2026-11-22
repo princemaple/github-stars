@@ -1,6 +1,6 @@
 ---
 project: seaweedfs
-stars: 36070
+stars: 36188
 description: SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.
 url: https://github.com/seaweedfs/seaweedfs
 ---

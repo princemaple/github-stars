@@ -1,51 +1,38 @@
 ---
 project: docker-mailserver
-stars: 19752
-description: Production-ready fullstack but simple mail server (SMTP, IMAP, LDAP, Antispam, Antivirus, etc.) running inside a container.
+stars: 19771
+description: Production-ready fullstack but simple mail server running inside a container.
 url: https://github.com/docker-mailserver/docker-mailserver
 ---
 
-Docker Mailserver
-=================
+A Mail Server in a Container
+============================
 
 📃 About
 --------
 
-A production-ready fullstack but simple containerized mail server (SMTP, IMAP, LDAP, Anti-spam, Anti-virus, etc.).
+`docker-mailserver` is a production-ready fullstack but simple containerized mail server that uses only configuration files, no SQL database. This approach makes `docker-mailserver` easy to deploy and maintain.
 
--   Only configuration files, no SQL database. Keep it simple and versioned. Easy to deploy and upgrade.
--   Originally created by @tomav, this project is now maintained by volunteers since January 2021.
-
-Tip
-
-Be sure to read our documentation. It provides guidance on initial setup of your mail server.
-
-Important
-
-If you have issues, please search through the documentation **for your version** before opening an issue.
-
-The issue tracker is for issues, not for personal support.  
-Make sure the version of the documentation matches the image version you're using!
+**You can find our documentation on GitHub Pages!** Make sure to select the correct version.
 
 🔗 Links to Useful Resources
 ----------------------------
 
-1.  FAQ
-2.  Usage
-3.  Examples
-4.  Issues and Contributing
+1.  An Introduction to Mail Servers
+2.  FAQ
+3.  Usage
+4.  Configuration
 5.  Release Notes
-6.  Environment Variables
-7.  Updating
 
 📦 Included Services
 --------------------
 
--   Postfix with SMTP or LDAP authentication and support for extension delimiters
--   Dovecot with SASL, IMAP, POP3, LDAP, basic Sieve support and quotas
+-   Postfix
+-   Dovecot with IMAP, SASL, POP3, LDAP, Sieve and quotas
 -   Rspamd
+-   Flexible certificate support
 -   Amavis
--   SpamAssassin supporting custom rules
+-   SpamAssassin
 -   ClamAV with automatic updates
 -   OpenDKIM & OpenDMARC
 -   Fail2ban
@@ -53,7 +40,4 @@ Make sure the version of the documentation matches the image version you're usin
 -   Getmail6
 -   Postscreen
 -   Postgrey
--   Support for LetsEncrypt, manual and self-signed certificates
 -   A setup script for easy configuration and maintenance
--   SASLauthd with LDAP authentication
--   OAuth2 authentication (_via `XOAUTH2` or `OAUTHBEARER` SASL mechanisms_)

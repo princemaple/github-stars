@@ -1,6 +1,6 @@
 ---
 project: plate
-stars: 16706
+stars: 16713
 description: Rich-text editor with AI and shadcn/ui
 url: https://github.com/udecode/plate
 ---

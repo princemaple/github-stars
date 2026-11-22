@@ -1,6 +1,6 @@
 ---
 project: heroicons
-stars: 23910
+stars: 23914
 description: A set of free MIT-licensed high-quality SVG icons for UI development.
 url: https://github.com/tailwindlabs/heroicons
 ---

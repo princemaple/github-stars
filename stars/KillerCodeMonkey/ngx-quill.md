@@ -74,34 +74,27 @@ Installation
 -   include theme styling: **bubble.css or snow.css of quilljs** in your index.html (you can find them in `node_modules/quill/dist`), or add them in your css/scss files with `@import` statements, or add them external stylings in your build process.
 -   Example at the beginning of your style.(s)css:
 
-```
 @import '~quill/dist/quill.bubble.css';
 // or
 @import '~quill/dist/quill.snow.css';
-```
 
 ### For standard webpack, angular-cli and tsc builds
 
 -   import `QuillModule` from `ngx-quill`:
 
-```
 import { QuillModule } from 'ngx-quill'
-```
 
 -   add `QuillModule` to the imports of your NgModule:
 
-```
-
 @NgModule({
-  imports: [
+  imports: \[
     ...,
 
     QuillModule.forRoot()
-  ],
+  \],
   ...
 })
 class YourModule { ... }
-```
 
 -   use `<quill-editor></quill-editor>` in your templates to add a default quill editor
 -   do not forget to include quill + theme css in your buildprocess, module or index.html!
@@ -114,41 +107,37 @@ Global Config
 
 It's possible to set custom default modules and Quill config options with the import of the `QuillConfigModule` from the `ngx-quill/config`. This module provides a global config, but eliminates the need to import the `ngx-quill` library into the vendor bundle:
 
-```
 import { QuillConfigModule } from 'ngx-quill/config';
 
 @NgModule({
-  imports: [
+  imports: \[
     ...,
 
     QuillConfigModule.forRoot({
       modules: {
         syntax: true,
-        toolbar: [...]
+        toolbar: \[...\]
       }
     })
-  ],
+  \],
   ...
 })
 class AppModule {}
-```
 
 Registering the global configuration can be also done using the standalone function if you are bootstrapping an Angular application using standalone features:
 
-```
 import { provideQuillConfig } from 'ngx-quill/config';
 
 bootstrapApplication(AppComponent, {
-  providers: [
+  providers: \[
     provideQuillConfig({
       modules: {
         syntax: true,
-        toolbar: [...]
+        toolbar: \[...\]
       }
     })
-  ]
+  \]
 })
-```
 
 If you want to use the `syntax` module follow the Syntax Highlight Module Guide.
 
@@ -201,31 +190,29 @@ If you are using the editor reference to directly manipulate the editor content 
 -   format - model format - default: `html`, values: `html | object | text | json`, sets the model value type - html = html string, object = quill operation object, json = quill operation json, text = plain text
 -   modules - configure/disable quill modules, e.g toolbar or add custom toolbar via html element default is
 
-```
-const modules = {
-  toolbar: [
-    ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
-    ['blockquote', 'code-block'],
+const modules \= {
+  toolbar: \[
+    \['bold', 'italic', 'underline', 'strike'\],        // toggled buttons
+    \['blockquote', 'code-block'\],
 
-    [{ 'header': 1 }, { 'header': 2 }],               // custom button values
-    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-    [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
-    [{ 'indent': '-1'}, { 'indent': '+1' }],          // outdent/indent
-    [{ 'direction': 'rtl' }],                         // text direction
+    \[{ 'header': 1 }, { 'header': 2 }\],               // custom button values
+    \[{ 'list': 'ordered'}, { 'list': 'bullet' }\],
+    \[{ 'script': 'sub'}, { 'script': 'super' }\],      // superscript/subscript
+    \[{ 'indent': '-1'}, { 'indent': '+1' }\],          // outdent/indent
+    \[{ 'direction': 'rtl' }\],                         // text direction
 
-    [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
-    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+    \[{ 'size': \['small', false, 'large', 'huge'\] }\],  // custom dropdown
+    \[{ 'header': \[1, 2, 3, 4, 5, 6, false\] }\],
 
-    [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults from theme
-    [{ 'font': [] }],
-    [{ 'align': [] }],
+    \[{ 'color': \[\] }, { 'background': \[\] }\],          // dropdown with defaults from theme
+    \[{ 'font': \[\] }\],
+    \[{ 'align': \[\] }\],
 
-    ['clean'],                                         // remove formatting button
+    \['clean'\],                                         // remove formatting button
 
-    ['link', 'image', 'video']                         // link and image, video
-  ]
+    \['link', 'image', 'video'\]                         // link and image, video
+  \]
 };
-```
 
 -   theme - bubble/snow, default is `snow`
 -   sanitize - uses angulars DomSanitizer to sanitize html values - default: `false`, boolean (only for format="html")
@@ -241,91 +228,83 @@ const modules = {
 -   onlyFormatEventData - flag if onContentEditorChanged/onEditorChanged only sets format fitting the editor format, default `false`, possible values `true | false | 'none'`. Boosts performance when non `html` format is used (by avoiding expensive calls to `quill.getSemanticHtml()`). `none` skips _all_ extra format data, so the event only returns the `delta` and `oldDelta`.
 -   beforeRender - a function, which is executed before the Quill editor is rendered, this might be useful for lazy-loading CSS. Given the following example:
 
-```
 // typings.d.ts
-declare module '!!raw-loader!*.css' {
+declare module '!!raw-loader!\*.css' {
   const css: string;
   export default css;
 }
 
 // my.component.ts
-const quillCSS$ = defer(() =>
-  import('!!raw-loader!quill/dist/quill.core.css').then((m) => {
-    const style = document.createElement('style');
-    style.innerHTML = m.default;
+const quillCSS$ \= defer(() \=>
+  import('!!raw-loader!quill/dist/quill.core.css').then((m) \=> {
+    const style \= document.createElement('style');
+    style.innerHTML \= m.default;
     document.head.appendChild(style);
   })
 ).pipe(shareReplay({ bufferSize: 1, refCount: true }));
 
 @Component({
-  template: '<quill-editor [beforeRender]="beforeRender"></quill-editor>',
+  template: '<quill-editor \[beforeRender\]="beforeRender"></quill-editor>',
 })
 export class MyComponent {
-  beforeRender = () => firstValueFrom(quillCSS$);
+  beforeRender \= () \=> firstValueFrom(quillCSS$);
 }
-```
 
 -   use customOptions for adding for example custom font sizes - array of objects `{ import: string; whitelist: any[] }` --> this overwrites this options **globally** !!!
 
-```
 // Example with registering custom fonts
-customOptions: [{
+customOptions: \[{
   import: 'formats/font',
-  whitelist: ['mirza', 'roboto', 'aref', 'serif', 'sansserif', 'monospace']
-}]
-```
+  whitelist: \['mirza', 'roboto', 'aref', 'serif', 'sansserif', 'monospace'\]
+}\]
 
 -   use customModules for adding and overwriting modules - an array of objects `{ implementation: any; path: string }` --> this overwrites this modules **globally** !!!
 
-```
-// The `implementation` may be a custom module constructor or an Observable that resolves to
+// The \`implementation\` may be a custom module constructor or an Observable that resolves to
 // a custom module constructor (in case you'd want to load your custom module lazily).
 // For instance, these options are applicable:
 // import BlotFormatter from 'quill-blot-formatter';
-customModules = [
+customModules \= \[
   { path: 'modules/blotFormatter', implementation: BlotFormatter }
-]
+\]
 // Or:
-const BlotFormatter$ = defer(() => import('quill-blot-formatter').then(m => m.default))
-customModules = [
+const BlotFormatter$ \= defer(() \=> import('quill-blot-formatter').then(m \=> m.default))
+customModules \= \[
   { path: 'modules/blotFormatter', implementation: BlotFormatter$ }
-]
-```
+\]
 
 -   checkout the demo repo about usage of `customOptions` and `customModules` Demo Repo
 -   possibility to create a custom toolbar via projection slot `[quill-editor-toolbar]` and add content above `[above-quill-editor-toolbar]` and below `[below-quill-editor-toolbar]` the toolbar:
 
 **Try to not use much angular magic here, like `(output)` listeners. Use native EventListeners**
 
-```
-<quill-editor>
-  <div above-quill-editor-toolbar>
+<quill-editor\>
+  <div above-quill-editor-toolbar\>
     above
-  </div>
-  <div quill-editor-toolbar>
-    <span class="ql-formats">
-      <button class="ql-bold" [title]="'Bold'"></button>
-    </span>
-    <span class="ql-formats">
-      <select class="ql-align" [title]="'Aligment'">
-        <option selected></option>
-        <option value="center"></option>
-        <option value="right"></option>
-        <option value="justify"></option>
-      </select>
-      <select class="ql-align" [title]="'Aligment2'">
-        <option selected></option>
-        <option value="center"></option>
-        <option value="right"></option>
-        <option value="justify"></option>
-      </select>
-    </span>
-  </div>
-  <div below-quill-editor-toolbar>
+  </div\>
+  <div quill-editor-toolbar\>
+    <span class\="ql-formats"\>
+      <button class\="ql-bold" \[title\]\="'Bold'"\></button\>
+    </span\>
+    <span class\="ql-formats"\>
+      <select class\="ql-align" \[title\]\="'Aligment'"\>
+        <option selected\></option\>
+        <option value\="center"\></option\>
+        <option value\="right"\></option\>
+        <option value\="justify"\></option\>
+      </select\>
+      <select class\="ql-align" \[title\]\="'Aligment2'"\>
+        <option selected\></option\>
+        <option value\="center"\></option\>
+        <option value\="right"\></option\>
+        <option value\="justify"\></option\>
+      </select\>
+    </span\>
+  </div\>
+  <div below-quill-editor-toolbar\>
     below
-  </div>
-</quill-editor>
-```
+  </div\>
+</quill-editor\>
 
 -   customToolbarPosition - if you are working with a custom toolbar you can switch the position :). - default: `top`, possible values `top`, `bottom`
 -   debug - set log level `warn`, `error`, `log` or `false` to deactivate logging, default: `warn`
@@ -348,7 +327,6 @@ editor // Quill
 
 -   onContentChanged - text is updated
 
-```
 {
   editor: editorInstance, // Quill
   html: html, // html string
@@ -358,22 +336,18 @@ editor // Quill
   oldDelta: oldDelta, // Delta
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 -   onSelectionChanged - selection is updated, also triggered for onBlur and onFocus, because the selection changed
 
-```
 {
   editor: editorInstance, // Quill
   range: range, // Range
   oldRange: oldRange, // Range
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 -   onEditorChanged - text or selection is updated - independent of the source
 
-```
 {
   editor: editorInstance, // Quill
   event: 'text-change' // event type
@@ -384,11 +358,9 @@ editor // Quill
   oldDelta: oldDelta, // Delta
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 or
 
-```
 {
   editor: editorInstance, // Quill
   event: 'selection-change' // event type
@@ -396,43 +368,34 @@ or
   oldRange: oldRange, // Range
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 -   onFocus - editor is focused
 
-```
 {
   editor: editorInstance, // Quill
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 -   onBlur - editor is blured
 
-```
 {
   editor: editorInstance, // Quill
   source: source // ('user', 'api', 'silent' , undefined)
 }
-```
 
 -   onNativeFocus - editor is focused, based on native focus event
 
-```
 {
   editor: editorInstance, // Quill
   source: source // ('dom')
 }
-```
 
 -   onNativeBlur - editor is blured, based on native blur event
 
-```
 {
   editor: editorInstance, // Quill
   source: source // ('dom')
 }
-```
 
 QuillEditorFieldComponent (experimental)
 ----------------------------------------
@@ -446,24 +409,20 @@ QuillEditorFieldComponent (experimental)
     -   min/maxLength and required validation happens with `quillEditor.validate({ required?: boolean; maxLength?: number; minLength? })`
     -   disabled/readonly state should be set via angular `disabled()` and `readonly()` helpers in form definition
 
-```
-<quill-editor-field [formField]="form.editor" />
-```
+<quill-editor-field \[formField\]\="form.editor" />
 
-```
-readonly quillfield = viewChild<QuillEditorFieldComponent>('quillField')
+readonly quillfield \= viewChild<QuillEditorFieldComponent\>('quillField')
 
-editorField = signal({ editor: '' })
-form = form(this.editorField, p => {
+editorField \= signal({ editor: '' })
+form \= form(this.editorField, p \=> {
   // Add a synchronous required validator to 'editorField'.
-  validate(p.editor, () => {
+  validate(p.editor, () \=> {
     return this.quillfield()?.validate({
       required: true,
       minLength: 5
     }) || null
   })
 })
-```
 
 QuillViewComponent, QuillViewHTMLComponent & How to present the editor content
 ------------------------------------------------------------------------------
@@ -498,9 +457,7 @@ As a helper `ngx-quill` provides a component where you can pass many options of 
 
 -   onEditorCreated - editor instance
 
-```
-<quill-view [content]="content" format="text" theme="snow"></quill-view>
-```
+<quill-view \[content\]\="content" format\="text" theme\="snow"\></quill-view\>
 
 ### QuillViewHTMLComponent - Using angular \[innerHTML\] (DEPRECATED with quill v2)
 
@@ -512,12 +469,10 @@ But there are some pitfalls:
 2.  When using classes use a `div`\-tag that has the `innerHTML` attribute and add the `ql-editor` class. Wrap your div in another `div`\-tag with css classes `ql-container` and your theme, e.g. `ql-snow`.:
 3.  With quill v2 ngx-quill is using `quill.getSemanticHTML()` to get html content. There some list tag information are stripped. (slab/quill#4103) (#1888)
 
-```
-<div class="ql-container ql-snow" style="border-width: 0;">
-  <div class="ql-editor" [innerHTML]="byPassedHTMLString">
-  </div>
-</div>
-```
+<div class\="ql-container ql-snow" style\="border-width: 0;"\>
+  <div class\="ql-editor" \[innerHTML\]\="byPassedHTMLString"\>
+  </div\>
+</div\>
 
 1.  Angular has html sanitation, so it will strip unkown or not trusted parts of your HTML - just mark your html as trusted (DomSanitizer)
 
@@ -530,9 +485,7 @@ As a helper `ngx-quill` provides a component where you can simply pass your html
 -   add necessary css classes
 -   bypass html sanitation
 
-```
-<quill-view-html [content]="htmlstring" theme="snow"></quill-view-html>
-```
+<quill-view-html \[content\]\="htmlstring" theme\="snow"\></quill-view-html\>
 
 #### Config
 

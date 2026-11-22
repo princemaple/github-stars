@@ -1,6 +1,6 @@
 ---
 project: Mailu
-stars: 7623
+stars: 7634
 description: Insular email distribution - mail server as Docker images
 url: https://github.com/Mailu/Mailu
 ---

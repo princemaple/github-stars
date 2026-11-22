@@ -1,6 +1,6 @@
 ---
 project: immich
-stars: 119213
+stars: 119799
 description: High performance self-hosted photo and video management solution.
 url: https://github.com/immich-app/immich
 ---

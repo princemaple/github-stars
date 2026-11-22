@@ -1,6 +1,6 @@
 ---
 project: vosk-api
-stars: 15255
+stars: 15279
 description: Offline speech recognition API for Android, iOS, Raspberry Pi and servers with Python, Java, C# and Node
 url: https://github.com/alphacep/vosk-api
 ---

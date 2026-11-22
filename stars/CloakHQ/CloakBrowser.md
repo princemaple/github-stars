@@ -1,6 +1,6 @@
 ---
 project: CloakBrowser
-stars: 32891
+stars: 33013
 description: Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 50+ tests passed.
 url: https://github.com/CloakHQ/CloakBrowser
 ---
@@ -120,10 +120,10 @@ page.goto("https://example.com")
 
 * * *
 
-Latest: v0.7.2 — 87 source-level stealth patches (Chromium 156.0.8078.47.1)
+Latest: v0.7.3 — 87 source-level stealth patches (Chromium 156.0.8078.47.8)
 ---------------------------------------------------------------------------
 
--   **CloakBrowser Pro Stable** — Chromium `156.0.8078.47.1` on Linux x64, Linux ARM64, Windows x64, and macOS (Apple Silicon and Intel). Set a `license_key` (`licenseKey` in JS) or the `CLOAKBROWSER_LICENSE_KEY` env var and the wrapper fetches the latest Stable build for your platform automatically. See CloakBrowser Pro
+-   **CloakBrowser Pro Stable** — Chromium `156.0.8078.47.8` on Linux x64 and Linux ARM64, `156.0.8078.47.7` on Windows x64, and `156.0.8078.47.1` on macOS (Apple Silicon and Intel). Set a `license_key` (`licenseKey` in JS) or the `CLOAKBROWSER_LICENSE_KEY` env var and the wrapper fetches the latest Stable build for your platform automatically. See CloakBrowser Pro
 -   **.NET 8 / C# client** — CloakBrowser now ships as a NuGet package (`CloakBrowser`), mirroring the Python and JS wrappers.
 -   **Chromium 156 upgrade** — rebased the full patch set onto Chromium 156 on every platform
 -   **87 fingerprint patches** — rendering consistency improvements across Linux and Windows, corrected GPU/display/graphics parameters to match stock Chrome profiles
@@ -603,7 +603,7 @@ from cloakbrowser import binary\_info, clear\_cache, ensure\_binary
 
 \# Check binary installation status
 print(binary\_info())
-\# {'version': '156.0.8078.47.1', 'platform': 'linux-x64', 'installed': True, ...}
+\# {'version': '156.0.8078.47.8', 'platform': 'linux-x64', 'installed': True, ...}
 \# ('version' is None until a build has been downloaded)
 
 \# Force re-download
@@ -824,7 +824,7 @@ Max seconds for GeoIP resolution before continuing without it
 
 —
 
-Pin to an exact Chromium version for rollback (e.g. `155.0.8059.39.1`). Paid Pro key only
+Pin to an exact Chromium version for rollback (e.g. `156.0.8078.47.1`). Paid Pro key only
 
 `CLOAKBROWSER_RELEASE_CHANNEL`
 
@@ -933,7 +933,7 @@ Timezone (e.g. `America/New_York`)
 
 `--fingerprint-locale`
 
-Locale (e.g. `en-US`)
+Locale (e.g. `en-US`), or a language list such as `en-US,el-GR`: English pages while the browser still shows a second language. The list needs 156.0.8078.47.5+ (Linux and Windows Stable) or 158
 
 `--fingerprint-storage-quota`
 
@@ -1520,11 +1520,11 @@ Two ways to go back to a working version:
 
 **Pin the binary** (keep current wrapper, just use an older Chromium) — paid Pro key only. A free key cannot pin: it ignores the pin and always gets the latest build.
 
-browser \= launch(license\_key\="cb\_xxxxxxxx", browser\_version\="155.0.8059.39.1")
+browser \= launch(license\_key\="cb\_xxxxxxxx", browser\_version\="156.0.8078.47.1")
 
-export CLOAKBROWSER\_VERSION=155.0.8059.39.1   # env var for all launches
+export CLOAKBROWSER\_VERSION=156.0.8078.47.1   # env var for all launches
 
-const browser \= await launch({ licenseKey: 'cb\_xxxxxxxx', browserVersion: '155.0.8059.39.1' });
+const browser \= await launch({ licenseKey: 'cb\_xxxxxxxx', browserVersion: '156.0.8078.47.1' });
 
 The pin is never sticky — unpinned launches always use the latest available version.
 
@@ -1566,16 +1566,32 @@ ctx \= launch\_persistent\_context("./my-profile", headless\=False)
 
 * * *
 
+### How to wait on a page (sync Python)
+
+With the sync API, one long `time.sleep()` after `page.goto()` can leave a challenge page stuck on "Verifying…". Wait in short steps with a light Playwright call in each step instead:
+
+import time
+
+for \_ in range(15):          \# ~15 s in 1 s steps
+    page.context.cookies()   \# keeps Playwright processing, doesn't touch the page
+    time.sleep(1)
+
+`page.title()` also works in place of `page.context.cookies()`, but it runs inside the page and counts as a user interaction. Short sleeps between other Playwright calls are fine, only the long blocking ones cause this. In async code, use `await asyncio.sleep()`, never `time.sleep()`. JavaScript's `await new Promise(r => setTimeout(r, ms))` is not affected.
+
+* * *
+
 ### reCAPTCHA v3 scores are low (0.1–0.3)
 
-Avoid `page.wait_for_timeout()` — it sends CDP protocol commands that reCAPTCHA detects. Use native sleep instead:
+Avoid `page.wait_for_timeout()` — it sends CDP protocol commands that reCAPTCHA detects. Wait in short steps instead, as shown in How to wait on a page:
 
 \# Bad — sends CDP commands, reCAPTCHA detects this
 page.wait\_for\_timeout(3000)
 
-\# Good — invisible to the browser
+\# Good — short steps, no long blocking sleep
 import time
-time.sleep(3)
+for \_ in range(3):
+    page.context.cookies()
+    time.sleep(1)
 
 // Bad — sends CDP commands
 await page.waitForTimeout(3000);
@@ -1607,6 +1623,8 @@ FAQ
 
 **Q: Is CloakBrowser free?** A: Yes. The wrappers (Python, JS, .NET) are MIT and free forever. For the binary: the **latest build is free** with your email at one concurrent session (cloakbrowser.dev/free); **Pro** adds more concurrent sessions (cloakbrowser.dev). The binary has its own license: BINARY-LICENSE.md.
 
+**Q: Why does CloakBrowser need a key now?** A: We understand why it can look like a cash grab. Keeping a stealth browser working isn't like running a regular SaaS or open-source project, where you ship features, fix the odd bug and enjoy the ride. It's a live product: it has to change daily just to keep working. Detection changes every day, so the work is constant debugging. Some weeks there's no rest at all, for example when a customer's production gets blocked overnight because something changed. A browser that stops getting updates is outdated within a month or two. Paid plans are what let us keep working on it full time. The free key still gets the same latest build as paid plans, with one session, and the wrappers stay MIT open source.
+
 **Q: Do I need a license key for the free version?** A: Yes, a free one. The first launch in a terminal asks for it and gets it for you by email (or run `cloakbrowser login`, or visit cloakbrowser.dev/free). It gives you one concurrent session; a paid key raises the limit.
 
 **Q: Can I still use the old keyless v146 build?** A: Yes, through the last wrapper release that runs without a key: `pip install "cloakbrowser<0.7"`, `npm install cloakbrowser@0.6`, or `dotnet add package CloakBrowser --version 0.6.5`, or the Docker image `cloakhq/cloakbrowser:0.6.5`. It downloads the old v146 build (v145 on macOS) from GitHub Releases, with no key. It is no longer updated and ages fast as detection evolves, so the free key on the latest build is the better choice.
@@ -1633,7 +1651,7 @@ The wrapper automatically verifies every binary download against a pinned Ed2551
 
 # Verify GPG signature (binary release tag)
 gpg --keyserver keyserver.ubuntu.com --recv-keys C60C0DDC9D0DE2DD
-git verify-tag chromium-v156.0.8078.47.1-pro
+git verify-tag chromium-v156.0.8078.47.8-pro
 
 # Verify GitHub binary attestation (Sigstore)
 gh attestation verify cloakbrowser-linux-x64.tar.gz --repo CloakHQ/cloakbrowser

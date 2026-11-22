@@ -1,11 +1,13 @@
 ---
 project: shaka-player
-stars: 8279
+stars: 8286
 description: JavaScript player library / DASH & HLS client / MSE-EME player
 url: https://github.com/shaka-project/shaka-player
 ---
 
 Shaka Player is an open-source JavaScript library for adaptive media. It plays adaptive media formats (such as DASH and HLS) in a browser, without using plugins or Flash. Instead, Shaka Player uses the open web standards MediaSource Extensions and Encrypted Media Extensions.
+
+Shaka Player also supports experimental playback of MSF streams and Matroska (MKV) files. See MOQT Streaming Format (MSF) and Matroska (MKV) features for supported features, codecs and requirements.
 
 Shaka Player also supports offline storage and playback of media using IndexedDB. Content can be stored on any browser. Storage of licenses depends on browser support.
 
@@ -429,6 +431,28 @@ HLS
 
 \-
 
+MSF (Experimental)
+
+\-
+
+**Y**
+
+\-
+
+\-
+
+MKV (Experimental)
+
+**Y**
+
+\-
+
+\-
+
+\-
+
+MSF and Matroska support are only included in the experimental build.
+
 You can also create a manifest parser plugin to support custom manifest formats.
 
 DASH features
@@ -539,7 +563,7 @@ Features supported:
 -   MSF draft-1 and CMSF draft-1
 -   Audio, Video and Text
 -   ABR
--   DRM support for Widevine, PlayReady, FairPlay and ClearKey, using the CMSF ContentProtection
+-   DRM support for Widevine, PlayReady, FairPlay, WisePlay and ClearKey, using the CMSF ContentProtection
 -   MP4 / CMAF support
 -   LoC draft-2 support
 -   LOCMAF draft-1 support (`locmafVersion` 0.3)
@@ -554,6 +578,30 @@ Features **not** supported:
 
 -   VOD
 -   MOQT Streaming Format catalog updates
+
+Note: This module is experimental and is only included in the experimental build.
+
+Matroska (MKV) features (Experimental)
+--------------------------------------
+
+Features supported:
+
+-   VOD playback of Matroska video (`.mkv`) and audio-only (`.mka`) files
+-   Seeking using the file's Cues (seek index)
+-   Multiple video, audio and subtitle tracks
+-   Chapters
+
+Supported codecs:
+
+-   Video: H.264 (AVC), H.265 (HEVC), AV1, VP9 and VP8
+-   Audio: AAC, AC-3, E-AC-3, Opus, MP3, FLAC and Vorbis
+-   Subtitles: SubRip (SRT), ASCII, SSA and ASS
+
+Requirements:
+
+-   A Matroska file with a Cues seek index
+-   A server that supports HTTP byte-range requests
+-   A browser with MediaSource Extensions support for the selected codecs
 
 Note: This module is experimental and is only included in the experimental build.
 
@@ -846,9 +894,21 @@ HLS
 
 **Y**
 
+MSF
+
+**Y**
+
+**Y**
+
+**Y**
+
+**Y**
+
+**Y**
+
 NOTES:
 
--   ¹: By default, FairPlay is handled using Apple's native HLS player, when on Safari. We do support FairPlay through MSE/EME, however. See the `streaming.useNativeHlsForFairPlay` configuration value.
+-   ¹: On Safari, FairPlay HLS uses MSE/EME by default when available. Set `streaming.useNativeHlsForFairPlay` to `true` to prefer native HLS playback (the default is `false`). Native fallback for certain unsupported encrypted HLS loads is controlled by `streaming.fallbackToNativeHlsOnMseError`, enabled by default on Apple browsers. See FairPlay support for details.
 
 Media container and subtitle support
 ------------------------------------

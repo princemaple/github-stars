@@ -1,6 +1,6 @@
 ---
 project: outline-server
-stars: 6256
+stars: 6264
 description: Outline Server, developed by Jigsaw. The Outline Server is a proxy server that runs a Shadowsocks instance and provides a REST API for access key management.
 url: https://github.com/OutlineFoundation/outline-server
 ---
@@ -38,8 +38,8 @@ Installation
 
 **Prerequisites**
 
--   Node LTS (`lts/hydrogen`, version `18.16.0`)
--   NPM (version `9.5.1`)
+-   Node LTS (`lts/lithium`, version `26.13.1`)
+-   NPM (version `11.x`)
 -   Go 1.21+
 
 1.  **Install dependencies**

@@ -1,6 +1,6 @@
 ---
 project: TradingAgents
-stars: 122605
+stars: 123394
 description: TradingAgents: Multi-Agents LLM Financial Trading Framework
 url: https://github.com/TauricResearch/TradingAgents
 ---

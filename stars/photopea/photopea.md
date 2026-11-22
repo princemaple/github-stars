@@ -1,6 +1,6 @@
 ---
 project: photopea
-stars: 8528
+stars: 8536
 description: Photopea is online image editor
 url: https://github.com/photopea/photopea
 ---

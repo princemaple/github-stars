@@ -1,6 +1,6 @@
 ---
 project: openage
-stars: 14606
+stars: 14637
 description: Clone of the Age of Empires II engine 🚀 
 url: https://github.com/SFTtech/openage
 ---

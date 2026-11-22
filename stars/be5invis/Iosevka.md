@@ -1,6 +1,6 @@
 ---
 project: Iosevka
-stars: 23253
+stars: 23312
 description: Versatile typeface for code, from code.
 url: https://github.com/be5invis/Iosevka
 ---

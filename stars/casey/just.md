@@ -1,6 +1,6 @@
 ---
 project: just
-stars: 36703
+stars: 36793
 description: 🤖 Just a command runner
 url: https://github.com/casey/just
 ---

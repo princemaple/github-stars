@@ -1,6 +1,6 @@
 ---
 project: chatterbox
-stars: 27824
+stars: 28023
 description: SoTA open-source TTS
 url: https://github.com/resemble-ai/chatterbox
 ---

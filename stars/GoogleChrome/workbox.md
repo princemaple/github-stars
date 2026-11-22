@@ -1,6 +1,6 @@
 ---
 project: workbox
-stars: 13049
+stars: 13062
 description: 📦 Workbox: JavaScript libraries for Progressive Web Apps
 url: https://github.com/GoogleChrome/workbox
 ---

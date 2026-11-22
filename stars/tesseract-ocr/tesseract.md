@@ -1,6 +1,6 @@
 ---
 project: tesseract
-stars: 77520
+stars: 77615
 description: Tesseract Open Source OCR Engine (main repository)
 url: https://github.com/tesseract-ocr/tesseract
 ---

@@ -1,6 +1,6 @@
 ---
 project: firecracker
-stars: 38025
+stars: 38156
 description: Secure and fast microVMs for serverless computing.
 url: https://github.com/firecracker-microvm/firecracker
 ---

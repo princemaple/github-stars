@@ -1,6 +1,6 @@
 ---
 project: slidev
-stars: 49468
+stars: 49592
 description: Presentation Slides for Developers
 url: https://github.com/slidevjs/slidev
 ---

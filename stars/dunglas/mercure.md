@@ -1,6 +1,6 @@
 ---
 project: mercure
-stars: 5360
+stars: 5363
 description: 🪽 An open, easy, fast, reliable and battery-efficient solution for real-time communications
 url: https://github.com/dunglas/mercure
 ---

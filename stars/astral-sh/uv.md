@@ -1,6 +1,6 @@
 ---
 project: uv
-stars: 92016
+stars: 92508
 description: An extremely fast Python package and project manager, written in Rust.
 url: https://github.com/astral-sh/uv
 ---

@@ -1,6 +1,6 @@
 ---
 project: premailex
-stars: 195
+stars: 196
 description: Preflight for your HTML emails - inline styling and plain text.
 url: https://github.com/danschultzer/premailex
 ---

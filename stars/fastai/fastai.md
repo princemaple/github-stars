@@ -1,6 +1,6 @@
 ---
 project: fastai
-stars: 28270
+stars: 28273
 description: The fastai deep learning library
 url: https://github.com/fastai/fastai
 ---

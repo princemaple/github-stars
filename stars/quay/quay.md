@@ -1,6 +1,6 @@
 ---
 project: quay
-stars: 2846
+stars: 2848
 description: Build, Store, and Distribute your Applications and Containers
 url: https://github.com/quay/quay
 ---

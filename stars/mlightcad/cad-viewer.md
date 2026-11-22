@@ -1,6 +1,6 @@
 ---
 project: cad-viewer
-stars: 1252
+stars: 1275
 description: The world’s first fully web-based DXF/DWG viewer and editor that runs entirely in the browser — no backend server required.
 url: https://github.com/mlightcad/cad-viewer
 ---
@@ -13,6 +13,8 @@ English | 简体中文 | 日本語 | 한국어 | Español | Português | Рус�
 MLightCAD is `the first web-based DXF/DWG viewer and editor in the world that operates entirely in browser, without relying on any backend services`. By performing DWG/DXF parsing, geometry processing, and rendering directly in the browser, MLightCAD enables true serverless CAD viewing and editing, ideal for cloud apps, offline usage, and privacy-sensitive workflows.
 
 It also offers something you will rarely find in other CAD viewers—**one-click export to a single, self-contained HTML file**. The downloaded `.html` embeds the drawing snapshot and a lightweight viewer runtime, so recipients can open, pan, zoom, toggle layers, and measure distances in any modern browser with **no CAD app, no server, and no install**. Most desktop and web CAD viewers only let you view inside their own product; MLightCAD turns a live drawing into a portable, offline artifact you can email, archive, or drop on a static file host—ideal for sharing with clients, compliance archives, and air-gapped workflows. The offline viewer also uses far less memory than traditional desktop tools when opening the same drawing (see memory comparison below).
+
+MLightCAD also supports **server-side prerendering**. The drawing is parsed and processed once on the server, and the client simply displays the prerendered result instead of re-parsing the DWG/DXF and rebuilding geometry itself. This keeps client-side memory usage very low and makes the second and subsequent opens of the same drawing much faster—an approach particularly well suited to viewing drawings on mobile devices.
 
 -   **🌐 Home Page**
 -   **🌐 Live Demo**: Netlify · GitHub Pages
@@ -314,7 +316,7 @@ Legend:
 
 -   Entity editing framework
 -   Move
--   Copy
+-   Copy/Paste
 -   Rotate
 -   Scale
 -   Delete

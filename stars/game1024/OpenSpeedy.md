@@ -1,6 +1,6 @@
 ---
 project: OpenSpeedy
-stars: 20962
+stars: 21079
 description: 🎮 An open-source game speed modifier.
 url: https://github.com/game1024/OpenSpeedy
 ---
@@ -154,6 +154,8 @@ Sets a waitable timer (extended)
 -   Excessive speed may cause game physics engine glitches or crashes
 -   Not recommended for use in competitive online games
 -   Open-source software without digital signatures may trigger false positives from antivirus software
+
+365VPN使用专线连接全球，体验至高10Gbps/s网速，我从小用到大。下载立刻开始免费冲浪🏄 https://www.365tz96752.com/?r=RWQVZD
 
 🔄 Feedback
 ===========

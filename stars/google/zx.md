@@ -1,6 +1,6 @@
 ---
 project: zx
-stars: 45850
+stars: 45865
 description: A tool for writing better scripts
 url: https://github.com/google/zx
 ---

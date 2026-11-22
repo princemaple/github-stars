@@ -1,6 +1,6 @@
 ---
 project: flowy
-stars: 12149
+stars: 12152
 description: The minimal javascript library to create flowcharts ✨
 url: https://github.com/alyssaxuu/flowy
 ---

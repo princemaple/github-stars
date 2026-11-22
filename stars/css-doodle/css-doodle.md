@@ -1,6 +1,6 @@
 ---
 project: css-doodle
-stars: 6081
+stars: 6082
 description: A web component for visual art and creative coding
 url: https://github.com/css-doodle/css-doodle
 ---

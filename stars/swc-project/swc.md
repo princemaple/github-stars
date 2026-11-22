@@ -1,6 +1,6 @@
 ---
 project: swc
-stars: 34219
+stars: 34224
 description: Rust-based platform for the Web
 url: https://github.com/swc-project/swc
 ---

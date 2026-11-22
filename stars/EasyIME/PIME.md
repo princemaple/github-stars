@@ -1,6 +1,6 @@
 ---
 project: PIME
-stars: 1538
+stars: 1542
 description: Develop input methods for Windows easily with Python and node.js
 url: https://github.com/EasyIME/PIME
 ---
@@ -33,6 +33,7 @@ Tool Requirements
 -   git
 -   Node.js with npm (builds the bundled JavaScript input methods)
 -   NSIS 3.x (only needed to build the installer)
+-   Go >= 1.21 (optional; only needed when building the experimental Go backend)
 
 How to Build
 ------------
@@ -53,6 +54,14 @@ How to Build
     ```
     
 -   Use `build.bat` to build everything. It builds the launcher, the x86, x64 and ARM64 text service DLLs, and bundles the JavaScript input methods.
+    
+    The experimental Go backend (`go-backend\`) is disabled by default and is not packaged in the installer. To include it in the build (requires Go >= 1.21 in `PATH`):
+    
+    ```
+    build.bat --with-go
+    ```
+    
+    You can also enable it via the environment variable `PIME_BUILD_GO=1`, or run `go-backend\build.bat` directly.
     
 -   To build by hand, use the same generator and policy flag as `build.bat`:
     

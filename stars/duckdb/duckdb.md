@@ -1,6 +1,6 @@
 ---
 project: duckdb
-stars: 43076
+stars: 43226
 description: DuckDB is a high-performance analytical database system
 url: https://github.com/duckdb/duckdb
 ---

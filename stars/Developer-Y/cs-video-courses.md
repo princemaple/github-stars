@@ -1,6 +1,6 @@
 ---
 project: cs-video-courses
-stars: 84848
+stars: 84903
 description: List of Computer Science courses with video lectures.
 url: https://github.com/Developer-Y/cs-video-courses
 ---
@@ -165,6 +165,7 @@ Courses
 -   CS 224 - Advanced Algorithms, Harvard University (Lecture Videos) (Youtube)
 -   COMP 526 - Applied Algorithmics (Spring 2022), Marburg University
 -   COMP 526 - Efficient Algorithms, Marburg University (Videos - Fa 2023)
+-   COMP 5711 - Advanced Algorithms (Fall 2022), HKUST
 -   CS 627 - Advanced Algorithms, Marburg University (Videos - Su 2025)
 -   CS 650 - Advanced Data Structures, Marburg University (Videos - Su 2026)
 -   CS 6150 - Advanced Algorithms (Fall 2016), University of Utah
@@ -227,6 +228,7 @@ Courses
 -   18.225 - Graph Theory and Additive Combinatorics - MIT - Fall 2023
 -   Extremal graph theory at KAIST
 -   Advanced graph theory, KAIST 2020
+-   CS3510 Algorithms SU25 - Abrahim Ladha - Georgia Tech
 
 * * *
 
@@ -240,6 +242,8 @@ Courses
 -   CS 4400 – Computer Systems Fall 2016 - UoUtah
 -   Systems - Aduni
 -   CS110: Principles of Computer Systems - Stanford
+-   CMU Principles of Computing (Spring 2026)
+-   CMU Principles of Software Construction (Spring 2026)
 -   #### **Operating Systems**
     
     -   Gatech CS6200 Intro to OS
@@ -366,6 +370,7 @@ Courses
     -   CS 411 - Software Architecture Design - Bilkent University
     -   MOOC - Software Architecture & Design - Udacity
     -   CS-310 Scalable Software Architectures
+    -   CMU Software Architectures (Spring 2026)
 -   #### **Concurrency**
     
     -   CS176 - Multiprocessor Synchronization - Brown University (Videos from 2012)
@@ -559,6 +564,9 @@ Courses
     -   Introduction to Data Science (IDS) - Wil van der Aalst (RWTH Aachen University) (2021-2022 edition)
     -   Machine Learning Class (Winter 2019-2020) - UniHeidelberg
     -   Toronto ECE 1513 Introduction to Machine Learning winter 2026, by Ali Bereyhi
+    -   CMU Machine Learning with Large Datasets (Fall 2026)
+    -   CMU Machine Learning in Production (Fall 2026)
+    -   CMU Machine Learning Systems (Spring 2026)
 -   #### **Data Mining**
     
     -   CSEP 546, Data Mining - Pedro Domingos, Sp 2016 - University of Washington (YouTube)
@@ -591,6 +599,7 @@ Courses
     -   Full Stack Deep Learning - Course 2021
     -   NYU Deep Learning Spring 2020
     -   NYU Deep Learning Spring 2021
+    -   NYU CSCI-UA 480 075 Introduction to Deep Learning Research Fall 2025
     -   6.S191: Introduction to Deep Learning - MIT
     -   15.773: Hands-On Deep Learning Spring 2024 - MIT
     -   6.7960: Deep Learning Fall 2024 - MIT
@@ -705,6 +714,7 @@ Courses
     -   CS 224N -Natural Language Processing with Deep Learning - Stanford University (Lectures - Winter 2019) (Lectures - Winter 2021) (Lectures - Spring 2024)
     -   CS 224N - Natural Language Processing, Stanford University (Lecture videos)
     -   Stanford XCS224U: Natural Language Understanding I Spring 2023
+    -   Johns Hopkins CS 601.471/671 NLP: Self-supervised Models Fall 2026
     -   CS388: Natural Language Processing - UT Austin
     -   CS 124 - From Languages to Information - Stanford University
     -   CS 6340/5340 - Natural Language Processing - University of Utah - Spring 2024 (Youtube)
@@ -741,6 +751,7 @@ Courses
     -   Course on Diffusion Models for Generative AI - UT Austin
     -   CS 492(C) Diffusion and Flow Models - Fall 2025 - KAIST (YouTube)
     -   Stanford CS329A Self-Improving AI Agents 2025 - Stanford (YouTube)
+    -   Stanford CS329Z Engineering AI Agents 2026 - Stanford (YouTube)
     -   Stanford CS336 Language Modeling from Scratch I 2025 - Stanford (2026)
     -   Stanford CME295 Transformers & LLMs - Autumn 2025 - Stanford
     -   Stanford CME296: Diffusion & Large Vision Models
@@ -768,6 +779,7 @@ Courses
     -   ECE1508: Deep Generative Models - Summer 2025 - UofT
     -   6.S980 Machine Learning for Inverse Graphics - Fall 2022 - MIT
     -   6.S087 - Foundation Models and Generative AI - MIT
+    -   CMU AI Agents (Fall 2026)
 -   #### **Computer Vision**
     
     -   CS 231n - Convolutional Neural Networks for Visual Recognition, Stanford University
@@ -938,7 +950,9 @@ Courses
     -   Discrete Mathematical Structures - IIT Madras
     -   Discrete Structures - Pepperdine University
     -   CMU 21 228 Discrete Mathematics spring 2021, by Po-Shen Loh
+    -   COMP2711: Honors Discrete Mathematics fall 2024, HKUST
     -   COMP2804: Discrete Structures II
+    -   CS2050 Discrete Mathematics F26 - Abrahim Ladha - Georgia Tech
 -   **Probability & Statistics**
     -   Statistics - CrashCourse
     -   6.041 Probabilistic Systems Analysis and Applied Probability - MIT OCW
@@ -1149,6 +1163,7 @@ Courses
 -   KAIST CS420: Compiler Design
 -   CS402 Introduction to Logic for Computer Science (Spring 2020, KAIST)
 -   CS520 Theories of Programming Languages (Fall 2020, KAIST)
+-   CS4510 Automata and Complexity SU25 - Abrahim Ladha - Georgia Tech
 
 * * *
 

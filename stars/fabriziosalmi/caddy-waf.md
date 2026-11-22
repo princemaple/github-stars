@@ -1,6 +1,6 @@
 ---
 project: caddy-waf
-stars: 884
+stars: 886
 description: Caddy WAF (Regex Rules, IP and DNS filtering, Rate Limiting, GeoIP, Tor, Anomaly Detection)
 url: https://github.com/fabriziosalmi/caddy-waf
 ---

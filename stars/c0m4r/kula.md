@@ -1,6 +1,6 @@
 ---
 project: kula
-stars: 1344
+stars: 1352
 description: Lightweight, self-contained Linux® server monitoring tool
 url: https://github.com/c0m4r/kula
 ---

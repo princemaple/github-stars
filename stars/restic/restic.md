@@ -1,6 +1,6 @@
 ---
 project: restic
-stars: 37230
+stars: 37350
 description: Fast, secure, efficient backup program
 url: https://github.com/restic/restic
 ---
@@ -81,16 +81,21 @@ Reproducible Builds
 The binaries released with each restic version starting at 0.6.1 are reproducible, which means that you can reproduce a byte identical version from the source code for that release. Instructions on how to do that are contained in the builder repository.
 
 News
-----
+====
 
 You can follow the restic project on Mastodon @restic or subscribe to the project blog.
 
 License
--------
+=======
 
 Restic is licensed under BSD 2-Clause License. You can find the complete text in `LICENSE`.
 
+Contributing
+============
+
+See our contributing guide and documentation for restic development.
+
 Sponsorship
------------
+===========
 
 Backend integration tests for Google Cloud Storage and Microsoft Azure Blob Storage are sponsored by AppsCode!

@@ -1,6 +1,6 @@
 ---
 project: Termix
-stars: 16007
+stars: 16092
 description: Self-hosted, plugin-based server management.
 url: https://github.com/Termix-SSH/Termix
 ---
@@ -75,11 +75,15 @@ Manage Docker and Podman containers on your hosts over SSH, with logs, stats and
 
 File Manager
 
-Browse, edit and move files over SFTP, including straight from one server to another.
+Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another.
 
 Host Metrics
 
 Live CPU, memory, disk, network and GPU stats, plus tools to manage your hosts.
+
+Host Layout
+
+A host first Termix layout with a tree of hosts and every tool as a tab on the selected host.
 
 Host Status
 
@@ -93,6 +97,10 @@ Operations Center
 
 Run, roll out, approve and track every plugin action across your hosts, with a page per host and tables across all of them.
 
+Original Layout
+
+The Termix layout from before 2.3.0, with a floating sidebar of host folders and a floating tab bar.
+
 Passkeys
 
 Sign in with a passkey or security key instead of a password.
@@ -104,6 +112,10 @@ RDP, VNC, Apple Remote Desktop, RustDesk and Telnet sessions in your browser, wi
 Serial
 
 Open a serial console to a router, switch or other device plugged into your computer.
+
+Simple Layout
+
+A simple Termix layout for small setups with a top bar, a Home screen and only the basics.
 
 Single sign-on
 
@@ -121,6 +133,10 @@ Sync
 
 Sync the desktop app with one or more servers, and manage other Termix servers as remote sites from a master.
 
+Terminal Layout
+
+A terminal first Termix layout with a command palette for everything and tiled panes like tmux.
+
 TOTP
 
 Two-factor sign in with a code from an authenticator app, with backup codes.
@@ -133,11 +149,15 @@ Usage Statistics
 
 Sends a small anonymous daily report so we can see how Termix is used.
 
+Wall Display
+
+A full screen Termix layout for a TV or spare monitor that cycles through your status views.
+
 Workspaces
 
 Save your open tabs and split layouts and reopen them in one click.
 
-All other official plugins (54)
+All other official plugins (53)
 
 These ship in the `-full` image tags (like `latest-full`) and the full desktop builds. On any other install, add them from the Plugins tab.
 
@@ -183,7 +203,7 @@ See, add and run cron jobs on your hosts, with a schedule preview and the system
 
 Databases
 
-Browse and edit MySQL, MariaDB, PostgreSQL and SQLite databases on your hosts from one tab.
+Browse and edit MySQL, MariaDB, PostgreSQL, SQL Server, SQLite, Redis and MongoDB databases on your hosts from one tab.
 
 DNS
 
@@ -277,6 +297,10 @@ Samba Shares
 
 Create and manage Samba (SMB) file shares, users and permissions on your hosts from one tab.
 
+SCIM Provisioning
+
+Create, update and remove Termix accounts and roles from your identity provider with SCIM.
+
 Secret Sources
 
 Pull host passwords and keys from 1Password, Bitwarden, Infisical or HashiCorp Vault when you connect instead of storing them in Termix.
@@ -296,10 +320,6 @@ Record terminal and remote desktop sessions, watch them live, and keep an audite
 Session Sharing
 
 Share live sessions by link or with another user, and present sessions to a group in meeting rooms.
-
-Simple Layout
-
-A simple Termix layout for small setups with a top bar, a Home screen and only the basics.
 
 SSH Certificate Signer
 
@@ -376,11 +396,11 @@ Distribution
 
 Any modern browser (Chrome, Safari, Firefox) | PWA support
 
-**Windows** x64/ia32
+**Windows** x64/arm64
 
 Portable | EXE and MSI Installer | Full EXE (all plugins) | Chocolatey
 
-**Linux** x64/arm64/armv7l
+**Linux** x64/arm64
 
 Portable | AUR | AppImage | Deb | Full AppImage and Deb (all plugins) | Flatpak
 

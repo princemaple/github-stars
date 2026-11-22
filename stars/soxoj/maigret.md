@@ -1,6 +1,6 @@
 ---
 project: maigret
-stars: 40686
+stars: 41140
 description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
 url: https://github.com/soxoj/maigret
 ---
@@ -69,7 +69,7 @@ See also: Quick start.
 Main features
 -------------
 
--   Supports 5,900 sites (see full list). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
+-   Supports 10,000+ sites (see full list). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.
 -   Embeddable in Python projects — import `maigret` and run searches programmatically (see library usage).
 -   Extracts all available information about the account owner from profile pages and site APIs, including links to other accounts.
 -   Performs recursive search using discovered usernames and other IDs.

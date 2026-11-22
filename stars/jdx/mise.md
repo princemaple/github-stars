@@ -1,6 +1,6 @@
 ---
 project: mise
-stars: 36158
+stars: 36379
 description: dev tools, env vars, task runner
 url: https://github.com/jdx/mise
 ---
@@ -53,7 +53,7 @@ run = "pytest && npm test"
 -   Run tasks defined in `mise.toml` or as scripts in `mise-tasks/`, with dependencies, parallel execution, file watching, and the project's tools and environment already configured.
 -   Set up a machine with `mise bootstrap` and `mise dot apply` to apply system packages, dotfiles, Git repositories, macOS defaults, and background services.
 
-Adopt only the parts you need. Start with a single tool or task, and keep any existing `.tool-versions` files as they are; mise also reads `.nvmrc`, `.python-version`, and other idiomatic version files once enabled.
+Each part works without the others, so you can start with a single tool or task. A project that already has `.nvmrc`, `.python-version`, or another idiomatic version file can keep it: mise reads those files once you enable them.
 
 See the demo transcript for the commands shown above.
 
@@ -67,7 +67,7 @@ On macOS or Linux:
 curl -fsSL https://mise.run | sh
 ~/.local/bin/mise --version
 
-On Windows, run `winget install jdx.mise`. For Homebrew, apt, dnf, Scoop, and other package managers, see Installing mise.
+On Windows, run `irm https://mise.run/powershell | iex` in PowerShell, or `winget install jdx.mise`. For Homebrew, apt, dnf, Scoop, and other package managers, see Installing mise.
 
 The installer places the binary at `~/.local/bin/mise`. If `~/.local/bin` is not on your `PATH` yet, run `~/.local/bin/mise` in place of `mise` until you activate mise in step 4.
 
@@ -96,12 +96,12 @@ node = "24"
 NODE\_ENV = "development"
 
 \[tasks.hello\]
-run = 'node -e "console.log(process.version, process.env.NODE\_ENV)"'
+run = "node -e 'console.log(process.version, process.env.NODE\_ENV)'"
 
 Run the task with `mise run`:
 
 mise run hello
-# \[hello\] $ node -e "console.log(process.version, process.env.NODE\_ENV)"
+# \[hello\] $ node -e 'console.log(process.version, process.env.NODE\_ENV)'
 # v24.x.x development
 
 Commit `mise.toml` so teammates and CI get the same setup when they run `mise install` or `mise run`. `"24"` requests the latest release in the Node.js 24 series; run `mise lock` to record exact versions and checksums in a lockfile, or `mise use --global node@24` to set a personal default in `~/.config/mise/config.toml`.
@@ -215,7 +215,7 @@ Guides
 
 Onboarding
 
-Getting started · Existing projects · Migrating from asdf
+Getting started · Installing mise · Existing projects · Demo
 
 Dev tools
 
@@ -229,9 +229,9 @@ Machine setup
 
 Bootstrap · Packages · Dotfiles · Services
 
-Shells, editors, and CI
+Shells, editors, CI, agents
 
-Shell setup · Shims · Editors and IDEs · Continuous integration
+Shell setup · Shims · Editors and IDEs · Continuous integration · Coding agents
 
 Reference and troubleshooting
 

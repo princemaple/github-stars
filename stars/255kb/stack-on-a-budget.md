@@ -1,6 +1,6 @@
 ---
 project: stack-on-a-budget
-stars: 12494
+stars: 12498
 description: A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com
 url: https://github.com/255kb/stack-on-a-budget
 ---
@@ -146,12 +146,14 @@ Table of Contents
     -   AliasMail
     -   Elastic Email
     -   Emaillabs
+    -   FairValid
     -   Mailazy
     -   Mailtrap
     -   Parsio Email Parser
     -   Postmark
     -   SendGrid
     -   SparkPost
+    -   TurboSMTP
 -   **Error Reporting**
     -   Bugsnag
     -   LogBrew
@@ -184,6 +186,7 @@ Table of Contents
     -   Argonaut
     -   Equibles
     -   ExchangeRate-API
+    -   Fair Value Calculator
     -   FingerprintJS Pro
     -   FXMacroData
     -   Geocodio
@@ -204,6 +207,7 @@ Table of Contents
     -   Segment
     -   Visual Studio Mobile Center
 -   **Monitoring**
+    -   DMARCmetric
     -   Google Stackdriver
     -   Healthchecks.io
     -   Honeybadger.io
@@ -219,6 +223,7 @@ Table of Contents
     -   SolidPing
     -   Uptime Robot
     -   Waitcher
+    -   ZoneBI
 -   **Push notifications**
     -   Azure Notification Hubs
     -   Batch
@@ -239,13 +244,16 @@ Table of Contents
     -   Google Cloud Functions
 -   **Static app hosting**
     -   AWS S3
+    -   Birta
     -   BrewPage
     -   Cloudflare Pages
+    -   Convika
     -   deed.page
     -   Firebase hosting
     -   GitHub Pages
     -   GitLab Pages
     -   Netlify
+    -   Pagehaus
     -   Reliant
     -   Render
     -   Catalyst Slate
@@ -273,6 +281,8 @@ Table of Contents
     -   Scraper API
     -   SearchApi
     -   SocialCrawl
+    -   Social Fetch
+    -   SocialScrape
     -   PhantomJsCloud
 -   **Website audit**
     -   Checkbot

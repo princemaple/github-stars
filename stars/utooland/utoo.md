@@ -1,6 +1,6 @@
 ---
 project: utoo
-stars: 2559
+stars: 2561
 description: A unified toolchain for web development
 url: https://github.com/utooland/utoo
 ---
@@ -74,6 +74,8 @@ ut x create-react   # Execute a package (npx style, or use \`ut x\`)
 ut pm-pack --pack-destination ./.tarballs # Collect a package tarball in one directory
 
 `pm-pack` writes the tarball into the package directory by default. Use `--pack-destination <dir>` to select another output directory; relative paths are resolved from the current working directory, including when packing a package at an explicit path. Missing output directories are created on a live run. `--dry-run` creates neither the output directory nor the tarball.
+
+Package lifecycle hooks and `ut run` use the Windows command processor (`ComSpec`, falling back to `cmd.exe`) on Windows and `sh` on Unix. To use a different shell, set `script-shell` to its executable path in your project or user `.npmrc`. The `npm_config_script_shell` environment variable takes precedence over both files.
 
 Pin the project to an exact Utoo release so every contributor and CI runner uses the same package-manager implementation:
 

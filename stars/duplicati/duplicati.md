@@ -1,6 +1,6 @@
 ---
 project: duplicati
-stars: 15202
+stars: 15222
 description: Store securely encrypted backups in the cloud!
 url: https://github.com/duplicati/duplicati
 ---

@@ -1,6 +1,6 @@
 ---
 project: hammer
-stars: 923
+stars: 924
 description: An Elixir rate-limiter with pluggable backends
 url: https://github.com/ExHammer/hammer
 ---

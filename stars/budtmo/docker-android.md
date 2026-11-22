@@ -1,6 +1,6 @@
 ---
 project: docker-android
-stars: 16136
+stars: 16185
 description: Android in docker solution with noVNC supported, video recording, mcp server and AI-agent
 url: https://github.com/budtmo/docker-android
 ---

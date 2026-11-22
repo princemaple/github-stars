@@ -1,6 +1,6 @@
 ---
 project: edge-tts
-stars: 12545
+stars: 12613
 description: Use Microsoft Edge's online text-to-speech service from Python WITHOUT needing Microsoft Edge
 url: https://github.com/rany2/edge-tts
 ---
@@ -44,7 +44,7 @@ $ edge-playback --text "Hello, world!"
 
 Note that `edge-playback` requires the installation of the `mpv` command line player, except on Windows.
 
-All `edge-tts` commands work with `edge-playback` with the exception of the `--write-media`, `--write-subtitles` and `--list-voices` options.
+All `edge-tts` options work with `edge-playback` with the exception of the `--write-media`, `--write-subtitles` and `--list-voices` options.
 
 ### Changing the voice
 

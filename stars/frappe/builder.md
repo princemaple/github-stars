@@ -1,6 +1,6 @@
 ---
 project: builder
-stars: 2493
+stars: 2500
 description: Craft beautiful websites effortlessly with an intuitive visual builder and publish them instantly
 url: https://github.com/frappe/builder
 ---

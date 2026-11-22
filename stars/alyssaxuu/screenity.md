@@ -1,6 +1,6 @@
 ---
 project: screenity
-stars: 18989
+stars: 19003
 description: The free and privacy-friendly screen recorder with no limits 🎥
 url: https://github.com/alyssaxuu/screenity
 ---

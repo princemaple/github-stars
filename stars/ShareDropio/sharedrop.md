@@ -1,6 +1,6 @@
 ---
 project: sharedrop
-stars: 10768
+stars: 10767
 description: Easy P2P file transfer powered by WebRTC - inspired by Apple AirDrop
 url: https://github.com/ShareDropio/sharedrop
 ---

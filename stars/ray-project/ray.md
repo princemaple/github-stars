@@ -1,6 +1,6 @@
 ---
 project: ray
-stars: 44289
+stars: 44354
 description: Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads.
 url: https://github.com/ray-project/ray
 ---

@@ -1,12 +1,12 @@
 ---
 project: pretext
-stars: 51046
+stars: 51088
 description: Fast, accurate & comprehensive text measurement & layout
 url: https://github.com/chenglou/pretext
 ---
 
-Pretext
-=======
+_Pre_text
+=========
 
 Pure JavaScript/TypeScript library for multiline text measurement & layout. Fast, accurate & supports all the languages you didn't even know about. Allows rendering to DOM, Canvas and SVG.
 

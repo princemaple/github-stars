@@ -1,6 +1,6 @@
 ---
 project: popcorn
-stars: 785
+stars: 789
 description: Running Elixir in the browser
 url: https://github.com/software-mansion/popcorn
 ---

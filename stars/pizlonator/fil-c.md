@@ -1,6 +1,6 @@
 ---
 project: fil-c
-stars: 3913
+stars: 3923
 description: Fil-C: completely compatible memory safety for C and C++
 url: https://github.com/pizlonator/fil-c
 ---

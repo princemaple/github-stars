@@ -1,6 +1,6 @@
 ---
 project: MagicQuill
-stars: 3680
+stars: 3676
 description: [CVPR'25] Official Implementations for Paper - MagicQuill: An Intelligent Interactive Image Editing System
 url: https://github.com/robbyant-research/MagicQuill
 ---

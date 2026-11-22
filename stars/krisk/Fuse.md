@@ -1,6 +1,6 @@
 ---
 project: Fuse
-stars: 20529
+stars: 20536
 description: Lightweight fuzzy-search, in JavaScript
 url: https://github.com/krisk/Fuse
 ---

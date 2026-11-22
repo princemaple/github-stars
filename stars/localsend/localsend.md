@@ -1,6 +1,6 @@
 ---
 project: localsend
-stars: 99013
+stars: 100141
 description: An open-source cross-platform alternative to AirDrop
 url: https://github.com/localsend/localsend
 ---
@@ -129,15 +129,15 @@ The last version to support Android 5 and 6 is v1.17.0.
 
 iOS
 
-15.0
+13.0
 
-The last version to support iOS 13 and 14 is v1.18.2 (sharing from other apps requires iOS 14), and iOS 12 is v1.17.0.
+The last version to support iOS 12 is v1.17.0. Sharing from other apps requires iOS 14 or later.
 
 macOS
 
-12 Monterey
+11 Big Sur
 
-The last version to support macOS 11 is v1.18.2. Use OpenCore Legacy Patcher 2.0.2 (See #1005)
+Use OpenCore Legacy Patcher 2.0.2 (See #1005)
 
 Windows
 

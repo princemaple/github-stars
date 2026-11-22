@@ -1,6 +1,6 @@
 ---
 project: yjs
-stars: 23062
+stars: 23096
 description: Shared data types for building collaborative software
 url: https://github.com/yjs/yjs
 ---

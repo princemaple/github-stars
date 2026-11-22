@@ -1,6 +1,6 @@
 ---
 project: mkdocs-material
-stars: 27617
+stars: 27638
 description: Documentation that simply works
 url: https://github.com/squidfunk/mkdocs-material
 ---

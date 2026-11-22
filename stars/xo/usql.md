@@ -1,6 +1,6 @@
 ---
 project: usql
-stars: 10170
+stars: 10177
 description: Universal command-line interface for SQL databases
 url: https://github.com/xo/usql
 ---

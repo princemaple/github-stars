@@ -1,6 +1,6 @@
 ---
 project: build-your-own-x
-stars: 562542
+stars: 564486
 description: Master programming by recreating your favorite technologies from scratch.
 url: https://github.com/codecrafters-io/build-your-own-x
 ---
@@ -22,6 +22,7 @@ It's a great way to learn.
 -   Bot
 -   Command-Line Tool
 -   Database
+-   Distributed Systems
 -   Docker
 -   Emulator / Virtual Machine
 -   Front-end Framework / Library
@@ -48,10 +49,6 @@ It's a great way to learn.
 Tutorials
 ---------
 
-#### Build your own `Distributed Systems`
-
--   **Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_
-
 #### Build your own `3D Renderer`
 
 -   **C++**: _Introduction to Ray Tracing: a Simple Method for Creating 3D Images_
@@ -60,6 +57,7 @@ Tutorials
 -   **C++**: _Physically Based Rendering:From Theory To Implementation_
 -   **C++**: _Ray Tracing in One Weekend_
 -   **C++**: _Rasterization: a Practical Implementation_
+-   **C++**: _Code-It-Yourself! 3D Graphics Engine Part #1 - Triangles & Projection_ \[video\]
 -   **C# / TypeScript / JavaScript**: _Learning how to write a 3D soft engine from scratch in C#, TypeScript or JavaScript_
 -   **Java / JavaScript**: _Build your own 3D renderer_
 -   **Java**: _How to create your own simple 3D render engine in pure Java_
@@ -69,8 +67,12 @@ Tutorials
 #### Build your own `AI Model`
 
 -   **Python**: _A Large Language Model (LLM)_
+-   **Python**: _A Reasoning Model (LLM with inference-time scaling, GRPO and distillation)_
 -   **Python**: _Diffusion Models for Image Generation_
+-   **Python**: _An LLM Evaluation Harness (test cases, runner, rule-based and LLM judges)_
 -   **Python**: _RAG for Document Search_
+-   **Python**: _Building a Coding Agent From Scratch_
+-   **Python**: _Sparse Autoencoders (toy models of superposition, then train your own SAE)_
 
 #### Build your own `Augmented Reality`
 
@@ -127,7 +129,6 @@ Tutorials
 -   **Python**: _How To Make A Reddit Bot_ \[video\]
 -   **Python**: _How To Create a Telegram Bot Using Python_
 -   **Python**: _Create a Twitter Bot in Python Using Tweepy_
--   **Python**: _Creating Reddit Bot with Python & PRAW_ \[video\]
 -   **R**: _Build A Cryptocurrency Trading Bot with R_
 -   **Rust**: _A bot for Starcraft in Rust, C or any other language_
 
@@ -157,8 +158,14 @@ Tutorials
 -   **Python**: _DBDB: Dog Bed Database_
 -   **Python**: _Write your own miniature Redis with Python_
 -   **Ruby**: _Build your own fast, persistent KV store in Ruby_
+-   **Rust**: _Mini-LSM: Build a Database Storage Engine in Rust_
 -   **Rust**: _Build your own Redis client and server_
 -   **Rust**: _Vector Database from Scratch_
+-   **Scala**: _A Practical Guide to Building a Cost-Based Query Planner_
+
+#### Build your own `Distributed Systems`
+
+-   **Java**: _Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide_
 
 #### Build your own `Docker`
 
@@ -201,6 +208,8 @@ Tutorials
 -   **JavaScript**: _Building a frontend framework, from scratch, with components (templating, state, VDOM)_
 -   **JavaScript**: _Build your own React_
 -   **JavaScript**: _Building a Custom React Renderer_ \[video\]
+-   **JavaScript**: _Build your own Svelte_ \[video\]
+-   **TypeScript**: _chibivue_
 
 #### Build your own `Game`
 
@@ -222,6 +231,7 @@ Tutorials
 -   **C#**: _Creating a Roguelike Game in C#_
 -   **C#**: _Build a C#/WPF RPG_
 -   **Go**: _Games With Go_ \[video\]
+-   **Java**: _How to Make a 2D Game in Java_ \[video\]
 -   **Java**: _Code a 2D Game Engine using Java - Full Course for Beginners_ \[video\]
 -   **Java**: _3D Game Development with LWJGL 3_
 -   **JavaScript**: _2D breakout game using Phaser_
@@ -244,6 +254,7 @@ Tutorials
 -   **Haskell**: _Reimplementing “git clone” in Haskell from the bottom up_
 -   **JavaScript**: _Gitlet_
 -   **JavaScript**: _Build GIT - Learn GIT_
+-   **PHP**: _Build And Learn Git With PHP_
 -   **Python**: _Just enough of a Git client to create a repo, commit, and push itself to GitHub_
 -   **Python**: _Write yourself a Git!_
 -   **Python**: _ugit: Learn Git Internals by Building Git Yourself_
@@ -252,6 +263,7 @@ Tutorials
 #### Build your own `Memory Allocator`
 
 -   **C**: _Malloc is not magic -- Implementing your own memory allocator_
+-   **C**: _Malloc tutorial_
 
 #### Build your own `Network Stack`
 
@@ -268,6 +280,7 @@ Tutorials
 -   **Go**: _Build a multilayer perceptron with Golang_
 -   **Go**: _How to build a simple artificial neural network with Go_
 -   **Go**: _Building a Neural Net from Scratch in Go_
+-   **Haskell**: _Practical Dependent Types in Haskell: Type-Safe Neural Networks (Part 1)_
 -   **JavaScript / Java**: _Neural Networks - The Nature of Code_ \[video\]
 -   **JavaScript**: _Neural networks from scratch for JavaScript linguists (Part1 — The Perceptron)_
 -   **Python**: _A Neural Network in 11 lines of Python_
@@ -278,12 +291,15 @@ Tutorials
 -   **Python**: _Generate Music using LSTM Neural Network in Keras_
 -   **Python**: _An Introduction to Convolutional Neural Networks_
 -   **Python**: _Neural Networks: Zero to Hero_
+-   **Python**: _Neural Networks and Deep Learning_
 -   **Python**: _SlowTorch: Implementation of PyTorch from the ground up in 100% pure Python_
+-   **Rust**: _Deep Learning from First Principles_
 
 #### Build your own `Operating System`
 
 -   **Assembly**: _Writing a Tiny x86 Bootloader_
 -   **Assembly**: _Baking Pi – Operating Systems Development_
+-   **Assembly**: _\[Part 1\] Simple Bootloader for Linux_
 -   **C**: _Building a software and hardware stack for a simple computer from scratch_ \[video\]
 -   **C**: _Operating Systems: From 0 to 1_
 -   **C**: _The little book about OS development_
@@ -292,10 +308,10 @@ Tutorials
 -   **C**: _Kernel 201 – Let’s write a Kernel with keyboard and screen support_
 -   **C**: _Build a minimal multi-tasking kernel for ARM from scratch_
 -   **C**: _How to create an OS from scratch_
--   **C**: _Malloc tutorial_
 -   **C**: _Hack the virtual memory_
 -   **C**: _Learning operating system development using Linux kernel and Raspberry Pi_
 -   **C**: _Operating systems development for Dummies_
+-   **C**: _Operating System in 1,000 Lines_
 -   **C++**: _Write your own Operating System_ \[video\]
 -   **C++**: _Writing a Bootloader_
 -   **Rust**: _Writing an OS in Rust_
@@ -308,6 +324,7 @@ Tutorials
 -   **C++**: _Game physics series by Allen Chou_
 -   **C++**: _How to Create a Custom Physics Engine_
 -   **C++**: _3D Physics Engine Tutorial_ \[video\]
+-   **C#**: _Let's Make a Physics Engine_ \[video\]
 -   **JavaScript**: _How Physics Engines Work_
 -   **JavaScript**: _Broad Phase Collision Detection Using Spatial Partitioning_
 -   **JavaScript**: _Build a simple 2D physics engine for JavaScript games_
@@ -325,10 +342,13 @@ Tutorials
 -   **C**: _Writing a Simple Garbage Collector in C_
 -   **C**: _C interpreter that interprets itself._
 -   **C**: _A C & x86 version of the "Let's Build a Compiler" by Jack Crenshaw_
+-   **C**: _Crafting Interpreters: A Bytecode Virtual Machine_
 -   **C**: _A journey explaining how to build a compiler from scratch_
+-   **C**: _Compiling a Lisp_ (Lisp compiler to x86-64 machine code)
 -   **C++**: _Writing Your Own Toy Compiler Using Flex_
 -   **C++**: _How to Create a Compiler_ \[video\]
 -   **C++**: _Kaleidoscope: Implementing a Language with LLVM_
+-   **C++ & OCaml**: _How I wrote my own "proper" programming language in OCaml and C++_
 -   **F#**: _Understanding Parser Combinators_
 -   **Elixir**: _Demystifying compilers by writing your own_ \[video\]
 -   **Go**: _The Super Tiny Compiler_
@@ -337,7 +357,7 @@ Tutorials
 -   **Haskell**: _Write You a Haskell_
 -   **Haskell**: _Write Yourself a Scheme in 48 Hours_
 -   **Haskell**: _Write You A Scheme_
--   **Java**: _Crafting interpreters: A handbook for making programming languages_
+-   **Java**: _Crafting Interpreters: A Tree-Walk Interpreter_
 -   **Java**: _Creating JVM Language_
 -   **JavaScript**: _The Super Tiny Compiler_
 -   **JavaScript**: _The Super Tiny Interpreter_
@@ -374,7 +394,8 @@ Tutorials
 
 #### Build your own `Search Engine`
 
--   **CSS**: _A search engine in CSS_
+-   **CSS**: _How we built the real demo for our fake CSS API client_
+-   **Java**: _Build your own Search Engine from Scratch in Java_
 -   **Python**: _Building a search engine using Redis and redis-py_
 -   **Python**: _Building a Vector Space Indexing Engine in Python_
 -   **Python**: _Building A Python-Based Search Engine_ \[video\]
@@ -388,6 +409,7 @@ Tutorials
 -   **C**: _Writing a UNIX Shell_
 -   **C**: _Build Your Own Shell_
 -   **C**: Write a shell in C
+-   **C++**: _Building a Cross-Platform Shell in C++: What fork() Does That \_spawnvp() Can’t_
 -   **Go**: _Writing a simple shell in Go_
 -   **Rust**: _Build Your Own Shell using Rust_
 
@@ -457,6 +479,7 @@ Tutorials
 -   **Go**: _Build A Simple Terminal Emulator In 100 Lines of Golang_
 -   **Go**: _Let's Create a Simple Load Balancer_
 -   **Go**: _Video Encoding from Scratch_
+-   **Go**: _Building an HTTP Server From Scratch using TCP_
 -   **Java**: _How to Build an Android Reddit App_ \[video\]
 -   **JavaScript**: _Build Your Own Module Bundler - Minipack_
 -   **JavaScript**: _Learn JavaScript Promises by Building a Promise from Scratch_
@@ -465,6 +488,7 @@ Tutorials
 -   **JavaScript**: _JavaScript Algorithms and Data Structures_
 -   **JavaScript**: _Build a ride hailing app with React Native_
 -   **JavaScript**: _Build Your Own AdBlocker in (Literally) 10 Minutes_
+-   **JavaScript**: _Creating a WebSocket server using only the RFC doc (Part 1): Handshakes_
 -   **Kotlin**: _Build Your Own Cache_
 -   **Lua**: _Building a CDN from Scratch to Learn about CDN_
 -   **Nim**: _Writing a Redis Protocol Parser_
@@ -499,7 +523,7 @@ Tutorials
 -   **Rust**: _Building a DNS server in Rust_
 -   **Rust**: _Writing Scalable Chat Service from Scratch_
 -   **Rust**: _WebGL + Rust: Basic Water Tutorial_
--   **TypeScript**: _Tiny Package Manager: Learns how npm or Yarn works_
+-   **TypeScript**: _Tiny Package Manager: Learn how npm or Yarn works_
 
 Contribute
 ----------

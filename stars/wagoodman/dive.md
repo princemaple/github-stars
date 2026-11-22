@@ -1,6 +1,6 @@
 ---
 project: dive
-stars: 54726
+stars: 54755
 description: A tool for exploring each layer in a docker image
 url: https://github.com/wagoodman/dive
 ---
@@ -260,13 +260,13 @@ rules:
   # Expressed as a ratio between 0-1.
   lowestEfficiency: 0.95
 
-  # If the amount of wasted space is at least X or larger than X, mark as failed.
+  # If the amount of wasted space is more than X, mark as failed.
   # Expressed in B, KB, MB, and GB.
   highestWastedBytes: 20MB
 
-  # If the amount of wasted space makes up for X% or more of the image, mark as failed.
+  # If the amount of wasted space makes up more than X% of the image, mark as failed.
   # Note: the base image layer is NOT included in the total image size.
-  # Expressed as a ratio between 0-1; fails if the threshold is met or crossed.
+  # Expressed as a ratio between 0-1.
   highestUserWastedPercent: 0.20
 ```
 
@@ -279,7 +279,7 @@ Key Binding
 
 Description
 
-Ctrl + C or Q
+Ctrl + C
 
 Exit
 
@@ -335,7 +335,7 @@ Ctrl + R
 
 Filetree view: show/hide removed files
 
-Ctrl + M
+Ctrl + N
 
 Filetree view: show/hide modified files
 
@@ -346,6 +346,18 @@ Filetree view: show/hide unmodified files
 Ctrl + B
 
 Filetree view: show/hide file attributes
+
+Ctrl + O
+
+Filetree view: toggle sort order
+
+Ctrl + P
+
+Filetree view: toggle line wrapping
+
+Ctrl + E
+
+Filetree view: extract the selected file or directory into the current directory
 
 PageUp or U
 
@@ -368,9 +380,12 @@ platform: ""
 # deprecated and has no effect (kept so existing configs still load), same for the --ignore-errors flag
 ignore-errors: false
 log:
-  enabled: true
-  path: ./dive.log
-  level: info
+  # suppress all logging output
+  quiet: false
+  # error, warn, info, debug or trace
+  level: warn
+  # file path to write logs to (no log file is written when empty)
+  file: ./dive.log
 
 # Note: you can specify multiple bindings by separating values with a comma.
 # Note: UI hinting is derived from the first binding
@@ -394,9 +409,12 @@ keybinding:
   toggle-collapse-all-dir: ctrl+space
   toggle-added-files: ctrl+a
   toggle-removed-files: ctrl+r
-  toggle-modified-files: ctrl+m
+  toggle-modified-files: ctrl+n
   toggle-unmodified-files: ctrl+u
   toggle-filetree-attributes: ctrl+b
+  toggle-sort-order: ctrl+o
+  toggle-wrap-tree: ctrl+p
+  extract-file: ctrl+e
   page-up: pgup,u
   page-down: pgdn,d
 
@@ -422,11 +440,12 @@ layer:
   # Enable showing all changes from this layer and every previous layer
   show-aggregated-changes: false
 
-dive will search for configs in the following locations:
+dive will search for configs in the following locations, merging every file it finds (earlier files take priority):
 
--   `$XDG_CONFIG_HOME/dive/*.yaml`
--   `$XDG_CONFIG_DIRS/dive/*.yaml`
--   `~/.config/dive/*.yaml`
+-   `./.dive.yaml`
+-   `./.dive/config.yaml`
 -   `~/.dive.yaml`
+-   `$XDG_CONFIG_HOME/dive/config.yaml` (usually `~/.config/dive/config.yaml`)
+-   `$XDG_CONFIG_DIRS/dive/config.yaml`
 
-`.yml` can be used instead of `.yaml` if desired.
+`.yml` can be used instead of `.yaml` if desired. Only files named `config.yaml` are read from the `dive` config directories. Run `dive config locations` to see the exact paths on your system, or pass a file explicitly with `-c` / `--config` (or `DIVE_CONFIG`).

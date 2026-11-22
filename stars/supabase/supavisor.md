@@ -1,6 +1,6 @@
 ---
 project: supavisor
-stars: 2287
+stars: 2286
 description: A cloud-native, multi-tenant Postgres connection pooler.
 url: https://github.com/supabase/supavisor
 ---

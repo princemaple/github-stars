@@ -1,6 +1,6 @@
 ---
 project: browserless
-stars: 13932
+stars: 13956
 description: Deploy headless browsers in Docker. Run on our cloud or bring your own. Free for non-commercial uses.
 url: https://github.com/browserless/browserless
 ---
@@ -15,6 +15,7 @@ url: https://github.com/browserless/browserless
 --------------------
 
 -   Get Started in Seconds
+-   BrowserQL
 -   Features
 -   Customisable Deployment Options
 -   Why Browserless?
@@ -73,6 +74,19 @@ await browser.close();
 Example Domain
 ```
 
+BrowserQL
+---------
+
+The open-source image includes primitive browser actions through BrowserQL over HTTP or WebSocket. Detector avoidance and captcha solving are premium capabilities, not part of this API.
+
+curl 'http://localhost:3000/chromium/bql?token=YOUR\_TOKEN' \\
+  -H 'Content-Type: application/json' \\
+  --data '{"query":"mutation { goto(url: \\"https://example.com\\") { status } title { title } }"}'
+
+For a persistent session, connect to the same path over WebSocket with the `graphql-transport-ws` subprotocol, send `connection_init`, then send a `subscribe` operation after receiving `connection_ack`. The acknowledgement includes the server's capabilities. Chrome and Edge use `/chrome/bql` and `/edge/bql` when installed.
+
+See BrowserQL usage for both WebSocket modes, subscriptions, export chaining and errors, and module extensions for adding fields through standard GraphQL SDL and dependency injection.
+
 ✨ Features
 ----------
 
@@ -84,7 +98,7 @@ Example Domain
 -   **Fonts & emoji** — All system fonts and emoji support out-of-the-box
 -   **Configurable timeouts** — Set session timers and health-checks to keep things running smoothly
 -   **Error tolerant** — If Chrome crashes, Browserless won't
--   **ARM64 architecture support** — Full support for ARM64 platforms including Apple Silicon; some browsers (Edge, Chrome) have limited ARM64 compatibility
+-   **ARM64 architecture support** — Full support for ARM64 platforms including Apple Silicon; Edge is the one exception and remains amd64-only
 
 ### Premium Features
 

@@ -1,6 +1,6 @@
 ---
 project: deck.gl
-stars: 14759
+stars: 14795
 description: WebGL2 powered visualization framework
 url: https://github.com/visgl/deck.gl
 ---

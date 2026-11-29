@@ -1,6 +1,6 @@
 ---
 project: fullPage.js
-stars: 35354
+stars: 35347
 description: fullPage plugin by Alvaro Trigo. Create full screen pages fast and simple
 url: https://github.com/alvarotrigo/fullPage.js
 ---

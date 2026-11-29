@@ -1,6 +1,6 @@
 ---
 project: ctop
-stars: 17859
+stars: 17861
 description: Top-like interface for container metrics
 url: https://github.com/bcicen/ctop
 ---

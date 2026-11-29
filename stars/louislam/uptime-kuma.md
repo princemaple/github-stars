@@ -1,6 +1,6 @@
 ---
 project: uptime-kuma
-stars: 94744
+stars: 95013
 description: A fancy self-hosted monitoring tool
 url: https://github.com/louislam/uptime-kuma
 ---

@@ -1,6 +1,6 @@
 ---
 project: docsify
-stars: 31606
+stars: 31611
 description: 🃏 A magical documentation site generator.
 url: https://github.com/docsifyjs/docsify
 ---

@@ -1,6 +1,6 @@
 ---
 project: openclaw
-stars: 394997
+stars: 395410
 description: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 url: https://github.com/openclaw/openclaw
 ---
@@ -10,7 +10,9 @@ OpenClaw 🦞 — Your assistant, on your devices, in your chats
 
 OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference.
 
-**Yours, with no catch.** State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap without changing anything else. Your prompts go to the model provider and chat platforms you configure, plus any diagnostics export you enable yourself; by default OpenClaw itself phones home for nothing but a daily version check, anonymous feature statistics are opt-in, and `update.checkOnStart: false` disables both (what OpenClaw sends). OpenClaw is stewarded by the OpenClaw Foundation, an independent 501(c)(3), and has no paid tier, hosted service, or token. The architecture case — trusted gateway, untrusted execution, policy enforced by code — is in Why OpenClaw.
+**Yours, with no catch.** State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap without changing anything else. Your prompts go to the model provider and chat platforms you configure, plus any diagnostics export you enable yourself. OpenClaw is stewarded by the OpenClaw Foundation, an independent 501(c)(3), and has no paid tier, hosted service, or token. The architecture case — trusted gateway, untrusted execution, policy enforced by code — is in Why OpenClaw.
+
+**Update checks and telemetry.** The daily update check is on by default. The Foundation's update service records version and platform details and derives approximate location from the request. Anonymous feature statistics are opt-in. Identifier-free installation counts and update outcomes can be reported without feature opt-in, but only when the receiver advertises support. Set `update.checkOnStart: false` to stop Gateway update telemetry and automatic updates. See what is sent and how to opt out.
 
 Website · Docs · Getting started · Why OpenClaw · FAQ · Vision · DeepWiki
 

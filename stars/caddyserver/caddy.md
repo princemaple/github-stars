@@ -1,6 +1,6 @@
 ---
 project: caddy
-stars: 79371
+stars: 79691
 description: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
 url: https://github.com/caddyserver/caddy
 ---

@@ -1,6 +1,6 @@
 ---
 project: pyo3
-stars: 16351
+stars: 16400
 description: Rust bindings for the Python interpreter
 url: https://github.com/PyO3/pyo3
 ---
@@ -180,6 +180,7 @@ Examples
 -   blake3-py _Python bindings for the BLAKE3 cryptographic hash function._
     -   Parallelized builds on GitHub Actions for MacOS, Linux, Windows, including free-threaded 3.13t wheels.
 -   cellular\_raza _A cellular agent-based simulation framework for building complex models from a clean slate._
+-   citry-core _The Rust engine behind Citry, a Python frontend framework: template parsing and compiling, formatting, HTML transforms and translations._
 -   connector-x _Fastest library to load data from DB to DataFrames in Rust and Python._
 -   cryptography _Python cryptography library with some functionality in Rust._
 -   css-inline _CSS inlining for Python implemented in Rust._
@@ -190,11 +191,13 @@ Examples
 -   fastuuid _Python bindings to Rust's UUID library._
 -   fast-paseto _High-performance PASETO (Platform-Agnostic Security Tokens) implementation with Python bindings._
 -   feos _Lightning fast thermodynamic modeling in Rust with fully developed Python interface._
+-   fin-primitives _743 trading indicators (RSI, EMA, MACD, ATR, Bollinger) in exact decimal arithmetic, with numpy, pandas and Polars support._
 -   finalytics _Investment Analysis library in Rust | Python._
 -   forust _A lightweight gradient boosted decision tree library written in Rust._
 -   geo-index _A Rust crate and Python library for packed, immutable, zero-copy spatial indexes._
 -   granian _A Rust HTTP server for Python applications._
 -   haem _A Python library for working on Bioinformatics problems._
+-   harper-py _Python bindings for Harper, an offline English grammar checker._
 -   hifitime _A high fidelity time management library for engineering and scientific applications where general relativity and time dilation matter._
 -   html2text-rs _Python library for converting HTML to markup or plain text._
 -   html-py-ever _Using html5ever through kuchiki to speed up html parsing and css-selecting._
@@ -212,6 +215,7 @@ Examples
 -   polars _Fast multi-threaded DataFrame library in Rust | Python | Node.js._
 -   pycrdt _Python bindings for the Rust CRDT implementation Yrs._
 -   pydantic-core _Core validation logic for pydantic written in Rust._
+-   pygrpc-native _A drop-in Python gRPC server that handles HTTP/2 in Rust, outside the GIL._
 -   primp _The fastest python HTTP client that can impersonate web browsers by mimicking their headers and TLS/JA3/JA4/HTTP2 fingerprints._
 -   pyro-mysql _A high-performance MySQL driver for Python._
 -   pyro-postgres _A high-performance PostgreSQL driver for Python._

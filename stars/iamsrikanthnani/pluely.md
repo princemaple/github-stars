@@ -1,7 +1,7 @@
 ---
 project: pluely
-stars: 2793
-description: The Open Source Alternative to Cluely - A lightning-fast, privacy-first AI assistant that works seamlessly during meetings, interviews, and conversations without anyone knowing. Built with Tauri for native performance, just 10MB. Completely undetectable in video calls, screen shares, and recordings.
+stars: 2804
+description: Pluely is the AI assistant that stays on top of everything you do. Live transcription, instant answers, meeting recaps and screen understanding in one lightweight overlay for meetings, calls, coding and research. Built with Tauri for macOS, Windows and Linux. Available in 22 languages. 62,000+ downloads.
 url: https://github.com/iamsrikanthnani/pluely
 ---
 

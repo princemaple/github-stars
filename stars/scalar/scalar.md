@@ -1,6 +1,6 @@
 ---
 project: scalar
-stars: 16435
+stars: 16473
 description: Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support
 url: https://github.com/scalar/scalar
 ---
@@ -135,6 +135,7 @@ And there's an ever-growing list of plugins and integrations:
 -   Spring Boot
 -   SvelteKit
 -   Symfony
+-   tRPC
 -   Ts.ED
 -   Vue.js
 
@@ -321,13 +322,16 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **liamdscalar**
 
   
-**bgrcs**
-
-  
 **lazerg**
 
   
+**bgrcs**
+
+  
 **bielu**
+
+  
+**kunalgoesbyken**
 
   
 **AbdelhamidKhald**
@@ -354,19 +358,22 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **ahmedrangel**
 
   
-**kunalgoesbyken**
-
-  
 **matthyk**
 
   
 **Amorim33**
 
   
+**DanShinde**
+
+  
 **wilhelmer**
 
   
 **baywet**
+
+  
+**Babyy-dev**
 
   
 **YagUber**
@@ -420,10 +427,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **fuma-nama**
 
   
-**ATREAY**
+**chuckreynolds**
 
   
-**Duncanma**
+**ATREAY**
 
   
 **SimonVadier**
@@ -465,13 +472,16 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **soulchild**
 
   
+**Duncanma**
+
+  
 **aqeelat**
 
   
-**silkfire**
+**WDaan**
 
   
-**WDaan**
+**silkfire**
 
   
 **gsmcdonald**
@@ -483,58 +493,55 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **kou029w**
 
   
-**luke-hagar-sp**
-
-  
-**luc122c**
-
-  
-**mason-at-pieces**
-
-  
-**mouhannad-sh**
-
-  
-**PrinceManfred**
-
-  
 **SebastianBienert**
 
   
 **cyphercodes**
 
   
-**ryux1**
+**PrinceManfred**
 
   
-**rmp135**
+**mouhannad-sh**
 
   
-**roryschadler**
+**mason-at-pieces**
 
   
-**rpmccarter**
+**luc122c**
 
   
-**hrynevychroman**
-
-  
-**rbange**
-
-  
-**rcollas**
+**luke-hagar-sp**
 
   
 **bobheadxi**
 
   
-**robert-dean**
+**dalkedev**
 
   
-**rickihastings**
+**rcollas**
 
   
-**rhuanbarreto**
+**rbange**
+
+  
+**hrynevychroman**
+
+  
+**roman-ternovyi**
+
+  
+**rpmccarter**
+
+  
+**roryschadler**
+
+  
+**rmp135**
+
+  
+**ryux1**
 
   
 **mirismaili**
@@ -570,13 +577,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **smoores-dev**
 
   
-**not-my-profile**
+**soGit**
 
   
-**tinchoz49**
-
-  
-**dalkedev**
+**sidsri14**
 
   
 **MatteoH2O1999**
@@ -642,10 +646,19 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Fjandin**
 
   
-**bingbeann**
+**rhuanbarreto**
 
   
-**Chinlinlee**
+**rickihastings**
+
+  
+**robert-dean**
+
+  
+**sinh117801**
+
+  
+**bardrop**
 
   
 **bsdayo**
@@ -673,6 +686,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **gary5**
+
+  
+**iamsiddhesh-dev**
 
   
 **kwaichanz**
@@ -708,15 +724,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Huliiiiii**
 
   
-**soGit**
-
-  
-**sidsri14**
-
-  
-**sinh117801**
-
-  
 **smrtfl**
 
   
@@ -739,6 +746,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **TomzBench**
+
+  
+**cookieguru**
 
   
 **rektdeckard**
@@ -777,7 +787,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **zakaria-shahen**
 
   
-**foxfriends**
+**bingbeann**
+
+  
+**Chinlinlee**
+
+  
+**abdulamite**
 
   
 **carstenlebek**
@@ -786,13 +802,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **chadwhitacre**
 
   
+**chrisblaschke**
+
+  
 **chrislearn**
 
   
 **jensenbox**
-
-  
-**chuckreynolds**
 
   
 **ClanEver**
@@ -849,7 +865,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **facus26**
 
   
-**abdulamite**
+**filiabel**
 
   
 **MathurAditya724**
@@ -921,10 +937,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **cactyx**
 
   
-**jan-krueger**
+**foxfriends**
 
   
-**Tholdrim**
+**flovouin**
 
   
 **Jefwillems**
@@ -993,10 +1009,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **MarioGK**
 
   
-**filiabel**
+**not-my-profile**
 
   
-**flovouin**
+**tinchoz49**
 
   
 **Fdawgs**
@@ -1063,3 +1079,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **JacobCoffee**
+
+  
+**jan-krueger**
+
+  
+**Tholdrim**

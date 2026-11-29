@@ -1,6 +1,6 @@
 ---
 project: localsend
-stars: 100141
+stars: 101345
 description: An open-source cross-platform alternative to AirDrop
 url: https://github.com/localsend/localsend
 ---
@@ -229,6 +229,8 @@ Command Line Interface
 ----------------------
 
 The LocalSend CLI is a terminal client built on LocalSend Protocol v2.
+
+Linux CLI archives on the releases page are available for x86-64 and ARM64. Use the `-musl.tar.gz` archives for Alpine Linux (static musl binaries); the other Linux CLI archives use glibc.
 
 On macOS and Linux, install the CLI with Homebrew:
 

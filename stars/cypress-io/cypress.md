@@ -1,6 +1,6 @@
 ---
 project: cypress
-stars: 51035
+stars: 51047
 description: Fast, easy and reliable testing for anything that runs in a browser.
 url: https://github.com/cypress-io/cypress
 ---
@@ -9,6 +9,8 @@ url: https://github.com/cypress-io/cypress
 
 Run end-to-end and component tests in a real browser and rewind any failure.  
 Works wherever you do: your machine, CI, or your coding agent.
+
+cypress-overview-trimmed.mp4
 
 What is Cypress?
 ----------------

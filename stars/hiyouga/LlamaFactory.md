@@ -1,6 +1,6 @@
 ---
 project: LlamaFactory
-stars: 76175
+stars: 76319
 description: Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)
 url: https://github.com/hiyouga/LlamaFactory
 ---
@@ -311,6 +311,12 @@ ERNIE-4.5
 0.3B/21B/300B
 
 ernie\_nothink
+
+EXAONE-4.5 (text)
+
+33B
+
+exaone4\_5
 
 Falcon/Falcon H1
 
@@ -636,6 +642,8 @@ Yuan 2
 
 yuan
 
+EXAONE-4.5 text training requires Transformers 5.8.0 or later.
+
 Note
 
 For the "base" models, the `template` argument can be chosen from `default`, `alpaca`, `vicuna` etc. But make sure to use the **corresponding template** for the "instruct/chat" models.
@@ -881,10 +889,9 @@ Preference datasets
 -   Orca DPO (de)
 -   KTO mixed (en)
 
-Some datasets require confirmation before using them, so we recommend logging in with your Hugging Face account using these commands.
+Some datasets require confirmation before using them. After installing LlamaFactory, we recommend logging in with your Hugging Face account using this command.
 
-pip install "huggingface\_hub<1.0.0"
-huggingface-cli login
+hf auth login
 
 Requirement
 -----------
@@ -1129,11 +1136,19 @@ python -c "import torch; print(torch.cuda.is\_available())"
 
 If you see `True` then you have successfully installed PyTorch with CUDA support.
 
+For AMD ROCm users, install PyTorch from AMD's TheRock index instead. Replace `gfx1201` with the target of your GPU, which `rocm-bootstrap-detect` prints (install it with `pip install rocm-bootstrap`), or look it up in the GFX target table:
+
+pip uninstall torch torchvision torchaudio
+pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ "torch\[device-gfx1201\]" "torchvision\[device-gfx1201\]" torchaudio
+python -c "import torch; print(torch.cuda.is\_available(), torch.version.hip)"
+
+The ROCm build uses the same `torch.cuda` API, so `True` means the GPU is usable. On `gfx1101`, `gfx1102`, `gfx1150`, `gfx1151` and `gfx1200`, PyTorch only enables the AOTriton flash and memory-efficient SDPA backends with `set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`. Without it, `scaled_dot_product_attention` on these GPUs falls back to the math backend, which is much slower and uses far more memory.
+
 Try `dataloader_num_workers: 0` if you encounter `Can't pickle local object` error.
 
 #### Install BitsAndBytes
 
-To enable Quantized LoRA (QLoRA) on Windows, you need to install bitsandbytes.
+To enable Quantized LoRA (QLoRA) on Windows, you need to install bitsandbytes. Official releases since 0.50.2 include ROCm builds for Windows as well, so the same package works on AMD GPUs.
 
 For most users, it is recommended to install the latest official release:
 

@@ -1,6 +1,6 @@
 ---
 project: browserless
-stars: 13956
+stars: 13965
 description: Deploy headless browsers in Docker. Run on our cloud or bring your own. Free for non-commercial uses.
 url: https://github.com/browserless/browserless
 ---
@@ -155,6 +155,10 @@ Custom Enterprise infrastructure across major cloud providers.
 **Best for:** Large-scale enterprise deployments
 
 → Contact Sales
+
+### 🚀 One-Click Deploy
+
+Deploy the open source image to your own server with a hosting provider template.
 
 > **Want to dive deeper?** Check out this detailed guide for advanced stuff including Docker configuration, hosting providers, SDK extensions, and more.
 

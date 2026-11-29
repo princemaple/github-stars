@@ -1,6 +1,6 @@
 ---
 project: SandDance
-stars: 7161
+stars: 7162
 description: Visually explore, understand, and present your data.
 url: https://github.com/microsoft/SandDance
 ---

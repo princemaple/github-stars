@@ -1,6 +1,6 @@
 ---
 project: portmaster
-stars: 14120
+stars: 14172
 description: 🏔 Love Freedom - ❌ Block Mass Surveillance
 url: https://github.com/safing/portmaster
 ---

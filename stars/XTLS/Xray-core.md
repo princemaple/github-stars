@@ -1,6 +1,6 @@
 ---
 project: Xray-core
-stars: 43088
+stars: 43225
 description: Xray, Penetrates Everything. Also the best v2ray-core. Where the magic happens. An open platform for various uses.
 url: https://github.com/XTLS/Xray-core
 ---
@@ -9,8 +9,6 @@ Project X
 =========
 
 Project X originates from XTLS protocol, providing a set of network tools such as Xray-core and REALITY.
-
-README is open, so feel free to submit your project here.
 
 Sponsors
 --------
@@ -46,9 +44,9 @@ Project X Official Website
 Telegram
 --------
 
-Project X
-
 Project X Channel
+
+Project X (中文 / English)
 
 Project VLESS (Русский)
 
@@ -59,7 +57,6 @@ Installation
 
 -   Linux Script
     -   XTLS/Xray-install (**Official**)
-    -   tempest (supports `systemd` and OpenRC; Linux-only)
 -   Docker
     -   ghcr.io/xtls/xray-core (**Official**)
     -   teddysun/xray
@@ -75,12 +72,10 @@ Installation
     -   TX-UI
     -   CELERITY
 -   One Click
-    -   Xray-REALITY, xray-reality, reality-ezpz
-    -   Xray\_bash\_onekey, XTool, VPainLess
-    -   v2ray-agent, Xray\_onekey, ProxySU
+    -   xray-reality, Xray\_bash\_onekey
+    -   v2ray-agent, Xray\_onekey
 -   Magisk
     -   Magic\_V2Ray
-    -   Xray\_For\_Magisk
 -   Homebrew
     -   `brew install xray`
 
@@ -93,14 +88,7 @@ Usage
     -   All-in-One-fallbacks-Nginx
 -   Xray-examples
     -   XTLS/Xray-examples
-    -   chika0801/Xray-examples
     -   lxhao61/integrated-examples
--   Tutorial
-    -   XTLS Vision
-    -   REALITY (English)
-    -   XTLS-Iran-Reality (English)
-    -   Xray REALITY with 'steal oneself' (English)
-    -   Xray with WireGuard inbound (English)
 
 GUI Clients
 -----------
@@ -114,51 +102,48 @@ GUI Clients
     -   fancyss
 -   Windows
     -   v2rayN
-    -   Furious
-    -   Invisible Man - Xray
-    -   AnyPortal
     -   GenyConnect
     -   OneXray
     -   XrayUI-dev
     -   keqdroid
 -   Android
     -   v2rayNG
-    -   X-flutter
     -   SaeedDev94/Xray
     -   SimpleXray
     -   XrayFA
-    -   AnyPortal
     -   OneXray
     -   AsteriskNG
     -   keqdroid
 -   iOS & macOS arm64 & tvOS
-    -   Happ | Happ RU | Happ tvOS
+    -   Happ | Happ tvOS
     -   Streisand
     -   OneXray
     -   INCY
 -   macOS arm64 & x64
-    -   Happ | Happ RU
+    -   Happ
     -   V2rayU
     -   V2RayXS
-    -   Furious
     -   OneXray
-    -   GoXRay
-    -   AnyPortal
     -   v2rayN
     -   GenyConnect
     -   INCY
 -   Linux
     -   v2rayA
-    -   Furious
-    -   GorzRay
-    -   GoXRay
-    -   AnyPortal
     -   v2rayN
     -   GenyConnect
     -   OneXray
     -   keqdroid
 -   HarmonyOS
     -   Hey
+
+Project listing criteria
+
+To submit a project to the README, open a pull request. Projects are listed under these rules:
+
+-   Only submit projects that build their core experience on Xray-core and follow Xray's protocol choices and security requirements; merely offering it as an interchangeable core does not qualify.
+-   Projects must have been maintained for at least one month and have at least 30 stars.
+-   Projects with no activity for three months will be removed.
+-   Closed-source iOS clients must be submitted by their developers.
 
 Others that support VLESS, XTLS, REALITY, XUDP, PLUX...
 -------------------------------------------------------
@@ -175,14 +160,8 @@ Others that support VLESS, XTLS, REALITY, XUDP, PLUX...
 -   Xray Wrapper
     -   XTLS/libXray
     -   xtls-sdk
-    -   xtlsapi
     -   AndroidLibXrayLite
     -   flutter\_vless
-    -   Xray-core-python
-    -   xray-api
--   XrayR
-    -   XrayR-release
-    -   XrayR-V2Board
 -   Cores
     -   Amnezia VPN
     -   mihomo
@@ -191,7 +170,9 @@ Others that support VLESS, XTLS, REALITY, XUDP, PLUX...
 Contributing
 ------------
 
-Code of Conduct
+For code contributions, please read CONTRIBUTING.md and Code of Conduct before opening a pull request.
+
+Ask DeepWiki might be helpful.
 
 Credits
 -------

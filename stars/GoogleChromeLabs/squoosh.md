@@ -1,6 +1,6 @@
 ---
 project: squoosh
-stars: 26217
+stars: 26239
 description: Make images smaller using best-in-class codecs, right in the browser.
 url: https://github.com/GoogleChromeLabs/squoosh
 ---

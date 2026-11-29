@@ -1,6 +1,6 @@
 ---
 project: scanopy
-stars: 5987
+stars: 6028
 description: Network diagrams that update themselves
 url: https://github.com/scanopy/scanopy
 ---

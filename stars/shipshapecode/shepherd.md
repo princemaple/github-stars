@@ -1,6 +1,6 @@
 ---
 project: shepherd
-stars: 13838
+stars: 13844
 description: Guide your users through a tour of your app
 url: https://github.com/shipshapecode/shepherd
 ---

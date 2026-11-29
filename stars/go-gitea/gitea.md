@@ -1,6 +1,6 @@
 ---
 project: gitea
-stars: 59200
+stars: 59346
 description: Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD
 url: https://github.com/go-gitea/gitea
 ---
@@ -50,7 +50,7 @@ Note
 
 1.  **YOU MUST READ THE CONTRIBUTORS GUIDE BEFORE STARTING TO WORK ON A PULL REQUEST.**
 2.  New to the codebase? The development guide walks through setting up a local environment and building from source.
-3.  If you have found a vulnerability in the project, please write privately to **security@gitea.io**. Thanks!
+3.  If you have found a vulnerability in the project, please report it privately through a GitHub security advisory, see the security policy. Thanks!
 
 Translating
 -----------

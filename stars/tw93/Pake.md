@@ -1,6 +1,6 @@
 ---
 project: Pake
-stars: 63908
+stars: 64106
 description: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 url: https://github.com/tw93/Pake
 ---
@@ -12,7 +12,7 @@ Pake
 
 English · 中文 · 繁體 · 日本語 · 한국어 · Deutsch · Français
 
-> This repo is the free open-source Pake CLI, and everything below stays free. Prefer a graphical app? The Pake desktop app is a separate download from pake.run, its only official site. It makes apps from a ready-made gallery or any URL without Node.js or Rust, with settings, updates and separate apps for other accounts in one window. `pnpm install -g pake-cli` installs the CLI only.
+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The Pake desktop app has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
 
 Features
 --------
@@ -198,7 +198,7 @@ Use Pake (npm i -g pake-cli) to package webpages as desktop apps. Read https://u
 Development
 -----------
 
-Requires Rust `>=1.85` and Node `>=22` (recommended LTS; `>=20.9` also works), see the Tauri documentation for setup. If you are new to this toolchain, the CLI is the easier path.
+Requires Rust `>=1.85` and Node `>=22.12`, see the Tauri documentation for setup. If you are new to this toolchain, the CLI is the easier path.
 
 # Install dependencies
 pnpm i

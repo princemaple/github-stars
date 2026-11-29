@@ -1,6 +1,6 @@
 ---
 project: Winhance
-stars: 15031
+stars: 15189
 description: Application designed to optimize, customize and enhance your Windows experience.
 url: https://github.com/memstechtips/Winhance
 ---
@@ -38,7 +38,7 @@ The `Winhance.Installer.exe` includes both Installable and Portable versions dur
 Note
 
 This tool is currently in development. Any issues can be reported using the Issues tab.  
-Also, I'm not a developer, I'm just enjoying learning more about scripting/programming and learning as I go.  
+Also, I'm not a developer, I'm just enjoying learning developing this with the use of frontier AI models.  
   
 Please also understand that I prefer to develop and work on these projects independently.  
 I do value other people's insights and appreciate any feedback, but don't take it personally if a pull request is not accepted.
@@ -71,7 +71,7 @@ Current Features 🛠️
 -   Privacy Settings
 -   Gaming and Performance Optimizations
 -   Windows Updates
--   Power Settings with Power Plan selection
+-   Power Settings with Power Plan selection, including any plan already on the PC
 -   Sound Settings
 -   Notification Preferences
 
@@ -80,14 +80,26 @@ Current Features 🛠️
 -   Searchable interface with quick nav control
 -   Toggle switches and selection controls for each setting
 -   Windows Theme selector (Dark/Light Mode)
+-   Desktop background: a picture (one of Windows' own, this PC's, a recent one, or your own) with its fit, a solid color, or a slideshow of a folder with its interval and shuffle
 -   Taskbar Customization
 -   Start Menu Customization
 -   Explorer Customizations
+-   Time, region and language (time zone, regional format, home location, keyboard layout, system locale)
 
-### Advanced Tools 🛠️
+### Unattend ⚙️
+
+-   Build an autounattend.xml answer file from your selections in Builder Mode
+-   Choices that only live in the answer file: Windows edition and product key, processor architectures, the hardware check bypass, the accounts Setup creates, which Setup screens appear, the privacy questions, the computer name, .NET Framework 3.5, and how Winhance gets onto the new PC (a desktop shortcut or an automatic install after setup)
+-   Add PowerShell of your own: one script that runs as the system while Windows finishes setting up, one that runs for each person who signs in. Winhance carries them inside Winhancements.ps1 and logs what they did, and a broken script cannot stop the rest of the file
+-   Apps checked under External Software are installed by Winhance on the new PC after setup, for every account where the app allows it. With WIMUtil their installers, and installers of your own, go on the ISO so they install offline
+-   Time zone, regional format, keyboard layout and system locale come from the Customize page's Time, region and language section and ride into the answer file with the rest of your selections
+-   Every Optimize and Customize setting you include rides along too: the box on each section card includes or excludes a whole section.
+-   Drop the file into WIMUtil for a custom ISO, or onto the root of a bootable USB
+
+### WIMUtil 💿
 
 -   Create Custom Windows ISO's with WIMUtil (Windows Installation Media Utility) including adding drivers from current OS
--   Create autounattend.xml files based on your Winhance selections
+-   Set up the answer file from inside WIMUtil: the Generate card opens the Autounattend page's own cards in Builder mode and writes the file
 
 ### Other Settings
 

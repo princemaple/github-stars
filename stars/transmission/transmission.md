@@ -1,6 +1,6 @@
 ---
 project: transmission
-stars: 15446
+stars: 15488
 description: Official Transmission BitTorrent client repository
 url: https://github.com/transmission/transmission
 ---

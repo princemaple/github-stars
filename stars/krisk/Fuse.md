@@ -1,6 +1,6 @@
 ---
 project: Fuse
-stars: 20536
+stars: 20540
 description: Lightweight fuzzy-search, in JavaScript
 url: https://github.com/krisk/Fuse
 ---
@@ -9,6 +9,8 @@ Fuse.js
 =======
 
 Fuse.js is a lightweight, zero-dependency fuzzy-search library written in TypeScript. It works in the browser and on the server, and is designed for searching small-to-medium datasets on the client side where you can't rely on a dedicated search backend.
+
+> **Try the 7.6 beta.** Fuzzy search is 3.5 to 11 times faster and indexes use up to 10 times less memory, with the same results. `npm install fuse.js@beta`, and tell me how it goes in #869.
 
 ✨ What's New: Token Search
 --------------------------
@@ -76,7 +78,7 @@ Features
 
 ### Fuzzy Search
 
-The core of Fuse.js. Uses the Bitap algorithm for approximate string matching — handles typos, misspellings, and partial matches out of the box.
+The core of Fuse.js. Uses a single-pass bit-parallel algorithm (Myers) for approximate string matching. It handles typos, misspellings, and partial matches out of the box.
 
 fuse.search('javscript')
 // → \[{ item: { title: 'JavaScript: The Good Parts', author: 'Douglas Crockford' } }\]

@@ -1,6 +1,6 @@
 ---
 project: pocket-tts
-stars: 10372
+stars: 10438
 description: A TTS that fits in your CPU (and pocket)
 url: https://github.com/kyutai-labs/pocket-tts
 ---
@@ -410,6 +410,8 @@ Projects using Pocket TTS
 -   Libratory by @subev - Turns PDFs into read-along audiobooks with the narration highlighted on the printed page; Pocket TTS is one of its local narrators, with voice cloning from the picker.
 -   ToBe SAID Android, iOS/Mac, Windows by @lookbe - Pocket TTS that integrate into OS system voice with low latency and realtime streaming. Support quick language addition by using only HuggingFace url.
 -   Outmake by @DaneBentley - Free Mac app for running open models on the Mac itself. Pocket TTS is one of its built-in voices, run on device through the MLX port (mlx-community/pocket-tts) with no Python.
+-   Animama by @raymond-van - Open-source AI companion desktop app (macOS, Windows) with a 3D VRM avatar. Pocket TTS is its free built-in voice, running on device, with optional voice cloning.
+-   AndroidPockeTTS by @bioluminesceme - Android TTS app. Comes with the 15 Kyutai voices built in. It reads EPUB, DOCX and TXT documents (with chapter detection) and is fully offline. Uses the Pocket TTS Rust runtime on your phone's CPU, with an option in settings for older hardware. The app code is fully AI-generated.
 
 Prohibited use
 --------------

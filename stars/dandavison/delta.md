@@ -1,6 +1,6 @@
 ---
 project: delta
-stars: 32799
+stars: 32910
 description: A syntax-highlighting interface for git, diff, blame, and grep/ripgrep
 url: https://github.com/dandavison/delta
 ---
@@ -31,21 +31,21 @@ git config --global delta.navigate true
 git config --global delta.dark true  # or \`delta.light true\`, or omit for auto-detection
 git config --global merge.conflictStyle zdiff3
 
-Alternatively, delta can be used as a TUI based on gitu, with many keybindings for exploring `git diff`, `git show`, and `git log` views, the ability to stage directly from delta-rendered diffs (including side-by-side), reorder and fixup commits in your native log view, and all of gitu's other git operations (commit, push, pull, frebase, etc). This is a much more powerful way to use delta:
+Alternatively, delta can be used as a TUI based on gitu, with many keybindings for exploring `git diff`, `git show`, and `git log` views, the ability to stage directly from delta-rendered diffs (including side-by-side), reorder and fixup commits in your native log view, and all of gitu's other git operations (commit, push, pull, rebase, etc). This is a much more powerful way to use delta:
 
 \[pager\]
-    diff \= delta \--tui
-    show \= delta \--tui
-    log \= delta \--tui
+    diff \= delta tui
+    show \= delta tui
+    log \= delta tui
 
 See below for videos.
 
 A complete tui config with ideas for making it look nice
 
 \[pager\]
-    diff \= delta \--tui
-    show \= delta \--tui
-    log \= delta \--tui
+    diff \= delta tui
+    show \= delta tui
+    log \= delta tui
 
 # Everything below is optional: suggestions to show what is available.
 
@@ -53,7 +53,16 @@ A complete tui config with ideas for making it look nice
     commit-format \= tformat:%n%n▸ %h %C(blue)%an %C(blue)%ar%C(auto)%d%C(reset)%n%n    %C(green)%s%C(auto)
     commit-format-full \= tformat:%n%n▸ %h %C(blue)%an %C(blue)%ar%C(auto)%d%C(reset)%n%n%w(0,4,4)%C(green)%s%C(reset)%n%+b
 
-\[delta-tui\]
+\[delta\]
+    # Must match the first line of the \[pretty\] formats above, so that each
+    # commit is one cursor stop.
+    commit-regex \= ^(▸|commit )
+    commit-decoration-style \= blue ol
+    # Styles go in a feature rather than here, so that themes (\`T\`) can
+    # override them.
+    features \= my-theme
+
+    # The TUI's own settings. delta itself does not use them.
     # Arguments of the git log and git show that the TUI runs itself
     # (\`l l\`, \`right\` on a commit).
     log-args \= \--stat
@@ -64,19 +73,8 @@ A complete tui config with ideas for making it look nice
     file-header \= stat
     # Open every patch with its files folded.
     start-folded \= true
-
-\[delta-tui "general.views"\]
-    # use H to bind features, views, and commands to hotkeys
-    ignore-whitespace \= {command} \-w
-
-\[delta\]
-    # Must match the first line of the \[pretty\] formats above, so that each
-    # commit is one cursor stop.
-    commit-regex \= ^(▸|commit )
-    commit-decoration-style \= blue ol
-    # Styles go in a feature rather than here, so that themes (\`T\`) can
-    # override them.
-    features \= my-theme
+    # A view of your own; use H to bind features, views, and commands to keys.
+    view \= ignore-whitespace {command} \-w
 
 \[delta "my-theme"\]
     file-decoration-style \= magenta ul
@@ -94,7 +92,7 @@ Delta has many features and is very customizable; please see `delta -h` (short h
 Features
 --------
 
--   Interactive TUI (`--tui`)
+-   Interactive TUI (`delta tui`)
 -   Language syntax highlighting
 -   Word-level diff highlighting
 -   Side-by-side view with line-wrapping
@@ -182,7 +180,7 @@ Side-by-side view wraps long lines automatically:
 
 \[User manual\]
 
-`delta --tui` is an interactive git client and pager that renders with delta: navigate, fold, stage and discard in delta's output. It is based on gitu by altsem, a git client inspired by Magit, and is embedded via a fork.
+`delta tui` is an interactive git client and pager that renders with delta: navigate, fold, stage and discard in delta's output. It is based on gitu by altsem, a git client inspired by Magit, and is embedded via a fork.
 
 ### git diff
 

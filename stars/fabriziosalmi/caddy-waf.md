@@ -1,6 +1,6 @@
 ---
 project: caddy-waf
-stars: 886
+stars: 900
 description: Caddy WAF (Regex Rules, IP and DNS filtering, Rate Limiting, GeoIP, Tor, Anomaly Detection)
 url: https://github.com/fabriziosalmi/caddy-waf
 ---
@@ -12,7 +12,7 @@ A Web Application Firewall middleware for the Caddy web server, written in Go.
 
 -   **Module ID**: `http.handlers.waf` — registered in Caddy's package registry, so the module is selectable on the download page
 -   **Go module path**: `github.com/fabriziosalmi/caddy-waf`
--   **Current version**: `v0.4.18` (see `caddywaf.go` — `const wafVersionDefault`)
+-   **Current version**: `v0.4.19` (see `caddywaf.go` — `const wafVersionDefault`)
 -   **License**: AGPL-3.0 — note this is a copyleft licence; check it suits your deployment before integrating
 
 * * *
@@ -69,7 +69,7 @@ Periodic fetch from `https://check.torproject.org/torbulkexitlist`.
 
 Rate limiting
 
-Per-IP, sliding-window, optional per-path matching with regex patterns.
+Per-IP, fixed-window, optional per-path matching with regex patterns.
 
 Custom block responses
 
@@ -119,7 +119,7 @@ A representative provisioning log:
 ```
 INFO  Provisioning WAF middleware     {"log_level":"info","log_path":"debug.json","log_json":true,"anomaly_threshold":5}
 INFO  http.handlers.waf  Tor exit nodes updated  {"count":1093}
-INFO  WAF middleware version  {"version":"v0.4.18"}
+INFO  WAF middleware version  {"version":"v0.4.19"}
 INFO  Rate limit configuration  {"requests":100,"window":10,"cleanup_interval":300,"paths":["/api/v1/.*"],"match_all_paths":false}
 WARN  GeoIP database not found. Country blacklisting/whitelisting will be disabled  {"path":"GeoLite2-Country.mmdb"}
 INFO  IP blacklist loaded     {"path":"ip_blacklist.txt","valid_entries":223770,"invalid_entries":0,"total_lines":223770}
@@ -175,10 +175,10 @@ Caddy's maintainers are discussing whether to move `add-package`, `remove-packag
 
 Images are published to GitHub Container Registry on every release tag, for `linux/amd64` and `linux/arm64`:
 
-docker pull ghcr.io/fabriziosalmi/caddy-waf:0.4.18
-docker run --rm -p 8080:8080 ghcr.io/fabriziosalmi/caddy-waf:0.4.18
+docker pull ghcr.io/fabriziosalmi/caddy-waf:0.4.19
+docker run --rm -p 8080:8080 ghcr.io/fabriziosalmi/caddy-waf:0.4.19
 
-Tags are `0.4.18`, `0.4` and `latest` — note there is **no `v` prefix**, unlike the Go module version. Pin an exact version in anything you deploy. See `docs/docker.md` for volumes, Compose, and hot reload.
+Tags are `0.4.19`, `0.4` and `latest` — note there is **no `v` prefix**, unlike the Go module version. Pin an exact version in anything you deploy. See `docs/docker.md` for volumes, Compose, and hot reload.
 
 ### Method 6 — Prebuilt binary
 
@@ -315,7 +315,7 @@ Project layout
 ├── request.go             Target extraction (URI, headers, body, JSON paths, ...)
 ├── response.go            Response recorder, block writer
 ├── blacklist.go           IP and DNS blacklist loaders and lookups
-├── ratelimiter.go         Per-IP / per-path sliding-window rate limiter
+├── ratelimiter.go         Per-IP / per-path fixed-window rate limiter
 ├── geoip.go               MaxMind country and ASN lookups, with optional cache
 ├── tor.go                 Periodic Tor exit-node list fetcher
 ├── logging.go             Async log worker, sensitive-data redaction

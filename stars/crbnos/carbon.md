@@ -1,6 +1,6 @@
 ---
 project: carbon
-stars: 2855
+stars: 2869
 description: Open-source manufacturing ERP, MES and QMS. Quoting, MRP, inventory, shop floor, quality and lot/serial traceability on one Postgres schema, with a REST API and MCP server. Self-host or use Carbon Cloud.
 url: https://github.com/crbnos/carbon
 ---
@@ -226,7 +226,7 @@ Lingui
 
 Tooling
 
-pnpm, Turborepo, Biome, Vitest
+pnpm, Turborepo, oxlint, oxfmt, Vitest
 
 Docs
 
@@ -576,7 +576,7 @@ Seed a demo company
 
 `pnpm lint` / `pnpm test`
 
-Biome lint / unit tests
+oxlint lint / unit tests
 
 `pnpm exec turbo run typecheck --filter=<pkg>`
 
@@ -586,7 +586,7 @@ Typecheck one package
 
 Run a command in one workspace
 
-This project uses Biome for formatting and linting; install the VS Code extension for format-on-save.
+This project uses oxlint for linting and oxfmt for formatting; install the Oxc VS Code extension for lint and format-on-save.
 
   
 

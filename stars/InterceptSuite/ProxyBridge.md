@@ -1,6 +1,6 @@
 ---
 project: ProxyBridge
-stars: 7220
+stars: 7415
 description: Proxy Client to force proxy to any Windows, MacOS, Linux, Android & iOS Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
@@ -31,31 +31,15 @@ Table of Contents
 _If you find ProxyBridge useful, consider sponsoring to support ongoing development and new features!_  
   
 
-Sponsored  
-
-**NodeMaven**: The most efficient proxy provider for Web Scraping and Automation with the Highest Quality IP on the market.
-
-**Why NodeMaven?**
-
--   ZIP targeting
--   99.9% uptime
--   IP filtering: all proxies have fraud score <97%
--   No KYC required
--   Unique free tools: Proxy Bandwidth Checker, Meta Tag Checker, IP Lookup and others!
-
-**Special codes for ProxyBridge users:**
-
--   `PB2X` - 2X traffic for Black Friday
--   `PB35` - 35% off Mobile and Residential Proxies
--   `PB25` - 25% off ISP (Static) Proxies
-
 Download
 --------
 
 **Download ProxyBridge**  
 Windows x64 · macOS (x64 & arm64) · Linux (x64 & ARM64)
 
-The Android and iOS are under testing right now, hence build version is not yet availabe till final release. The iOS and Android apps are in iOS and Android, with build steps in each README if you want to try.
+The Android app is in closed testing on Google Play. To get access, join the ProxyBridge testers group with the Google account you use on your phone, then install the app from Google Play. You can also build it from source, see Android.
+
+The iOS app is still in testing, so there is no public release for it yet. You can build it from source, see iOS.
 
 Older versions
 
@@ -80,7 +64,7 @@ Screenshots
 -   Windows screenshots
 -   Linux screenshots
 -   iOS screenshots
--   Android app
+-   Android screenshots
 
 Inspect redirected traffic with InterceptSuite
 ----------------------------------------------

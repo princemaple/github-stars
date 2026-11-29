@@ -1,6 +1,6 @@
 ---
 project: ultralytics
-stars: 63645
+stars: 63825
 description: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking
 url: https://github.com/ultralytics/ultralytics
 ---
@@ -77,7 +77,7 @@ Discover more examples in the YOLO Python Docs.
 
 > **YOLO27 — Coming Soon:** Preview the upcoming family, currently undergoing final R&D. Models are not yet available, and no launch date is set.
 
-Ultralytics supports a wide range of YOLO models, from early versions like YOLOv3 to the latest YOLO26. The tables below showcase YOLO26 models pretrained on COCO for Detection, Segmentation, and Pose Estimation. Semantic Segmentation models are pretrained on Cityscapes, Depth Estimation models are pretrained on a broad multi-dataset mix and evaluated on NYU Depth V2, Classification models are pretrained on ImageNet, and OBB models are pretrained on DOTAv1. Tracking mode is compatible with Detection, Segmentation, Pose, and OBB models. The listed pretrained models download automatically from the latest Ultralytics release on first use.
+Ultralytics supports a wide range of YOLO models, from early versions like YOLOv3 to the latest YOLO26. The tables below showcase YOLO26 models for every supported task: Detection and Segmentation models are pretrained on COCO, Semantic Segmentation models on Cityscapes, Depth Estimation models on a broad multi-dataset mix (evaluated on NYU Depth V2), Classification models on ImageNet, Pose Estimation models on COCO-Pose, and OBB models on DOTAv1. Tracking mode is compatible with Detection, Segmentation, Pose, and OBB models. The listed pretrained models download automatically from the latest Ultralytics release on first use.
 
   
   
@@ -190,9 +190,8 @@ YOLO26x
 194.4
 
 -   **mAPval** values refer to single-model single-scale performance on the COCO val2017 dataset. See YOLO Performance Metrics for details.  
-    Reproduce with `yolo val detect data=coco.yaml device=0`. Add `nms=False` to reproduce the e2e column.
--   **Speed** metrics are averaged over COCO val images using an Amazon EC2 P4d instance. CPU speeds measured with ONNX export. GPU speeds measured with TensorRT export.  
-    Reproduce with `yolo val detect data=coco.yaml batch=1 device=0|cpu nms=False`
+    Reproduce with `yolo detect val data=coco.yaml device=0`. Add `nms=False` to reproduce the e2e column.
+-   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Segmentation (COCO)
 
@@ -304,9 +303,8 @@ YOLO26x-seg
 314.0
 
 -   **mAPval** values are for single-model single-scale on the COCO val2017 dataset. See YOLO Performance Metrics for details.  
-    Reproduce with `yolo val segment data=coco.yaml device=0 nms=False`
--   **Speed** metrics are averaged over COCO val images using an Amazon EC2 P4d instance. CPU speeds measured with ONNX export. GPU speeds measured with TensorRT export.  
-    Reproduce with `yolo val segment data=coco.yaml batch=1 device=0|cpu nms=False`
+    Reproduce with `yolo segment val data=coco.yaml device=0 nms=False`
+-   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Semantic Segmentation (Cityscapes)
 
@@ -513,7 +511,7 @@ YOLO26x-depth
 
 301.7
 
--   **δNYU1** is the percentage of pixels where the predicted depth is within a factor of 1.25 of the ground truth, on the NYU Depth V2 Eigen test split (654 images) with multi-scale + horizontal-flip TTA and log-least-squares alignment.
+-   **δNYU1** is the fraction of pixels where the predicted depth is within a factor of 1.25 of the ground truth, on the NYU Depth V2 Eigen test split (654 images) with multi-scale + horizontal-flip TTA and log-least-squares alignment.
 -   Single-scale accuracy without TTA is reproducible with `yolo depth val model=yolo26n-depth.pt data=nyu-depth.yaml imgsz=768 device=0` (substitute `model=` for each size), which uses median (scale-only) alignment and scores lower: δ1 0.783 (n), 0.793 (s), 0.840 (m), 0.853 (l), 0.860 (x).
 -   **abs\_rel** is the mean absolute relative error between predicted and ground-truth depth values.
 -   **rmse** is the root mean squared error in meters.
@@ -630,9 +628,8 @@ YOLO26x-cls
 13.5
 
 -   **acc** values represent model accuracy on the ImageNet dataset validation set.  
-    Reproduce with `yolo val classify data=path/to/ImageNet device=0`
--   **Speed** metrics are averaged over ImageNet val images using an Amazon EC2 P4d instance. CPU speeds measured with ONNX export. GPU speeds measured with TensorRT export.  
-    Reproduce with `yolo val classify data=path/to/ImageNet batch=1 device=0|cpu`
+    Reproduce with `yolo classify val data=path/to/ImageNet device=0`
+-   **Speed** metrics are averaged over ImageNet val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Pose (COCO)
 
@@ -744,9 +741,8 @@ YOLO26x-pose
 202.3
 
 -   **mAPval** values are for single-model single-scale on the COCO Keypoints val2017 dataset. See YOLO Performance Metrics for details.  
-    Reproduce with `yolo val pose data=coco-pose.yaml device=0 nms=False`
--   **Speed** metrics are averaged over COCO val images using an Amazon EC2 P4d instance. CPU speeds measured with ONNX export. GPU speeds measured with TensorRT export.  
-    Reproduce with `yolo val pose data=coco-pose.yaml batch=1 device=0|cpu nms=False`
+    Reproduce with `yolo pose val data=coco-pose.yaml device=0 nms=False`
+-   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Oriented Bounding Boxes (DOTAv1)
 
@@ -858,9 +854,8 @@ YOLO26x-obb
 520.1
 
 -   **mAPtest** values are for single-model multiscale performance on the DOTAv1 test set.  
-    Reproduce by `yolo val obb data=DOTAv1.yaml device=0 split=test nms=False save_json=True` and submit merged results to the DOTA evaluation server.
--   **Speed** metrics are averaged over DOTAv1 val images using an Amazon EC2 P4d instance. CPU speeds measured with ONNX export. GPU speeds measured with TensorRT export.  
-    Reproduce by `yolo val obb data=DOTAv1.yaml batch=1 device=0|cpu nms=False`
+    Reproduce by `yolo obb val data=DOTAv1.yaml device=0 split=test nms=False save_json=True` and submit merged results to the DOTA evaluation server.
+-   **Speed** metrics are averaged over DOTAv1 val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 🧩 Integrations
 ---------------

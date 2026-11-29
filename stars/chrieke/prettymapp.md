@@ -1,6 +1,6 @@
 ---
 project: prettymapp
-stars: 2849
+stars: 2852
 description: 🖼️ Create beautiful maps from OpenStreetMap data in a streamlit webapp
 url: https://github.com/chrieke/prettymapp
 ---

@@ -1,6 +1,6 @@
 ---
 project: wekan
-stars: 21174
+stars: 21179
 description: FLOSS kanban, built with Meteor. Official Public Support at GitHub issues only. Official Private Pre-Paid Support at https://wekan.fi/commercial-support/ only. Translation PRs to imports/i18n/data/en.i18n.json, other translations at https://app.transifex.com/wekan/wekan . No telemetry.
 url: https://github.com/wekan/wekan
 ---
@@ -35,6 +35,7 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
     -   All of them - SAP HANA only when asked - answer the same 110-query conformance catalogue the same way, checked by EVERYTHING in build.sh and build.bat.
 -   Features:
     -   Real-time user interface
+    -   Help button: a ? at every feature place - board views, sidebar, Board and Member Settings, card sections, Admin Panel panes - shows What is it? and How it works? in your own language
     -   All Boards page, Drag drop reorder with one or Multi-Selection:
         -   Board icons at Remaining, (Sub)Workspaces, Archive
         -   Shared Templates: Boards, Lists, Cards
@@ -51,11 +52,15 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
             -   Spreadsheets and tables: CSV / TSV
             -   Text and outlines: Markdown, Leo, OPML, Org mode
             -   Mail, calendars, chats and notes, each into the view it fits: Mail (mbox, .eml), iCalendar, Slack, Mattermost, Telegram, WhatsApp, Discord, Rocket.Chat, Evernote
+            -   Website: WordPress (.xml, and Squarespace, Wix and others that write it), WordPress REST API, Ghost, Blogger, Hugo / Jekyll / Eleventy / Astro (.zip of Markdown), HTML website and Medium (.zip), Substack
             -   Fetched from the service's API with your credentials: Planka, KanbanFlow, Basecamp, Microsoft To Do, OneNote and Teams, Google Tasks and Keep
             -   Large files are streamed to disk, within its free space or the Admin Panel limit
             -   Import many boards at once: several export files, or a .zip of them, each its own board; One board per project splits an export of a whole app into a board per project
     -   Change Color: Board theme and background image, Swimlane, List, Card
         -   Overrides: 1 Admin Panel, 2 Board Settings, 3 Member Settings
+    -   Professional services (PSA), from the user menu:
+        -   Workload and capacity: each person's hours against their working time across boards, absences, public holidays, allocations, placeholders for roles, billable utilization against a target, skills and who could do the work
+        -   Budget and billing: rates and cost rates, budget against cost and forecast, margin and unbilled work, time by day and its approval, expenses, fixed fees and monthly retainers, quotes, invoices of a period with VAT, payments and credit notes, as PDF, SVG, Excel, CSV and Peppol e-invoice, with the payment QR codes and bank barcodes of many countries, in each currency's own decimals
     -   Drag drop reorder with one or Multi-Selection:
         -   Board icons to Workspaces at All Boards page
         -   Swimlane, List, Minicard
@@ -70,7 +75,9 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
     -   Swimlanes, Lists
         -   Minicard: At list there is card, that has not been not opened yet
         -   Card: Opened card popup of minicard
-            -   Attachments viewer for PDF and Office documents
+            -   Attachments viewer for PDF and Office documents, and a slideshow that reads only what is on the screen - also of text, CSV, code, ZIP and tar listings, calendars, Outlook .msg and OpenDocument
+            -   Search inside attachments with Filter, Search and Search All Boards; every attachment's SHA-256 is checked when it is read, with a warning in Admin Panel / Problems when a file changed behind WeKan's back
+            -   The card details width is remembered per user, and an admin sets the default as a percentage of the browser window
             -   Kanban and Scrum flow fields: Blocked, Class of service, MoSCoW priority, WSJF score
         -   List policies, Definition of Ready, commitment point, WIP limit per person, lists split into Doing and Done
         -   Drag drop reorder one or Multi-Selection: Swimlanes, Lists, Minicards, Checklists, Checklist Items
@@ -81,7 +88,7 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
         -   Scrum: Product Backlog, Sprints, Sprint Report, Velocity, Burndown, Burnup, Release Burndown, Epic Progress
         -   Kanban flow: Cumulative Flow, Control, Cycle Time, Flow Efficiency, Lead Time, Throughput Histogram, WIP Run, Aging WIP, Blocker Analysis, Monte Carlo Forecasts, Process Behavior (XmR), Work Item Size vs. Cycle Time, Created vs. Resolved, Net Flow, Time in List, Average Age, Throughput Run Chart, Due Date Performance
         -   Overview: Statistics, Dashboard, Pulse, Workload, Distribution, Dependency Map, Activity Heatmap
-        -   Communication and code: Email, Chat, Version Control
+        -   Communication and code: Email, Chat, Version Control, Website: the board as a website, which a public board can show at its own address instead of the kanban, Shop: the products on the cards as a web shop - cart, checkout, orders as cards, Budget and billing's payment methods - which a public board can show instead of the kanban
         -   The charts and reports each have PDF and Excel export
     -   Right Sidebar / Board Settings:
     -   Rules: like IFTTT like Trello Butler
@@ -91,7 +98,7 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
         -   Import / Export IFTTT Rules; import n8n, Node-RED and Trello Butler; import / export Wrike workflows
     -   Export board :
         -   Select what to include: Card details, Board, Activities, Labels, People (Creator, Owner, Members, Assignees), Board Info (Board, List, Swimlane), Dates (Created, Received, Start, Due, End), Description, Custom Fields, Checklists, Subtasks, Comments, Attachments, Voting, Planning Poker, Stickers, Location (link to map based on coordinates), Dependencies, Sort, Scrum Settings
-    -   Export to (all formats): under the same headings as Import - WeKan: JSON with or without attachments, .zip with attachments; PDF, Excel, HTML, Calendar feed (iCal), Dependencies JSON/SVG, CSV , ; TSV - 37signals: Fizzy - Atlassian: Trello (JSON, .zip with attachments, or straight into Trello through its API), Jira - Microsoft: Planner, Azure DevOps Boards, Lists, Project (XML), Outlook (.eml), Teams, OneNote, GitHub - Sandstorm grain backups that Sandstorm restores: Prioritize, Yet Another TODO list, μTodo, SandChat, EtherCalc, Radicale calendar and address book, Davros, Hacker CMS - Kanban and project tools: Kanboard, Focalboard, MeisterTask, Obsidian Kanban, ClickUp, Nullboard, Kanri, monday.com, Wrike (Excel and workflow), Teamwork.com, Businessmap, Quire, Notion, Nextcloud Deck, OpenProject, Asana, Zenkit, Taiga - Issue trackers and version control: Linear, Pivotal Tracker, Redmine, GitLab, Gitea, Forgejo - Task and to-do apps: todo.txt, Taskwarrior, Todoist, TickTick, Tasks.org, Super Productivity, Vikunja - Text and outlines: Markdown, Leo, OPML, Org mode - Mail, chats and notes: mbox, Evernote, Mattermost, Rocket.Chat - Every export is written a page of cards at a time, so a large board exports without running out of memory
+    -   Export to (all formats): under the same headings as Import - WeKan: JSON with or without attachments, .zip with attachments; PDF, Excel, HTML, Calendar feed (iCal), Dependencies JSON/SVG, CSV , ; TSV - 37signals: Fizzy - Atlassian: Trello (JSON, .zip with attachments, or straight into Trello through its API), Jira - Microsoft: Planner, Azure DevOps Boards, Lists, Project (XML), Outlook (.eml), Teams, OneNote, GitHub - Sandstorm grain backups that Sandstorm restores: Prioritize, Yet Another TODO list, μTodo, SandChat, EtherCalc, Radicale calendar and address book, Davros, Hacker CMS - Kanban and project tools: Kanboard, Focalboard, MeisterTask, Obsidian Kanban, ClickUp, Nullboard, Kanri, monday.com, Wrike (Excel and workflow), Teamwork.com, Businessmap, Quire, Notion, Nextcloud Deck, OpenProject, Asana, Zenkit, Taiga - Issue trackers and version control: Linear, Pivotal Tracker, Redmine, GitLab, Gitea, Forgejo - Task and to-do apps: todo.txt, Taskwarrior, Todoist, TickTick, Tasks.org, Super Productivity, Vikunja - Text and outlines: Markdown, Leo, OPML, Org mode - Mail, chats and notes: mbox, Evernote, Mattermost, Rocket.Chat - Website: WordPress (.xml and REST API .json), Ghost, Blogger, Hugo / Jekyll / Eleventy / Astro (.zip of Markdown), HTML website (.zip, the published site ready for any web server) - Every export is written a page of cards at a time, so a large board exports without running out of memory
     -   Export all boards at once (All Boards sidebar, or Multi-Selection): Excel as one workbook with a sheet per board, every other format as a .zip with a file per board
     -   Scrum Settings: Definition of Ready and Done, Daily standup timer, Retrospective board
     -   Change color theme, Change Background Image, Date settings
@@ -102,17 +109,19 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
 -   Admin Panel
     -   Settings
         -   Version
-        -   Features: which features this WeKan offers, Card fields, Feature profiles
+        -   Features: which features this WeKan offers, Card fields, Feature profiles, Turn off all webhooks at once: every webhook screen hidden, nothing sent and no webhook added or changed on the server, the saved ones kept
         -   Appearance: What is shown/hidden, Whitelabeling
         -   Announcement
         -   Accessibility
         -   Translation: Add custom translation strings
         -   PWA
         -   Global Webhooks
+        -   Privacy and security: Allowed addresses, the IPv4 and IPv6 addresses and ranges the Admin Panel and the admin REST API can be used from
 -   People
     -   Email, Notifications, Domains, Organizations, Teams, People
     -   Locked Users, Roles, Shared Templates
     -   Login, SAML, LDAP, OAuth2 login providers, Passwordless login
+-   Cloud, only in a container started with the environment variable `CLOUD=<its domain>`: the Cloud Panel. Its site administrators are the Cloud Admins - the first registered user is one - and keep the customer domains, each with its own WeKan and MongoDB or sharing this WeKan, merge many WeKans into one, with CloudFlare DNS, Caddy routes, invoices, support tickets and chat on a support board per domain, and the addresses a Cloud Admin may sign in from. A customer signs in there with the password of their own WeKan, checked against its database, and sees their invoices, tickets and chat. No REST API at that address
 -   Attachments
     -   Scheduled Backups, Continuous realtime backups, Move Attachments, Default Save Storage, Limits
     -   Storage: MongoDB GridFS, Filesystem, S3/MinIO, Azure Blob, Google Cloud
@@ -127,6 +136,7 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
         -   Security: shows any attempted attacks based on names from https://wekan.fi/hall-of-fame/ like built-in SIEM with country flag and city based of location of IP address based on location headers like CloudFlare etc
         -   Impersonation
         -   Performance, Speed, Tests, CPU usage, Instrumentation, Broken Cards, Files, Rules, Boards, Recovery, Offices, API, Database problems, Filesystem integrity
+        -   Webhooks: every webhook, its board or Global, the user who added it and what it sends, tokens hidden
 -   Platforms:
     -   Windows/Mac/Linux bundle .zip
     -   Linux Snap: Automatic updates

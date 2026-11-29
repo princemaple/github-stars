@@ -37,6 +37,7 @@ Table of Contents
     -   OpsGenie
 -   **API management**
     -   Echolon
+    -   Scalekit
     -   Zuplo
 -   **App hosting**
     -   Alwaysdata
@@ -141,12 +142,15 @@ Table of Contents
 -   **Dependency management**
     -   Dependabot
 -   **DNS hosting**
+    -   Linkora
     -   LuaDNS
+    -   prod.page
 -   **Emailing**
     -   AliasMail
     -   Elastic Email
     -   Emaillabs
     -   FairValid
+    -   InboxShield
     -   Mailazy
     -   Mailtrap
     -   Parsio Email Parser
@@ -188,6 +192,7 @@ Table of Contents
     -   ExchangeRate-API
     -   Fair Value Calculator
     -   FingerprintJS Pro
+    -   Free LLM API Hub
     -   FXMacroData
     -   Geocodio
     -   Indexed
@@ -207,6 +212,7 @@ Table of Contents
     -   Segment
     -   Visual Studio Mobile Center
 -   **Monitoring**
+    -   12happy
     -   DMARCmetric
     -   Google Stackdriver
     -   Healthchecks.io
@@ -286,5 +292,7 @@ Table of Contents
     -   PhantomJsCloud
 -   **Website audit**
     -   Checkbot
+    -   CiteReady
     -   RatedWithAI
     -   Vaneform
+    -   VibeShield

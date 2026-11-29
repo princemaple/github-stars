@@ -1,6 +1,6 @@
 ---
 project: duf
-stars: 15400
+stars: 15411
 description: Disk Usage/Free Utility - a better 'df' alternative
 url: https://github.com/muesli/duf
 ---

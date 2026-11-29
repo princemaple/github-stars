@@ -1,6 +1,6 @@
 ---
 project: pdfcpu
-stars: 8917
+stars: 8925
 description: PDF tooling for Go and the command line.
 url: https://github.com/pdfcpu/pdfcpu
 ---

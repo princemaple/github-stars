@@ -1,6 +1,6 @@
 ---
 project: paper-mono
-stars: 1540
+stars: 1556
 description: null
 url: https://github.com/paper-design/paper-mono
 ---

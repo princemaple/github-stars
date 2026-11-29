@@ -1,6 +1,6 @@
 ---
 project: lobehub
-stars: 85955
+stars: 86239
 description: 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.
 url: https://github.com/lobehub/lobehub
 ---

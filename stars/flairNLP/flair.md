@@ -1,6 +1,6 @@
 ---
 project: flair
-stars: 14398
+stars: 14401
 description: A very simple framework for state-of-the-art Natural Language Processing (NLP)
 url: https://github.com/flairNLP/flair
 ---

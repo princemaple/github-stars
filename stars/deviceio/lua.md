@@ -1,6 +1,6 @@
 ---
 project: lua
-stars: 230
+stars: 231
 description: A Lua 5.3 runtime in pure Elixir
 url: https://github.com/deviceio/lua
 ---

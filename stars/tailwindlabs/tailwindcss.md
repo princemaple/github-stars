@@ -1,6 +1,6 @@
 ---
 project: tailwindcss
-stars: 98698
+stars: 98884
 description: A utility-first CSS framework for rapid UI development.
 url: https://github.com/tailwindlabs/tailwindcss
 ---

@@ -1,6 +1,6 @@
 ---
 project: fucking-algorithm
-stars: 136072
+stars: 136104
 description: Crack LeetCode, not only how, but also why. 
 url: https://github.com/labuladong/fucking-algorithm
 ---

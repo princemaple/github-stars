@@ -1,6 +1,6 @@
 ---
 project: lighthouse
-stars: 31180
+stars: 31229
 description: Automated auditing, performance metrics, and best practices for the web.
 url: https://github.com/GoogleChrome/lighthouse
 ---

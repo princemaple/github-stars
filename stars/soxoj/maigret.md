@@ -1,6 +1,6 @@
 ---
 project: maigret
-stars: 41140
+stars: 41405
 description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
 url: https://github.com/soxoj/maigret
 ---
@@ -82,9 +82,18 @@ Main features
 
 For the complete feature list, see the features documentation.
 
-### Used by
+### Trusted by
 
-Professional OSINT and social-media analysis tools built on Maigret:
+Maigret is a command-line tool you can run by hand, and also a building block inside many other open-source and commercial OSINT tools:
+
+-   **75,000+ installs a month** of the Python library from PyPI, by CLI users and developers
+-   **100+ public open-source projects** on GitHub depend on Maigret, among them Flowsint, Emploleaks by Infobyte and InfoHound by Fundació i2CAT
+-   **15+ OSINT services and tools** run on Maigret's site database and checking engine, such as Social Links, Noimosiny, WhatsMyName.io, FreeUsername and others:
+    -   online APIs on Apify and other platforms
+    -   Telegram and Discord bots
+    -   mobile applications
+
+_Maigret is MIT-licensed. We don't maintain or vouch for third-party tools built on it._
 
 Demo
 ----

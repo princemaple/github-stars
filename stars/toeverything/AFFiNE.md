@@ -1,6 +1,6 @@
 ---
 project: AFFiNE
-stars: 76333
+stars: 79948
 description: There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. 
 url: https://github.com/toeverything/AFFiNE
 ---
@@ -49,11 +49,11 @@ Features
 
 **Multimodal AI partner ready to kick in any work**
 
--   Write up professional work report? Turn an outline into expressive and presentable slides? Summary an article into a well-structured mindmap? Sorting your job plan and backlog for tasks? Or... draw and code prototype apps and web pages directly all with one prompt? With you, AFFiNE AI pushes your creativity to the edge of your imagination, just like Canvas AI to generate mind map for brainstorming.
+-   Write up a professional work report? Turn an outline into expressive and presentable slides? Summarize an article into a well-structured mindmap? Sort your job plan and backlog tasks? Or... draw and code prototype apps and web pages directly, all with one prompt? AFFiNE AI pushes your creativity to the edge of your imagination, just like Canvas AI to generate mind maps for brainstorming.
 
 **Local-first & Real-time collaborative**
 
--   We love the idea of local-first that you always own your data on your disk, in spite of the cloud. Furthermore, AFFiNE supports real-time sync and collaborations on web and cross-platform clients.
+-   We love the idea of local-first -- you always own your data on your disk, independent of the cloud. Furthermore, AFFiNE supports real-time sync and collaborations on web and cross-platform clients.
 
 **Self-host & Shape your own AFFiNE**
 
@@ -62,17 +62,17 @@ Features
 Acknowledgement
 ---------------
 
-“We shape our tools and thereafter our tools shape us”. A lot of pioneers have inspired us along the way, e.g.:
+“We shape our tools and thereafter our tools shape us.” A lot of pioneers have inspired us along the way, e.g.:
 
 -   Quip & Notion with their great concept of “everything is a block”
 -   Trello with their Kanban
 -   Airtable & Miro with their no-code programmable datasheets
--   Miro & Whimiscal with their edgeless visual whiteboard
+-   Miro & Whimsical with their edgeless visual whiteboard
 -   Remote & Capacities with their object-based tag system
 
-There is a large overlap of their atomic “building blocks” between these apps. They are not open source, nor do they have a plugin system like Vscode for contributors to customize. We want to have something that contains all the features we love and also goes one step even further.
+There is a large overlap of their atomic “building blocks” between these apps. They are not open source, nor do they have a plugin system like Vscode for contributors to customize. We want to have something that contains all the features we love and also goes one step further.
 
-Thanks for checking us out, we appreciate your interest and sincerely hope that AFFiNE resonates with you! 🎵 Checking https://affine.pro/ for more details ions.
+Thanks for checking us out, we appreciate your interest and sincerely hope that AFFiNE resonates with you! 🎵 Check https://affine.pro/ for more details.
 
 Contributing
 ------------
@@ -101,7 +101,7 @@ Discuss and ask questions
 
 A place to ask, learn and engage with others
 
-Calling all developers, testers, tech writers and more! Contributions of all types are more than welcome, you can read more in docs/types-of-contributions.md. If you are interested in contributing code, read our docs/CONTRIBUTING.md and feel free to check out our GitHub issues to get stuck in to show us what you’re made of.
+Calling all developers, testers, tech writers and more! Contributions of all types are more than welcome, you can read more in docs/types-of-contributions.md. If you are interested in contributing code, read our docs/CONTRIBUTING.md and feel free to check out our GitHub issues to show us what you’re made of.
 
 **Before you start contributing, please sign our Contributor License Agreement — it takes less than a minute with your GitHub account. Pull requests cannot be merged until every committer has signed (the `license/cla` check on your PR). Full text: CLA.md.**
 
@@ -114,7 +114,7 @@ If you have questions, you are welcome to contact us. One of the best places to 
 Templates
 ---------
 
-AFFiNE now provides pre-built templates from our team. Following are the Top 10 most popular templates among AFFiNE users,if you want to contribute, you can contribute your own template so other people can use it too.
+AFFiNE now provides pre-built templates from our team. Following are the Top 10 most popular templates among AFFiNE users. You can contribute your own template so other people can use it too.
 
 -   vision board template
 -   one pager template
@@ -187,7 +187,7 @@ We would also like to give thanks to open-source projects that make AFFiNE possi
 -   Other upstream dependencies.
     
 
-Thanks a lot to the community for providing such powerful and simple libraries, so that we can focus more on the implementation of the product logic, and we hope that in the future our projects will also provide a more easy-to-use knowledge base for everyone.
+Thanks a lot to the community for providing such powerful and simple libraries, so that we can focus more on the implementation of the product logic, and we hope that in the future our projects will also provide an easier-to-use knowledge base for everyone.
 
 Contributors
 ------------
@@ -225,9 +225,9 @@ License
 
 ### Editions
 
--   AFFiNE Community Edition (CE) is the current available version, it's free for self-host under the MIT license.
+-   AFFiNE Community Edition (CE) is the currently available version. It's free for self-hosting under the MIT license.
     
--   AFFiNE Enterprise Edition (EE) is yet to be published, it will have more advanced features and enterprise-oriented offerings, including but not exclusive to rebranding and SSO, advanced admin and audit, etc., you may refer to https://affine.pro/pricing for more information
+-   AFFiNE Enterprise Edition (EE) is yet to be published, it will have more advanced features and enterprise-oriented offerings, including but not exclusive to rebranding and SSO, advanced admin and audit, etc. You may refer to https://affine.pro/pricing for more information.
     
 
 See LICENSE for details.

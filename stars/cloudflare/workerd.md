@@ -1,6 +1,6 @@
 ---
 project: workerd
-stars: 9235
+stars: 9298
 description: The JavaScript / Wasm runtime that powers Cloudflare Workers
 url: https://github.com/cloudflare/workerd
 ---
@@ -72,15 +72,11 @@ To build `workerd`, you need:
 
 You may then build `workerd` at the command-line with:
 
-```
 bazel build //src/workerd/server:workerd
-```
 
 You can pass `--config=release` to compile in release mode:
 
-```
 bazel build //src/workerd/server:workerd --config=release
-```
 
 You can also build from within Visual Studio Code using the instructions in docs/vscode.md.
 
@@ -88,48 +84,41 @@ The compiled binary will be located at `bazel-bin/src/workerd/server/workerd`.
 
 If you run a Bazel build before you've installed some dependencies (like Xcode), and then you install the dependencies, you must resync locally cached toolchains, or clean Bazel's cache, otherwise you might get strange errors:
 
-```
 bazel fetch --configure --force
-```
 
 If that fails, you can try:
 
-```
 bazel clean --expunge
-```
 
 The cache will now be cleaned and you can try building again.
 
 If you have a fairly recent clang packages installed you can build a more performant release version of workerd:
 
-```
 bazel build --config=thin-lto //src/workerd/server:workerd
-```
 
 ### Configuring `workerd`
 
 `workerd` is configured using a config file written in Cap'n Proto text format.
 
-For simple projects, `workerd serve wrangler.jsonc` also accepts a Wrangler config. `main` is bundled with esbuild, as Wrangler does. The supported fields are `name`, `main`, `compatibility_date`, `compatibility_flags`, `vars`, `durable_objects`, `exports`, `migrations`, `no_bundle`, `$schema` and, with `--experimental`, `kv_namespaces`, `r2_buckets`, `triggers.crons`, `queues`, `workflows`, `d1_databases`, `secrets_store_secrets`, `ratelimits` and `assets`; any other field is an error. With `assets`, `main` may be left out to serve files only, and then fields that need a Worker are an error. Each KV namespace and each D1 database is one Durable Object, so its throughput is that of one object; each R2 object is an object in the store. A cluster's bucket should have a lifecycle rule that aborts incomplete multipart uploads, or the parts of R2 uploads that never finish stay forever. A Secrets Store secret's value is the environment variable `WORKERD_SECRET_` plus its `secret_name`, upper-cased, with other characters than letters and digits as `_` (`api-key` is `WORKERD_SECRET_API_KEY`), read when the server starts and never written to disk, so a name has one value in every store. A Worker can only `get()` it, as on Cloudflare; wrangler's local `secrets-store secret` commands write Miniflare's state and do not set it. Secrets Store secrets and rate limits are called over JS RPC, so the Worker needs a compatibility date of 2024-04-03 or later, or the `rpc` flag, and for secrets before 2024-03-26 also `fetcher_no_get_put_delete`. Rate limits count in the server's memory, and a restart forgets the counts.
+For simple projects, `workerd serve wrangler.jsonc` also accepts a Wrangler config. Given a project directory, as in `workerd serve .`, it serves the directory's `wrangler.json`, else its `wrangler.jsonc`. `main` is bundled with esbuild, as Wrangler does, unless `no_bundle` is set. The supported fields are `name`, `main`, `compatibility_date`, `compatibility_flags`, `vars`, `durable_objects`, `exports`, `migrations`, `no_bundle`, `$schema` and, with `--experimental`, `kv_namespaces`, `r2_buckets`, `triggers.crons`, `queues`, `workflows`, `d1_databases`, `secrets_store_secrets`, `ratelimits` and `assets`; any other field is an error. With `assets`, `main` may be left out to serve files only, and then fields that need a Worker are an error. Each KV namespace and each D1 database is one Durable Object, so its throughput is that of one object; each R2 object is an object in the store. A cluster's bucket should have a lifecycle rule that aborts incomplete multipart uploads, or the parts of R2 uploads that never finish stay forever. A Secrets Store secret's value is the environment variable `WORKERD_SECRET_` plus its `secret_name`, upper-cased, with other characters than letters and digits as `_` (`api-key` is `WORKERD_SECRET_API_KEY`), read when the server starts and never written to disk, so a name has one value in every store. A Worker can only `get()` it, as on Cloudflare; wrangler's local `secrets-store secret` commands write Miniflare's state and do not set it. Secrets Store secrets and rate limits are called over JS RPC, so the Worker needs a compatibility date of 2024-04-03 or later, or the `rpc` flag, and for secrets before 2024-03-26 also `fetcher_no_get_put_delete`. Rate limits count in the server's memory, and a restart forgets the counts.
 
 A simple "Hello World!" config file might look like:
 
-```
 using Workerd = import "/workerd/workerd.capnp";
 
 const config :Workerd.Config = (
-  services = [
+  services = \[
     (name = "main", worker = .mainWorker),
-  ],
+  \],
 
-  sockets = [
+  sockets = \[
     # Serve HTTP on port 8080.
     ( name = "http",
-      address = "*:8080",
+      address = "\*:8080",
       http = (),
       service = "main"
     ),
-  ]
+  \]
 );
 
 const mainWorker :Workerd.Worker = (
@@ -138,15 +127,12 @@ const mainWorker :Workerd.Worker = (
   # Learn more about compatibility dates at:
   # https://developers.cloudflare.com/workers/platform/compatibility-dates/
 );
-```
 
 Where `hello.js` contains:
 
-```
-addEventListener("fetch", event => {
+addEventListener("fetch", event \=> {
   event.respondWith(new Response("Hello World"));
 });
-```
 
 Complete reference documentation is provided by the comments in workerd.capnp.
 
@@ -189,15 +175,14 @@ One good way to manage `workerd` in production is using `systemd`. Particularly 
 
 Here's an example system service file, assuming your config defines two sockets named `http` and `https`:
 
-```
 # /etc/systemd/system/workerd.service
-[Unit]
+\[Unit\]
 Description=workerd runtime
 After=local-fs.target remote-fs.target network-online.target
 Requires=local-fs.target remote-fs.target workerd.socket
 Wants=network-online.target
 
-[Service]
+\[Service\]
 Type=exec
 ExecStart=/usr/bin/workerd serve /etc/workerd/config.capnp --socket-fd http=3 --socket-fd https=4
 Sockets=workerd.socket
@@ -212,24 +197,21 @@ Group=nogroup
 # Hardening measure: Do not allow workerd to run suid-root programs.
 NoNewPrivileges=true
 
-[Install]
+\[Install\]
 WantedBy=multi-user.target
-```
 
 And corresponding sockets file:
 
-```
 # /etc/systemd/system/workerd.socket
-[Unit]
+\[Unit\]
 Description=sockets for workerd
 PartOf=workerd.service
 
-[Socket]
+\[Socket\]
 ListenStream=0.0.0.0:80
 ListenStream=0.0.0.0:443
 
-[Install]
+\[Install\]
 WantedBy=sockets.target
-```
 
 Once these files are in place you can enable the service -- see the systemd documentation or ask your favorite LLM for details.

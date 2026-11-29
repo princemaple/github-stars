@@ -1,6 +1,6 @@
 ---
 project: utoo
-stars: 2561
+stars: 2562
 description: A unified toolchain for web development
 url: https://github.com/utooland/utoo
 ---

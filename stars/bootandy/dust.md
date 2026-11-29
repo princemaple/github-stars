@@ -1,6 +1,6 @@
 ---
 project: dust
-stars: 12683
+stars: 12772
 description: A more intuitive version of du in rust
 url: https://github.com/bootandy/dust
 ---

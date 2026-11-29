@@ -1,6 +1,6 @@
 ---
 project: fastai
-stars: 28273
+stars: 28283
 description: The fastai deep learning library
 url: https://github.com/fastai/fastai
 ---
@@ -52,12 +52,10 @@ fastai is organized around two main design goals: to be approachable and rapidly
 Migrating from other libraries
 ------------------------------
 
-It’s very easy to migrate from plain PyTorch, Ignite, or any other PyTorch-based library, or even to use fastai in conjunction with other libraries. Generally, you’ll be able to use all your existing data processing code, but will be able to reduce the amount of code you require for training, and more easily take advantage of modern best practices. Here are migration guides from some popular libraries to help you on your way:
+It’s very easy to migrate from plain PyTorch or any other PyTorch-based library, or even to use fastai in conjunction with other libraries. Generally, you’ll be able to use all your existing data processing code, but will be able to reduce the amount of code you require for training, and more easily take advantage of modern best practices. Here are migration guides from some popular libraries to help you on your way:
 
 -   Plain PyTorch
--   Ignite
 -   Lightning
--   Catalyst
 
 Windows Support
 ---------------

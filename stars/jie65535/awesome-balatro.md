@@ -1,6 +1,6 @@
 ---
 project: awesome-balatro
-stars: 1299
+stars: 1302
 description: A list of Balatro Mods and Tools
 url: https://github.com/jie65535/awesome-balatro
 ---
@@ -91,6 +91,7 @@ Tools
 -   BalatroWebSiteTemplate - Use web pages to show your Jokers. like this. by @notmario
 -   Blueprint - An online seed analyzer inspired by the soul, with joker spoilers and queue support @miaklwalker
 -   BusDash - Win rate dashboard for gold stake players, by @Bus693
+-   endless-loop-music - Browser demo of why Balatro's music never sounds like a loop: five synced tracks that switch with Blind, Shop and Boss Blind, the 0.7× slowdown and the Game Over tape stop, checked against the game's source. Original music synthesized in Web Audio, no game assets. Source. by @JonasJoe233
 -   GamePilot Blue Joker calculator - Calculate Blue Joker's additive Chips from cards remaining in the draw deck, with an illustrative Mult estimate and explicit limitations. by @yl124915300-dot
 -   Immolate - An OpenCL seed searcher for Balatro. by @MathIsFun\_
 -   JokerDeck - A mod manager for Balatro with mod browsing, one-click install, instant enable/disable on browser and locally, dependency detection and more. by @Ch3rryC0d3r
@@ -365,6 +366,8 @@ Mods (Require **Steamodded**)
     
 -   Colored Card Pack - 7 3 common, 2 uncommon, and 2 rare jokers similar to Red Card, by @benjistokman
     
+-   Cursed Gifts - Taiwanese ghost-month folk horror: 19 Jokers, a Joss Paper pack and 3 challenges. Cursed gifts can't be destroyed, only passed on. by @William-Z14
+    
 -   D6 Jokers | discord - Adds D6 Jokers that have their effects determined by a die roll. by @ItsFlowwey
     
 -   Date A Live - Adds 19 jokers from anime DATE A LIVE. by @snowylight
@@ -395,7 +398,7 @@ Mods (Require **Steamodded**)
     
 -   LushMod - Pack with 9 jokers with some interesting effects. by @lusciousdev
     
--   Lynverse Jokers - A pack of 15 Jokers based on some lovely ladies! by @AlexyoTheFirst
+-   Lynverse Jokers - A pack with 30 Jokers of lovely ladies! by @AlexyoTheFirst
     
 -   Milatro - Adds 30 new vanilla inspired Jokers to allow for new builds and synergies. by @MilanKapitein
     

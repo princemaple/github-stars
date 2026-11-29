@@ -20,44 +20,39 @@ To use Sentry in your project, add it as a dependency in your `mix.exs` file.
 
 Sentry does not install a JSON library nor an HTTP client by itself. Sentry will default to the built-in `JSON` for JSON and Finch for HTTP requests, but can be configured to use other ones. To use the default ones, do:
 
-```
 defp deps do
-  [
-    # ...
+  \[
+    \# ...
 
-    {:sentry, "~> 13.0"},
+    {:sentry, "~> 14.1"},
     {:jason, "~> 1.4"},
     {:finch, "~> 0.21"}
-  ]
+  \]
 end
-```
 
 Warning
 
 If you're using an Elixir version before 1.18, the Sentry SDK will default to Jason as the JSON library. However, you **must** add it to your dependencies:
 
-```
 defp deps do
-  [
-    # ...
-    {:sentry, "~> 10.8.1"},
-    {:jason, "~> 1.4"}
-  ]
+  \[
+    \# ...
+    {:sentry, "~> 14.1"},
+    {:jason, "~> 1.4"},
+    {:finch, "~> 0.21"}
+  \]
 end
-```
 
 ### Configuration
 
 Sentry has a range of configuration options, but most applications will have a configuration that looks like the following:
 
-```
-# config/config.exs
+\# config/config.exs
 config :sentry,
-  dsn: "https://public_key@app.getsentry.com/1",
-  environment_name: config_env(),
-  enable_source_code_context: true,
-  root_source_code_paths: [File.cwd!()]
-```
+  dsn: "https://public\_key@app.getsentry.com/1",
+  environment\_name: config\_env(),
+  enable\_source\_code\_context: true,
+  root\_source\_code\_paths: \[File.cwd!()\]
 
 ### Usage
 
@@ -65,21 +60,19 @@ This library comes with a `:logger` handler, `Sentry.LoggerHandler`, that does t
 
 Set the `:logs` option in your Sentry config and the SDK **attaches the handler automatically** — you don't need to touch your `:logger` configuration or your `application.ex`. Without `:logs`, the handler is not attached at all. The two features have separate opt-ins: `:level` turns on structured logs, and `:capture_log_messages` turns on reporting standalone `Logger` messages as error events:
 
-```
-# config/prod.exs
+\# config/prod.exs
 config :sentry,
-  # ...your other Sentry config...
-  logs: [
-    # Structured logs sent to Sentry's Logs UI.
+  \# ...your other Sentry config...
+  logs: \[
+    \# Structured logs sent to Sentry's Logs UI.
     level: :info,
-    metadata: [:request_id],
-    # Also turn standalone Logger messages into Sentry error events.
-    # Omit these to only report crashes as error events.
-    capture_log_messages: true,
-    capture_level: :error,
-    capture_metadata: [:request_id]
-  ]
-```
+    metadata: \[:request\_id\],
+    \# Also turn standalone Logger messages into Sentry error events.
+    \# Omit these to only report crashes as error events.
+    capture\_log\_messages: true,
+    capture\_level: :error,
+    capture\_metadata: \[:request\_id\]
+  \]
 
 With the configuration above, `Logger.info/1` and higher are sent to the Logs UI, while `Logger.error/1` and higher are _also_ captured as error events (crashes are always reported).
 
@@ -87,50 +80,44 @@ With the configuration above, `Logger.info/1` and higher are sent to the Logs UI
 
 If you want full control over the handler's options (such as `:rate_limiting` or `:tags_from_metadata`), you can add the handler yourself. Doing so replaces the auto-attached one:
 
-```
-# config/prod.exs
-config :my_app, :logger, [
-  {:handler, :my_sentry_handler, Sentry.LoggerHandler, %{
+\# config/prod.exs
+config :my\_app, :logger, \[
+  {:handler, :my\_sentry\_handler, Sentry.LoggerHandler, %{
     config: %{
-      metadata: [:file, :line],
-      rate_limiting: [max_events: 10, interval: _1_second = 1_000],
-      # Logs all messages with level `:error` and above to Sentry.
-      # Remove :capture_log_messages and :level if you only want to report crashes.
-      capture_log_messages: true,
+      metadata: \[:file, :line\],
+      rate\_limiting: \[max\_events: 10, interval: \_1\_second \= 1\_000\],
+      \# Logs all messages with level \`:error\` and above to Sentry.
+      \# Remove :capture\_log\_messages and :level if you only want to report crashes.
+      capture\_log\_messages: true,
       level: :error
     }
   }}
-]
-```
+\]
 
 And then add your logger when your application starts:
 
-```
-# lib/my_app/application.ex
-def start(_type, _args) do
-  Logger.add_handlers(:my_app)
+\# lib/my\_app/application.ex
+def start(\_type, \_args) do
+  Logger.add\_handlers(:my\_app)
 
-  # ...
+  \# ...
 end
-```
 
 Alternatively, you can skip the `:logger` configuration and add the handler directly to your application's `start/2` callback:
 
-```
-# lib/my_app/application.ex
-def start(_type, _args) do
-  :logger.add_handler(:my_sentry_handler, Sentry.LoggerHandler, %{
+\# lib/my\_app/application.ex
+def start(\_type, \_args) do
+  :logger.add\_handler(:my\_sentry\_handler, Sentry.LoggerHandler, %{
     config: %{
-      metadata: [:file, :line],
-      rate_limiting: [max_events: 10, interval: _1_second = 1_000],
-      capture_log_messages: true,
+      metadata: \[:file, :line\],
+      rate\_limiting: \[max\_events: 10, interval: \_1\_second \= 1\_000\],
+      capture\_log\_messages: true,
       level: :error
     }
   })
 
-  # ...
+  \# ...
 end
-```
 
 See all logger configuration options here.
 
@@ -138,20 +125,16 @@ See all logger configuration options here.
 
 Sometimes you want to capture specific exceptions manually. To do so, use `Sentry.capture_exception/2`.
 
-```
 try do
   ThisWillError.really()
 rescue
-  my_exception ->
-    Sentry.capture_exception(my_exception, stacktrace: __STACKTRACE__)
+  my\_exception \->
+    Sentry.capture\_exception(my\_exception, stacktrace: \_\_STACKTRACE\_\_)
 end
-```
 
 Sometimes you want to capture **messages** that are not exceptions. To do that, use `Sentry.capture_message/2`:
 
-```
-Sentry.capture_message("custom_event_name", extra: %{extra: information})
-```
+Sentry.capture\_message("custom\_event\_name", extra: %{extra: information})
 
 To learn more about how to use this SDK, refer to the documentation.
 
@@ -159,9 +142,7 @@ To learn more about how to use this SDK, refer to the documentation.
 
 To ensure you've set up your configuration correctly we recommend running the included Mix task. It can be tested on different Mix environments and will tell you if it is not currently configured to send events in that environment:
 
-```
-MIX_ENV=dev mix sentry.send_test_event
-```
+MIX\_ENV=dev mix sentry.send\_test\_event
 
 ### Testing with Sentry
 
@@ -169,26 +150,24 @@ In some cases, you may want to _test_ that certain actions in your application c
 
 For example:
 
-```
 test "add/2 does not raise but sends an event to Sentry when given bad input" do
-  bypass = Bypass.open()
+  bypass \= Bypass.open()
 
-  Bypass.expect(bypass, fn conn ->
-    assert {:ok, _body, conn} = Plug.Conn.read_body(conn)
-    Plug.Conn.resp(conn, 200, ~s<{"id": "340"}>)
+  Bypass.expect(bypass, fn conn \->
+    assert {:ok, \_body, conn} \= Plug.Conn.read\_body(conn)
+    Plug.Conn.resp(conn, 200, ~s<{"id": "340"}\>)
   end)
 
-  Sentry.put_config(:dsn, "http://public:secret@localhost:#{bypass.port}/1")
-  Sentry.put_config(:send_result, :sync)
+  Sentry.put\_config(:dsn, "http://public:secret@localhost:#{bypass.port}/1")
+  Sentry.put\_config(:send\_result, :sync)
 
-  on_exit(fn ->
-    Sentry.put_config(:dsn, nil)
-    Sentry.put_config(:send_result, :none)
+  on\_exit(fn \->
+    Sentry.put\_config(:dsn, nil)
+    Sentry.put\_config(:send\_result, :none)
   end)
 
   MyModule.add(1, "a")
 end
-```
 
 When testing, you will also want to set the `:send_result` type to `:sync`, so that sending Sentry events blocks until the event is sent.
 

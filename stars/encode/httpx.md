@@ -1,6 +1,6 @@
 ---
 project: httpx
-stars: 15831
+stars: 15880
 description: A next generation HTTP client for Python. 🦋
 url: https://github.com/encode/httpx
 ---

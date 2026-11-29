@@ -1,6 +1,6 @@
 ---
 project: higgs-audio
-stars: 8390
+stars: 8394
 description: Text-audio foundation model from Boson AI
 url: https://github.com/boson-ai/higgs-audio
 ---

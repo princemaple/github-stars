@@ -1,6 +1,6 @@
 ---
 project: tauri
-stars: 113051
+stars: 113232
 description: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 url: https://github.com/tauri-apps/tauri
 ---

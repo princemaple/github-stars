@@ -1,6 +1,6 @@
 ---
 project: mise
-stars: 36379
+stars: 36602
 description: dev tools, env vars, task runner
 url: https://github.com/jdx/mise
 ---

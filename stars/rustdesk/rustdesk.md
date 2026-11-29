@@ -1,6 +1,6 @@
 ---
 project: rustdesk
-stars: 130654
+stars: 131964
 description: An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.
 url: https://github.com/rustdesk/rustdesk
 ---
@@ -131,9 +131,9 @@ Please ensure that you run these commands from the root of the RustDesk reposito
 File Structure
 --------------
 
--   **libs/hbb\_common**: video codec, config, tcp/udp wrapper, and some other utility functions shared with the server
+-   **libs/hbb\_common**: config, tcp/udp wrapper, and some other utility functions shared with the server
 -   **libs/base**: protobuf, fs functions for file transfer, keyboard and platform code used only by this app
--   **libs/scrap**: screen capture
+-   **libs/scrap**: screen capture and video codecs
 -   **libs/enigo**: platform specific keyboard/mouse control
 -   **libs/clipboard**: file copy and paste implementation for Windows, Linux, macOS.
 -   **src/ui**: obsolete Sciter UI (deprecated)

@@ -1,6 +1,6 @@
 ---
 project: CyberChef
-stars: 36500
+stars: 36610
 description: The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis
 url: https://github.com/gchq/CyberChef
 ---

@@ -1,6 +1,6 @@
 ---
 project: yjs
-stars: 23096
+stars: 23123
 description: Shared data types for building collaborative software
 url: https://github.com/yjs/yjs
 ---
@@ -380,6 +380,10 @@ Cloudflare provider for Yjs based on durable objects.
 nostr-crdt
 
 Sync Yjs over nostr.
+
+y-jsflow
+
+Syncs a Yjs document and awareness between browsers in a jsflow room over WebRTC. Updates go directly between peers, and through jsflow's relay only when a network blocks a direct link. A late joiner gets the document from one peer.
 
 #### Persistence Providers
 

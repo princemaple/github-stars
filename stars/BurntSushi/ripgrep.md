@@ -1,6 +1,6 @@
 ---
 project: ripgrep
-stars: 70123
+stars: 70452
 description: ripgrep recursively searches directories for a regex pattern while respecting your gitignore
 url: https://github.com/BurntSushi/ripgrep
 ---

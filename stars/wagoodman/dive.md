@@ -1,6 +1,6 @@
 ---
 project: dive
-stars: 54755
+stars: 54774
 description: A tool for exploring each layer in a docker image
 url: https://github.com/wagoodman/dive
 ---

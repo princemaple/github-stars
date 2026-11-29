@@ -1,6 +1,6 @@
 ---
 project: maddy
-stars: 6139
+stars: 6145
 description: ✉️ Composable all-in-one mail server.
 url: https://github.com/foxcpp/maddy
 ---

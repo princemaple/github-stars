@@ -1,6 +1,6 @@
 ---
 project: litestream
-stars: 14656
+stars: 14725
 description: Streaming replication for SQLite.
 url: https://github.com/benbjohnson/litestream
 ---

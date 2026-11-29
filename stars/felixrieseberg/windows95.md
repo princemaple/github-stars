@@ -1,6 +1,6 @@
 ---
 project: windows95
-stars: 24316
+stars: 24324
 description: Windows 95 in an app. Runs on macOS, Linux, and Windows.
 url: https://github.com/felixrieseberg/windows95
 ---

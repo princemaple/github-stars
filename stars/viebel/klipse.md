@@ -1,6 +1,6 @@
 ---
 project: klipse
-stars: 3131
+stars: 3130
 description: Klipse is a JavaScript plugin for embedding interactive code snippets in tech blogs.
 url: https://github.com/viebel/klipse
 ---

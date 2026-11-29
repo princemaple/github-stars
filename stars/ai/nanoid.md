@@ -1,6 +1,6 @@
 ---
 project: nanoid
-stars: 27139
+stars: 27149
 description: A tiny (118 bytes), secure, URL-friendly, unique string ID generator for JavaScript
 url: https://github.com/ai/nanoid
 ---
@@ -289,6 +289,7 @@ Nano ID was ported to many languages. You can use these ports to have the same I
 -   Clojure and ClojureScript
 -   ColdFusion/CFML
 -   Crystal
+-   D
 -   Dart & Flutter
 -   Elixir
 -   Gleam

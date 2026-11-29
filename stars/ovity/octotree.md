@@ -1,6 +1,6 @@
 ---
 project: octotree
-stars: 23329
+stars: 23331
 description: GitHub on steroids
 url: https://github.com/ovity/octotree
 ---

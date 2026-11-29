@@ -1,6 +1,6 @@
 ---
 project: docker-android
-stars: 16185
+stars: 16209
 description: Android in docker solution with noVNC supported, video recording, mcp server and AI-agent
 url: https://github.com/budtmo/docker-android
 ---
@@ -35,29 +35,17 @@ Android
 
 API
 
+Usage Type
+
 Image with latest release version
 
 Image with specific release version
 
-9.0
-
-28
-
-budtmo/docker-android:emulator\_9.0
-
-budtmo/docker-android:emulator\_9.0\_<release\_version>
-
-10.0
-
-29
-
-budtmo/docker-android:emulator\_10.0
-
-budtmo/docker-android:emulator\_10.0\_<release\_version>
-
 11.0
 
 30
+
+Development
 
 budtmo/docker-android:emulator\_11.0
 
@@ -67,6 +55,8 @@ budtmo/docker-android:emulator\_11.0\_<release\_version>
 
 32
 
+Development
+
 budtmo/docker-android:emulator\_12.0
 
 budtmo/docker-android:emulator\_12.0\_<release\_version>
@@ -74,6 +64,8 @@ budtmo/docker-android:emulator\_12.0\_<release\_version>
 13.0
 
 33
+
+Development
 
 budtmo/docker-android:emulator\_13.0
 
@@ -83,9 +75,53 @@ budtmo/docker-android:emulator\_13.0\_<release\_version>
 
 34
 
+Development
+
 budtmo/docker-android:emulator\_14.0
 
 budtmo/docker-android:emulator\_14.0\_<release\_version>
+
+11.0
+
+30
+
+Production-like
+
+budtmo/docker-android:emulator\_playstore\_11.0
+
+budtmo/docker-android:emulator\_playstore\_11.0\_<release\_version>
+
+12.0
+
+32
+
+Production-like
+
+budtmo/docker-android:emulator\_playstore\_12.0
+
+budtmo/docker-android:emulator\_playstore\_12.0\_<release\_version>
+
+13.0
+
+33
+
+Production-like
+
+budtmo/docker-android:emulator\_playstore\_13.0
+
+budtmo/docker-android:emulator\_playstore\_13.0\_<release\_version>
+
+14.0
+
+34
+
+Production-like
+
+budtmo/docker-android:emulator\_playstore\_14.0
+
+budtmo/docker-android:emulator\_playstore\_14.0\_<release\_version>
+
+\-
 
 \-
 
@@ -94,6 +130,8 @@ budtmo/docker-android:emulator\_14.0\_<release\_version>
 budtmo/docker-android:genymotion
 
 budtmo/docker-android:genymotion\_<release\_version>
+
+\-
 
 \-
 
@@ -178,7 +216,7 @@ Quick Start
 3.  Run Docker-Android container
     
     ```
-    docker run -d -p 6080:6080 -e EMULATOR_DEVICE="Samsung Galaxy S10" -e WEB_VNC=true --device /dev/kvm --name android-container budtmo/docker-android:emulator_11.0
+    docker run -d -p 6080:6080 -e EMULATOR_DEVICE="Samsung Galaxy S10" -e WEB_VNC=true --device /dev/kvm --name android-container budtmo/docker-android:emulator_14.0
     ```
     
 4.  Open _**http://localhost:6080**_ to see inside running container.
@@ -190,10 +228,30 @@ Quick Start
     ```
     
 
+Using Nvidia GPU
+----------------
+
+1.  Make sure you have already installed and configured all needed nvidia components, e.g. nvidia-smi
+    
+2.  Run Docker-Android container
+    
+    ```
+    docker run -d -p 6080:6080 -e EMULATOR_DEVICE="Samsung Galaxy S10" -e WEB_VNC=true -e EMULATOR_GPU=host -e NVIDIA_DRIVER_CAPABILITIES=all --device /dev/kvm --gpus all --name android-container budtmo/docker-android:emulator_14.0
+    ```
+    
+3.  Make sure that Nvidia GPU is used
+    
+    ```
+    docker exec -it android-container adb shell dumpsys SurfaceFlinger | grep -i GLES
+    ```
+    
+
+**Note:** With `EMULATOR_GPU=host` on NVIDIA, the emulator renders on the GPU and runs headless, but its screen is black. Android works normally, so ADB, Appium and tests are unaffected. However, Some of Android's screen-composition shaders fail to compile on that path, so every captured frame is black. This affects noVNC, scrcpy, `screencap`, `screenrecord` and Appium screenshots.
+
 Persisting data
 ---------------
 
-The default behaviour is to destroy the emulated device on container restart. To persist data, you need to mount a volume at `/home/androidusr`: `docker run -v data:/home/androidusr budtmo/docker-android:emulator_11.0`
+The default behaviour is to destroy the emulated device on container restart. To persist data, you need to mount a volume at `/home/androidusr`: `docker run -v data:/home/androidusr budtmo/docker-android:emulator_14.0`
 
 WSL2 Hardware acceleration (Windows 11 only)
 --------------------------------------------
@@ -234,6 +292,14 @@ Microsoft - Advanced settings configuration in WSL
 `nestedVirtualization` flag is only available to Windows 11.
 
 If this setup does not work, you may have an old WSL version. In that case, ignore `\.wslconfig` and put everything on `/etc/wsl.conf`, including the `[wsl2]` flag.
+
+Talk to Your Emulator: AI-Agent & MCP
+-------------------------------------
+
+Control the emulator in plain language, e.g. _"open the Settings app"_, powered by your own local LLM (Ollama or vLLM). Ready-to-run examples:
+
+1.  Docker-Android MCP + AI-Agent
+2.  Appium MCP + AI-Agent
 
 Use-Cases
 ---------
@@ -310,6 +376,14 @@ Yes
 
 Set up language on Android emulator on fly
 
+Older Android version
+
+No
+
+Yes
+
+Support other newer Android version e.g. Android 9 and Android 10
+
 Newer Android version
 
 No
@@ -325,14 +399,6 @@ No
 Yes
 
 Able to run command with security privileged
-
-headless-mode
-
-No
-
-Yes
-
-Save resources by using headless mode
 
 Selenium 4.x integration
 
@@ -372,7 +438,7 @@ Android
 
 API
 
-Type
+Usage Type
 
 Image with latest release version
 
@@ -382,7 +448,7 @@ Image with specific release version
 
 28
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_9.0
 
@@ -392,7 +458,7 @@ budtmo2/docker-android-pro:emulator\_9.0\_<release\_version>
 
 29
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_10.0
 
@@ -402,7 +468,7 @@ budtmo2/docker-android-pro:emulator\_10.0\_<release\_version>
 
 30
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_11.0
 
@@ -412,7 +478,7 @@ budtmo2/docker-android-pro:emulator\_11.0\_<release\_version>
 
 32
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_12.0
 
@@ -422,7 +488,7 @@ budtmo2/docker-android-pro:emulator\_12.0\_<release\_version>
 
 33
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_13.0
 
@@ -432,7 +498,7 @@ budtmo2/docker-android-pro:emulator\_13.0\_<release\_version>
 
 34
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_14.0
 
@@ -442,7 +508,7 @@ budtmo2/docker-android-pro:emulator\_14.0\_<release\_version>
 
 35
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_15.0
 
@@ -452,7 +518,7 @@ budtmo2/docker-android-pro:emulator\_15.0\_<release\_version>
 
 36
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_16.0
 
@@ -462,7 +528,7 @@ budtmo2/docker-android-pro:emulator\_16.0\_<release\_version>
 
 37
 
-Normal
+Development
 
 budtmo2/docker-android-pro:emulator\_17.0
 
@@ -472,97 +538,97 @@ budtmo2/docker-android-pro:emulator\_17.0\_<release\_version>
 
 28
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_9.0
+budtmo2/docker-android-pro:emulator\_playstore\_9.0
 
-budtmo2/docker-android-pro:emulator\_headless\_9.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_9.0\_<release\_version>
 
 10.0
 
 29
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_10.0
+budtmo2/docker-android-pro:emulator\_playstore\_10.0
 
-budtmo2/docker-android-pro:emulator\_headless\_10.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_10.0\_<release\_version>
 
 11.0
 
 30
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_11.0
+budtmo2/docker-android-pro:emulator\_playstore\_11.0
 
-budtmo2/docker-android-pro:emulator\_headless\_11.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_11.0\_<release\_version>
 
 12.0
 
 32
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_12.0
+budtmo2/docker-android-pro:emulator\_playstore\_12.0
 
-budtmo2/docker-android-pro:emulator\_headless\_12.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_12.0\_<release\_version>
 
 13.0
 
 33
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_13.0
+budtmo2/docker-android-pro:emulator\_playstore\_13.0
 
-budtmo2/docker-android-pro:emulator\_headless\_13.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_13.0\_<release\_version>
 
 14.0
 
 34
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_14.0
+budtmo2/docker-android-pro:emulator\_playstore\_14.0
 
-budtmo2/docker-android-pro:emulator\_headless\_14.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_14.0\_<release\_version>
 
 15.0
 
 35
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_15.0
+budtmo2/docker-android-pro:emulator\_playstore\_15.0
 
-budtmo2/docker-android-pro:emulator\_headless\_15.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_15.0\_<release\_version>
 
 16.0
 
 36
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_16.0
+budtmo2/docker-android-pro:emulator\_playstore\_16.0
 
-budtmo2/docker-android-pro:emulator\_headless\_16.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_16.0\_<release\_version>
 
 17.0
 
 37
 
-Headless
+Production-like
 
-budtmo2/docker-android-pro:emulator\_headless\_17.0
+budtmo2/docker-android-pro:emulator\_playstore\_17.0
 
-budtmo2/docker-android-pro:emulator\_headless\_17.0\_<release\_version>
+budtmo2/docker-android-pro:emulator\_playstore\_17.0\_<release\_version>
+
+\-
 
 \-
 
 \-
-
-AI-Agent
 
 budtmo2/docker-android-pro:agent
 
@@ -572,7 +638,7 @@ budtmo2/docker-android-pro:agent\_<release\_version>
 
 \-
 
-Selenium
+\-
 
 budtmo2/docker-android-pro:selenium
 

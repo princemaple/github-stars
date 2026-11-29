@@ -1,6 +1,6 @@
 ---
 project: nebular
-stars: 8122
+stars: 8117
 description: :boom: Customizable Angular UI Library based on Eva Design System :new_moon_with_face::sparkles:Dark Mode
 url: https://github.com/akveo/nebular
 ---

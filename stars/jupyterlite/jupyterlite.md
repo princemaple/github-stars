@@ -1,6 +1,6 @@
 ---
 project: jupyterlite
-stars: 4919
+stars: 4922
 description: Wasm powered Jupyter running in the browser 💡
 url: https://github.com/jupyterlite/jupyterlite
 ---

@@ -1,6 +1,6 @@
 ---
 project: gun
-stars: 19166
+stars: 19168
 description: An open source cybersecurity protocol for syncing decentralized graph data.
 url: https://github.com/amark/gun
 ---

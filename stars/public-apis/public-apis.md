@@ -1,6 +1,6 @@
 ---
 project: public-apis
-stars: 500657
+stars: 501957
 description: A collective list of free APIs
 url: https://github.com/public-apis/public-apis
 ---
@@ -666,6 +666,16 @@ Spin up stateful API twins, read request logs and grade agent runs
 `HTTP`
 
 –
+
+Unique.domains
+
+Find the strongest domain names you can still buy and analyse any one in depth with an AI assistant
+
+No
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry
 
 US Recalls
 
@@ -1571,6 +1581,16 @@ Yes
 
 Unknown
 
+DummyImg
+
+Generate placeholder images of any size with custom text, colors, fonts and formats
+
+No
+
+Yes
+
+Yes
+
 EmojiHub
 
 Get emojis by categories and groups
@@ -1660,6 +1680,16 @@ No
 Yes
 
 Unknown
+
+Logoapi Favicons
+
+Favicon for any website by domain: curated SVG, else the site's own favicon, else a name tile
+
+No
+
+Yes
+
+Yes
 
 Lordicon
 
@@ -2396,6 +2426,16 @@ Yes
 
 Yes
 
+Sovereign Logos
+
+Septuagint, KJV with Apocrypha, Geneva and WEB Bible text with citation links
+
+No
+
+Yes
+
+Yes
+
 The Bible
 
 Everything you need from the Bible in one discoverable place
@@ -2464,6 +2504,16 @@ CORS
 Apache Superset
 
 API to manage your BI dashboards and data sources on Superset
+
+`apiKey`
+
+Yes
+
+Yes
+
+CEA Digital
+
+Real estate LLC skip trace, video hook transcripts, eBay sold comps and building permits
 
 `apiKey`
 
@@ -2693,7 +2743,7 @@ Yes
 
 Logoapi
 
-Free SVG company logos by domain, plus search by name. No signup
+SVG logos by domain, stock ticker or crypto symbol, plus favicons and search by name. No signup
 
 No
 
@@ -2994,6 +3044,16 @@ No
 Verif Entreprise FR
 
 French company checks by SIREN: status, insolvency (BODACC), VAT (VIES); free preview
+
+No
+
+Yes
+
+Yes
+
+Vibe Manufacturing
+
+Manufacturer directory with supplier matching, cost estimates and prototype sourcing plans
 
 No
 
@@ -3664,6 +3724,16 @@ Yes
 AlphaGrowth
 
 Crypto project metrics, community growth, funding rounds, investors, chains, fees and DAO treasuries
+
+No
+
+Yes
+
+No
+
+BaniPool
+
+Multichain DEX liquidity pools (Uniswap, Aerodrome, Orca, Raydium) with TVL, volume and fee APR
 
 No
 
@@ -4586,6 +4656,16 @@ SoChain
 Bitcoin, Litecoin, Dogecoin and Zcash addresses, transactions, blocks and fees
 
 No
+
+Yes
+
+Yes
+
+SODAX
+
+Cross-network swap quotes and intents across 20+ networks, plus token, price and intent data
+
+`apiKey`
 
 Yes
 
@@ -5946,6 +6026,16 @@ Yes
 
 Yes
 
+DuckDuckGo
+
+Instant answers, abstracts and definitions
+
+No
+
+Yes
+
+Yes
+
 EndOfLife.date
 
 Software end-of-life dates and support lifecycles
@@ -5995,6 +6085,16 @@ Website screenshot API with cookie banners and chat widgets removed; free tier
 Yes
 
 No
+
+FreeQrly
+
+Generate static QR codes (URL, WiFi, vCard, text, geo) as SVG or PNG. Free, no API key
+
+No
+
+Yes
+
+Yes
 
 GeekFlare
 
@@ -6305,6 +6405,16 @@ No
 Yes
 
 Unknown
+
+Hundredth Run GPU Prices
+
+GPU rental prices from 25 cloud providers with source URLs, as static JSON and CSV, CC BY 4.0
+
+No
+
+Yes
+
+Yes
 
 Hunter
 
@@ -7686,6 +7796,16 @@ Yes
 
 Yes
 
+TradingAIHub
+
+Directory of finance and trading AI tools (MCP servers, agent skills, APIs), re-checked weekly
+
+No
+
+Yes
+
+Yes
+
 Tyk
 
 Api and service management platform
@@ -7701,6 +7821,16 @@ unfurlr
 Link-preview metadata for any URL: title, Open Graph, Twitter tags, favicon, oEmbed
 
 `apiKey`
+
+Yes
+
+Yes
+
+Unique.domains
+
+Analyse any domain name in depth and search 34 million one-word names for the right one to buy
+
+No
 
 Yes
 
@@ -8236,6 +8366,16 @@ Yes
 
 Yes
 
+EditPDF Tools
+
+Compress PDF files over HTTPS with 3 quality levels. Free tier: 30 files/month, up to 10 MB
+
+`apiKey`
+
+Yes
+
+No
+
 Emboss
 
 Make PDF forms fillable, fill them from JSON or documents, and read filled forms back
@@ -8415,6 +8555,16 @@ OCR that extracts text from images and PDFs, with optional translation of the re
 Yes
 
 Yes
+
+PagedPDF
+
+Convert HTML to PDF in current Chrome, with repeating table headers and page numbers
+
+`apiKey`
+
+Yes
+
+No
 
 PandaDoc
 
@@ -8721,6 +8871,16 @@ Yes
 
 Unknown
 
+AgentiSend
+
+Transactional email API for apps, with per-key send budgets and a kill switch for AI agents
+
+`apiKey`
+
+Yes
+
+No
+
 AGPC Domain Check
 
 Check a domain's SPF, DKIM, DMARC and MX with a graded shareable report
@@ -8990,6 +9150,16 @@ Disposable inboxes for end-to-end signup tests, with long-polling and HMAC-signe
 Yes
 
 Yes
+
+MailMint
+
+Parse inbound emails into JSON fields you define, each with a confidence score and evidence
+
+`apiKey`
+
+Yes
+
+No
 
 MailRambo
 
@@ -9670,6 +9840,16 @@ Energy production photovoltaic (PV) energy systems
 Yes
 
 Unknown
+
+Rebase Grid
+
+European electricity prices, load, generation, forecasts and cross-border flows
+
+No
+
+Yes
+
+Yes
 
 sensor.community
 
@@ -12866,6 +13046,16 @@ Yes
 
 Yes
 
+Danadresse
+
+Danish addresses: autocomplete, lookup, reverse geocoding, cleansing (DAWA-compatible)
+
+`apiKey`
+
+Yes
+
+Yes
+
 Ducks Unlimited
 
 API explorer that gives a query URL with a JSON response of locations and cities
@@ -13858,7 +14048,7 @@ Unknown
 
 Zornade
 
-Cadastral parcels, geocoding, OMI valuations, risk and demographics for Italy (85M parcels)
+Cadastral parcels, geocoding, OMI valuations, risk and demographics for Italy (88M parcels)
 
 `apiKey`
 
@@ -14400,6 +14590,16 @@ UK official public record API
 Yes
 
 Unknown
+
+Global law
+
+Legislation of 200+ countries as a dated history: find by citation, read as of a date, search
+
+`apiKey`
+
+Yes
+
+No
 
 GovContractScout
 
@@ -15060,6 +15260,16 @@ US state legislature bills and lawmakers
 Yes
 
 Unknown
+
+Political Polls
+
+Election vote-intention polls and averages by country, each poll with its release link
+
+`apiKey`
+
+Yes
+
+No
 
 PourWire
 
@@ -16291,6 +16501,16 @@ Yes
 
 No
 
+WARN Layoff Notices
+
+US state WARN Act layoff and plant-closure notices: employer, location, date, workers affected
+
+`apiKey`
+
+Yes
+
+No
+
 WhatJobs
 
 Job search engine
@@ -17310,6 +17530,16 @@ View Spotify music catalog, manage users' libraries, get recommendations and mor
 Yes
 
 Unknown
+
+Static Radio
+
+Live schedule and listener counts for nine radio stations of independent podcasts
+
+No
+
+Yes
+
+Yes
 
 StemConsole
 
@@ -19276,6 +19506,16 @@ Yes
 
 Unknown
 
+AI GIF Maker
+
+Turn text into animated GIFs with AI GIF Maker
+
+`apiKey`
+
+Yes
+
+No
+
 APITemplate.io
 
 Dynamically generate images and PDFs from templates with a simple API
@@ -19785,6 +20025,16 @@ No
 Yes
 
 Unknown
+
+Astroletra
+
+Moon phase and sign, aspects, retrogrades and next lunation by time zone
+
+No
+
+Yes
+
+Yes
 
 Botlero
 
@@ -21206,6 +21456,16 @@ Yes
 
 Unknown
 
+EverBee Research
+
+Etsy listing, shop and keyword analytics: estimated sales, revenue, search volume and competition
+
+`apiKey`
+
+Yes
+
+Yes
+
 Flipkart Marketplace
 
 Product listing management, Order Fulfilment in the Flipkart Marketplace
@@ -21346,6 +21606,16 @@ Yes
 
 Unknown
 
+Prezzi in Vista
+
+Offers in the weekly flyers of Italian supermarket and electronics chains, with the nearest store
+
+No
+
+Yes
+
+Yes
+
 Product Page Extractor
 
 Product name, price, currency, stock and offers from store pages via JSON-LD and OpenGraph
@@ -21435,6 +21705,16 @@ Tokopedia's Official API for integration of various services from Tokopedia
 Yes
 
 Unknown
+
+uglyHD
+
+Cost per TB of new, used and refurbished drives and per GB of server RAM, from eBay and retailers
+
+No
+
+Yes
+
+Yes
 
 VantaSpec
 
@@ -22418,6 +22698,16 @@ Yes
 
 Unknown
 
+GolfCourse
+
+Data for 30,000+ golf courses: location, tee boxes, par, yardages, course rating and slope rating
+
+`apiKey`
+
+Yes
+
+Yes
+
 HaterPicks
 
 Australian sports odds and player props from every major Australian bookmaker, free tier
@@ -22628,6 +22918,16 @@ Yes
 
 Yes
 
+PinnFeed
+
+Real-time Pinnacle odds over REST and WebSocket, with no-vig prices, drops and closing lines
+
+`apiKey`
+
+Yes
+
+Yes
+
 PinnWire
 
 Real-time Pinnacle odds for 13 sports — live and prematch over REST, WebSocket and SSE drop alerts
@@ -22737,6 +23037,16 @@ Identify sport, brands and gear in an image. Also does image sports captioning
 Yes
 
 Yes
+
+Sports Jedi
+
+Model picks, confidence scores, win probabilities and parlay scoring for NFL, NCAAF, NBA and MLB
+
+`apiKey`
+
+Yes
+
+No
 
 Sports Odds API (BetRivers, Unibet & 22 more books)
 
@@ -23533,6 +23843,16 @@ Yes
 
 Unknown
 
+lastscanned
+
+Parcel and ocean-container tracking across 549 carriers with webhooks and a free tier
+
+`apiKey`
+
+Yes
+
+No
+
 Mapbox
 
 Maps, directions, geocoding
@@ -23917,6 +24237,16 @@ Live and historical ADS-B and MLAT aircraft positions worldwide, from a communit
 Yes
 
 Yes
+
+GADUIN
+
+Flight status, airport and rail station boards, ship traffic at 28 chokepoints, 667 port boards
+
+`apiKey`
+
+Yes
+
+Unknown
 
 Grab
 
@@ -24968,6 +25298,16 @@ Yes
 
 Yes
 
+Census EV
+
+Electric and plug-in hybrid cars for sale in the US, with price, mileage, range and price history
+
+No
+
+Yes
+
+Yes
+
 FuelEconomy
 
 US EPA fuel economy data by year, make and model
@@ -25273,6 +25613,16 @@ Yes
 
 Unknown
 
+GenMagic
+
+One key for 90+ image and video models (Veo, Kling, Seedance, FLUX) plus speech, OpenAI-compatible
+
+`apiKey`
+
+Yes
+
+Yes
+
 Harry Potter Charactes
 
 Harry Potter Characters Data with with imagery
@@ -25562,6 +25912,16 @@ The Lord of the Rings API
 Yes
 
 Unknown
+
+The Subtitle Database
+
+Subtitles for movies and TV episodes by IMDb or TMDB id
+
+No
+
+Yes
+
+Yes
 
 The Vampire Diaries
 

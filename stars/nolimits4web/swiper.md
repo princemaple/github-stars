@@ -1,6 +1,6 @@
 ---
 project: swiper
-stars: 41906
+stars: 41909
 description: Most modern mobile touch slider with hardware accelerated transitions
 url: https://github.com/nolimits4web/swiper
 ---

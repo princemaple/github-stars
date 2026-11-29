@@ -1,6 +1,6 @@
 ---
 project: libcluster
-stars: 2159
+stars: 2163
 description: Automatic cluster formation/healing for Elixir applications
 url: https://github.com/bitwalker/libcluster
 ---
@@ -243,6 +243,7 @@ You have a handful of choices with regards to cluster management out of the box:
 -   `Cluster.Strategy.LocalEpmd`, which relies on `epmd` to connect to discovered nodes on the local host.
 -   `Cluster.Strategy.ErlangHosts`, which uses the `.hosts.erlang` file to determine which hosts to connect to.
 -   `Cluster.Strategy.Gossip`, which uses multicast UDP to form a cluster between nodes gossiping a heartbeat.
+-   `Cluster.Strategy.AuthenticatedGossip`, which gossips like `Gossip` but only accepts encrypted, authenticated heartbeats, for networks where other hosts can reach the gossip port.
 -   `Cluster.Strategy.Kubernetes`, which uses the Kubernetes Metadata API to query nodes based on a label selector and basename.
 -   `Cluster.Strategy.Kubernetes.DNS`, which uses DNS to join nodes under a shared headless service in a given namespace.
 -   `Cluster.Strategy.Rancher`, which like the Kubernetes strategy, uses a metadata API to query nodes to cluster with.

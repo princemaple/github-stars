@@ -1,6 +1,6 @@
 ---
 project: VERT
-stars: 16307
+stars: 16368
 description: The next-generation file converter. Open source, fully local* and free forever.
 url: https://github.com/VERT-sh/VERT
 ---

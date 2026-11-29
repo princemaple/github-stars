@@ -1,6 +1,6 @@
 ---
 project: cs-video-courses
-stars: 84903
+stars: 85085
 description: List of Computer Science courses with video lectures.
 url: https://github.com/Developer-Y/cs-video-courses
 ---
@@ -297,6 +297,7 @@ Courses
     -   Gatech CS7210 Distributed Computing
 -   #### **Real-Time Systems**
     
+    -   COMP 4330 - Real-Time & Embedded Systems - ANU
     -   CPCS 663 - Real-Time Systems: Video Material - TAMU
     -   Real Time Systems - IIT Kharagpur
 -   6.172 Performance Engineering of Software Systems - MIT OCW
@@ -509,6 +510,7 @@ Courses
     -   Probabilistic Machine Learning 2020 - University of Tübingen
     -   Statistical Machine Learning 2020 - Ulrike von Luxburg - University of Tübingen
     -   COMS W4995 - Applied Machine Learning - Spring 2020 - Columbia University
+    -   CS441 - Applied Machine Learning - Fall 2026 - UIUC
     -   Introductory Applied Machine Learning - Edinburgh University
     -   Machine Learning for Engineers 2022 (YouTube)
     -   10-418 / 10-618 (Fall 2019) Machine Learning for Structured Data
@@ -642,6 +644,7 @@ Courses
     -   Mathematics of Deep Learning (2021) - FAU
     -   CS7015 - Deep Learning - Prof. Mitesh M. Khapra - IIT Madras
     -   ETH Zürich | Deep Learning in Scientific Computing 2023
+    -   University of Stuttgart | Analyzing Software using Deep Learning Summer 2020
     -   Deep Learning François Fleuret
     -   Applied Deep Learning Maziar Raissi
     -   UC Berkeley CS 182 / 282a Deep Learning spring 2023, by Anant Sahai
@@ -749,6 +752,7 @@ Courses
     -   A Course on Generative AI - Diffusion Models - Israel Institute of Technology
     -   MIT 6.S184 Flow Matching and Diffusion Models, 2025
     -   Course on Diffusion Models for Generative AI - UT Austin
+    -   AIC 313/CS 378 Introduction to Generative Models - Fall 2026 - KAIST
     -   CS 492(C) Diffusion and Flow Models - Fall 2025 - KAIST (YouTube)
     -   Stanford CS329A Self-Improving AI Agents 2025 - Stanford (YouTube)
     -   Stanford CS329Z Engineering AI Agents 2026 - Stanford (YouTube)
@@ -895,6 +899,7 @@ Courses
 ### Computer Networks
 
 -   CS 144 Introduction to Computer Networking - Stanford University, Fall 2013 (Lecture videos)
+-   14-740 Fundamentals of Computer Networks - CMU, Fall 2020 (Lecture videos)
 -   Computer Networking: A Top-Down Approach
 -   Computer Communication Networks, Rensselaer Polytechnic Institute - Fall 2001 (Videos) (Slides)
 -   Audio/Video Recordings and Podcasts of Professor Raj Jain's Lectures - Washington University in St. Louis (YouTube)
@@ -1519,6 +1524,7 @@ Courses
 -   Lecture: Visual Navigation for Flying Robots (YouTube)
 -   CS 205A: Mathematical Methods for Robotics, Vision, and Graphics (Fall 2013)
 -   Optimization and Learning for Robot Control - University of Trento, Italy (YouTube-2025)
+-   Optimization based Control of Legged Robots - University of Trento, Italy (YouTube-2023) (YouTube-2019)
 -   Robotics 1, Prof. De Luca, Università di Roma (YouTube)
 -   Robotics 2, Prof. De Luca, Università di Roma (YouTube)
 -   Robot Mechanics and Control, SNU

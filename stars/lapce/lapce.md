@@ -1,6 +1,6 @@
 ---
 project: lapce
-stars: 39098
+stars: 39139
 description: Lightning-fast and Powerful Code Editor written in Rust
 url: https://github.com/lapce/lapce
 ---

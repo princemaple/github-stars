@@ -1,6 +1,6 @@
 ---
 project: difftastic
-stars: 26230
+stars: 26287
 description: a structural diff that understands syntax 🟥🟩
 url: https://github.com/Wilfred/difftastic
 ---

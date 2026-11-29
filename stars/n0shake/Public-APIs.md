@@ -1,6 +1,6 @@
 ---
 project: Public-APIs
-stars: 24147
+stars: 24165
 description: 📚 A public list of APIs from round the web.
 url: https://github.com/n0shake/Public-APIs
 ---

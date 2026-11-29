@@ -1,6 +1,6 @@
 ---
 project: edge-tts
-stars: 12613
+stars: 12671
 description: Use Microsoft Edge's online text-to-speech service from Python WITHOUT needing Microsoft Edge
 url: https://github.com/rany2/edge-tts
 ---

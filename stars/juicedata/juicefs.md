@@ -1,6 +1,6 @@
 ---
 project: juicefs
-stars: 14767
+stars: 14794
 description: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 url: https://github.com/juicedata/juicefs
 ---

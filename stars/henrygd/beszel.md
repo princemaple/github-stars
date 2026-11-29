@@ -1,6 +1,6 @@
 ---
 project: beszel
-stars: 27537
+stars: 27702
 description: Lightweight server monitoring with historical data, docker stats, and alerts.
 url: https://github.com/henrygd/beszel
 ---

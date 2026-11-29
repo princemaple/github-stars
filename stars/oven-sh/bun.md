@@ -1,6 +1,6 @@
 ---
 project: bun
-stars: 96817
+stars: 97007
 description: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 url: https://github.com/oven-sh/bun
 ---
@@ -200,6 +200,7 @@ Quick links
     -   Node-API
     -   Glob (`Bun.Glob`)
     -   Semver (`Bun.semver`)
+    -   Diff (`Bun.diff`)
     -   DNS
     -   fetch API extensions
 

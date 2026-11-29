@@ -32,7 +32,7 @@ To get started, add `flop` to your dependencies list in your project's `mix.exs`
 
 def deps do
   \[
-    {:flop, "~> 0.29.1"}
+    {:flop, "~> 0.29.2"}
   \]
 end
 
@@ -108,7 +108,7 @@ defmodule MyApp.Pet do
   end
 end
 
-Besides sortable and filterable fields, `Flop.Schema` also allows the definition of join fields, compound fields, custom fields, and alias fields. You can also set maximum or default limits, and more. For a comprehensive list of available options, read the `Flop.Schema` documentation.
+Besides sortable and filterable fields, `Flop.Schema` also allows the definition of join fields, compound fields, custom fields, and alias fields. You can also set maximum or default limits, default filters, and more. For a comprehensive list of available options, read the `Flop.Schema` documentation.
 
 ### Query data
 
@@ -219,7 +219,7 @@ Refer to the `Flop.Filter` documentation and `t:Flop.t/0` type documentation for
 Internal parameters
 -------------------
 
-Flop is designed to manage parameters that come from the user side. While it is possible to alter those parameters and append extra filters upon receiving them, it is advisable to clearly differentiate parameters coming from outside and the parameters that your application adds internally.
+Flop is designed to handle parameters that come from the user side. While it is possible to alter those parameters and append extra filters upon receiving them, it is recommended to cleanly separate parameters coming from outside from the parameters that your application adds internally.
 
 Consider the scenario where you need to scope a query based on the current user. In this case, it is better to create a separate function that introduces the necessary `WHERE` clauses:
 
@@ -261,7 +261,7 @@ defp apply\_filters(q, opts) do
   end)
 end
 
-With this approach, you maintain a clean separation between user-driven parameters and system-driven parameters, leading to more maintainable and less error-prone code.
+This approach leads to more maintainable and less error-prone code.
 
 Relay and Absinthe
 ------------------

@@ -1,6 +1,6 @@
 ---
 project: tesseract
-stars: 77615
+stars: 77709
 description: Tesseract Open Source OCR Engine (main repository)
 url: https://github.com/tesseract-ocr/tesseract
 ---
@@ -121,7 +121,7 @@ Tesseract uses the Leptonica library which essentially uses a BSD 2-clause licen
 Dependencies
 ------------
 
-Tesseract uses Leptonica library for opening input images (e.g. not documents like pdf). It is suggested to use leptonica with built-in support for zlib, png and tiff (for multipage tiff).
+Tesseract uses the Leptonica library for reading and writing images. It is suggested to use Leptonica with built-in support for zlib, png and tiff.
 
 Latest Version of README
 ------------------------

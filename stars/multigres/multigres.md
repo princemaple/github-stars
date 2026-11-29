@@ -1,6 +1,6 @@
 ---
 project: multigres
-stars: 2713
+stars: 2721
 description: Vitess for Postgres
 url: https://github.com/multigres/multigres
 ---

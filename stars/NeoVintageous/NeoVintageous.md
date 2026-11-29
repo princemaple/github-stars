@@ -1,6 +1,6 @@
 ---
 project: NeoVintageous
-stars: 726
+stars: 727
 description: Vim for Sublime Text.
 url: https://github.com/NeoVintageous/NeoVintageous
 ---

@@ -1,6 +1,6 @@
 ---
 project: TVAPP
-stars: 29097
+stars: 29727
 description:  收集全网 Android TV电视盒子应用，涵盖影视、直播、K歌、工具、游戏等类型，整理优质APK资源，支持便捷下载与自动更新。提供安全验证、分类索引与兼容性标注，助力用户打造家庭影音娱乐中心！              ✅ TVBox/影视仓等影音壳接口配置源。
 url: https://github.com/youhunwl/TVAPP
 ---
@@ -39,7 +39,7 @@ TVBox
 
 影视仓
 
-v6.2.9
+v6.2.10
 
 下载
 
@@ -99,7 +99,7 @@ PLUS版本功能较全，支持点播+直播，内置宝盒没宝数据源
 
 FongMi影视
 
-v5.8.9
+v5.9.0
 
 下载
 
@@ -589,7 +589,7 @@ webview同类型的直播应用软件，节目资源丰富，包括央视、卫�
 
 VsTV
 
-v2.8.2
+v2.8.3
 
 下载
 
@@ -1079,7 +1079,7 @@ v1.5.7
 
 NewBox
 
-v2.1.8
+v2.1.9
 
 下载
 
@@ -1155,6 +1155,7 @@ v0.9.42
  https://9763.kstore.vip/aowu.json	# 嗷呜线路
  https://android.lushunming.qzz.io/json/index.json	# L佬线路
  https://pastebin.com/raw/gtbKvnE1	# 苹果CMS资源站
+ https://xkykmovie.com/api/tvbox/config	# 星光影库
 
 多仓：
  https://www.iyouhun.com/tv/dc   # 游魂多仓

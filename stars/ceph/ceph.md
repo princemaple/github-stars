@@ -1,6 +1,6 @@
 ---
 project: ceph
-stars: 17253
+stars: 17274
 description: Ceph is a distributed object, block, and file storage platform 
 url: https://github.com/ceph/ceph
 ---

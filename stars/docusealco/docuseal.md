@@ -1,6 +1,6 @@
 ---
 project: docuseal
-stars: 19117
+stars: 19190
 description: Open source DocuSign alternative. Create, fill, and sign digital documents ✍️
 url: https://github.com/docusealco/docuseal
 ---

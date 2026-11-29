@@ -1,6 +1,6 @@
 ---
 project: Toshi
-stars: 4259
+stars: 4261
 description: A full-text search engine in rust
 url: https://github.com/toshi-search/Toshi
 ---

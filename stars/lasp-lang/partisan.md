@@ -1,6 +1,6 @@
 ---
 project: partisan
-stars: 1058
+stars: 1059
 description: High-performance, high-scalability distributed computing for the BEAM.
 url: https://github.com/lasp-lang/partisan
 ---
@@ -9,6 +9,10 @@ url: https://github.com/lasp-lang/partisan
 
 Partisan
 ========
+
+Warning
+
+**The peer port is not authenticated by default.** With the default configuration, any host that can reach a node's peer port can stop the node, join the cluster, and run code on the node (CVE-2026-118898). Before you expose the peer port to any network you do not fully trust, enable mutual TLS, or set `peer_auth_methods` and run the peer plane over TLS 1.3. Peer authentication over plain TCP stops a host that only connects, but not one that can alter traffic between two nodes. See Securing the cluster peer plane. The default stays off in this release so that existing clusters keep working when they upgrade. The next major release requires authentication by default.
 
 Partisan is a scalable and flexible, TCP-based membership system and distribution layer for the BEAM. It bypasses the use of Distributed Erlang for manual connection management via TCP, and has several pluggable backends for different deployment scenarios.
 
@@ -27,7 +31,7 @@ The full documentation is published at hexdocs.pm/partisan. The Installation tut
 In short, for an Erlang project add the dep:
 
 %% rebar.config
-{deps, \[{partisan, "6.3.0"}\]}.
+{deps, \[{partisan, "6.4.0"}\]}.
 
 For an Elixir project:
 

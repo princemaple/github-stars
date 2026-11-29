@@ -1,6 +1,6 @@
 ---
 project: claude-code-router
-stars: 38294
+stars: 38403
 description: One local control plane for every AI agent: route across models, fuse new capabilities, orchestrate tools, and stay fully in control.
 url: https://github.com/musistudio/claude-code-router
 ---

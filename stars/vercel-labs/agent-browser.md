@@ -1,6 +1,6 @@
 ---
 project: agent-browser
-stars: 53243
+stars: 54505
 description: Browser automation CLI for AI agents
 url: https://github.com/vercel-labs/agent-browser
 ---
@@ -51,6 +51,8 @@ How it works
 The CLI sends each command to a background daemon that starts on the first command and controls the browser over the Chrome DevTools Protocol. Each `--session` gets its own daemon and browser. By default, the daemon closes a headless browser and exits after one hour without commands, saving state first when session persistence is configured.
 
 Chrome for Testing is the default browser. You can also attach to a running Chrome with `--cdp` or `--auto-connect` (CDP mode), select the Lightpanda or Obscura engine with `--engine`, drive Mobile Safari in the iOS Simulator, or use a cloud browser provider such as Browserbase, Browserless, Browser Use, Kernel, or AgentCore.
+
+See the Firefox engine guide.
 
 For AI agents
 -------------

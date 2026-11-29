@@ -1,6 +1,6 @@
 ---
 project: caddy-docker-proxy
-stars: 4759
+stars: 4767
 description: Caddy as a reverse proxy for Docker
 url: https://github.com/lucaslorentz/caddy-docker-proxy
 ---

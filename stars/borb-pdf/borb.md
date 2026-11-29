@@ -1,6 +1,6 @@
 ---
 project: borb
-stars: 3587
+stars: 3588
 description: borb is a library for reading, creating and manipulating PDF files in python.
 url: https://github.com/borb-pdf/borb
 ---

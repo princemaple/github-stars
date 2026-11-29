@@ -1,6 +1,6 @@
 ---
 project: acorn
-stars: 11480
+stars: 11483
 description: A small, fast, JavaScript-based JavaScript parser
 url: https://github.com/acornjs/acorn
 ---

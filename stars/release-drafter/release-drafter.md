@@ -1,11 +1,11 @@
 ---
 project: release-drafter
-stars: 3954
+stars: 3957
 description: Drafts your next release notes as pull requests are merged into master. 
 url: https://github.com/release-drafter/release-drafter
 ---
 
-Draft the next release notes as pull requests merge into a branch.
+Draft release notes from pull requests and individual commits.
 
 Usage
 -----
@@ -28,7 +28,7 @@ jobs:
   update\_release\_draft:
     runs-on: ubuntu-slim
     steps:
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           # This default loads .github/release-drafter.yml.
           config-name: release-drafter.yml
@@ -36,7 +36,7 @@ jobs:
 Use outside GitHub Actions
 --------------------------
 
-The `release-drafter` package provides a command-line interface and a programmatic API for other CI systems, scripts, and applications. It supports GitHub, GitHub Enterprise Server, Gitea, Forgejo, and GitLab.
+The `release-drafter` package provides a command-line interface and a programmatic API for other CI systems, scripts, and applications. It supports GitHub, GitHub Enterprise Server, Gitea, Forgejo, and GitLab, and requires Node.js 24.16 or later.
 
 See the package README for installation, configuration, CLI usage, and programmatic API examples.
 
@@ -93,7 +93,7 @@ categories:
       label: 'major'
   - type: 'version-resolver'
     semver-increment: 'patch'
-change-template: '\- $TITLE (#$NUMBER) $AUTHORS'
+change-template: '\- $CHANGE\_TITLE ($CHANGE\_REFERENCE) $CHANGE\_AUTHORS'
 # Add # and @ to prevent mentions. Add \` to prevent code blocks.
 change-title-escapes: '\\<\*\_&'
 template: |
@@ -159,47 +159,65 @@ Optional
 
 The template for the next version number. Use it for projects that do not use Semantic Versioning. Default: `"$MAJOR.$MINOR.$PATCH$PRERELEASE"`.
 
+`include-commits`
+
+Optional
+
+Includes commits that are not associated with any pull request. Default: `false`. See Include individual commits.
+
 `change-template`
 
 Optional
 
-The template to use for each merged pull request. Use change template variables to insert values. Default: `"* $TITLE (#$NUMBER) $AUTHORS"`.
+The generic fallback template for pull requests and commits. Use change template variables. Default: `"* $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"`.
+
+`pr-template`
+
+Optional
+
+Overrides `change-template` for pull requests. Supports generic `$CHANGE_*` and pull-request-specific `$PR_*` variables.
+
+`commit-template`
+
+Optional
+
+Overrides `change-template` for commits. Supports generic `$CHANGE_*` and commit-specific `$COMMIT_*` variables.
 
 `change-author-template`
 
 Optional
 
-The template to use for each author in `$AUTHORS`. Supports `$AUTHOR` for the raw login/name and `$AUTHOR_MENTION` for a GitHub-formatted mention. Default: `"$AUTHOR_MENTION"`.
-
-`change-authors-exclude-bots`
-
-Optional
-
-Exclude bot co-authors from `$AUTHORS`. Pull request authors are always retained. Default: `false`.
+The template to use for each author in `$CHANGE_AUTHORS`. Supports `$AUTHOR`, `$AUTHOR_MENTION`, and `$AUTHOR_URL`. Default: `"$AUTHOR_MENTION"`.
 
 `change-authors-separator`
 
 Optional
 
-The separator between authors in `$AUTHORS`. Default: `", "`. Use `"\n"` with a list-style `change-author-template` for multiline output.
+The separator between authors in `$CHANGE_AUTHORS`. Default: `", "`. Use `"\n"` with a list-style `change-author-template` for multiline output.
 
 `change-authors-final-separator`
 
 Optional
 
-The separator before the final author in `$AUTHORS`. For example, `" and "` produces `@octocat, @cchanche and @jetersen`. Default: the value of `change-authors-separator`.
+The separator before the final author in `$CHANGE_AUTHORS`. For example, `" and "` produces `@octocat, @cchanche and @jetersen`. Default: the value of `change-authors-separator`.
 
 `change-title-escapes`
 
 Optional
 
-Characters to escape in `$TITLE` when inserting into `change-template` so that they are not interpreted as Markdown format characters. Default: `""`
+Characters to escape in `$CHANGE_TITLE`, `$PR_TITLE`, and `$COMMIT_TITLE` so that they are not interpreted as Markdown formatting. Default: `""`.
+
+`change-authors-exclude-bots`
+
+Optional
+
+Exclude bot co-authors from `$CHANGE_AUTHORS`. Pull request authors are always retained. Default: `false`.
 
 `change-body-escapes`
 
 Optional
 
-Characters to escape in `$BODY` when inserting into `change-template`. Uses title escaping rules with multiline backtick matches. See Body escaping. Default: `""`.
+Characters to escape in `$CHANGE_BODY` when inserting into `change-template`. Uses title escaping rules with multiline backtick matches. See Body escaping. Default: `""`.
 
 `no-changes-template`
 
@@ -217,13 +235,13 @@ Defines how Release Drafter filters and groups changes and selects version incre
 
 Optional
 
-Excludes specified usernames from `$CONTRIBUTORS`. See Exclude contributors.
+Excludes specified usernames or exact Git author names from `$CONTRIBUTORS`. See Exclude contributors.
 
 `new-contributor-template`
 
 Optional
 
-The template to use for each new contributor in `$NEW_CONTRIBUTORS`. Use new contributor template variables to insert values. Default: `"* $AUTHOR_MENTION made their first contribution in #$NUMBER"`.
+The template to use for each new contributor in `$NEW_CONTRIBUTORS`. Use new contributor template variables to insert values. Default: `"* $AUTHOR_MENTION made their first contribution in $CHANGE_REFERENCE"`.
 
 `no-new-contributor-template`
 
@@ -253,7 +271,7 @@ Searches and replaces content in the generated release body or individual change
 
 Optional
 
-Sorts the changelog by `merged_at` or `title`. Default: `merged_at`.
+Sorts changes by `date` or `title`. `date` uses the pull request merge date or commit committed date. Default: `date`.
 
 `sort-direction`
 
@@ -326,23 +344,19 @@ Description
 
 `$CHANGES`
 
-The Markdown list of merged pull requests.
+The Markdown list of included pull requests and individual commits.
 
 `$CONTRIBUTORS`
 
-A comma-separated list of pull request authors, commit authors, and commit committers for the release.
+A comma-separated list of included pull request authors and commit authors/coauthors.
 
 `$NEW_CONTRIBUTORS`
 
-A Markdown list of pull request authors making their first contribution and the corresponding pull request.
+A Markdown list of primary authors making their first pull request or direct-commit contribution to the project.
 
 `$PREVIOUS_TAG`
 
 The previous release tag.
-
-`$RESOLVED_TAG`
-
-The final release tag after expanding `tag-template` or the action's `tag` input override.
 
 `$REPOSITORY`
 
@@ -351,6 +365,10 @@ The current repository.
 `$OWNER`
 
 The current repository owner.
+
+`$RESOLVED_TAG`
+
+The final release tag after expanding `tag-template` or the action's `tag` input override.
 
 Use `$RESOLVED_TAG` to build compare links that include the complete tag, including any prefix in `tag-template`:
 
@@ -494,9 +512,9 @@ Version resolver
 
 Any category with `semver-increment` contributes to `$RESOLVED_VERSION`. Use `type: version-resolver` categories when you want version resolution rules that do not also render a changelog section.
 
-Before version resolution runs, any `pre-include` and `pre-exclude` categories filter the candidate pull requests. After that:
+Before version resolution runs, any `pre-include` and `pre-exclude` categories filter the candidate changes. After that:
 
--   `type: changelog` categories contribute only for pull requests assigned to that changelog category.
+-   `type: changelog` categories contribute only for changes assigned to that changelog category.
 -   `type: version-resolver` categories contribute from their own matches without rendering a changelog section.
 -   The highest matching increment wins across both category types.
 
@@ -527,7 +545,7 @@ This example:
 New contributor template variables
 ----------------------------------
 
-Use these variables in `new-contributor-template`:
+Use these variables in `new-contributor-template`. The `$CHANGE_*` values refer to the contributor's first included pull request or direct commit:
 
 Variable
 
@@ -535,76 +553,90 @@ Description
 
 `$AUTHOR`
 
-The new contributor's username. Example: `gracehopper`.
+The new contributor's username or Git author name.
 
 `$AUTHOR_MENTION`
 
-The new contributor's GitHub mention. Example: `@gracehopper`.
+The new contributor's mention when a forge account is known, otherwise the Git author name.
 
 `$AUTHOR_URL`
 
-The URL of the new contributor's GitHub profile. Example: `https://github.com/gracehopper`.
+The contributor profile URL when the forge associates the Git author with an account.
 
-`$NUMBER`
+`$CHANGE_TYPE`
 
-The number of the contributor's first pull request. Example: `42`.
+`pull-request` or `commit`.
 
-`$URL`
+`$CHANGE_TITLE`
 
-The URL of the contributor's first pull request. Example: `https://github.com/octocat/repo/pull/42`.
+The pull request title or commit headline.
+
+`$CHANGE_URL`
+
+The pull request or commit URL.
+
+`$CHANGE_REFERENCE`
+
+`#42` for a pull request or a linked short SHA such as ``[`abc1234`](https://example/commit)``.
+
+`$CHANGE_DATE`
+
+The pull request merge date or commit committed date.
 
 Change template variables
 -------------------------
 
-Use these variables in `change-template`:
+Use generic `$CHANGE_*` variables in `change-template`, `pr-template`, and `commit-template`:
 
 Variable
 
 Description
 
-`$NUMBER`
+`$CHANGE_TYPE`
 
-The pull request number. Example: `42`. For a grouped entry, the number of the newest pull request.
+`pull-request` or `commit`.
 
-`$NUMBERS`
+`$CHANGE_CATEGORY`
 
-Every pull request number of the entry, prefixed with `#` and separated with `,` , oldest first. Example: `#42`, or `#308, #310, #316` for a grouped entry.
+The matched category title, or an empty string for uncategorized changes.
 
-`$CATEGORY`
+`$CHANGE_TITLE`
 
-The title of the category that matched the pull request, preserving its configured case. Empty for uncategorized pull requests.
+The pull request title or commit headline.
 
-`$TITLE`
+`$CHANGE_BODY`
 
-The pull request title. Example: `Add alien technology`. Release Drafter prefixes characters in `change-title-escapes`, except `@` and `#`, with a backslash. Markdown then displays these characters as text. For `@` and `#`, Release Drafter adds an HTML comment to prevent a mention.
+The pull request body or commit message body.
 
-`$AUTHOR`
+`$CHANGE_URL`
 
-The pull request author's username. Example: `gracehopper`.
+The pull request or commit URL.
 
-`$AUTHOR_URL`
+`$CHANGE_REFERENCE`
 
-The pull request author's GitHub profile URL. Example: `https://github.com/gracehopper`.
+`#42` for a pull request or a linked short commit SHA.
 
-`$AUTHORS`
+`$CHANGE_AUTHOR`
 
-The pull request author and associated commit authors, rendered with `change-author-template` and joined with `change-authors-separator`. The pull request author is first.
+The primary author's username or Git author name.
 
-`$BODY`
+`$CHANGE_AUTHOR_URL`
 
-The pull request body. Example: `Fixed spelling mistake`. Characters in `change-body-escapes` are escaped using the same rules as titles, with multiline backtick matches.
+The primary author's profile URL when the forge supplies one.
 
-`$URL`
+`$CHANGE_AUTHORS`
 
-The pull request URL. Example: `https://github.com/octocat/repo/pull/42`.
+All change authors, rendered with `change-author-template` and joined by the configured separators.
 
-`$BASE_REF_NAME`
+`$CHANGE_DATE`
 
-The name of the pull request base ref. Example: `main`.
+The pull request merge date or commit committed date.
 
-`$HEAD_REF_NAME`
+`pr-template` also supports `$PR_NUMBER`, `$PR_NUMBERS`, `$PR_TITLE`, `$PR_BODY`, `$PR_URL`, `$PR_AUTHOR`, `$PR_AUTHOR_URL`, `$PR_BASE_REF_NAME`, `$PR_HEAD_REF_NAME`, and `$PR_MERGED_DATE`. `$PR_NUMBERS` lists every PR in a grouped entry, prefixed with `#` and separated by `,` , oldest first. Single-valued PR fields use the newest member; `$CHANGE_AUTHORS` includes authors of every member.
 
-The name of the pull request head ref. Example: `my-bug-fix`.
+`commit-template` also supports `$COMMIT_SHA`, `$COMMIT_SHA_SHORT`, `$COMMIT_TITLE`, `$COMMIT_BODY`, `$COMMIT_MESSAGE`, `$COMMIT_URL`, `$COMMIT_AUTHOR`, `$COMMIT_AUTHOR_URL`, `$COMMIT_AUTHORED_DATE`, and `$COMMIT_COMMITTED_DATE`.
+
+Version 8 removes the old unprefixed change variables, including `$TITLE`, `$NUMBER`, `$NUMBERS`, `$BODY`, `$URL`, and `$AUTHORS`. These names remain valid in their separate category, author, and version template contexts where documented. `new-contributor-template` also replaces `$NUMBER` and `$URL` with `$CHANGE_REFERENCE` and `$CHANGE_URL`.
 
 For a multiline author list, render each author with `$AUTHOR` and join them with a newline:
 
@@ -615,31 +647,40 @@ categories:
   - title: todo
 category-template: ''
 change-template: |-
-  - type: $CATEGORY
+  - type: $CHANGE\_CATEGORY
     message: |-
-      $TITLE
-    pull: $NUMBER
+      $CHANGE\_TITLE
+    reference: $CHANGE\_REFERENCE
     authors:
-      $AUTHORS
+      $CHANGE\_AUTHORS
 change-author-template: '\- $AUTHOR'
 change-authors-separator: "\\n    "
 
-Use `$AUTHOR_MENTION` instead of `$AUTHOR` in `change-author-template` to create GitHub mentions. Release Drafter renders GitHub App bots as linked mentions, for example `[@dependabot[bot]](https://github.com/apps/dependabot)`. `$CATEGORY` preserves `categories[].title`; configure the title with the casing required by the output.
+Use `$AUTHOR_MENTION` instead of `$AUTHOR` in `change-author-template` to create GitHub mentions. Release Drafter renders GitHub App bots as linked mentions, for example `[@dependabot[bot]](https://github.com/apps/dependabot)`. `$CHANGE_CATEGORY` preserves `categories[].title`; configure the title with the casing required by the output.
 
-Set `change-authors-exclude-bots: true` to exclude bot co-authors from `$AUTHORS`. Commit authors identified as bots by the forge or whose logins end in `[bot]` are excluded. Unlinked commit authors are retained unless identified as bots. Pull request authors are always retained. This option does not change `$AUTHOR`, `$CONTRIBUTORS`, or `$NEW_CONTRIBUTORS`.
+Include individual commits
+--------------------------
+
+Set `include-commits: true` to render commits that are not associated with a pull request. Release Drafter suppresses a commit when the forge reports any pull request association, even if that pull request is later excluded from the changelog. If the forge cannot determine the association safely, the commit is omitted with a warning rather than risk rendering both the pull request and its commit.
+
+Individual commits use the same categories and version resolution as pull requests. `when.conventional` parses the commit message. Label and path predicates apply only to pull requests, so a condition combining conventional syntax with a label or path does not match commits.
+
+With `sort-by: date`, Release Drafter orders pull requests by merge date and commits by **committed date**. It intentionally does not use authored date: rebases and cherry-picks can preserve an old authored date even though the commit entered the release branch later. `$COMMIT_AUTHORED_DATE` remains available when that original metadata is useful in output.
+
+Set `change-authors-exclude-bots: true` to exclude bot co-authors from `$CHANGE_AUTHORS`. Commit authors identified as bots by the forge or whose logins end in `[bot]` are excluded. Unlinked commit authors are retained unless identified as bots. Pull request authors are always retained. This option does not change `$CHANGE_AUTHOR`, `$CONTRIBUTORS`, or `$NEW_CONTRIBUTORS`.
 
 ### Body escaping
 
-Use `change-body-escapes` to escape selected characters in `$BODY` independently of `change-title-escapes`. For example, escape `<` to display HTML comments and tags as text:
+Use `change-body-escapes` to escape selected characters in `$CHANGE_BODY` independently of `change-title-escapes`. For example, escape `<` to display HTML comments and tags as text:
 
 change-template: |-
-  \* $TITLE (#$NUMBER)
-  $BODY
+  \* $CHANGE\_TITLE ($CHANGE\_REFERENCE)
+  $CHANGE\_BODY
 change-body-escapes: '<'
 
 Release Drafter prefixes selected characters with a backslash, preserving existing backslash escapes. As with title escaping, `@` and `#` receive an HTML comment to prevent mentions. As with title escaping, backtick-delimited text is skipped unless backticks are selected for escaping. In bodies, these matches can span multiple lines, preserving examples in backtick code fences. This setting escapes characters without parsing Markdown.
 
-This setting makes HTML comments visible; it does not remove their contents or filter instructions in pull request text. Use replacers with `target: change-body` to remove unwanted sections before escaping. Escaping applies only to `$BODY`, before insertion into `change-template`. Global replacers run on the generated release body afterward.
+This setting makes HTML comments visible; it does not remove their contents or filter instructions in pull request text. Use replacers with `target: change-body` to remove unwanted sections before escaping. Escaping applies to `$CHANGE_BODY`, `$PR_BODY`, and `$COMMIT_BODY` before template insertion. Global replacers run on the generated release body afterward.
 
 Categorize changes
 ------------------
@@ -653,7 +694,7 @@ The `categories` option defines the change classification sequence:
 
 `pre-include` always runs before `pre-exclude`, and both category types affect both changelog generation and version resolution.
 
-Release Drafter evaluates categories in configuration order. By default, a pull request can match multiple categories of the same type. Setting `exclusive: true` on a `changelog` or `version-resolver` category stops later categories of that same type from also matching the same pull request.
+Release Drafter evaluates categories in configuration order. By default, a change can match multiple categories of the same type. Setting `exclusive: true` on a `changelog` or `version-resolver` category stops later categories of that same type from also matching the same change.
 
 Each category supports these keys:
 
@@ -685,7 +726,7 @@ Match conditions. Omit it or use an empty array to match all changes.
 
 `changelog`, `version-resolver`
 
-Prevents later categories of the same type from also matching the same pull request. Defaults to `false`.
+Prevents later categories of the same type from also matching the same change. Defaults to `false`.
 
 `collapse-after`
 
@@ -769,7 +810,7 @@ categories:
 
 The `labels-mode` and `paths-mode` options control the comparison of configured labels and path patterns. `any` is the default. Path matching uses the pull request's changed files.
 
-The `conventional` option parses the pull request title as a conventional commit header. Set it to `true` to match any conventional title, or configure `type`/`types`, `scope`/`scopes`, and `breaking`:
+The `conventional` option parses the pull request title or commit message as a conventional commit header. Set it to `true` to match any conventional change, or configure `type`/`types`, `scope`/`scopes`, and `breaking`:
 
 categories:
   - title: 'Conventional Changes'
@@ -811,7 +852,7 @@ Release Drafter groups changes that have matching labels or paths:
 
 Use the Autolabeler action to add these labels.
 
-Set `collapse-after` to collapse a category that has more than the specified number of pull requests. A value of `0` always collapses the category. A value of `-1` disables collapsing.
+Set `collapse-after` to collapse a category that has more than the specified number of rendered entries. A value of `0` always collapses the category. A value of `-1` disables collapsing.
 
 categories:
   - title: '⬆️ Dependencies'
@@ -847,7 +888,7 @@ Release Drafter includes only changes with the `app-foo` label in the release dr
 Exclude contributors
 --------------------
 
-By default, `$CONTRIBUTORS` contains the names or usernames of all release contributors. Use `exclude-contributors` to remove specified usernames from the list.
+By default, `$CONTRIBUTORS` contains the names or usernames of all release contributors. Use `exclude-contributors` to remove specified usernames or exact Git author names from the list.
 
 exclude-contributors:
   - 'myusername'
@@ -857,7 +898,7 @@ Group changes
 
 Use `group-changes` to group pull requests that repeatedly update the same thing into a single changelog entry. A dependency that a bot bumps several times between releases then appears once, with the full version range and every pull request number:
 
-change-template: '\* $TITLE ($NUMBERS) $AUTHORS'
+pr-template: '\* $CHANGE\_TITLE ($PR\_NUMBERS) $CHANGE\_AUTHORS'
 
 group-changes:
   - pattern: '/^Bump (?<group>.+?) from (?<from>\\S+) to (?<to>\\S+)$/'
@@ -883,7 +924,7 @@ group-changes:
 
 An entry is one combination of the `group` value and every `group_<name>` value, so `lib` in `/module-a` and `lib` in `/module-b` stay two entries.
 
-`title-template` builds `$TITLE` of a grouped entry:
+`title-template` builds `$CHANGE_TITLE` of a grouped entry:
 
 Variable
 
@@ -905,7 +946,7 @@ The value of the `<name>` capture group in the oldest pull request of the entry.
 
 The value of the `<name>` capture group in the newest pull request of the entry.
 
-Release Drafter applies the first rule that matches, groups changes within each category separately, and orders the pull requests of an entry by merge date. An entry keeps the position of its newest pull request, which is also the source of `$NUMBER`, `$AUTHOR`, `$BODY`, and `$URL`. `$AUTHORS` lists the authors of every pull request of the entry. A capture group that did not participate in the match holds an empty value, and a group that matches a single pull request keeps its original title.
+Release Drafter applies the first rule that matches, groups changes within each category separately, and orders the pull requests of an entry by merge date. An entry keeps the position of its newest pull request, which is also the source of `$PR_NUMBER`, `$CHANGE_AUTHOR`, `$CHANGE_BODY`, and `$CHANGE_URL`. `$CHANGE_AUTHORS` lists the authors of every pull request of the entry. A capture group that did not participate in the match holds an empty value, and a group that matches a single pull request keeps its original title.
 
 `collapse-after` counts entries, so grouped changes count as one. Release Drafter matches `pattern` against the original pull request titles, before the changelog body exists. Global replacers run after assembling the body, so their `search` sees the title that `title-template` built, not the original ones. Replacers with `target: change-title` also see the grouped title, before escaping.
 
@@ -915,8 +956,8 @@ Replacers
 Use `replacers` to search and replace content. Each replacer accepts a `target`:
 
 -   `global` (default): the assembled release body, including templates and inserted change content. Existing replacers without a target keep this behavior.
--   `change-body`: each pull request's `$BODY`, before `change-body-escapes` and insertion into `change-template`. Titles and release-template content are unaffected. For grouped entries, this uses the newest pull request's body.
--   `change-title`: the `$TITLE` inserted into `change-template`, before `change-title-escapes`. For grouped entries, this uses the synthesized title. Category matching, grouping rules, sorting, and version resolution use the original pull request data.
+-   `change-body`: each pull request or commit's `$CHANGE_BODY`, before `change-body-escapes` and insertion into `change-template`. Titles and release-template content are unaffected. For grouped entries, this uses the newest pull request's body.
+-   `change-title`: the `$CHANGE_TITLE` inserted into `change-template`, before `change-title-escapes`. For grouped entries, this uses the synthesized title. Category matching, grouping rules, sorting, and version resolution use the original pull request or commit data.
 
 Release Drafter applies title and body rules first, then global rules after assembling the release body. Rules run in configuration order within each target.
 
@@ -978,7 +1019,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       # Runs Autolabeler.
-      - uses: release-drafter/release-drafter/autolabeler@v7
+      - uses: release-drafter/release-drafter/autolabeler@v8
 
 The available matchers are `files` for glob patterns and `branch`, `title`, and `body` for regular expressions. Autolabeler evaluates each matcher independently. A rule matches if at least one matcher succeeds. Use `labels` with a nonempty list of nonempty strings. The scalar `label` option remains supported for backward compatibility. Each rule must specify at least one of these options. If both are supplied, Autolabeler combines them, using `labels` first and then `label`. Autolabeler adds all labels from matching rules, removes duplicates, and preserves their configuration order.
 
@@ -1036,14 +1077,14 @@ jobs:
   update\_full\_release\_draft:
     runs-on: ubuntu-slim
     steps:
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           prerelease: false # the default
           # Add the remaining configuration here.
   update\_prerelease\_draft:
     runs-on: ubuntu-slim
     steps:
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           prerelease: true
           # Use a Semantic Versioning identifier such as alpha, beta, or rc.
@@ -1226,10 +1267,12 @@ Contributing
 
 See CONTRIBUTING.md for contribution instructions.
 
+After installing dependencies, run `vp hooks enable` once per clone to enable pre-commit checks. With the local CLI, use `npm exec -- vp hooks enable`.
+
 Maintainers: see Releasing for the release PR flow and its protected GitHub and npm environments.
 
 Important
 
-Before pushing, run `npm run ci` to format, lint, type-check, test, and regenerate all build artifacts. The CI pipeline enforces that no uncommitted changes remain after these steps.
+Before pushing, run `vp run ci` to check formatting, lint, type-check, test, and regenerate all build artifacts. Lint warnings fail the checks. The CI pipeline enforces that no uncommitted changes remain after these steps.
 
 For help, open a GitHub issue.

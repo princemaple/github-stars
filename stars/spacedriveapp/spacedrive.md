@@ -1,6 +1,6 @@
 ---
 project: spacedrive
-stars: 39573
+stars: 39634
 description: Spacedrive is an open source cross-platform file explorer, powered by a virtual distributed filesystem written in Rust.
 url: https://github.com/spacedriveapp/spacedrive
 ---
@@ -16,7 +16,7 @@ Spacedrive
 
 Important
 
-**Spacedrive 2.0 Beta is planned for November 27, 2026.**
+**Spacedrive 2.0 Beta is planned for December 5, 2026.**
 
 Beta commits to Spacedrive's data model and to preserving your library as it evolves. The release makes self-owned storage practical across your devices. It brings portable source indexes, private remote access, mounts, history, and one API for people and software. beta.1 supports macOS and Linux; Windows builds stay in the nightly.
 
@@ -148,6 +148,8 @@ Core operations are registered at compile time with type-safe inputs and outputs
 
 Install a nightly
 -----------------
+
+The desktop app includes `sd`. Open Settings, then General, and choose Install under Command Line to put it on your `PATH`. The steps below are for machines without the app.
 
 The nightly release carries `sd` and `sd-daemon` for macOS ARM64 (`macos-aarch64`), Linux x86-64 (`linux-x86_64`) and Windows x86-64 (`windows-x86_64`, as `.exe` files), each with a `.sha256` file. macOS and Linux are the supported platforms. Windows is a preview: the CLI and daemon build and pass their unit tests there, but the file operation, source and drive acceptance suites have not run on Windows, there is no desktop app, and `sd daemon install` does not set up auto-start, so run `sd-daemon` yourself. Download both binaries for your platform, verify them, and put them in a directory on your `PATH`:
 

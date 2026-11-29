@@ -1,6 +1,6 @@
 ---
 project: autoscraper
-stars: 8102
+stars: 8143
 description: A Smart, Automatic, Fast and Lightweight Web Scraper for Python
 url: https://github.com/alirezamika/autoscraper
 ---

@@ -1,6 +1,6 @@
 ---
 project: opencode-telegram-bot
-stars: 1370
+stars: 1382
 description: OpenCode mobile client via Telegram: run and monitor AI coding tasks from your phone while everything runs locally on your machine. OpenCode V2 support.
 url: https://github.com/grinev/opencode-telegram-bot
 ---
@@ -43,9 +43,11 @@ Features
 -   **Voice prompts** — send voice/audio messages, transcribe them via a Whisper-compatible API, and optionally enable spoken replies in `/settings`
 -   **File attachments** — send images, PDF documents, and text-based files to OpenCode, including multiple files in one Telegram album
 -   **Images in replies** — project-relative Markdown images such as `![Chart](./chart.png)` appear as native photos inside the assistant's reply, including replay and scheduled results, on V1/V2 without shared storage
+-   **Math in replies** — LaTeX display equations appear as native Telegram math blocks in formatted assistant replies
 -   **Reply documents** — ordinary project-relative Markdown links such as `[Report](./report.pdf)` deliver files after the complete reply text, in link order, before the footer, including replay and scheduled results. Files are read through OpenCode on V1/V2, including Docker without shared storage. V2 and V1 binary files keep their original bytes; V1 text files contain the server's trimmed text, without leading/trailing whitespace or the final newline. Code, bare paths and external URLs do not attach files; `![alt](path)` remains a photo. `OUTGOING_DOCUMENT_MAX_SIZE_MB` limits these documents and `/ls` downloads independently of code/diff and incoming-file limits. Raw mode is unchanged
 -   **Scheduled tasks** — schedule prompts to run later or on a recurring interval; see Scheduled Tasks
 -   **Message queue** — messages sent while the agent is busy are held and sent one by one afterwards (Queue) or, on OpenCode V2, steered into the running task (Steer); each waiting message is a bottom-keyboard button you can tap to withdraw it; `/detach` leaves waiting messages to the session they were sent to
+-   **Session dashboard** — the 📋 button shows the current project and session on the bottom keyboard. Tap it for a fresh snapshot of context, session cost and changed files, and tap Close to remove it without changing the session. The bot does not pin dashboards automatically; old pins can be removed manually.
 -   **Context control** — tap the bottom 📊 button to see context usage and the latest assistant message's tokens and cost; compact from the details with an inline confirmation
 -   **Input flow control** — when an interactive flow is active, the bot accepts only relevant input to keep context consistent and avoid accidental actions
 -   **Git worktree switching** — browse and switch between existing git worktrees for the current repository with `/worktree`
@@ -524,7 +526,7 @@ No
 
 `PROJECTS_EXCLUDED_PATHS`
 
-Comma-separated absolute paths hidden from `/projects` (exact worktree match)
+Comma-separated absolute paths matched exactly: hide projects from `/projects` and sessions in those directories from `/recent` and background notices
 
 No
 
@@ -588,7 +590,7 @@ No
 
 `TRACK_BACKGROUND_SESSIONS`
 
-Track detached/non-current sessions in the current selected project/worktree and send short notifications
+Send background notices in the selected project/worktree: confirmed roots only for replies, questions and permissions; detached manual compaction can also notify for a child
 
 No
 
@@ -794,14 +796,13 @@ Logs are written to `./logs` when running from sources and to the runtime config
 
 Runtime preferences are changed from `/settings` and stored in `settings.json`:
 
--   Compact output mode: one progress message per stretch of work between replies and prompts, from the moment the model starts thinking or writing in that stretch. When the reply or prompt lands, or when the run ends if nothing followed, it turns into one line of what was done (`✅ commands: 3, reads: 4, changed files: 2`), or is removed when there is nothing to count
--   Delete progress on finish: available while compact output mode is on, removes each of those progress messages when that stretch finishes
--   Thinking content display
+-   Output mode: `full` (default) shows individual progress; `compact` shows one updating progress card per stretch of work, which can become a one-line summary; `minimal` shows only a static `⏳ Working` between visible replies and prompts. Minimal removes the message before the reply first appears, or when a prompt appears or work ends, without an activity summary. It does not change reply delivery or streaming.
+-   Delete progress on finish: available only in Compact, removes each progress card instead of showing its summary
+-   Thinking content display: available only in Full
 -   Assistant run footer display
--   Pin session dashboard
--   Notifications from other sessions: on by default. Off silences chat notices about replies, questions and permission requests from sessions that are not the one selected in the bot. Tracking keeps running, and a pending question or permission stays answerable from a TUI or Desktop
--   Diff file attachments
--   Response streaming mode: `edit` or `draft (experimental)`; applies only to final assistant replies, not thinking messages
+-   Notifications from other sessions: on by default. Only confirmed root sessions send background notices about replies, questions and permissions. Detached manual compaction can still report success for a child session. Off silences these notices without stopping tracking; pending questions and permissions stay answerable from a TUI or Desktop.
+-   Diff file attachments: available only in Full; files in the assistant reply are unaffected
+-   Response streaming mode: `edit` (default), `draft (experimental)`, or `off`. With `off`, each completed assistant reply is sent in full as soon as it is ready, without a preview and without waiting for the turn to end. Thinking, progress and interactive prompts are unaffected. A mode change applies to the next reply.
 -   Audio replies: `off`, `all`, or `auto` when TTS is configured
 -   Message queue: `Off`, or what happens to text, voice, photos, rich formatted messages with photos, documents, and media groups sent while the agent is busy — on OpenCode V2 `Queue` or `Steer` (the default), on V1 `On` (the bot's own queue, off by default)
 
@@ -809,13 +810,17 @@ With the message queue on, text, transcribed voice, photos, rich formatted messa
 
 `/detach` does not withdraw them: they stay with the detached session and reach it as if the bot had stayed attached, with the agent and model selected at `/detach` — a message still being transcribed or downloaded included. Their buttons leave the keyboard and they no longer count toward the limit. A later session or project switch leaves them alone; `/abort` after returning to that session, or `/opencode_stop`, withdraws them. Picked up while detached, they show nothing in the chat beyond the usual background notification; back in the session before pickup, each is quoted as external user input when it starts.
 
-On OpenCode V2 a waiting message is sent to OpenCode at once and waits in the session's inbox, not in the bot: with `Steer` the running task picks it up at its next step and keeps going in the same progress message with one footer at the end; with `Queue` it starts its own run once the task finishes. Nothing is held by the bot, so there is no queued-media size limit, and after a bot restart the buttons are gone while OpenCode still delivers the messages.
+On OpenCode V2 a waiting message is sent to OpenCode at once and waits in the session's inbox, not in the bot: with `Steer` the running task picks it up at its next step without starting a new run or progress stretch; with `Queue` it starts its own run once the task finishes. Nothing is held by the bot, so there is no queued-media size limit, and after a bot restart the buttons are gone while OpenCode still delivers the messages.
 
 On OpenCode V1 the bot holds the messages itself and sends them one at a time as each run finishes. Its queue also holds at most 20 MiB of raw Telegram media bytes in total; the limit is checked from reliable Telegram `file_size` metadata before media is downloaded or prepared, while base64 data-URI expansion is not counted. Queued media without a reliable source size is refused while the task is busy.
 
 You can seed the initial defaults for any of these settings without hard-coding them in your Docker image by setting `INITIAL_SETTINGS_PRESET` to a JSON object. Only keys not yet persisted in `settings.json` are affected — settings the user has already changed via `/settings` are left untouched:
 
-INITIAL\_SETTINGS\_PRESET\={"showAssistantRunFooter":false,"compactOutputMode":true,"ttsMode":"auto","pinnedDashboardEnabled":true}
+INITIAL\_SETTINGS\_PRESET\={"showAssistantRunFooter":false,"outputMode":"minimal","ttsMode":"auto"}
+
+For output mode, a saved `outputMode` wins. An older saved `compactOutputMode` still means `compact` for `true` and `full` for `false`, and takes precedence over the preset. The preset also accepts that legacy boolean when it has no `outputMode`.
+
+For compatibility, an existing preset may still contain the boolean `pinnedDashboardEnabled`. It is accepted but has no effect.
 
 Settings are written atomically: the new content goes to a temporary file that then replaces `settings.json`, and the previous version is kept as `settings.json.bak`. A crash during a write can never leave a truncated file — the bot falls back to the backup on the next start. If both `settings.json` and `settings.json.bak` are unreadable, the bot refuses to start instead of overwriting them, and the error names the file so you can fix or remove it manually.
 

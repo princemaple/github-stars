@@ -1,6 +1,6 @@
 ---
 project: OpenCut
-stars: 99110
+stars: 99559
 description: The open-source CapCut alternative
 url: https://github.com/OpenCut-app/OpenCut
 ---

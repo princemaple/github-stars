@@ -1,6 +1,6 @@
 ---
 project: dokploy
-stars: 38639
+stars: 38772
 description: Open Source Alternative to Vercel, Netlify and Heroku.
 url: https://github.com/Dokploy/dokploy
 ---

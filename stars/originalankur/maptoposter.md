@@ -1,6 +1,6 @@
 ---
 project: maptoposter
-stars: 14353
+stars: 14368
 description: Transform your favorite cities into beautiful, minimalist designs. MapToPoster lets you create and export visually striking map posters with code.
 url: https://github.com/originalankur/maptoposter
 ---

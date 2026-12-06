@@ -1,6 +1,6 @@
 ---
 project: motion
-stars: 35753
+stars: 36119
 description: A modern animation library for React and JavaScript
 url: https://github.com/motiondivision/motion
 ---

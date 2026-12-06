@@ -1,6 +1,6 @@
 ---
 project: erlang-python
-stars: 110
+stars: 111
 description: Execute Python from Erlang using dirty NIFs with GIL-aware execution, rate limiting, and free-threading support
 url: https://github.com/benoitc/erlang-python
 ---
@@ -19,7 +19,7 @@ erlang\_python embeds Python into the BEAM VM, letting you call Python functions
 
 **Parallelism options:**
 
--   **Worker mode** (default, recommended) - Works with any Python version. With free-threaded Python (3.13t+), provides true parallelism automatically.
+-   **Worker mode** (default, recommended) - Works with every supported Python version. With free-threaded Python (3.13t+), provides true parallelism automatically.
 -   **OWN\_GIL sub-interpreters** (Python 3.14+) - Each interpreter has its own GIL, true parallelism.
 -   **BEAM processes** - Fan out work across lightweight Erlang processes.
 
@@ -43,7 +43,8 @@ Requirements
 ------------
 
 -   Erlang/OTP 28 or later (tested on OTP 28 and 29)
--   Python 3.12+ (3.13+ for free-threading)
+-   CPython 3.12+ with matching development headers (`Python.h`); 3.13+ for free-threading
+-   rebar3 and CMake 3.18 or later
 -   C compiler (gcc, clang)
 
 Building
@@ -111,11 +112,8 @@ Register Erlang or Elixir functions that Python code can call back into:
 py:register\_function(my\_func, fun(\[X, Y\]) -> X + Y end).
 
 %% Call from Python - native import syntax (recommended)
-{ok, Result} \= py:exec(<<"
-from erlang import my\_func
-result = my\_func(10, 20)
-"\>>).
-%% Result = 30
+ok \= py:exec(<<"from erlang import my\_func"\>>).
+{ok, 30} \= py:eval(<<"my\_func(10, 20)"\>>).
 
 %% Or use attribute-style access
 {ok, 30} \= py:eval(<<"erlang.my\_func(10, 20)"\>>).
@@ -134,10 +132,8 @@ py:unregister\_function(my\_func).
 end)
 
 \# Call from Python - native import syntax
-{:ok, 3628800} \= :py.exec("""
-from erlang import factorial
-result = factorial(10)
-""")
+:ok \= :py.exec("from erlang import factorial")
+{:ok, 3628800} \= :py.eval("factorial(10)")
 
 \# Or use attribute-style access
 {:ok, 3628800} \= :py.eval("erlang.factorial(10)")
@@ -237,14 +233,14 @@ Process-Bound Python Environments
 Each Erlang process gets its own isolated Python namespace. Variables, imports, and objects defined in one process are invisible to others, even when using the same interpreter.
 
 %% Process A defines state
-spawn(fun() \->
+spawn(fun() ->
     Ctx \= py:context(1),
     ok \= py:exec(Ctx, <<"counter = 0"\>>),
     {ok, 0} \= py:eval(Ctx, <<"counter"\>>)
 end).
 
 %% Process B - same context, but isolated namespace
-spawn(fun() \->
+spawn(fun() ->
     Ctx \= py:context(1),
     %% 'counter' is undefined here - different process
     {error, \_} \= py:eval(Ctx, <<"counter"\>>)
@@ -316,7 +312,7 @@ py:register\_function(parallel\_map, fun(\[FuncName, Items\]) ->
     Parent \= self(),
     Refs \= \[begin
         Ref \= make\_ref(),
-        spawn(fun() \->
+        spawn(fun() ->
             Result \= execute(FuncName, Item),
             Parent ! {Ref, Result}
         end),
@@ -647,7 +643,7 @@ CPython in a child OS process: killable, rlimit-bounded, crash-contained
 
 **Isolated mode** is the only mode with a hard bound: `py_context:interrupt/1` stops a blocking C call, and `SIGKILL` is the backstop. It costs a process per context (about 16 MB and 40 ms to start) and roughly twice the call latency. Bulk data crosses through shared memory (`py_shm`, with the optional iommap dependency). See Isolated Contexts.
 
-**Worker mode is recommended** because it works with any Python version and automatically benefits from free-threaded Python (3.13t+) when available. Each context owns a dedicated pthread, providing stable thread affinity for libraries with thread-local state (numpy, torch, tensorflow).
+**Worker mode is recommended** because it works with every supported Python version and automatically benefits from free-threaded Python (3.13t+) when available. Each context owns a dedicated pthread, providing stable thread affinity for libraries with thread-local state (numpy, torch, tensorflow).
 
 **Why OWN\_GIL requires Python 3.14+**: Some C extensions (e.g., `_decimal`, `numpy`) have global state bugs in sub-interpreters on Python 3.12/3.13. These are fixed in Python 3.14.
 

@@ -1,6 +1,6 @@
 ---
 project: otp
-stars: 12368
+stars: 12377
 description: Erlang/OTP
 url: https://github.com/erlang/otp
 ---

@@ -1,6 +1,6 @@
 ---
 project: postgrest
-stars: 27769
+stars: 27776
 description: REST API for any Postgres database
 url: https://github.com/PostgREST/postgrest
 ---

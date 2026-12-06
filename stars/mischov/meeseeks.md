@@ -10,19 +10,21 @@ Meeseeks
 
 Meeseeks is an Elixir library for parsing and extracting data from HTML and XML with CSS or XPath selectors.
 
+```
 import Meeseeks.CSS
 
-html \= HTTPoison.get!("https://news.ycombinator.com/").body
+html = HTTPoison.get!("https://news.ycombinator.com/").body
 
 for story <- Meeseeks.all(html, css("tr.athing")) do
-  title \= Meeseeks.one(story, css(".title a"))
+  title = Meeseeks.one(story, css(".title a"))
 
   %{
     title: Meeseeks.text(title),
     url: Meeseeks.attr(title, "href")
   }
 end
-#=> \[%{title: "...", url: "..."}, %{title: "...", url: "..."}, ...\]
+#=> [%{title: "...", url: "..."}, %{title: "...", url: "..."}, ...]
+```
 
 Features
 --------
@@ -46,11 +48,13 @@ Meeseeks depends on the Rust library `html5ever` via `meeseeks_html5ever`, but b
 
 To install Meeseeks, add it to your `mix.exs`:
 
+```
 defp deps do
-  \[
+  [
     {:meeseeks, "~> 0.18.0"}
-  \]
+  ]
 end
+```
 
 Then run `mix deps.get`.
 
@@ -67,8 +71,10 @@ Start by parsing a source (HTML/XML string or `Meeseeks.TupleTree`) into a `Mees
 
 `Meeseeks.parse/1` parses the source as HTML, but `Meeseeks.parse/2` accepts a second argument of either `:html`, `:xml`, or `:tuple_tree` that specifies how the source is parsed.
 
-document \= Meeseeks.parse("<div id=main><p>1</p><p>2</p><p>3</p></div>")
+```
+document = Meeseeks.parse("<div id=main><p>1</p><p>2</p><p>3</p></div>")
 #=> #Meeseeks.Document<{...}>
+```
 
 The selection functions accept an unparsed source, parsing it as HTML, but parsing is expensive so parse ahead of time when running multiple selections on the same document.
 
@@ -84,13 +90,15 @@ All these functions accept a queryable (a source, a document, or a `Meeseeks.Res
 
 To generate selectors, use the `css` macro provided by `Meeseeks.CSS` or the `xpath` macro provided by `Meeseeks.XPath`.
 
+```
 import Meeseeks.CSS
-result \= Meeseeks.one(document, css("#main p"))
+result = Meeseeks.one(document, css("#main p"))
 #=> #Meeseeks.Result<{ <p>1</p> }>
 
 import Meeseeks.XPath
-result \= Meeseeks.one(document, xpath("//\*\[@id='main'\]//p"))
+result = Meeseeks.one(document, xpath("//*[@id='main']//p"))
 #=> #Meeseeks.Result<{ <p>1</p> }>
+```
 
 ### Extract
 
@@ -98,17 +106,21 @@ Retrieve information from the `Meeseeks.Result` with an extractor.
 
 The included extractors are `attr`, `attrs`, `data`, `dataset`, `html`, `own_text`, `tag`, `text`, `tree`.
 
+```
 Meeseeks.tag(result)
 #=> "p"
 Meeseeks.text(result)
 #=> "1"
 Meeseeks.tree(result)
-#=> {"p", \[\], \["1"\]}
+#=> {"p", [], ["1"]}
+```
 
 The extractors `html` and `tree` work on `Meeseeks.Document`s in addition to `Meeseeks.Result`s.
 
+```
 Meeseeks.html(document)
-#=> "<html><head></head><body><div id=\\"main\\"><p>1</p><p>2</p><p>3</p></div></body></html>"
+#=> "<html><head></head><body><div id=\"main\"><p>1</p><p>2</p><p>3</p></div></body></html>"
+```
 
 Guides
 ------

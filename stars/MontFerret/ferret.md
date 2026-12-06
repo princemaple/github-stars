@@ -114,7 +114,7 @@ func main() {
 	}
 }
 
-`Run` executes and encodes eagerly. Its nil error means an output handle was obtained; `Collect` or `Consume` reports terminal execution and cleanup errors. Keep the invocation context alive through consumption. Available content may accompany an error. Consume outputs used only for side effects, and close outputs you abandon. See the consumable-output migration.
+`Run` executes and encodes eagerly. Its nil error means an output handle was obtained; `Collect` or `Consume` reports terminal execution and cleanup errors. Keep the invocation context alive through consumption. Available content may accompany an error. Consume outputs used only for side effects, and close outputs you abandon. See the output lifecycle.
 
 ### Migration from v1
 

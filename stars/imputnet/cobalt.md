@@ -1,6 +1,6 @@
 ---
 project: cobalt
-stars: 47571
+stars: 47772
 description: best way to save what you love
 url: https://github.com/imputnet/cobalt
 ---

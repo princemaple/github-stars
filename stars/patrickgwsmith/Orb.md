@@ -1,6 +1,6 @@
 ---
 project: Orb
-stars: 305
+stars: 306
 description: Write WebAssembly with Elixir
 url: https://github.com/patrickgwsmith/Orb
 ---

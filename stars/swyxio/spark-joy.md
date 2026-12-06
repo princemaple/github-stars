@@ -1,6 +1,6 @@
 ---
 project: spark-joy
-stars: 9774
+stars: 9773
 description: Archived — Spark Joy now lives on Forge.
 url: https://github.com/swyxio/spark-joy
 ---

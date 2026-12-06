@@ -1,6 +1,6 @@
 ---
 project: ng-icons
-stars: 608
+stars: 611
 description: The ultimate icon library for Angular
 url: https://github.com/ng-icons/ng-icons
 ---
@@ -8,7 +8,7 @@ url: https://github.com/ng-icons/ng-icons
 Ng Icons
 ========
 
-The all-in-one icon library for Angular. This allows you to use icons from multiple icon sets with a single icon component. Containing over 116,800 icons for you to use in your projects.
+The all-in-one icon library for Angular. This allows you to use icons from multiple icon sets with a single icon component. Containing over 143,000 icons for you to use in your projects.
 
 📖 Documentation · 🔍 Browse icons · 📦 Icon sets
 
@@ -56,6 +56,7 @@ Currently, we support the following libraries:
 -   OpenNG Icons (MIT continuation of PrimeIcons)
 -   Keyline Icons
 -   Reicon
+-   Gentleface
 
 Got suggestions for additional iconsets? Create an issue and we can consider adding them!
 
@@ -312,6 +313,10 @@ MIT
 `@ng-icons/reicon`
 
 MIT
+
+`@ng-icons/gentleface`
+
+MIT (Android brand icon: CC BY 3.0)
 
 Usage
 -----

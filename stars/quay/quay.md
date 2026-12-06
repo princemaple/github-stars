@@ -1,6 +1,6 @@
 ---
 project: quay
-stars: 2849
+stars: 2850
 description: Build, Store, and Distribute your Applications and Containers
 url: https://github.com/quay/quay
 ---
@@ -82,12 +82,14 @@ Key paths: `data/database.py` is the schema source of truth, `endpoints/v2/` ser
 
 ### Development Shortcuts
 
+```
 make local-dev-up
 make local-dev-up-with-clair
 TEST=true PYTHONPATH="." pytest path/to/test.py -v
 make unit-test
 make registry-test
 make types-test
+```
 
 Local UI notes:
 
@@ -95,13 +97,17 @@ Local UI notes:
     
 -   New React UI (`web/`) runs separately at `http://localhost:9000`; after `make local-dev-up`, run:
     
+    ```
     cd web
     npm install
     npm start
+    ```
     
 -   If backend code changes are not reflected in the local stack, restart the Quay container:
     
+    ```
     podman restart quay-quay
+    ```
     
 
 Related repos: quay-operator, quay-builder, quay-tests, quay-fbcs, and quay-konflux-components.

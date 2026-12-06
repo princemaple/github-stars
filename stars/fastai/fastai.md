@@ -1,6 +1,6 @@
 ---
 project: fastai
-stars: 28283
+stars: 28285
 description: The fastai deep learning library
 url: https://github.com/fastai/fastai
 ---
@@ -8,10 +8,12 @@ url: https://github.com/fastai/fastai
 Welcome to fastai
 =================
 
+fastai simplifies training fast and accurate neural nets using modern best practices
+
 Installing
 ----------
 
-You can use fastai without any installation by using Google Colab. In fact, every page of this documentation is also available as an interactive notebook - click “Open in colab” at the top of any page to open it (be sure to change the Colab runtime to “GPU” to have it run fast!) See the fast.ai documentation on Using Colab for more information.
+You can use fastai without any installation by using Google Colab. In fact, every page of this documentation is also available as an interactive notebook - click "Open in colab" at the top of any page to open it (be sure to change the Colab runtime to "GPU" to have it run fast!) See the fast.ai documentation on Using Colab for more information.
 
 You can install fastai on your own machines with: `pip install fastai`.
 
@@ -29,7 +31,7 @@ Learning fastai
 
 The best way to get started with fastai (and deep learning) is to read the book, and complete the free course.
 
-To see what’s possible with fastai, take a look at the Quick Start, which shows how to use around 5 lines of code to build an image classifier, an image segmentation model, a text sentiment model, a recommendation system, and a tabular model. For each of the applications, the code is much the same.
+To see what's possible with fastai, take a look at the Quick Start, which shows how to use around 5 lines of code to build an image classifier, an image segmentation model, a text sentiment model, a recommendation system, and a tabular model. For each of the applications, the code is much the same.
 
 Read through the Tutorials to learn how to train your own models on your own datasets. Use the navigation sidebar to look through the fastai documentation. Every class, function, and method is documented here.
 
@@ -45,14 +47,14 @@ fastai is a deep learning library which provides practitioners with high-level c
 -   An optimizer which refactors out the common functionality of modern optimizers into two basic pieces, allowing optimization algorithms to be implemented in 4–5 lines of code
 -   A novel 2-way callback system that can access any part of the data, model, or optimizer and change it at any point during training
 -   A new data block API
--   And much more…
+-   And much more...
 
 fastai is organized around two main design goals: to be approachable and rapidly productive, while also being deeply hackable and configurable. It is built on top of a hierarchy of lower-level APIs which provide composable building blocks. This way, a user wanting to rewrite part of the high-level API or add particular behavior to suit their needs does not have to learn how to use the lowest level.
 
 Migrating from other libraries
 ------------------------------
 
-It’s very easy to migrate from plain PyTorch or any other PyTorch-based library, or even to use fastai in conjunction with other libraries. Generally, you’ll be able to use all your existing data processing code, but will be able to reduce the amount of code you require for training, and more easily take advantage of modern best practices. Here are migration guides from some popular libraries to help you on your way:
+It's very easy to migrate from plain PyTorch or any other PyTorch-based library, or even to use fastai in conjunction with other libraries. Generally, you'll be able to use all your existing data processing code, but will be able to reduce the amount of code you require for training, and more easily take advantage of modern best practices. Here are migration guides from some popular libraries to help you on your way:
 
 -   Plain PyTorch
 -   Lightning
@@ -60,31 +62,31 @@ It’s very easy to migrate from plain PyTorch or any other PyTorch-based librar
 Windows Support
 ---------------
 
-Due to python multiprocessing issues on Jupyter and Windows, `num_workers` of `Dataloader` is reset to 0 automatically to avoid Jupyter hanging. This makes tasks such as computer vision in Jupyter on Windows many times slower than on Linux. This limitation doesn’t exist if you use fastai from a script.
+Due to python multiprocessing issues on Jupyter and Windows, `num_workers` of `Dataloader` is reset to 0 automatically to avoid Jupyter hanging. This makes tasks such as computer vision in Jupyter on Windows many times slower than on Linux. This limitation doesn't exist if you use fastai from a script.
 
 See this example to fully leverage the fastai API on Windows.
 
-We recommend using Windows Subsystem for Linux (WSL) instead – if you do that, you can use the regular Linux installation approach, and you won’t have any issues with `num_workers`.
+We recommend using Windows Subsystem for Linux (WSL) instead -- if you do that, you can use the regular Linux installation approach, and you won't have any issues with `num_workers`.
 
 Tests
 -----
 
 To run the tests in parallel, launch:
 
-`nbdev_test`
+`ship-test`
 
-For all the tests to pass, you’ll need to install the dependencies specified as part of dev\_requirements in settings.ini
+For all the tests to pass, you'll need to install the `dev` dependencies in `pyproject.toml`:
 
-`pip install -e .[dev]`
+`pip install -e '.[dev]'`
 
-Tests are written using `nbdev`, for example see the documentation for `test_eq`.
+Tests are written using `fastship`, for example see the documentation for `test_eq`.
 
 Contributing
 ------------
 
-After you clone this repository, make sure you have run `nbdev_install_hooks` in your terminal. This install Jupyter and git hooks to automatically clean, trust, and fix merge conflicts in notebooks.
+Before submitting notebook changes, run `ship-clean` (or configure the fastship git diff and merge drivers) to strip superfluous notebook metadata and avoid merge conflicts.
 
-After making changes in the repo, you should run `nbdev_prepare` and make additional and necessary changes in order to pass all the tests.
+After making changes in the repo, you should run `ship-prepare` and make any necessary changes in order to pass all the tests.
 
 Docker Containers
 -----------------

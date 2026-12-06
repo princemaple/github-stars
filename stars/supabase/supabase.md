@@ -1,6 +1,6 @@
 ---
 project: supabase
-stars: 115534
+stars: 115896
 description: The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.
 url: https://github.com/supabase/supabase
 ---
@@ -138,8 +138,6 @@ storage-py
 
 functions-py
 
-💚 Community 💚
-
 C#
 
 supabase-csharp
@@ -153,6 +151,22 @@ realtime-csharp
 storage-csharp
 
 functions-csharp
+
+Kotlin
+
+supabase-kt
+
+postgrest-kt
+
+auth-kt
+
+realtime-kt
+
+storage-kt
+
+functions-kt
+
+💚 Community 💚
 
 Go
 
@@ -181,20 +195,6 @@ gotrue-java
 storage-java
 
 \-
-
-Kotlin
-
-supabase-kt
-
-postgrest-kt
-
-auth-kt
-
-realtime-kt
-
-storage-kt
-
-functions-kt
 
 Ruby
 

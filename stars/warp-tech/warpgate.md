@@ -1,6 +1,6 @@
 ---
 project: warpgate
-stars: 8358
+stars: 8430
 description: Fully transparent SSH, HTTPS, Kubernetes, database and RDP/VNC bastion/PAM that doesn't need additional client-side software
 url: https://github.com/warp-tech/warpgate
 ---

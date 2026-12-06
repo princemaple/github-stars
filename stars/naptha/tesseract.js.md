@@ -1,6 +1,6 @@
 ---
 project: tesseract.js
-stars: 38869
+stars: 38883
 description: Pure Javascript OCR for more than 100 Languages 📖🎉🖥
 url: https://github.com/naptha/tesseract.js
 ---

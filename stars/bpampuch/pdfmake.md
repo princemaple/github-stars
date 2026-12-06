@@ -1,6 +1,6 @@
 ---
 project: pdfmake
-stars: 12371
+stars: 12374
 description: Client/server side PDF printing in pure JavaScript
 url: https://github.com/bpampuch/pdfmake
 ---
@@ -72,6 +72,11 @@ const docDefinition \= {
 pdfmake.createPdf(docDefinition).write('document.pdf').catch(console.error);
 
 Run `node example.js` to create `document.pdf` in the current directory.
+
+For an ES module (`.mjs` or `"type": "module"`), use these imports:
+
+import pdfmake from 'pdfmake';
+import Roboto from 'pdfmake/fonts/Roboto';
 
 ### Browser
 

@@ -1,6 +1,6 @@
 ---
 project: detectron2
-stars: 35014
+stars: 35020
 description: Detectron2 is a platform for object detection, segmentation and other visual recognition tasks.
 url: https://github.com/facebookresearch/detectron2
 ---

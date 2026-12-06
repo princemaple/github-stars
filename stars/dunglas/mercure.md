@@ -1,6 +1,6 @@
 ---
 project: mercure
-stars: 5369
+stars: 5372
 description: 🪽 An open, easy, fast, reliable and battery-efficient solution for real-time communications
 url: https://github.com/dunglas/mercure
 ---
@@ -27,7 +27,7 @@ See CONTRIBUTING.md.
 License and Copyright
 ---------------------
 
-See license information.
+AGPL-3.0 with the Mercure Library Exception, which lets proprietary applications embed the hub. See license information.
 
 Credits
 -------

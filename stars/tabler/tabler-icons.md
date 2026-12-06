@@ -1,6 +1,6 @@
 ---
 project: tabler-icons
-stars: 22873
+stars: 22950
 description: A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.
 url: https://github.com/tabler/tabler-icons
 ---
@@ -8,7 +8,7 @@ url: https://github.com/tabler/tabler-icons
 Tabler Icons
 ============
 
-A set of 6563 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+A set of 6898 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 
 **Browse all icons at tabler.io →**
 
@@ -20,9 +20,9 @@ Sponsors
 Preview
 -------
 
-### Outline version (5509 icons)
+### Outline version (5525 icons)
 
-### Filled version (1054 icons)
+### Filled version (1373 icons)
 
 Packages
 --------
@@ -380,7 +380,7 @@ The following packages are maintained by the community and are not part of this 
 Contributing
 ------------
 
-Bug reports and icon requests are welcome in the issue tracker. Every release is listed in the changelog.
+Bug reports and icon requests are welcome in the issue tracker. To add an icon or change a package, read the contributing guide. Every release is listed in the changelog.
 
 License
 -------

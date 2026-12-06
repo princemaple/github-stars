@@ -1,6 +1,6 @@
 ---
 project: pretext
-stars: 51116
+stars: 51139
 description: Fast, accurate & comprehensive text measurement & layout
 url: https://github.com/chenglou/pretext
 ---

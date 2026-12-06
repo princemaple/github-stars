@@ -1,6 +1,6 @@
 ---
 project: srs
-stars: 29470
+stars: 29486
 description: SRS is a simple, high-performance, AI-driven real-time media server supporting RTMP, WebRTC, HLS, HTTP-FLV, HTTP-TS, SRT, MPEG-DASH, and GB28181, with codec support for H.264, H.265, AV1, VP9, AAC, Opus, and G.711.
 url: https://github.com/ossrs/srs
 ---
@@ -80,6 +80,8 @@ SRS is licenced under MIT, and some third-party libraries are distributed under 
 Releases
 --------
 
+-   2026-12-05, Release v8.0-d4, v8.0-d4, 8.0 dev4, v8.0.82, 405227 lines.
+-   2026-12-05, Release v6.0-r4, v6.0-r4, 6.0 release4, v6.0.196, 172986 lines.
 -   2026-11-22, Release v7.0-b0, v7.0-b0, 7.0 beta0, v7.0.218, 334961 lines.
 -   2026-10-30, Release v8.0-d3, v8.0-d3, 8.0 dev3, v8.0.74, 410579 lines.
 -   2026-10-30, Release v7.0-a4, v7.0-a4, 7.0 alpha4, v7.0.215, 333567 lines.

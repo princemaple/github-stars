@@ -1,6 +1,6 @@
 ---
 project: WeasyPrint
-stars: 9815
+stars: 9831
 description: The awesome document factory
 url: https://github.com/Kozea/WeasyPrint
 ---

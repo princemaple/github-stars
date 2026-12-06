@@ -1,6 +1,6 @@
 ---
 project: localsend
-stars: 101345
+stars: 102380
 description: An open-source cross-platform alternative to AirDrop
 url: https://github.com/localsend/localsend
 ---

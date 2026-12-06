@@ -1,6 +1,6 @@
 ---
 project: karakeep
-stars: 30916
+stars: 31054
 description: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 url: https://github.com/karakeep-app/karakeep
 ---
@@ -49,9 +49,16 @@ Demo
 
 You can access the demo at https://try.karakeep.com. Login with the following creds:
 
+email:
+
 ```
-email: demo@karakeep.app
-password: demodemo
+demo@karakeep.app
+```
+
+password:
+
+```
+demodemo
 ```
 
 The demo is seeded with some content, but it's in read-only mode to prevent abuse.

@@ -1,6 +1,6 @@
 ---
 project: ng-bootstrap
-stars: 8214
+stars: 8211
 description: Angular powered Bootstrap
 url: https://github.com/ng-bootstrap/ng-bootstrap
 ---

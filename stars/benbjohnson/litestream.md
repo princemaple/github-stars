@@ -1,6 +1,6 @@
 ---
 project: litestream
-stars: 14725
+stars: 14810
 description: Streaming replication for SQLite.
 url: https://github.com/benbjohnson/litestream
 ---
@@ -19,7 +19,7 @@ If you find this project interesting, please consider starring the project on Gi
 File replica URLs
 -----------------
 
-File replica URLs use URL path escaping. For example, `file:///backups/daily%20backup` refers to `/backups/daily backup`. Unicode paths are supported as well. Encode a literal percent sign as `%25`: a directory named `/backups/daily%20backup` is addressed by `file:///backups/daily%2520backup`.
+File replica URLs use URL path escaping. For example, `file:///backups/daily%20backup` refers to `/backups/daily backup`. Unicode paths are supported as well. Encode a literal percent sign as `%25`: a directory named `/backups/daily%20backup` is addressed by `file:///backups/daily%2520backup`. On Windows, name the drive after three slashes: `file:///C:/backups/db` refers to `C:\backups\db`.
 
 Earlier versions wrote file replicas to the escaped form of the path, such as `/backups/daily%20backup`. If that directory exists and the decoded path does not, Litestream keeps using it and logs a warning with the command to rename it. If both directories exist, Litestream returns an error until one is merged or removed.
 

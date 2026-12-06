@@ -1,6 +1,6 @@
 ---
 project: video.js
-stars: 40266
+stars: 40289
 description: Video.js v10 - open source media player framework for HTML and React.
 url: https://github.com/videojs/video.js
 ---
@@ -11,6 +11,8 @@ Video.js v10
 Modern, modular, and composable media player framework for Web and React.
 
 Video.js v10 is stable. Build with it and share your feedback 🙏.
+
+Looking for Video.js 8? It now lives in videojs/videojs-v8. Please open v8 issues and pull requests there.
 
 -   Read our design documents.
 -   Read the v10 discussion topic.
@@ -44,14 +46,18 @@ If you need help with anything related to Video.js 10, or if you'd like to casua
 Contributing
 ------------
 
-We'd love for you to join our community channels above and give us feedback! Feedback on any of the following would help us:
+**We don't accept pull requests from outside the core team.** We still want to hear from you, and your bug reports, ideas, and feedback decide what we work on. Read why we made this change.
 
--   Player skin designs
--   Component structures and APIs
--   Package structure and exports
--   Repo, workspace, contributor guides
+Here's how to reach us:
 
-Please see our contributing guide for getting set up locally and making code or docs changes.
+-   **Found a bug?** Open an issue with a reproduction. If you already have code that fixes it for you, link your fork, branch, or patch in the issue. We won't merge it, but it helps us understand the problem.
+-   **Have an idea or a question?** Start a thread in GitHub Discussions.
+-   **Want to chat?** Join us on Discord.
+-   **Found a security issue?** Report it privately.
+
+Using a coding agent? Have it open an issue rather than a pull request, and say in the issue that an agent wrote it.
+
+The contributing guide covers all of this in more detail, plus local setup if you want to run or fork the project.
 
 Code of Conduct
 ---------------

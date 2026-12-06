@@ -1,6 +1,6 @@
 ---
 project: rspack
-stars: 13005
+stars: 13018
 description: Fast Rust-based bundler for the web with a modernized webpack API 🦀
 url: https://github.com/web-infra-dev/rspack
 ---

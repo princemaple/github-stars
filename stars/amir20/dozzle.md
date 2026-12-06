@@ -1,6 +1,6 @@
 ---
 project: dozzle
-stars: 15047
+stars: 15092
 description: Realtime log viewer for containers.  Supports Docker, Swarm and K8s. 
 url: https://github.com/amir20/dozzle
 ---
@@ -200,15 +200,15 @@ Want to contribute? Great! Dozzle has two parts: a **Go backend** that talks to 
 
 ### 1\. Install the prerequisites
 
-You'll need Go (1.25+), Node.js, Bun, just, and protoc.
+You'll need Go (1.25+), Bun, just, and protoc.
 
 On macOS, you can install everything in one go:
 
-brew install go node oven-sh/bun/bun just protobuf
+brew install go oven-sh/bun/bun just protobuf
 
 On Linux (Debian/Ubuntu):
 
-sudo apt install golang nodejs just protobuf-compiler
+sudo apt install golang just protobuf-compiler
 curl -fsSL https://bun.com/install | bash
 
 On Windows, we recommend using WSL2 and following the Linux instructions.

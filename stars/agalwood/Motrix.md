@@ -1,6 +1,6 @@
 ---
 project: Motrix
-stars: 58930
+stars: 59222
 description: A full-featured download manager.
 url: https://github.com/agalwood/Motrix
 ---
@@ -24,10 +24,10 @@ The same core powers two ways to run Motrix:
 -   **Desktop app:** Runs on macOS, Windows, and Linux
 -   **Headless server:** Runs without a desktop environment, either directly on Node.js or in Docker, and includes a web UI for NAS devices and home servers
 
-Motrix 2.4.8
+Motrix 2.5.2
 ------------
 
-Bundles aria2 1.37.0-motrix.27 with runtime DNS cache clearing and UP-interface IPv6 filtering, triggers automatic system DNS fallback on unreachable route errors, fixes direct magnet metadata naming and finalization, fixes Synology DSM 7 directory identity and symlinked desktop save directory finalization, and cleans up failed media temporary directories by default. Download v2.4.8 from GitHub Releases and read the full release notes.
+Improves Windows engine startup diagnostics and recovery, refreshes stale aria2 DNS entries after network changes, and checks video tools before showing media previews. Video setup and quality/subtitle preferences are easier to find on Desktop and Server. Download v2.5.2 from GitHub Releases and read the full release notes.
 
 Back up your existing Motrix profile and downloads before upgrading. The bundled engine upgrades its SQLite database to schema 6 and keeps a pre-upgrade backup; older engines cannot open schema 6. Keep that backup if you may need to downgrade. The desktop Migration Assistant imports selected v1 tasks as paused records and preserves the original files. Resuming downloads requires a separate explicit action. Windows in-place BitTorrent activation requires a supported local NTFS volume and explicit authorization. See the migration guide for supported volumes, file permissions, and recovery. Keep the original v1 profile.
 
@@ -140,7 +140,9 @@ Motrix Extension is available from the official browser stores for use with Motr
 -   Microsoft Edge Add-ons
 -   Firefox Add-ons
 
-For installation and pairing, see the browser extension guide. Development builds remain available from the extension repository.
+For installation and pairing, see the browser extension guide. Development builds and source code remain available from the extension repository.
+
+The companion browser extension (motrixapp/motrix-extension) includes media sniffing, format listing, and an in-page grab overlay that detects videos playing on a page and sends them to Motrix in one click. Videos resolved from a pasted link or from the extension can be extracted with yt-dlp; see yt-dlp media downloads for setup.
 
 📦 Installation
 ---------------
@@ -221,7 +223,7 @@ Tagged releases publish a multi-architecture Server image to Docker Hub and GHCR
 
 mkdir -p motrix-data downloads
 sudo chown 1000:1000 motrix-data downloads
-export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.4.8'
+export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.5.2'
 export MOTRIX\_PUBLIC\_URL='http://nas.example.lan:8080'
 docker compose pull server
 docker compose up -d --wait

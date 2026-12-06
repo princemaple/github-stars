@@ -1,6 +1,6 @@
 ---
 project: spec-kit
-stars: 152739
+stars: 154004
 description: 💫 Toolkit to help you get started with SDD or any other process!
 url: https://github.com/github/spec-kit
 ---

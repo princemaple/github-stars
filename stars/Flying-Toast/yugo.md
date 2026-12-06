@@ -1,6 +1,6 @@
 ---
 project: yugo
-stars: 54
+stars: 53
 description: An easy and high-level IMAP client library for Elixir.
 url: https://github.com/Flying-Toast/yugo
 ---

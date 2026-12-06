@@ -1,6 +1,6 @@
 ---
 project: freegeoip
-stars: 4929
+stars: 4928
 description: IP geolocation web server
 url: https://github.com/fiorix/freegeoip
 ---

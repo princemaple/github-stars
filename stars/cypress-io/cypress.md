@@ -1,13 +1,14 @@
 ---
 project: cypress
-stars: 51047
+stars: 51081
 description: Fast, easy and reliable testing for anything that runs in a browser.
 url: https://github.com/cypress-io/cypress
 ---
 
 ### AI writes the code. Cypress proves it works.
 
-Run end-to-end and component tests in a real browser and rewind any failure.  
+Cypress is a JavaScript and TypeScript testing framework for end-to-end and component testing.  
+Run your tests in a real browser and rewind any failure.  
 Works wherever you do: your machine, CI, or your coding agent.
 
 cypress-overview-trimmed.mp4

@@ -1,6 +1,6 @@
 ---
 project: snapdom
-stars: 8253
+stars: 8262
 description: High-performance engine for capturing, modifying, and converting DOM elements into any format.
 url: https://github.com/zumerlab/snapdom
 ---
@@ -134,7 +134,7 @@ Install the core and, when you need them, the official plugins:
 npm i @zumer/snapdom@latest @zumer/snapdom-plugins@latest
 npm i @zumer/snapdom-pdf@latest   # or @zumer/snapdom-vector, @zumer/snapdom-stream
 
-Every plugin package requires SnapDOM 3.4.0 or newer within 3.x. `@zumer/snapdom-plugins` 5.x is the toolbox of twelve smaller plugins; PDF, Vector and Stream are their own packages. All MIT, with sources under `packages/`.
+The toolbox requires SnapDOM 3.9.0 or newer within 3.x, Stream 3.4.0, PDF and Vector 3.8.3. `@zumer/snapdom-plugins` 5.x is the toolbox of twelve smaller plugins; PDF, Vector and Stream are their own packages. All MIT, with sources under `packages/`.
 
 Or load it in a browser:
 
@@ -307,6 +307,12 @@ Refresh after changes such as programmatic CSSOM edits
 
 `false` keeps the page responsive during long captures
 
+`compress`
+
+`true`
+
+`false` embeds each image's source bytes instead of a copy resized to its displayed size
+
 `debug`
 
 `false`
@@ -423,7 +429,7 @@ What's new in v3
 snapdom.preCapture();
 button.onclick \= () \=> snapdom.toPng(card);
 
-Image compression and resource caching remain automatic. They do not make rasterization or image encoding free. See performance measurements and the cache guide.
+Image compression (unless `compress: false`) and resource caching remain automatic. They do not make rasterization or image encoding free. See performance measurements and the cache guide.
 
 SnapDOM has two rendering engines: **SVG**, the default, and **html-in-canvas**, which paints the same captured clone through the browser's native canvas API. Select the second with `engine: 'html-in-canvas'`.
 
@@ -484,9 +490,9 @@ Usually omit it; `'disabled'` / `false` is for debugging
 
 `compress` controlled embedded image downsampling
 
-Image optimization is automatic; `compress` is no longer documented or supported
+Image optimization is on by default; `compress: false` keeps each image's source bytes
 
-Remove `compress`; the engine still reads it for internal use, do not rely on it
+Usually remove `compress`; keep `compress: false` when the capture must match the page pixel for pixel
 
 `resolvePicturePlaceholders` / `pictureResolver` configured lazy-image preparation
 
@@ -626,12 +632,9 @@ Projects using SnapDOM include:
 -   Hugging Face Chat UI: HuggingChat interface with artifact preview captures
 -   Sealos: AI-native cloud operating system
 -   Tencent tmagic-editor: low-code page editor
--   Playroom: JSX design tool by SEEK
 -   GPT-Vis: AI-friendly data viz by Ant Group's AntV
 -   Rabby Wallet: browser wallet for EVM chains
--   uMap: OpenStreetMap map builder
 -   ListenBrainz: music tracker by MetaBrainz
--   Mind Elixir: mind-map core; recommends SnapDOM for image export
 -   Kong UI Components: Kong's dashboard renderer exports PDFs with SnapDOM
 -   SnapDiff: in-browser visual regression testing _(by Zumerlab)_
 

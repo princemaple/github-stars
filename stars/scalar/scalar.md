@@ -1,6 +1,6 @@
 ---
 project: scalar
-stars: 16473
+stars: 16496
 description: Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support
 url: https://github.com/scalar/scalar
 ---
@@ -325,10 +325,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **lazerg**
 
   
-**bgrcs**
+**bielu**
 
   
-**bielu**
+**bgrcs**
 
   
 **kunalgoesbyken**
@@ -338,6 +338,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **charan-rathore**
+
+  
+**DanShinde**
 
   
 **alonfaraj**
@@ -362,9 +365,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **Amorim33**
-
-  
-**DanShinde**
 
   
 **wilhelmer**
@@ -514,13 +514,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **luke-hagar-sp**
 
   
-**bobheadxi**
-
-  
-**dalkedev**
-
-  
 **rcollas**
+
+  
+**bobheadxi**
 
   
 **rbange**
@@ -581,6 +578,12 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **sidsri14**
+
+  
+**sinh117801**
+
+  
+**dalkedev**
 
   
 **MatteoH2O1999**
@@ -655,13 +658,13 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **robert-dean**
 
   
-**sinh117801**
-
-  
 **bardrop**
 
   
 **bsdayo**
+
+  
+**chaploud**
 
   
 **WilliamBonvini**
@@ -781,6 +784,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Wolf-Syndrome**
 
   
+**yama6a**
+
+  
 **rolldeep-stepmerrily**
 
   
@@ -793,7 +799,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Chinlinlee**
 
   
-**abdulamite**
+**cactyx**
+
+  
+**foxfriends**
 
   
 **carstenlebek**
@@ -865,7 +874,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **facus26**
 
   
-**filiabel**
+**abdulamite**
 
   
 **MathurAditya724**
@@ -878,6 +887,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **alewin**
+
+  
+**aslanmuradov**
 
   
 **Anandb71**
@@ -896,6 +908,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **arashsheyda**
+
+  
+**aritztg**
 
   
 **thisisarko**
@@ -934,13 +949,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Smyrcu**
 
   
-**cactyx**
-
-  
-**foxfriends**
-
-  
-**flovouin**
+**Tholdrim**
 
   
 **Jefwillems**
@@ -1015,6 +1024,12 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **tinchoz49**
 
   
+**filiabel**
+
+  
+**flovouin**
+
+  
 **Fdawgs**
 
   
@@ -1082,6 +1097,3 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **jan-krueger**
-
-  
-**Tholdrim**

@@ -1,6 +1,6 @@
 ---
 project: analytics
-stars: 29965
+stars: 30023
 description: Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.
 url: https://github.com/plausible/analytics
 ---

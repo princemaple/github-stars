@@ -1,6 +1,6 @@
 ---
 project: superfile
-stars: 24143
+stars: 24172
 description: Pretty fancy and modern terminal file manager
 url: https://github.com/yorukot/superfile
 ---

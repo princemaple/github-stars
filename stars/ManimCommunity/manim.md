@@ -1,6 +1,6 @@
 ---
 project: manim
-stars: 43064
+stars: 43555
 description: A community-maintained Python framework for creating mathematical animations. 
 url: https://github.com/ManimCommunity/manim
 ---

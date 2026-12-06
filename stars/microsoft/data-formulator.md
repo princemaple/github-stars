@@ -1,6 +1,6 @@
 ---
 project: data-formulator
-stars: 17707
+stars: 17753
 description: 🪄 Data Formulator is an interactive AI-powered data analysis system makes it easy to connect, explore and visualize data.
 url: https://github.com/microsoft/data-formulator
 ---

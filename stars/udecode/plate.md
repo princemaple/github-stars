@@ -1,6 +1,6 @@
 ---
 project: plate
-stars: 16725
+stars: 16737
 description: Rich-text editor with AI and shadcn/ui
 url: https://github.com/udecode/plate
 ---
@@ -60,7 +60,9 @@ New work ships in `platejs@beta`, documented at beta.platejs.org.
 Contributing
 ------------
 
-Found a bug or want a feature? File an issue with a reproduction. The team writes every fix, as the contributing guide explains.
+Found a bug or want a feature? File an issue with a reproduction, or open a **Draft PR into `next`** as intake for the team's test harness, as the contributing guide explains.
+
+Using a coding agent? Install our public skills (`npx skills add udecode/plate`) or read skills/plate/SKILL.md and skills/plate-contribute/SKILL.md.
 
 ### Contributors
 

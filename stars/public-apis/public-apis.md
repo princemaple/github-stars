@@ -1,30 +1,30 @@
 ---
 project: public-apis
-stars: 501957
+stars: 503145
 description: A collective list of free APIs
 url: https://github.com/public-apis/public-apis
 ---
 
-APILayer Unified Suite is now Live! 🎉 🥳
-=========================================
+Public APIs
+===========
 
-APILayer unified suite allows you to integrate production-grade REST APIs using **One Account, One Dashboard, and One API key.** Whether you need to geocode an address, validate an email, fetch a flight, pull stock market data, or scrape a search result.
+Sponsored by
 
-Sign up and start building today!
+  
 
-Fork our official APILayer Postman Collection and get started in under 60 seconds.
+One free API key for IP geolocation, email validation, flight data, stock prices and web search.
 
-### APIs Covered Under APILayer Suite!
+Get your free API key · Try it in Postman · Join our Discord
 
--   IPstack
--   Mediastack
--   Aviationstack
--   Positionstack
--   Mediastack
--   Mailboxlayer
--   Countrylayer
--   Serpstack
--   Scrapestack
+**Featured APIs:** IPstack · Marketstack · Aviationstack · Weatherstack · Positionstack · Mailboxlayer · Numverify · Fixer · Serpstack
+
+  
+  
+
+* * *
+
+  
+  
 
 Try Public APIs for free
 ========================
@@ -39,8 +39,7 @@ Join our Discord server to get updates, ask questions, get answers, random commu
 
   
 
-APILayer APIs
--------------
+### APILayer APIs
 
 API
 
@@ -127,6 +126,26 @@ IP geolocation, threat and timezone lookups for agents
 
 Cursor · Glama
 
+Filestack MCP
+
+Upload, transform, OCR, convert and sign files for agents; 19 tools
+
+`apiKey`
+
+`stdio`
+
+Claude Code / Cursor
+
+12happy
+
+Create uptime monitors and read incidents, uptime and response times from an AI client
+
+`apiKey`
+
+`stdio`
+
+Glama
+
 aamio
 
 Ephemeral rendezvous for agents: expiring threads, receipts and an open board
@@ -146,6 +165,16 @@ No
 `HTTP`
 
 Glama
+
+Atwork
+
+Connect Claude, ChatGPT or any MCP client to your Atwork sheets, tasks, pages and dashboards
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
 
 Bewary
 
@@ -167,6 +196,16 @@ Blockchain RPC and indexed data; keyless documentation and chain discovery
 
 –
 
+Cambio Uruguay
+
+Uruguayan exchange rates, rental listings, used cars and product prices; 29 read-only tools
+
+No
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry
+
 CartViral
 
 AI product videos, photos and ads for e-commerce from a product link or photos
@@ -184,6 +223,16 @@ Cadastral parcels in 29 European countries by reference, point or address
 `apiKey`
 
 `stdio`
+
+Glama
+
+CityOn
+
+Polish real estate listings, apartment prices and 950k local businesses with opening hours
+
+No
+
+`HTTP`
 
 Glama
 
@@ -257,6 +306,16 @@ Search, read and call 125+ data APIs: sanctions, barcodes, IP intelligence, comp
 
 –
 
+Disban
+
+Check if a signup email is disposable, free, an alias, testing, parked or unknown
+
+`apiKey`
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry
+
 Dispola
 
 Same-day appointment openings at Quebec salons and clinics: hair, nails, massage, physio
@@ -277,6 +336,16 @@ No
 
 Glama
 
+EU ETF Check
+
+EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs
+
+No
+
+`HTTP`
+
+MCP Registry · Glama
+
 EU Nordic Open Data
 
 EU tenders, sanctions, VIES VAT, ECB FX, ENISA EUVD, GLEIF LEI and Finnish/Norwegian registries
@@ -286,6 +355,16 @@ No
 `stdio`
 
 npm · MCP Registry · Glama
+
+European Financial Data
+
+European listed-company financials from ESEF filings, short positions, insider trades and holdings
+
+`apiKey`
+
+`HTTP`
+
+–
 
 Filesystem
 
@@ -317,6 +396,16 @@ No
 
 MCP Registry
 
+Geo Govoy
+
+Spanish address geocoding, departure-time travel matrices, DGT traffic and AEMET weather on routes
+
+`apiKey`
+
+`HTTP`
+
+Cursor · Glama
+
 Git
 
 Read, search, diff, and commit to local Git repositories
@@ -334,6 +423,26 @@ Repos, issues, PRs, code search
 `OAuth`
 
 `stdio`, `HTTP`
+
+Glama
+
+Green Screen Memes
+
+Search 2,600+ green screen meme video clips by reaction, see trending memes, get ffmpeg recipes
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
+
+Hearthis
+
+Search and read tracks, DJ mixes, profiles, sets, groups and events on hearthis.at
+
+No
+
+`HTTP`
 
 Glama
 
@@ -377,6 +486,16 @@ No
 
 –
 
+InferIndex MCP
+
+LLM API prices by provider: cheapest offer, comparison, history and cost estimates
+
+No
+
+`HTTP`
+
+MCP Registry
+
 InjectScan
 
 Scores text, web pages and MCP tool definitions for prompt injection with deterministic rules
@@ -387,6 +506,16 @@ No
 
 Glama · MCP Registry
 
+iQuota
+
+Live availability, rates and direct booking at independent hotels and holiday rentals
+
+No
+
+`HTTP`
+
+Glama
+
 Ironflow
 
 Hyperliquid trades, liquidations, funding and wallet data, SQL and liquidation alerts
@@ -396,6 +525,16 @@ No
 `stdio`, `HTTP`
 
 Glama
+
+JamFrame MCP
+
+Render images, carousels, PDFs and videos from your templates and post them to social accounts
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
 
 Kuro
 
@@ -437,6 +576,16 @@ Pokémon TCG cards, sets and printings in 14 languages, searchable by name in an
 
 Glama · MCP Registry
 
+Moedux
+
+Brazilian personal finance: salary end date (Mar Vermelho), net pay, severance, FGTS
+
+No
+
+`HTTP`
+
+Glama · MCP Registry
+
 Monocrawl
 
 Public posts, profiles, comments and products from 70+ social, shopping and search platforms
@@ -447,6 +596,16 @@ Public posts, profiles, comments and products from 70+ social, shopping and sear
 
 Glama
 
+NameOcean
+
+Manage domains, DNS, SSL, app servers, email and uptime monitors at NameOcean
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
+
 Octocrawl
 
 Web pages as Markdown or JSON with an Evidence Record; a blocked or empty page returns a reason
@@ -454,6 +613,16 @@ Web pages as Markdown or JSON with an Evidence Record; a blocked or empty page r
 No
 
 `stdio`, `HTTP`
+
+Glama · MCP Registry
+
+Oil & Miles
+
+US car data for agents: OBD-II code meanings, coolant specs, repair costs, warranty extensions
+
+No
+
+`HTTP`
 
 Glama · MCP Registry
 
@@ -497,6 +666,16 @@ No
 
 Glama · MCP Registry
 
+Pom Labs
+
+Transcripts, comments, profiles and reviews from YouTube, Instagram, TikTok, Reddit; 38 tools
+
+`apiKey`
+
+`HTTP`
+
+Glama · MCP Registry
+
 PourWire
 
 New US liquor license filings: restaurants and bars about to open in 7 metros, plus metro stats
@@ -506,6 +685,26 @@ No
 `HTTP`
 
 Glama · MCP Registry
+
+Qelka
+
+Phone, email and IP validation plus IBAN, VAT, VIN, LEI and sanctions checks for agents
+
+`apiKey`
+
+`HTTP`
+
+MCP Registry
+
+QRlanza
+
+Create static QR codes as PNG or SVG from a link or text; no account, 20 a day
+
+No
+
+`HTTP`
+
+–
 
 RealMarket
 
@@ -617,6 +816,26 @@ No
 
 Cursor · Glama
 
+SLDX
+
+MCP server for Brazilian B3 market data: stock quotes, dividends, fundamentals and funds
+
+`apiKey`
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry
+
+SocialTap
+
+Public posts, profiles, comments and transcripts from TikTok, YouTube, X and 32 more platforms
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
+
 Sofya
 
 Web search with its own index, pages as Markdown, AI extraction and cited research reports
@@ -627,6 +846,16 @@ Web search with its own index, pages as Markdown, AI extraction and cited resear
 
 Anthropic · Glama · MCP Registry
 
+Suumer
+
+Local US events by town, date and kind, each checked at its source
+
+No
+
+`HTTP`
+
+Glama
+
 TextKit
 
 Send and receive SMS, verify phones and buy US and Canada numbers from an agent
@@ -636,6 +865,16 @@ Send and receive SMS, verify phones and buy US and Canada numbers from an agent
 `HTTP`
 
 MCP Registry
+
+The Board Game Database
+
+Board games for agents: players, play time, designers, publishers, awards and rules in 7 languages
+
+No
+
+`HTTP`
+
+Glama · MCP Registry
 
 Toolalize
 
@@ -657,6 +896,16 @@ Transcripts of YouTube, TikTok and Instagram videos in one tool call, with SRT a
 
 Glama · npm
 
+TRTcompare
+
+US online testosterone (TRT) clinic cash prices, first-year costs and public records, each dated
+
+No
+
+`HTTP`
+
+Glama · MCP Registry
+
 Twinbay
 
 Spin up stateful API twins, read request logs and grade agent runs
@@ -666,6 +915,16 @@ Spin up stateful API twins, read request logs and grade agent runs
 `HTTP`
 
 –
+
+UnblockingAPI
+
+Fetch pages that block bots, need JavaScript or are geo-blocked, as Markdown or HTML for AI agents
+
+`apiKey`
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry · npm
 
 Unique.domains
 
@@ -717,6 +976,16 @@ No
 
 Glama
 
+Waitlyze
+
+Open-source waitlist platform: launch pages, referral fraud checks, analytics and broadcasts
+
+`OAuth`
+
+`HTTP`
+
+Glama · MCP Registry
+
 XposedOrNot
 
 Check an email against known data breaches, read its breach history and get domain breach counts
@@ -726,6 +995,16 @@ No
 `HTTP`
 
 Cursor · Glama
+
+ZeroBounce
+
+Validate, score and find emails, clean lists in bulk, run inbox placement tests and email warmup
+
+`apiKey`
+
+`stdio`, `HTTP`
+
+Glama · MCP Registry
 
 Maintain an open-source MCP server? Add it.
 
@@ -1531,6 +1810,16 @@ Yes
 
 Yes
 
+ColorID
+
+Closest paint colors to any hex across 35 brands and RAL, plus search by color name or code
+
+No
+
+Yes
+
+Yes
+
 Colormind
 
 Color scheme generator
@@ -1570,6 +1859,16 @@ Discover the world’s top designers & creatives
 Yes
 
 Unknown
+
+Drint
+
+3D packaging mockups and print-ready dielines (FEFCO, ECMA) at any size
+
+`apiKey`
+
+Yes
+
+Yes
 
 DummyImage
 
@@ -1680,6 +1979,16 @@ No
 Yes
 
 Unknown
+
+JamFrame
+
+Fill your design templates with data to render images, carousels, PDFs and MP4 videos
+
+`apiKey`
+
+Yes
+
+No
 
 Logoapi Favicons
 
@@ -1981,6 +2290,16 @@ Yes
 
 No
 
+Carbium
+
+Solana JSON-RPC, DAS, WebSocket and a quote API, with a free plan and a no-key endpoint
+
+`apiKey`
+
+Yes
+
+Yes
+
 Chainlink
 
 Build hybrid smart contracts with Chainlink
@@ -2036,6 +2355,16 @@ Etherscan
 Ethereum explorer API
 
 `apiKey`
+
+Yes
+
+Yes
+
+FreeRPC
+
+Free keyless RPC endpoints for Ethereum, Bitcoin, Solana and many other blockchains
+
+No
 
 Yes
 
@@ -2226,6 +2555,16 @@ Yes
 
 Yes
 
+Bible Verse
+
+Bible text by reference in 1,000+ translations and 250+ languages, as JSON or plain text
+
+`apiKey`
+
+Yes
+
+Yes
+
 Bible-api
 
 Free Bible API with multiple languages
@@ -2349,6 +2688,16 @@ Yes
 Open Library
 
 Books, book covers and related data
+
+No
+
+Yes
+
+No
+
+OpenQuran
+
+Free AI search that returns Quran surah and verse references from a plain-language query
 
 No
 
@@ -2511,6 +2860,16 @@ Yes
 
 Yes
 
+Belfirm
+
+Belgian company register (KBO/BCE) with webhooks and email alerts on bankruptcy, moves and renames
+
+`apiKey`
+
+Yes
+
+Yes
+
 CEA Digital
 
 Real estate LLC skip trace, video hook transcripts, eBay sold comps and building permits
@@ -2571,11 +2930,31 @@ Yes
 
 Unknown
 
+Deedz
+
+French company, director and trademark autocomplete with SIREN, SIRET, VAT number and activity
+
+`apiKey`
+
+Yes
+
+Yes
+
 Domainsdb.info
 
 Registered Domain Names Search
 
 No
+
+Yes
+
+No
+
+EInvoice Engine
+
+Validate, parse, convert and create EU e-invoices (XRechnung, ZUGFeRD, Peppol, KSeF), free sandbox
+
+`apiKey`
 
 Yes
 
@@ -2660,6 +3039,16 @@ Verify Indian GST numbers (GSTIN): legal name, status, address and return filing
 Yes
 
 No
+
+Hailtrades
+
+Emergency plumbers and electricians in Toronto/GTA: hours, call-out fees, licences
+
+No
+
+Yes
+
+Yes
 
 Instatus
 
@@ -3106,6 +3495,16 @@ Yes
 
 Yes
 
+AmLichVietNam
+
+Vietnamese lunar calendar conversion, auspicious days, and Tử Vi / Bát Tự summaries
+
+No
+
+Yes
+
+Yes
+
 caldays
 
 Public holidays for 195+ countries
@@ -3165,6 +3564,16 @@ No
 No
 
 Unknown
+
+EventCompletion
+
+Source-verified dates for sports events, festivals and French school holidays
+
+No
+
+Yes
+
+No
 
 Festivo Public Holidays
 
@@ -3991,6 +4400,16 @@ Yes
 
 Unknown
 
+Coinbell
+
+Live USDT P2P rates in 28 currencies, crypto prices, funding, liquidations and whale transfers
+
+`apiKey`
+
+Yes
+
+Yes
+
 CoinCap
 
 Real time Cryptocurrency prices through a RESTful API
@@ -4123,13 +4542,13 @@ Unknown
 
 CoinStats
 
-Crypto Tracker
+Crypto prices, market data, wallet balances and news
 
-No
+`apiKey`
 
 Yes
 
-Unknown
+Yes
 
 CoinXview
 
@@ -4450,6 +4869,16 @@ Cryptocurrency Trading Platform
 Yes
 
 Unknown
+
+Leverage Ceiling
+
+Daily highest leverage that 99% of real entries survived, 12 coins
+
+No
+
+Yes
+
+Yes
 
 Localbitcoins
 
@@ -4946,6 +5375,16 @@ Yes
 
 Unknown
 
+CROZAX
+
+Pakistan gold, silver, USD/PKR, open-market currency and petrol rates in PKR
+
+No
+
+Yes
+
+Yes
+
 Currency-api
 
 Free Currency Exchange Rates API with 150+ Currencies & No Rate Limits
@@ -5231,6 +5670,16 @@ Yes
 
 Yes
 
+CheckVAT
+
+UK and EU VAT number checks: live EU VIES lookups and UK format and check digit validation
+
+No
+
+Yes
+
+Yes
+
 EU VAT Format Check
 
 EU VAT format and check-digit checker for 11 countries (format only, not a registration check)
@@ -5280,6 +5729,16 @@ No
 No
 
 Unknown
+
+Qelka
+
+Validate phones, verify emails, analyze IPs, check IBAN, VAT, VIN and LEI; free tier
+
+`apiKey`
+
+Yes
+
+No
 
 RevAddress
 
@@ -5425,6 +5884,16 @@ Secure User-Agent String Lookup JSON API
 Yes
 
 Unknown
+
+12happy
+
+Create uptime monitors and read incidents, uptime and response times; the free plan includes a key
+
+`apiKey`
+
+Yes
+
+Yes
 
 24 Pull Requests
 
@@ -5796,6 +6265,16 @@ Yes
 
 Yes
 
+Cloudbrowser
+
+Manage persistent Chrome browsers for agents with CDP connections, pause and fork
+
+`apiKey`
+
+Yes
+
+No
+
 Cloudflare
 
 Manage DNS, CDN, Workers and other services; documented with an official OpenAPI 3.0 spec
@@ -6045,6 +6524,16 @@ No
 Yes
 
 Yes
+
+EnrichedNow
+
+Structured JSON records from 450+ ready-made scrapers across 200+ sites
+
+`apiKey`
+
+Yes
+
+No
 
 Enterno
 
@@ -6846,6 +7335,16 @@ Yes
 
 Yes
 
+NameOcean WHOIS
+
+WHOIS/RDAP data of any domain as JSON: registrar, dates, status, nameservers, DNSSEC
+
+`apiKey`
+
+Yes
+
+No
+
 Nationalize.io
 
 Estimate the nationality of a first name
@@ -7176,6 +7675,16 @@ Yes
 
 Yes
 
+QRCode Alligator
+
+Create dynamic QR codes and short links, change destinations after printing, read scan statistics
+
+`apiKey`
+
+Yes
+
+No
+
 Qrcode Monkey
 
 Integrate custom and unique looking QR codes into your system or workflow
@@ -7189,6 +7698,16 @@ Unknown
 QRdx
 
 Styled QR codes as SVG, PNG or EPS from a URL, with gradients, frames and logos
+
+No
+
+Yes
+
+Yes
+
+QRlanza
+
+Static QR codes as SVG or PNG from one GET request, with size, colors and error correction
 
 No
 
@@ -7776,6 +8295,16 @@ Yes
 
 Yes
 
+Tool Chest Co
+
+Free JSON utilities: random numbers, dice, coin, passwords, unscramble, shuffle
+
+No
+
+Yes
+
+Yes
+
 ToolForte
 
 Deterministic utilities: IBAN/VAT validation, cron parsing, regex, diffs, Dutch holidays, test data
@@ -7835,6 +8364,16 @@ No
 Yes
 
 Yes
+
+UrlChart
+
+Chart images from a URL, compatible with Google Image Charts; free tier without a key
+
+No
+
+Yes
+
+No
 
 URLpipe
 
@@ -7929,6 +8468,16 @@ No
 What Is My IP by RahaKit
 
 Free IP lookup API returning IPv4/IPv6, geolocation, ASN and network details as JSON
+
+No
+
+Yes
+
+Yes
+
+WhatsDownNow
+
+Live status for 280 apps, AI APIs and cloud services from official status pages plus HTTP checks
 
 No
 
@@ -8486,6 +9035,16 @@ Yes
 
 Yes
 
+makesPDF
+
+Render Markdown or data-filled templates to accessible PDF/UA-1 and PDF/A-2A PDFs; free tier
+
+`apiKey`
+
+Yes
+
+No
+
 Mattermost
 
 An open source platform for developer collaboration
@@ -8756,6 +9315,16 @@ Yes
 
 Yes
 
+TexToolsAI
+
+Convert Markdown to sanitized HTML
+
+`apiKey`
+
+Yes
+
+Unknown
+
 The Drive AI
 
 Extract and analyze data from 107+ file types and URLs into structured JSON, with a free tier
@@ -8816,6 +9385,16 @@ Yes
 
 No
 
+VendID MRZ
+
+Read passport and ID card MRZ from a photo, ICAO 9303 check digits verified
+
+`apiKey`
+
+Yes
+
+Yes
+
 WakaTime
 
 Automated time tracking leaderboards for programmers
@@ -8825,6 +9404,16 @@ No
 Yes
 
 Unknown
+
+Webcite
+
+Parse documents to Markdown with OCR and verify claims against sources with citations
+
+`apiKey`
+
+Yes
+
+No
 
 Zube
 
@@ -9021,6 +9610,16 @@ Yes
 
 Yes
 
+Email Verifier
+
+Verify emails for deliverability, disposable domains, role addresses and typos
+
+`apiKey`
+
+Yes
+
+No
+
 EVA
 
 Validate email addresses
@@ -9201,6 +9800,16 @@ Yes
 
 Unknown
 
+MyTempMail
+
+Disposable receive-only inboxes for testing signup and verification emails
+
+No
+
+Yes
+
+No
+
 Nitrosend
 
 Send marketing and transactional email; manage contacts, segments and flows
@@ -9230,6 +9839,16 @@ Validate email addresses for deliverability, syntax and disposable detection
 Yes
 
 Unknown
+
+Sendfinery
+
+Check a domain's SPF, DKIM, DMARC and MX records, look up DNS and analyze email headers
+
+No
+
+Yes
+
+Yes
 
 Sendgrid
 
@@ -9360,6 +9979,16 @@ Temp email address REST API for privacy, testing, automation with OTP extraction
 Yes
 
 No
+
+ZeroBounce
+
+Validate and score email addresses, find business emails and check recent inbox activity
+
+`apiKey`
+
+Yes
+
+Yes
 
 **⬆ Back to Index**  
   
@@ -10026,6 +10655,16 @@ Yes
 
 Unknown
 
+Suumer
+
+Local US events by town and date (trivia, live music, karaoke), each checked at its source
+
+No
+
+Yes
+
+Yes
+
 Things To Do
 
 Local events in plain words: concerts, pop-ups, markets, classes, gallery nights
@@ -10301,6 +10940,16 @@ Yes
 
 No
 
+DescriptorAPI
+
+Turn raw card statement lines into clean merchant data, Arabic script included
+
+`apiKey`
+
+Yes
+
+Unknown
+
 Dino.markets
 
 Matched Kalshi and Polymarket prediction-market data, cross-venue spreads
@@ -10371,11 +11020,31 @@ Yes
 
 Yes
 
+EU ETF Check
+
+EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs
+
+No
+
+Yes
+
+Yes
+
 FarmDash
 
 DeFi intelligence, protocol risk, yield simulation plus 84 MCP agent tools, free Scout tier
 
 `apiKey`
+
+Yes
+
+Yes
+
+Fear Gauge by Trifecta Signals
+
+Daily close-based stock market sentiment gauge (0-100) as free JSON
+
+No
 
 Yes
 
@@ -10531,6 +11200,16 @@ Yes
 
 Yes
 
+HAI Composite
+
+Daily history for an equal-weighted index of 53 AI stocks and its constituents
+
+No
+
+Yes
+
+Yes
+
 Halal Terminal
 
 Shariah-compliant stock and ETF screening across 5 methodologies, zakat and purification
@@ -10641,9 +11320,29 @@ Yes
 
 Unknown
 
+Investboard Public Calculators
+
+Compound interest, fund fees, rebalancing, and German investment tax calculations
+
+No
+
+Yes
+
+Yes
+
 Invoice & Payment ID Validator
 
 Validate IBAN, BIC, EU VAT (live VIES), UK VAT and EIN, with a pay/review/hold payee check
+
+`apiKey`
+
+Yes
+
+Unknown
+
+Japan Alternative Data (EDINET)
+
+EDINET filings, large-holding reports and tender offers for Japanese listed companies as JSON
 
 `apiKey`
 
@@ -10790,6 +11489,16 @@ Indian broker API: orders, quotes, historical data, option chains with Greeks an
 Yes
 
 Unknown
+
+Numbers, Singapore
+
+Singapore SORA, T-bills, COE, CPF, tax and SGD exchange rates, each with its source and date
+
+No
+
+Yes
+
+Yes
 
 OpenFIGI
 
@@ -10941,6 +11650,16 @@ Yes
 
 Yes
 
+SLDX
+
+Brazilian B3 stock quotes, dividends, fundamentals, FIIs, investment funds and exchange rates
+
+`apiKey`
+
+Yes
+
+Yes
+
 SmartAPI
 
 Gain access to set of and create end-to-end broking services
@@ -11021,6 +11740,16 @@ Yes
 
 No
 
+T21
+
+Mongolian financial facts (prices, filings, ownership, statistics) with source and observation time
+
+`apiKey`
+
+Yes
+
+No
+
 Tax Data
 
 Instant VAT number and tax validation across the globe
@@ -11086,6 +11815,16 @@ Tradoshi
 Rankings of trading schools and prop firms, every criterion with its source
 
 `No`
+
+Yes
+
+Yes
+
+Trifecta Oscillator
+
+Daily close-based market-breadth oscillator reading as free JSON, history back to 1999
+
+No
 
 Yes
 
@@ -11211,6 +11950,16 @@ Yes
 
 Yes
 
+YieldTerminal Pro
+
+Quarterly revenue, net income and EPS read from company results filings, each with its SEC link
+
+`apiKey`
+
+Yes
+
+Yes
+
 YNAB
 
 Budgeting & Planning
@@ -11285,6 +12034,16 @@ Data about various grocery products and foods
 Yes
 
 Unknown
+
+ClipParse
+
+Recipes with ingredients, quantities and steps from short-form videos (TikTok, Instagram)
+
+`apiKey`
+
+Yes
+
+No
 
 Coffee
 
@@ -11396,6 +12155,16 @@ Yes
 
 Unknown
 
+HealthyFastFood
+
+Restaurant menu, nutrition, size and allergen data for 290+ chains across 6 countries
+
+No
+
+Yes
+
+Yes
+
 IndiaRestros
 
 Indian restaurants, menus with rupee prices, dish search and timings across 9,000+ cities
@@ -11455,6 +12224,16 @@ No
 Yes
 
 Unknown
+
+PrijsProfeet
+
+Supermarket promotions and prices of 20+ Dutch, Belgian and German chains, refreshed nightly
+
+No
+
+Yes
+
+No
 
 PunkAPI
 
@@ -11630,6 +12409,16 @@ Auth
 HTTPS
 
 CORS
+
+ActivityForge
+
+Generate kids' activity puzzles (word searches, mazes, dot-to-dots) with verified answer keys
+
+`apiKey`
+
+Yes
+
+Unknown
 
 AmiiboAPI
 
@@ -11814,6 +12603,16 @@ Yes
 Cross Universe
 
 Cross Universe Card Data
+
+No
+
+Yes
+
+Yes
+
+Cubeyay
+
+Solve a 3x3 puzzle cube from a scramble or facelets, with each move explained in plain words
 
 No
 
@@ -12551,6 +13350,16 @@ Yes
 
 No
 
+RustBuddy
+
+Rust (game) skin prices from Steam and third-party marketplaces, with offers and price history
+
+`apiKey`
+
+Yes
+
+No
+
 Sakura CardCaptor
 
 Sakura CardCaptor Cards Information
@@ -12690,6 +13499,16 @@ No
 Yes
 
 Unknown
+
+The Board Game Database
+
+Board games in 7 languages: players, play time, designers, publishers, awards and rules
+
+No
+
+Yes
+
+Yes
 
 TickerMint
 
@@ -13076,6 +13895,16 @@ Yes
 
 Yes
 
+Geloky
+
+Worldwide geocoding and reverse geocoding in batches of 100, road distances and nearest locations
+
+`apiKey`
+
+Yes
+
+Yes
+
 GeoApi
 
 French geographical data
@@ -13165,6 +13994,16 @@ No
 Yes
 
 Yes
+
+GeoIPHub
+
+IP geolocation, ASN, VPN/proxy/Tor detection, threat flags and a rules-based 0-100 fraud score
+
+`apiKey`
+
+Yes
+
+No
 
 GeoJS
 
@@ -13416,6 +14255,16 @@ Yes
 
 Yes
 
+IPDatum
+
+IPv4/IPv6 geolocation, ASN, and VPN/proxy/Tor/cloud/anycast signals with confidence radius
+
+No
+
+Yes
+
+Yes
+
 IPGEO
 
 Unlimited free IP Address API with useful information
@@ -13441,6 +14290,16 @@ ipgeolocationapi
 IP geolocation with ASN, timezone, currency and threat data, 5,000 keyless calls a day
 
 No
+
+Yes
+
+Yes
+
+IPIDB
+
+IP geolocation, ASN, blacklist and MAC vendor lookup
+
+`apiKey`
 
 Yes
 
@@ -13736,6 +14595,16 @@ Yes
 
 Yes
 
+ParseAddr
+
+Split free-text postal addresses into structured fields
+
+`apiKey`
+
+Yes
+
+Yes
+
 Pinball Map
 
 A crowdsourced map of public pinball machines
@@ -13769,6 +14638,16 @@ Unknown
 PostalCodeCheck
 
 City, region and coordinates for 887,000+ postal codes across 95 countries
+
+No
+
+Yes
+
+Yes
+
+PostalCR
+
+Costa Rica postal codes for every province, canton and district, plus towns and beaches
 
 No
 
@@ -14005,6 +14884,16 @@ Three words as rememberable and unique coordinates worldwide
 Yes
 
 Unknown
+
+Which District India
+
+Indian PIN codes to post offices, district and state; towns and villages to districts
+
+No
+
+Yes
+
+Yes
 
 Yandex.Maps Geocoder
 
@@ -14621,6 +15510,16 @@ Yes
 
 Unknown
 
+India GI Tags
+
+Official IP India Geographical Indications registry covering 684 GI products across 34 states/UTs
+
+No
+
+Yes
+
+Yes
+
 India LGD Index
 
 Free, keyless Indian states, districts, sub-districts and development blocks with LGD codes
@@ -14760,6 +15659,16 @@ No
 Yes
 
 Yes
+
+Obrasgov
+
+Data on federally funded public works in Brazil, including projects, contracts and progress
+
+No
+
+Yes
+
+No
 
 Open Government, ACT
 
@@ -16056,6 +16965,16 @@ Yes
 
 Yes
 
+TRTcompare
+
+US online testosterone (TRT) clinic cash prices, first-year costs and public records
+
+No
+
+Yes
+
+Yes
+
 Urgences Québec
 
 Hourly emergency room occupancy, stretcher counts and wait times for every hospital in Quebec, Canada
@@ -16280,6 +17199,16 @@ Job aggregator
 Yes
 
 Unknown
+
+JobsGlitch
+
+Over a million live jobs from employers' own hiring systems, filterable by skills, pay and seniority
+
+`apiKey`
+
+Yes
+
+Yes
 
 JobsPipe
 
@@ -16576,6 +17505,16 @@ HTTPS
 
 CORS
 
+AdapterSpot
+
+Read power adapter labels from a photo: voltage, current, wattage, plug and polarity as JSON
+
+`apiKey`
+
+Yes
+
+No
+
 AI Economics Tools
 
 Token cost, LLM energy, agent-hour and Proof-Adjusted Autonomy calculators by Michał Piszczek
@@ -16636,6 +17575,16 @@ Yes
 
 Yes
 
+Autelica Capture QA
+
+Scores multi-camera robot-learning video per second as usable or unusable, with a free tier
+
+`apiKey`
+
+Yes
+
+No
+
 BRAINIALL
 
 PT-BR and Spanish audio transcription with diarization and SRT/VTT
@@ -16655,6 +17604,16 @@ Computer Vision
 Yes
 
 Unknown
+
+ClipCloud
+
+Text-to-image generation in 35 styles, prompts in any language, 25 free images a day
+
+`apiKey`
+
+Yes
+
+No
 
 Cohere
 
@@ -16746,6 +17705,16 @@ Yes
 
 Yes
 
+Fish Audio
+
+Text-to-speech and voice cloning with REST and WebSocket endpoints; free tier
+
+`apiKey`
+
+Yes
+
+Unknown
+
 fixRAgent
 
 Triage a building maintenance photo: asset, urgency, trade to call and a line for the resident
@@ -16836,6 +17805,16 @@ Yes
 
 Unknown
 
+InferIndex
+
+LLM API prices by provider with conditions, price history and cost estimates
+
+No
+
+Yes
+
+Yes
+
 Irisnet
 
 Realtime content moderation API that blocks or blurs unwanted images in real-time
@@ -16855,6 +17834,16 @@ Free AI API for embeddings, reranking, and text processing
 Yes
 
 Yes
+
+JustTranscribe
+
+Timestamped transcripts with speaker labels from YouTube, TikTok links or audio and video files
+
+`apiKey`
+
+Yes
+
+No
 
 Keen IO
 
@@ -16885,6 +17874,16 @@ Sub-35ms AI gateway for prompt injection defense, support ticket triage & conten
 Yes
 
 Yes
+
+LLMTR
+
+OpenAI-compatible gateway to many LLM providers, including some free models
+
+`apiKey`
+
+Yes
+
+Unknown
 
 Machinetutors
 
@@ -16965,6 +17964,16 @@ No
 Yes
 
 Yes
+
+nRouter
+
+OpenAI-compatible LLM gateway with routing, per-key budgets and request audit records
+
+`apiKey`
+
+Yes
+
+Unknown
 
 onomeo
 
@@ -17109,6 +18118,16 @@ Yes
 Tanvo
 
 Image, video and song generation on 30 AI models (Nano Banana, Kling, Veo, Suno), with a free tier
+
+`apiKey`
+
+Yes
+
+Yes
+
+TeamoRouter
+
+One API key for Claude, GPT, Gemini, DeepSeek and more via OpenAI and Anthropic-compatible APIs
 
 `apiKey`
 
@@ -17321,6 +18340,16 @@ Yes
 
 Unknown
 
+Hearthis
+
+Music and DJ mixes: tracks, profiles, sets, groups, genres and search
+
+No
+
+Yes
+
+Yes
+
 iTunes Search
 
 Software products
@@ -17401,6 +18430,16 @@ Yes
 
 Unknown
 
+LyricsFeast Charts
+
+Trending songs and Apple Music charts with links to lyrics in 8 languages
+
+No
+
+Yes
+
+Yes
+
 Mixcloud
 
 Music
@@ -17464,6 +18503,16 @@ No
 Phishin
 
 A web-based archive of legal live audio recordings of the improvisational rock band Phish
+
+`apiKey`
+
+Yes
+
+No
+
+PlayScan
+
+Sheet music photos, scans and PDFs to MusicXML, MXL and MIDI (OMR)
 
 `apiKey`
 
@@ -18131,6 +19180,16 @@ Yes
 
 No
 
+cropauth
+
+German and French plant protection product authorisations, with a dated daily change feed
+
+No
+
+Yes
+
+Yes
+
 CuttingToolsAI
 
 Cross-brand carbide insert grade equivalents by ISO application class
@@ -18191,6 +19250,26 @@ Yes
 
 Yes
 
+Errata Air Alerts
+
+Air-danger alerts (UAV, missile) by Russian region from official and relay channels, with history
+
+No
+
+Yes
+
+Yes
+
+Everyversion
+
+Every version of popular Windows, macOS and Linux apps, with official download links and SHA-256
+
+No
+
+Yes
+
+No
+
 French Address Search
 
 Address search via the French Government
@@ -18210,6 +19289,16 @@ Federal Statistical Office Germany
 Yes
 
 Unknown
+
+GPU Price Index
+
+On-demand GPU cloud prices per GPU-hour from 21 providers, plus a weekly median index (CSV, JSON)
+
+No
+
+Yes
+
+Yes
 
 hexplace
 
@@ -18290,6 +19379,16 @@ Saudi Arabia property listings for rent and sale, neighborhood prices, rental yi
 Yes
 
 No
+
+Korea Real Estate
+
+South Korean property sale and lease records from the government (MOLIT), in English
+
+No
+
+Yes
+
+Yes
 
 Kvartiry-Phuket
 
@@ -18511,9 +19610,29 @@ Yes
 
 Yes
 
+PC28
+
+Canadian PC28 lottery: 121 days of draw history, sum/size/parity stats, omissions and streaks
+
+No
+
+Yes
+
+Yes
+
 PeakMetrics
 
 News articles and public datasets
+
+`apiKey`
+
+Yes
+
+Unknown
+
+PetrolCast
+
+Official fuel prices by country, with history, forecasts and their accuracy record
 
 `apiKey`
 
@@ -18650,6 +19769,16 @@ No
 Yes
 
 Yes
+
+STK
+
+Which laws give each customer-service action to a person, per jurisdiction; signed, CC BY 4.0
+
+No
+
+Yes
+
+No
 
 Teleport
 
@@ -19020,6 +20149,16 @@ European patent search system api
 Yes
 
 Unknown
+
+NameCheck
+
+Free US trademark search and YouTube handle check, no key required
+
+No
+
+Yes
+
+No
 
 PatentRef
 
@@ -19450,6 +20589,16 @@ AI agent places phone calls to US businesses and returns the outcome, transcript
 Yes
 
 No
+
+ProWebLook
+
+Phone, WhatsApp, email, caller ID & IP verification APIs with free starter tier
+
+`apiKey`
+
+Yes
+
+Yes
 
 TextKit
 
@@ -20516,6 +21665,16 @@ Yes
 
 Unknown
 
+Starport
+
+Visible satellite passes, launch schedule with viewing spots, satellite coverage, GPS jamming
+
+No
+
+Yes
+
+No
+
 Sunrise and Sunset
 
 Sunset and sunrise times for a given latitude and longitude
@@ -20596,6 +21755,16 @@ Yes
 
 No
 
+VPS Scouter
+
+Weekly VPS prices and specs from 34 providers in CSV and JSON, CC BY 4.0
+
+No
+
+Yes
+
+Yes
+
 World Bank
 
 World Data
@@ -20640,6 +21809,16 @@ Auth
 HTTPS
 
 CORS
+
+Agent Flight Recorder
+
+Tamper-evident hash-chained audit logs for AI agent actions
+
+`apiKey`
+
+Yes
+
+Unknown
 
 Agent Verifier
 
@@ -20691,6 +21870,16 @@ Yes
 
 Yes
 
+BoundaryVault
+
+Post-hoc agent log forensics & disclosure packets
+
+`apiKey`
+
+Yes
+
+Unknown
+
 Bugcrowd
 
 Bugcrowd API for interacting and tracking the reported issues programmatically
@@ -20710,6 +21899,16 @@ Search engine for Internet connected host and devices
 Yes
 
 No
+
+CheckLeaked
+
+Data-breach search by email, username, phone or domain, plus free k-anonymity password checks
+
+`apiKey`
+
+Yes
+
+Yes
 
 CISA Known Exploited Vulnerabilities
 
@@ -20830,6 +22029,16 @@ No
 Yes
 
 Unknown
+
+EPSS
+
+Exploit Prediction Scoring System scores for CVEs, published daily by FIRST
+
+No
+
+Yes
+
+Yes
 
 Escape
 
@@ -21021,6 +22230,16 @@ Yes
 
 Yes
 
+MandateGuard
+
+Spending-policy layer for AI agents with signed mandate receipts
+
+`apiKey`
+
+Yes
+
+Unknown
+
 Maskbreak
 
 Detect VPNs, proxies, Tor, bots and antidetect browsers at signup, login and checkout
@@ -21161,6 +22380,16 @@ Yes
 
 No
 
+Rogue-Agent Defense
+
+Runtime defense for AI agents: injection guards & egress control
+
+`apiKey`
+
+Yes
+
+Unknown
+
 Sealed Rose
 
 AI media forensics and synthetic content verification for video, audio, image, and text
@@ -21260,6 +22489,16 @@ Threat intelligence: incident clusters, validated IOCs, CVEs, ransomware leak-si
 Yes
 
 No
+
+TrustGate
+
+MCP server trust monitoring: rug-pull & toxic-combination diffs
+
+`apiKey`
+
+Yes
+
+Unknown
 
 UK Police
 
@@ -21395,6 +22634,16 @@ Price, stock, variants and GTIN from Shopify, WooCommerce, Walmart and eBay prod
 Yes
 
 Unknown
+
+CompsAPI
+
+Sold eBay listings with 3 years of price history, plus sold prices from 12 more marketplaces
+
+`apiKey`
+
+Yes
+
+Yes
 
 DeepScout
 
@@ -21763,6 +23012,16 @@ Yes
 
 Yes
 
+Ampost
+
+Publish and schedule posts on 11 social networks from one API, with a free tier
+
+`apiKey`
+
+Yes
+
+No
+
 API Direct
 
 Real-time social media data from X, LinkedIn, Reddit, YouTube, Instagram, TikTok, Facebook and news
@@ -21863,6 +23122,16 @@ Yes
 
 Yes
 
+EGC Tracker
+
+Winning posts, hooks and team playbooks from tech company founders and employees on X
+
+No
+
+Yes
+
+Yes
+
 Facebook
 
 Facebook Login, Share on FB, Social Plugins, Analytics and more
@@ -21933,6 +23202,16 @@ Yes
 
 Unknown
 
+Groundsocial
+
+Public posts, comments, profiles and search from 77 social and web platforms as JSON
+
+`apiKey`
+
+Yes
+
+No
+
 HackerNews
 
 Social news for CS and entrepreneurship
@@ -21942,6 +23221,16 @@ No
 Yes
 
 Unknown
+
+Handles
+
+Public social data from X, Instagram, TikTok, YouTube, Telegram, Bluesky, Twitch, Kick and LinkedIn
+
+`apiKey`
+
+Yes
+
+No
 
 Hashnode
 
@@ -22193,6 +23482,16 @@ Yes
 
 Unknown
 
+SocialAPI
+
+Public profiles, posts, comments and trends from TikTok, Instagram, YouTube, X, Reddit and more
+
+`apiKey`
+
+Yes
+
+No
+
 SocialCrawl
 
 Social and commerce data from 50+ platforms in one JSON schema
@@ -22206,6 +23505,16 @@ Yes
 SocialSwarm
 
 Turn articles into ready-to-post X thread drafts with different hooks
+
+`apiKey`
+
+Yes
+
+No
+
+SocialTap
+
+Public profiles, posts, comments and transcripts from 35 social platforms in one schema
 
 `apiKey`
 
@@ -22738,6 +24047,16 @@ Yes
 
 Yes
 
+Korean League Standings
+
+Standings for KBO baseball, K League football, KBL/WKBL basketball and V-League volleyball
+
+No
+
+Yes
+
+Yes
+
 LiftRadar
 
 Ski resorts across Europe: open lifts and slopes, snow depth and avalanche level
@@ -23037,6 +24356,16 @@ Identify sport, brands and gear in an image. Also does image sports captioning
 Yes
 
 Yes
+
+Sports Data Platform
+
+Historical football standings (1938-2026), match stats and closing odds via OpenAPI 3.1
+
+`apiKey`
+
+Yes
+
+No
 
 Sports Jedi
 
@@ -23778,6 +25107,16 @@ Yes
 
 Yes
 
+SlopCheck
+
+Score an X (Twitter) post for slop: engagement bait and filler. 50 calls a day, no key
+
+No
+
+Yes
+
+Yes
+
 Tisane
 
 Text Analytics with focus on detection of abusive content and law enforcement applications
@@ -24158,6 +25497,16 @@ Yes
 
 Yes
 
+CDL Waypoint
+
+US DOT physical clinics, CDL schools, state medical card rules and CDL fees as JSON
+
+No
+
+Yes
+
+Yes
+
 ChargeAlong
 
 EV charging sites in AU, NZ, US, UK and Canada, with nearby search and trip planning
@@ -24467,6 +25816,16 @@ Unified traffic data from 65 US/CA jurisdictions: events, cameras, signs, bridge
 Yes
 
 No
+
+Rush Hour Planner
+
+Hourly drive-time forecast and best departure for road routes in the US, UK and Canada
+
+No
+
+Yes
+
+Unknown
 
 Sabre for Developers
 
@@ -24928,6 +26287,16 @@ Yes
 
 Yes
 
+Travelino
+
+Vacation rental listings, availability, price quotes and bookings
+
+`apiKey`
+
+Yes
+
+Yes
+
 Tripadvisor
 
 Rating content for a hotel, restaurant, attraction or destination
@@ -25377,6 +26746,16 @@ NHTSA safety recalls by model year, make and model with component, consequence a
 Yes
 
 Unknown
+
+Oil & Miles
+
+US OBD-II code meanings, owner's-manual coolant specs, repair-cost ranges and warranty extensions
+
+No
+
+Yes
+
+Yes
 
 ProblemsByVin
 
@@ -25993,6 +27372,16 @@ Yes
 
 Yes
 
+TubePull
+
+Turn YouTube, TikTok, Instagram, X or Reddit video URLs into MP4 or MP3 files on signed links
+
+`apiKey`
+
+Yes
+
+No
+
 TubeToTranscript
 
 Extract clean YouTube video transcripts via REST API
@@ -26238,6 +27627,16 @@ Yes
 
 Unknown
 
+Global Weather
+
+Global current weather and forecasts, powered by MET Norway
+
+`apiKey`
+
+Yes
+
+Unknown
+
 Hail History
 
 Radar-detected hail history for any US address from NOAA NEXRAD Level-III hail detections, by year
@@ -26327,6 +27726,16 @@ Weather and climate data
 Yes
 
 Unknown
+
+Meteosource
+
+Weather forecasts, alerts, 20 years of history and air quality for any location
+
+`apiKey`
+
+Yes
+
+Yes
 
 NASA POWER
 
@@ -26473,6 +27882,16 @@ Terrace Weather
 Terrace open/closed verdict for restaurants, from the weather forecast
 
 No
+
+Yes
+
+Yes
+
+tides.watch
+
+Worldwide tide times and heights from official and open sources
+
+`apiKey`
 
 Yes
 

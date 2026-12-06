@@ -1,8 +1,8 @@
 ---
-project: cad-viewer
-stars: 1289
+project: mlightcad
+stars: 1311
 description: The world’s first fully web-based DXF/DWG viewer and editor that runs entirely in the browser — no backend server required.
-url: https://github.com/mlightcad/cad-viewer
+url: https://github.com/mlightcad/mlightcad
 ---
 
 MLightCAD
@@ -169,8 +169,8 @@ Getting Started
 
 ### Installation
 
-git clone https://github.com/mlightcad/cad-viewer.git
-cd cad-viewer
+git clone https://github.com/mlightcad/mlightcad.git
+cd mlightcad
 pnpm install
 
 ### Development

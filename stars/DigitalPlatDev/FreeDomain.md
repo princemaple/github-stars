@@ -1,6 +1,6 @@
 ---
 project: FreeDomain
-stars: 209508
+stars: 210222
 description: Free domain registration and practical DNS learning resources for everyone.
 url: https://github.com/DigitalPlatDev/FreeDomain
 ---

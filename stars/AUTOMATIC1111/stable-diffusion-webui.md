@@ -1,6 +1,6 @@
 ---
 project: stable-diffusion-webui
-stars: 165404
+stars: 165410
 description: Stable Diffusion web UI
 url: https://github.com/AUTOMATIC1111/stable-diffusion-webui
 ---

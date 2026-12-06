@@ -1,6 +1,6 @@
 ---
 project: ente
-stars: 30613
+stars: 30862
 description: 💚 End-to-end encrypted cloud for everything.
 url: https://github.com/ente/ente
 ---
@@ -23,7 +23,7 @@ Learn more at ente.com.
 Ente Photos
 -----------
 
-Our flagship product. 3x data replication. Face detection. Semantic search. Private sharing. Collaborative albums. Family plans. Easy import, easier export. Background uploads. The list goes on. And of course, all of this, while being fully end-to-end encrypted across platforms.
+Our flagship product. Face detection. Semantic search. Private sharing. Collaborative albums. Family plans. Easy import, easier export. Background uploads. 2x data replication. The list goes on. And of course, all of this, while being fully end-to-end encrypted across platforms.
 
 Ente Photos is a paid service, but we offer 10GB of free storage. You can also clone this repository and choose to self-host.
 

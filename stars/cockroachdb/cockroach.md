@@ -1,6 +1,6 @@
 ---
 project: cockroach
-stars: 32643
+stars: 32657
 description: CockroachDB — the cloud native, distributed SQL database designed for high availability, effortless scale, and control over data placement.
 url: https://github.com/cockroachdb/cockroach
 ---
@@ -84,6 +84,8 @@ Contributing
 We welcome your contributions! If you're looking for issues to work on, try looking at the good first issue list. We do our best to tag issues suitable for new external contributors with that label, so it's a great way to find something you can help with!
 
 See our wiki for more details.
+
+Cockroach Labs employees: do not fork or push to this repository. Make changes in `cockroachlabs/cockroach` instead.
 
 Engineering discussions take place on our public mailing list, cockroach-db@googlegroups.com. Also please join our Community Slack (there's a dedicated #contributors channel!) to ask questions, discuss your ideas, and connect with other contributors.
 

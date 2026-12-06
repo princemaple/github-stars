@@ -1,6 +1,6 @@
 ---
 project: lazydocker
-stars: 53482
+stars: 53567
 description: The lazier way to manage everything docker
 url: https://github.com/jesseduffield/lazydocker
 ---

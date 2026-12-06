@@ -1,6 +1,6 @@
 ---
 project: ludwig
-stars: 11793
+stars: 11796
 description: Low-code framework for building custom LLMs, neural networks, and other AI models
 url: https://github.com/ludwig-ai/ludwig
 ---
@@ -228,6 +228,8 @@ ludwig predict --model\_path results/experiment\_run/model --dataset new\_data.c
 
 ludwig serve --model\_path results/experiment\_run/model
 # POST http://localhost:8000/predict
+
+Send image and audio inputs as multipart file uploads. For `/batch_predict`, reference each uploaded file by name in the `dataset` form field.
 
 * * *
 

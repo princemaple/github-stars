@@ -1,6 +1,6 @@
 ---
 project: theBeamBook
-stars: 4117
+stars: 4116
 description: A description of the Erlang Runtime System ERTS and the virtual Machine BEAM.
 url: https://github.com/happi/theBeamBook
 ---

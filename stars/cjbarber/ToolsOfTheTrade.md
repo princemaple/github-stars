@@ -1,6 +1,6 @@
 ---
 project: ToolsOfTheTrade
-stars: 17239
+stars: 17247
 description: Tools of The Trade, from Hacker News.
 url: https://github.com/cjbarber/ToolsOfTheTrade
 ---

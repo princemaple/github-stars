@@ -1,6 +1,6 @@
 ---
 project: desktop
-stars: 46057
+stars: 46179
 description: Welcome to a calmer internet
 url: https://github.com/zen-browser/desktop
 ---

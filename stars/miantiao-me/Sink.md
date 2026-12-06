@@ -1,6 +1,6 @@
 ---
 project: Sink
-stars: 7302
+stars: 7316
 description: ⚡ A Simple, Speedy, Secure, and Serverless Link Shortener with Analytics, Running Entirely on Cloudflare.
 url: https://github.com/miantiao-me/Sink
 ---
@@ -74,7 +74,7 @@ We welcome your contributions and PRs.
 -   Chrome Extension - Sink Quick Shorten
 -   Raycast Extension - Raycast-Sink
 -   Apple Shortcuts - Sink Shortcuts
--   iOS App - Sink
+-   iOS App - Sink Link Shortener
 -   Enhanced Link Management (with Cloudflare D1)
 -   Analytics Enhancements (Multi-link filtering)
 -   Dashboard Performance Optimization (Infinite loading)

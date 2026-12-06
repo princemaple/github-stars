@@ -1,6 +1,6 @@
 ---
 project: FreeCAD
-stars: 35864
+stars: 36132
 description: Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler.
 url: https://github.com/FreeCAD/FreeCAD
 ---
@@ -41,7 +41,7 @@ Other options are described on the wiki Download page.
 Compiling
 ---------
 
-See the Developers Handbook – Getting Started for build instructions.
+See the Developers Handbook – Building FreeCAD for build instructions.
 
 Reporting Issues
 ----------------
@@ -89,4 +89,4 @@ The FreeCAD forum is a great place to find help and solve specific problems when
 
 * * *
 
-This project receives generous infrastructure support from and KiCad Services Corp.
+This project receives generous infrastructure support from KiCad Services Corp.

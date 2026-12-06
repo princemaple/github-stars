@@ -1,7 +1,7 @@
 ---
 project: atuin
-stars: 32695
-description: ✨ Making your shell magical
+stars: 32898
+description: ✨ Shell history and AI agent sessions, searchable, resumable and synced across machines
 url: https://github.com/atuinsh/atuin
 ---
 

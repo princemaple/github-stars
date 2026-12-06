@@ -1,6 +1,6 @@
 ---
 project: open-lovable
-stars: 28970
+stars: 29004
 description: 🔥 Clone and recreate any website as a modern React app in seconds
 url: https://github.com/firecrawl/open-lovable
 ---

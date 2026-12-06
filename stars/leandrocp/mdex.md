@@ -39,6 +39,7 @@ Features
 -   Code Block Decorators
 -   HTML sanitization
 -   ~MD Sigil for Markdown, HTML, HEEx, JSON, XML, and Quill Delta
+-   `mdex` CLI to render Markdown in the terminal or convert it from the shell
 
 Plugins
 -------
@@ -175,6 +176,16 @@ Writing a plugin or contributing to MDEx? Install the mdex-write-plugin skill:
 npx skills add leandrocp/mdex --skill mdex-write-plugin
 
 The same rules ship in the Hex package as `usage-rules.md` for usage\_rules.
+
+CLI
+---
+
+The `mdex` CLI renders Markdown in the terminal, or converts it to HTML, XML, JSON, CommonMark, Quill Delta or Slack mrkdwn. It is a single binary for macOS and Linux and does not need Elixir:
+
+curl -fsSL https://mdelixir.dev/install-cli.sh | sh
+
+mdex README.md
+mdex --to html --unsafe README.md -o README.html
 
 Foundation
 ----------
@@ -351,6 +362,20 @@ Phoenix HEEx components
 ❌
 
 ❌
+
+❌
+
+❌
+
+CLI
+
+✅
+
+❌
+
+✅
+
+✅
 
 ❌
 

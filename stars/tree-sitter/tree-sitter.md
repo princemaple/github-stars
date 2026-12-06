@@ -1,6 +1,6 @@
 ---
 project: tree-sitter
-stars: 27616
+stars: 27741
 description: An incremental parsing system for programming tools
 url: https://github.com/tree-sitter/tree-sitter
 ---

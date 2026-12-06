@@ -1,6 +1,6 @@
 ---
 project: firecracker
-stars: 38265
+stars: 38365
 description: Secure and fast microVMs for serverless computing.
 url: https://github.com/firecracker-microvm/firecracker
 ---
@@ -44,7 +44,7 @@ Contributing
 
 Firecracker is already running production workloads within AWS, but it's still Day 1 on the journey guided by our mission. There's a lot more to build and we welcome all contributions.
 
-To contribute to Firecracker, check out the development setup section in the getting started guide and then the Firecracker contribution guidelines.
+To contribute to Firecracker, check out the development machine setup and getting started guides and then the Firecracker contribution guidelines.
 
 Releases
 --------
@@ -61,7 +61,7 @@ Firecracker's overall architecture is described in the design document.
 Features & Capabilities
 -----------------------
 
-Firecracker consists of a single micro Virtual Machine Manager process that exposes an API endpoint to the host once started. The API is specified in OpenAPI format. Read more about it in the API docs.
+Firecracker consists of a single micro Virtual Machine Manager process that exposes an API endpoint to the host once started. The API is specified in OpenAPI format. Read more about it in the API docs, and see the device/API matrix for which devices each call requires.
 
 The **API endpoint** can be used to:
 
@@ -74,13 +74,14 @@ The **API endpoint** can be used to:
 -   Trigger a block device re-scan while the guest is running. This enables the guest OS to pick up size changes to the block device's backing file.
 -   Change the backing file for a block device, before or after the guest boots.
 -   Configure rate limiters for virtio devices which can limit the bandwidth, operations per second, or both.
--   Configure the logging and metric system.
+-   Configure the logging and metrics system.
 -   `[BETA]` Configure the data tree of the guest-facing metadata service. The service is only available to the guest if this resource is configured.
 -   Add a vsock socket to the microVM.
 -   Add a entropy device to the microVM.
 -   Add a pmem device to the microVM.
 -   Configure and manage memory hotplugging.
 -   `[Developer Preview]` Hot-plug and hot-unplug virtio PCI devices while the VM is running.
+-   `[Developer Preview]` Pass through host PCI devices to the microVM using VFIO.
 -   Run the guest as a Nitro Sandbox on an EC2 instance, isolated by the AWS Nitro System rather than by KVM, with optional attestation.
 -   Start the microVM using a given kernel image, root file system, and boot arguments.
 -   \[x86\_64 only\] Stop the microVM.

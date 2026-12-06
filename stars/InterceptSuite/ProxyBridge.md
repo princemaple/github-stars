@@ -1,6 +1,6 @@
 ---
 project: ProxyBridge
-stars: 7415
+stars: 7587
 description: Proxy Client to force proxy to any Windows, MacOS, Linux, Android & iOS Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
@@ -8,7 +8,7 @@ url: https://github.com/InterceptSuite/ProxyBridge
 ProxyBridge
 ===========
 
- 
+   
 
 ProxyBridge is a free, open-source proxy client (Proxifier alternative) for **Windows**, **macOS**, **Linux**, **iOS** and **Android**. It forces the applications you choose to use a SOCKS5 or HTTP proxy for their TCP and UDP traffic, even apps with no proxy settings or that ignore them, with no changes to the app.
 

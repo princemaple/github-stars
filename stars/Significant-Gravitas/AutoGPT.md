@@ -1,7 +1,7 @@
 ---
 project: AutoGPT
-stars: 188216
-description: AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.
+stars: 188298
+description: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.
 url: https://github.com/Significant-Gravitas/AutoGPT
 ---
 

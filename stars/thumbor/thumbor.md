@@ -1,6 +1,6 @@
 ---
 project: thumbor
-stars: 10535
+stars: 10536
 description: thumbor is an open-source photo thumbnail service by globo.com
 url: https://github.com/thumbor/thumbor
 ---

@@ -1,6 +1,6 @@
 ---
 project: isomorphic-git
-stars: 8403
+stars: 8407
 description: A pure JavaScript implementation of git for node and browsers!
 url: https://github.com/isomorphic-git/isomorphic-git
 ---
@@ -25,7 +25,7 @@ Project status
 The original author of the project (Billie Hilton) left the project, but the project is still maintained by two volunteers:
 
 -   @jcubic (most active)
--   @mojavelinux
+-   @luantaraschi
 
 But they don't write much code, mainly do code review and try to answer to issues and on Gitter, they just don't want the project to die. So you can say that this project is community driven (as jcubic always reply to issues). Which means that if you want a feature to be implemented you need to do this yourself or find someone that is willing to write the code for you. The project have some money on OpenCollective and we can spend it on some development, if you find someone that is willing to code in exchange to some bucks (it may be you), but we don't have a lot so don't expect to have full sallary.
 
@@ -720,6 +720,14 @@ Thanks goes to these wonderful people (emoji key):
   
 **Bardoe Bess**  
 💻 ⚠️
+
+  
+**Sebastien Tardif**  
+💻 ⚠️
+
+  
+**Luan Taraschi**  
+💻 👀 🚧
 
 This project follows the all-contributors specification. Contributions of any kind welcome!
 

@@ -1,6 +1,6 @@
 ---
 project: coolify
-stars: 67203
+stars: 67887
 description: An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.
 url: https://github.com/coollabsio/coolify
 ---
@@ -165,10 +165,6 @@ New vans for sale and lease across the UK
 Cloudways
 
 Managed cloud hosting platform by DigitalOcean
-
-ByteBase
-
-Database CI/CD and Security at Scale
 
 Ramnode
 

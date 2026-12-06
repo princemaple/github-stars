@@ -1,6 +1,6 @@
 ---
 project: markmap
-stars: 13309
+stars: 13338
 description: Build mindmaps with plain text
 url: https://github.com/markmap/markmap
 ---

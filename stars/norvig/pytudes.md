@@ -1,6 +1,6 @@
 ---
 project: pytudes
-stars: 24439
+stars: 24448
 description: Python programs, usually short, of considerable difficulty, to perfect particular skills.
 url: https://github.com/norvig/pytudes
 ---
@@ -24,174 +24,73 @@ To continue the musical analogy, some people think of programming like Spotify: 
 Index of Jupyter (IPython) Notebooks
 ====================================
 
-Click a title to see a notebook on GitHub, or click the icon next to it to run it in **Colab**. Hover over a title to see the full name, year, and a description.
+Click a title to see a notebook on GitHub, or click the icon next to it to run it in **Colab**. On a desktop, hover over a title to see a more complete description.
 
 ### 🆕 New in 2026
 
--   Approximating Pi with a Fraction | Integer Palindromes | Largest prime factor | Provably Shortest Portmantout Word | Truncatable Primes
+-   Advent of Code | Strachey's 1966 CPL Checkers Program | xkcd #173: Optimal Movie Seating | Approximating Pi with a Fraction | Integer Palindromes | Largest prime factor | Provably Shortest Portmantout Word | Truncatable Primes
 -   **Project Euler:** by me | by Claude Fable | by Claude Opus | by Kimi
 
 ### 🤖 Large Language Models
 
--   **Coding with AI:** AlphaCode automated programming | The languages of English, math, and programming
--   **Language models:** Effectiveness of language models | How to do things with words | One letter off
--   **See also:** Project Euler by LLMs  ·  Advent of Code 2025 by LLMs  ·  LLMs and Cheryl's Birthday  ·  Integer palindromes (human vs. LLM)  ·  Provably shortest portmantout (found by AI)
+-   **Coding with AI:** AlphaCode automated programming (2022) | The languages of English, math, and programming (2024)
+-   **Language models:** Effectiveness of language models (2019) | How to do things with words (2018) | One letter off (2023)
+-   **See also:** Project Euler by LLMs  ·  Advent of Code 2025 by LLMs  ·  LLMs and Cheryl's Birthday (2024)  ·  Integer palindromes (human vs. LLM) (2026)  ·  Provably shortest portmantout (found by AI) (2026)
 
 ### 🎲 Probability and Uncertainty
 
--   **Probability:** A concrete introduction | Paradoxes and the reasonable person principle | Estimating with simulations | How to count things
--   **Games of chance:** Poker hand ranking | The unfinished game of Risk | The Devil and the coin flip | The diamond game
--   **Sports:** Who will win the NBA title? | Overtime in American football | Dice baseball
--   **Simulations:** Economics simulation | Cluster sizes in paint by numbers
+-   **Probability:** A concrete introduction (2018) | Paradoxes and the reasonable person principle (2016) | Estimating with simulations (2020) | How to count things (2020)
+-   **Games of chance:** Poker hand ranking (2012) | The unfinished game of Risk (2020) | The Devil and the coin flip (2019) | The diamond game (2023)
+-   **Sports:** Who will win the NBA title? (2019) | Overtime in American football (2024) | Dice baseball (2020)
+-   **Simulations:** Economics simulation (2018) | Cluster sizes in paint by numbers (2024)
 
 ### 🎄 Advent of Code (Problems from adventofcode.com)
 
--   **By year:** 2016 | 2017 | 2018 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025
--   **Extras:** 2025: solved by AI LLMs | Utility functions
+-   **By year:** 2016 | 2017 | 2018 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
+-   **Extras:** 2025: solved by AI LLMs | Utility functions (2022)
 
 ### 🌉 Project Euler (Problems from projecteuler.net)
 
--   **Problems #1–100:** by a human | by Claude Fable | by Claude Opus | by Kimi
--   **For beginners:** Largest prime factor (#3)
+-   **Problems #1–100:** by me (2026) | by Claude Fable (2026) | by Claude Opus (2026) | by Kimi (2026)
+-   **For beginners:** Largest prime factor (#3) (2026)
 
 ### 🧩 Logic and Number Puzzles
 
--   **Cheryl's Birthday:** When is Cheryl's birthday? | When Cheryl met Eve | LLMs and theory of mind
--   **Arithmetic puzzles:** Four 4s, five 5s, and countdowns | Cryptarithmetic | Square sum chains | Number bracelets | Sicherman dice | Sol Golomb's rectangle puzzle
--   **Number theory:** Approximating pi with a fraction | Truncatable primes | Stubborn number endings | The Babylonian number system
--   **Famous conjectures:** Beal's conjecture revisited | Euler's sum of powers conjecture
+-   **Cheryl's Birthday:** When is Cheryl's birthday? (2020) | When Cheryl met Eve (2015) | LLMs and theory of mind (2024)
+-   **Arithmetic puzzles:** Four 4s, five 5s, and countdowns (2020) | Cryptarithmetic (2014) | Square sum chains (2020) | Number bracelets (2024) | Sicherman dice (2018) | Sol Golomb's rectangle puzzle (2014)
+-   **Number theory:** Approximating pi with a fraction (2026) | Truncatable primes (2026) | Stubborn number endings (2024) | The Babylonian number system (2022)
+-   **Famous conjectures:** Beal's conjecture revisited (2018) | Euler's sum of powers conjecture (2018)
 
 ### 🔢 Grid Puzzles and Board Games
 
--   **Sudoku:** in Python | in Java: 400,000 puzzles/second
--   **Sudoku-like puzzles:** KenKen | Star Battle
--   **Board games:** Can't Stop | Mel's Konane board
+-   **Sudoku:** in Python (2006) | in Java: 400,000 puzzles/second (2021)
+-   **Sudoku-like puzzles:** KenKen (2021) | Star Battle (2021)
+-   **Board games:** Can't Stop (2018) | Mel's Konane board (2021)
 
 ### 🔠 Word Games and Puzzles
 
--   **Wordle:** Wordle, Evil Wordle, Antiwordle, and Jotto | Winning Wordle
--   **Palindromes:** World's longest palindrome | Integer palindromes
--   **Portmantout:** Portmantout words | AI Provably shortest | Claude's Provably shortest
--   **Scrabble:** Refactoring a Scrabble Player | Maximum Scoring Scrabble Board
--   **Word games:** Boggle / inverse Boggle | Ghost | NYT Spelling Bee | Gesture typing
--   **Wordplay:** Chemical element spelling | Equilength numbers: FOUR = 4 | Let's code about bike locks | R y clvr ngh t rd ths?
+-   **Wordle:** Wordle, Evil Wordle, Antiwordle, and Jotto (2020) | Winning Wordle (2022)
+-   **Palindromes:** World's longest palindrome (2017) | Integer palindromes (2026)
+-   **Portmantout:** Portmantout words (2020) | AI Provably shortest (2026) | Claude's Provably shortest (2026)
+-   **Scrabble:** Refactoring a Scrabble Player (2017) | Maximum Scoring Scrabble Board
+-   **Word games:** Boggle / inverse Boggle (2020) | Ghost (2017) | NYT Spelling Bee (2020) | Gesture typing (2017)
+-   **Wordplay:** Chemical element spelling (2020) | Equilength numbers: FOUR = 4 (2020) | Let's code about bike locks (2015) | R y clvr ngh t rd ths? (2026)
 
 ### 🧠 The Riddler and xkcd
 
--   **The Riddler (FiveThirtyEight):** Anigrams | Battle Royale | Climbing wall | CrossProduct | Flipping cards | Lottery | The Night King | Misanthropic neighbors | Organized card hands | Race track | Split the states | Tour de 538 | Weighing twelve balls | War
--   **xkcd:** Regex golf (#1313) | Regex golf, part 2 | Name dominoes (#1970)
+-   **The Riddler (FiveThirtyEight):** Anigrams (2022) | Battle Royale (2017) | Climbing wall (2021) | CrossProduct (2021) | Flipping cards (2020) | Lottery (2019) | The Night King (2019) | Misanthropic neighbors (2017) | Organized card hands (2018) | Race track (2021) | Split the states (2021) | Tour de 538 (2020) | Weighing twelve balls (2020) | War (2020)
+-   **xkcd:** Regex golf (#1313) (2015) | Regex golf, part 2 (2015) | Name dominoes (#1970) (2018) | Movie Seating (#173)
 
 ### 💻 Computer Science
 
--   **Interpreters and languages:** Lisp interpreter | BASIC interpreter | Symbolic algebra and differentiation | Translating English into propositional logic | Snobol: bad grade, good experience
--   **Classic algorithms:** Traveling salesperson | Convex hull | Stable matching | Making mazes
--   **Software craft:** Docstring fixpoint theory | Selecting names from a menu | Scheduling a pickleball tournament
+-   **Interpreters and languages:** Lisp interpreter (2026) | BASIC interpreter (2017) | Symbolic algebra and differentiation (2017) | Translating English into propositional logic (2017) | Snobol: bad grade, good experience (2017)
+-   **Classic algorithms:** Traveling salesperson (2018) | Convex hull (2017) | Stable matching (2020) | Making mazes (2020)
+-   **Software craft:** Docstring fixpoint theory (2023) | Selecting names from a menu (2022) | Scheduling a pickleball tournament (2018)
 
 ### 📊 Data and Simulation
 
--   **Data visualization:** Bicycling statistics | Photo focal lengths | Tracking polls: electoral votes | Pairing socks
--   **Emergent patterns:** Conway's Game of Life | Chaos with triangles
-
-Index of Python Files
-=====================
-
-File
-
-Description
-
-Documentation
-
-beal.py
-
-_Search for counterexamples to Beal's Conjecture_
-
-documentation
-
-docex.py
-
-_An obsolete framework for running unit tests, similar to `doctest`_
-
-ibol.py
-
-_An Exercise in Species Barcoding_
-
-documentation
-
-lettercount.py
-
-_Convert Google Ngram Counts to Letter Counts_
-
-documentation
-
-lis.py
-
-_Lisp Interpreter written in Python_
-
-documentation
-
-lispy.py
-
-_Even Better Lisp Interpreter written in Python_
-
-documentation
-
-lispytest.py
-
-_Tests for Lisp Interpreters_
-
-pal.py
-
-_Find long palindromes_
-
-documentation
-
-pal2.py
-
-_Find longer palindromes_
-
-documentation
-
-pal3.py
-
-_Find even longer palindromes_
-
-documentation
-
-pytudes.py
-
-_Pre-process text to generate this README.md file._
-
-py2html.py
-
-_Pretty-printer to format Python files as html_
-
-SET.py
-
-_Analyze the card game SET_
-
-documentation
-
-spell.py
-
-_Spelling corrector_
-
-documentation
-
-sudoku.py
-
-_Program to solve sudoku puzzles_
-
-documentation
-
-testaccum.py
-
-_Tests for my failed Python `accumulation display` proposal_
-
-documentation
-
-yaptu.py
-
-_Yet Another Python Templating Utility_
+-   **Data visualization:** Bicycling statistics (2020) | Photo focal lengths (2020) | Tracking polls: electoral votes (2020) | Pairing socks (2019)
+-   **Emergent patterns:** Conway's Game of Life (2017) | Chaos with triangles (2019)
 
 Etudes for Programmers
 ======================
@@ -203,13 +102,15 @@ Reviews of pytudes
 
 Here's what some people are saying about `pytudes`:
 
--   "What I find interesting is how Peter builds bottom-up solutions using low-level utilities... Reading his code is educational." - Jeremey Howard, co-founder of fast.ai and chief scientist at Kaggle
+-   "What I find interesting is how Peter builds bottom-up solutions using low-level utilities... Reading his code is educational. ... I don’t know of anyone who writes more idiomatic python than Norvig 🙂" – Jeremey Howard, co-founder of fast.ai and chief scientist at Kaggle
 -   "Everything I see from Peter Norvig is just always so incredibly well written and coded." — Jonathan, Hacker News
 -   "Peter Norvig is my go to recommendation when someone is interested in becoming better at solving day to day problems ... I feel his skill of dividing a problem into small pieces and expressing them in code in a natural way is unparalleled." — mikevin, Hacker News
 -   "I've never seen Peter Norvig choose anything but the most elegant and perfect data model for the problem at hand." — spoonjim, Hacker News
--   "I just find Norvig's style of "functional Python" lovely in its own way (with noted disregard of Pep8 and other "best practices")" —raverbashing, Hacker News
+-   "I just find Norvig's style of "functional Python" lovely in its own way (with noted disregard of Pep8 and other "best practices")" — raverbashing, Hacker News
 -   "You should check out Norvig's design of computer programs course on Udacity where he uses these kinds of puzzle programs to teach programming design concepts. It is a hard but really rewarding course. — nafizh, HN ACademy
--   "Often enough I would think of something \[a possible improvement\[, but if you worked it out in detail there was some less-obvious reason the code was the way it was... All the code is pretty short, and it's not really 'production code', but it's enough to be an education in craftsmanship at every level."
--   \[What code samples should programmers read?\] "Anything else implemented by Norvig, he's one of the best programmers that I've had the pleasure of reading code from." - jacquesm on Hacker News
--   "Everything I see from Peter Norvig is just always so incredibly well written and coded. Every year looking at his solutions for advent of code \[0\] brings just so much learnings. Strongly recommend. - jyepin Hacker News
--   "I feel his skill of dividing a problem into small pieces and expressing them in code in a natural way is unparalleled." - mikevin Hacker News
+-   "Often enough I would think of something \[a possible improvement\[, but if you worked it out in detail there was some less-obvious reason the code was the way it was... All the code is pretty short, and it's not really 'production code', but it's enough to be an education in craftsmanship at every level. ... The work in the end looks pragmatic, but sort of an idealized pragmatism: you have to really want to produce your best work, to work that hard over it." – abecedarius, Hacker News
+-   "anything implemented by Norvig, he's one of the best programmers that I've had the pleasure of reading code from." – jacquesm, Hacker News
+-   "Everything I see from Peter Norvig is just always so incredibly well written and coded. Every year looking at his solutions for advent of code brings just so much learnings. Strongly recommend. - jyepin, Hacker News
+-   "I feel his skill of dividing a problem into small pieces and expressing them in code in a natural way is unparalleled." – mikevin, Hacker News
+-   "This is one of the best way to learn idiomatic python. Learn from the best! ... I was stunned by the quality of his code. I recommend this set of notebooks to anyone who think they need to improve their coding skills." – Vikram Kalabi, fast.ai forum
+-   "The common thread is Norvig’s programming style — clear, dense, idiomatic Python that uses the right data structures and expresses solutions at the right level of abstraction. The value of pytudes isn’t just the problems but the solutions. Norvig’s solutions are teaching artifacts: he writes code the way an experienced programmer thinks, not the way a beginner writes explanations. Reading how he solves a problem you’ve already solved yourself is often more instructive than solving a new problem, because you see what you could have done differently." – Ryan Orban, his blog

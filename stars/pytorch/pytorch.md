@@ -1,6 +1,6 @@
 ---
 project: pytorch
-stars: 105710
+stars: 105990
 description: Tensors and Dynamic neural networks in Python with strong GPU acceleration
 url: https://github.com/pytorch/pytorch
 ---

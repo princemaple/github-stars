@@ -1,6 +1,6 @@
 ---
 project: fq
-stars: 10644
+stars: 10657
 description: fq - jq for binary formats. Tool, language and decoders for working with binary formats.
 url: https://github.com/wader/fq
 ---
@@ -112,6 +112,12 @@ Currently in edge testing but should work fine in stable also.
 ```
 apk add -X http://dl-cdn.alpinelinux.org/alpine/edge/testing fq
 ```
+
+### openSUSE
+
+`fq` can be installed from the openSUSE package repository using zypper:
+
+sudo zypper install fq
 
 ### Build from source
 

@@ -1,6 +1,6 @@
 ---
 project: cc-switch
-stars: 157837
+stars: 159349
 description: A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io
 url: https://github.com/farion1231/cc-switch
 ---
@@ -503,6 +503,26 @@ CODEBUDDY.md
 
 ✓
 
+Qoder CLI
+
+Coexist
+
+–
+
+–
+
+–
+
+✓
+
+✓
+
+AGENTS.md
+
+✓
+
+✓
+
 -   **Switch**: only one provider is active at a time; **Coexist**: multiple providers are written into the tool's own config at the same time, and you pick one inside the tool.
 -   **Local Routing**: CC Switch forwards requests on your machine and converts API formats; see Local Routing & Failover below. Claude Desktop providers can use "Direct" or "Model Mapping"; with "Model Mapping", requests go through local routing.
 -   **Aggregation**: Puts models from several providers into one model list and sends each request to the provider of the model you pick; see Aggregation Mode below.
@@ -674,6 +694,12 @@ The AppImage forces `GDK_BACKEND=x11` (XWayland) to avoid a historical native-Wa
 CC\_SWITCH\_GDK\_BACKEND=wayland ./CC-Switch-\*.AppImage
 
 If you launch from a desktop icon, add it to the `.desktop` `Exec=` line (e.g. `env CC_SWITCH_GDK_BACKEND=wayland /path/to/AppImage`) or set it in your session environment. The variable is generic: on tiling Wayland compositors (sway/Hyprland) where clicks don't register, try `CC_SWITCH_GDK_BACKEND=x11` instead. Leaving it unset keeps the default behavior.
+
+**Linux: switch WebView to software rendering**
+
+On WebKitGTK 2.44 or newer with accessible GPU render devices, CC Switch enables WebView acceleration and uses shared memory to transfer frames. If you see a blank window, drawing artifacts, or crashes when resizing, quit CC Switch and relaunch with `CC_SWITCH_DISABLE_GPU=1`.
+
+CC\_SWITCH\_DISABLE\_GPU=1 ./CC-Switch-\*.AppImage
 
 For more questions, see the FAQ in the User Manual.
 

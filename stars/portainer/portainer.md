@@ -1,6 +1,6 @@
 ---
 project: portainer
-stars: 38934
+stars: 38966
 description: Making Docker and Kubernetes management easy.
 url: https://github.com/portainer/portainer
 ---

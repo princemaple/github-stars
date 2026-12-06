@@ -1,6 +1,6 @@
 ---
 project: SwitchHosts
-stars: 27475
+stars: 27507
 description: Switch hosts quickly!
 url: https://github.com/oldj/SwitchHosts
 ---

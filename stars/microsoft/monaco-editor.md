@@ -1,6 +1,6 @@
 ---
 project: monaco-editor
-stars: 47022
+stars: 47042
 description: A browser based code editor
 url: https://github.com/microsoft/monaco-editor
 ---

@@ -1,6 +1,6 @@
 ---
 project: croc
-stars: 41071
+stars: 41115
 description: Easily and securely send things from one computer to another :crocodile: :package:
 url: https://github.com/schollz/croc
 ---
@@ -218,6 +218,10 @@ croc send --code \[code-phrase\] \[file(s)-or-folder\]
 
 For default public transfers, SHA-256 of the exact code modulo the ordered three-relay pool determines which deployment both peers use. An automatically generated sender probes all three relays and generates a normal three-word code that maps to the first healthy one to respond. A custom code maps directly without probing or fallback. `--relay`, `CROC_RELAY`, `--ip`, and local-only transfers bypass this public routing rule. The generated sender caches the winning address in `best-relay` alongside croc's other configuration files, then reuses it without probing. A relay connection failure removes the cache so the following send measures the pool again; deleting the file also forces a new measurement.
 
+#### Compare verification words with `--confirm`
+
+Use `croc --confirm send file.txt` or `croc --confirm` when receiving to require both sides to compare two verification words before transferring files. Either side can enable it; the browser offers **Confirm with verification words**. Compare both words, in order, over a trusted call or independent authenticated channel, then approve on both devices. This adapts ZRTP's Short Authentication String (SAS) from RFC 6189 to croc's PAKE. `--yes` cannot bypass confirmation, and reconnecting requires a fresh comparison. Both clients must support it; stored transfers do not.
+
 #### Allow Overwriting Without Prompt
 
 To automatically overwrite files without prompting, use the `--overwrite` flag:
@@ -327,6 +331,8 @@ Each relay port allows 64 incomplete handshakes in total and 32 per source IP. C
 Use `--max-pending-handshakes`, `--max-pending-handshakes-per-source`, `--first-message-timeout`, and `--handshake-timeout` to adjust these limits. Their environment variables are `CROC_MAX_PENDING_HANDSHAKES`, `CROC_MAX_PENDING_HANDSHAKES_PER_SOURCE`, `CROC_FIRST_MESSAGE_TIMEOUT`, and `CROC_HANDSHAKE_TIMEOUT`. All values must be positive; the total limit and overall timeout always bound the per-source allowance and first-message timeout.
 
 Users behind the same NAT or proxy share a source allowance, including browser users connecting through the same croc-web bridge. Raising the per-source limit to the total limit removes the protection against one source filling the pool. These concurrent handshake limits are separate from the source and room join rate limits. Fast-admission tokens also use the bounded handshake pool; several source IPs can still fill it.
+
+Each relay port keeps at most 128 rooms waiting for a second peer; when the limit is reached, the oldest waiting room is dropped to make room for a new one. Room joins are also rate limited to 30 per source IP and 30 per room within a sliding one-minute window. Use `--max-rooms-open`, `--source-join-limit`, `--room-join-limit`, and `--join-limit-window` (or `CROC_MAX_ROOMS_OPEN`, `CROC_SOURCE_JOIN_LIMIT`, `CROC_ROOM_JOIN_LIMIT`, and `CROC_JOIN_LIMIT_WINDOW`) to adjust these limits. All values must be positive.
 
 To send files using your relay:
 

@@ -1,6 +1,6 @@
 ---
 project: OhEarningsCal
-stars: 572
+stars: 573
 description: Subscribe to US stock earnings dates from your calendar app
 url: https://github.com/jason5ng32/OhEarningsCal
 ---

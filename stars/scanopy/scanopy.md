@@ -1,6 +1,6 @@
 ---
 project: scanopy
-stars: 6028
+stars: 6046
 description: Network diagrams that update themselves
 url: https://github.com/scanopy/scanopy
 ---
@@ -48,7 +48,7 @@ Services and their dependencies, grouped by application.
 **Inventory**
 
 -   **Device inventory**: Every host with its IP and MAC addresses, interfaces, open ports, services, and SNMP hardware facts. Search everything with `/`, filter by site or tag, and export to CSV or read it through the REST API.
--   **410+ service definitions**: Identifies databases, web servers, printers, cameras, and industrial devices (Modbus TCP, EtherNet/IP, OPC UA, BACnet) by open ports, service responses, and MAC vendor.
+-   **420+ service definitions**: Identifies databases, web servers, printers, cameras, and industrial devices (Modbus TCP, EtherNet/IP, OPC UA, BACnet) by open ports, service responses, and MAC vendor.
 -   **VLANs & subnets**: Reads VLAN tables from your switches over SNMP, shows native and tagged VLANs per port, and links each VLAN to its subnets.
 
 **Track & share**

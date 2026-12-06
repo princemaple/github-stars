@@ -1,6 +1,6 @@
 ---
 project: Pake
-stars: 64106
+stars: 64270
 description: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 url: https://github.com/tw93/Pake
 ---
@@ -12,7 +12,7 @@ Pake
 
 English · 中文 · 繁體 · 日本語 · 한국어 · Deutsch · Français
 
-> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The Pake desktop app has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The Pake desktop app has more features, is easier to use, and is a separate download.
 
 Features
 --------

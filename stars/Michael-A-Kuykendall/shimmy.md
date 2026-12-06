@@ -1,6 +1,6 @@
 ---
 project: shimmy
-stars: 6033
+stars: 6046
 description: ⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Single binary.
 url: https://github.com/Michael-A-Kuykendall/shimmy
 ---

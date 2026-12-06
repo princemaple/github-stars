@@ -1,6 +1,6 @@
 ---
 project: ruff
-stars: 51497
+stars: 51848
 description: An extremely fast Python linter and code formatter, written in Rust.
 url: https://github.com/astral-sh/ruff
 ---

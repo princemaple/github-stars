@@ -1,6 +1,6 @@
 ---
 project: scikit-learn
-stars: 68362
+stars: 68498
 description: scikit-learn: machine learning in Python
 url: https://github.com/scikit-learn/scikit-learn
 ---
@@ -21,15 +21,15 @@ Installation
 scikit-learn requires:
 
 -   Python (>= 3.12)
--   NumPy (>= 1.26.0)
--   SciPy (>= 1.11.4)
+-   NumPy (>= 1.26.3)
+-   SciPy (>= 1.12.0)
 -   Narwhals (>= 2.0.1)
 -   joblib (>= 1.4.0)
 -   threadpoolctl (>= 3.5.0)
 
 * * *
 
-Scikit-learn plotting capabilities (i.e., functions start with `plot_` and classes end with `Display`) require Matplotlib (>= 3.8.0). For running the examples Matplotlib >= 3.8.0 is required. A few examples require scikit-image >= 0.24.0, a few examples require pandas >= 2.1.3, some examples require seaborn >= 0.13.0 and Plotly >= 5.24.0.
+Scikit-learn plotting capabilities (i.e., functions start with `plot_` and classes end with `Display`) require Matplotlib (>= 3.8.0). For running the examples Matplotlib >= 3.8.0 is required. A few examples require scikit-image >= 0.24.0, a few examples require pandas >= 2.2.0, some examples require seaborn >= 0.13.0 and Plotly >= 5.24.0.
 
 ### User installation
 

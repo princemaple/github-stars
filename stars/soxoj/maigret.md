@@ -1,6 +1,6 @@
 ---
 project: maigret
-stars: 41405
+stars: 41621
 description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
 url: https://github.com/soxoj/maigret
 ---
@@ -37,8 +37,9 @@ _**Go beyond account enumeration.** WebVetted turns an email or username into a 
 **RapidProxy** provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction. 90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic.  
 **Special Offer**: Try it free — Plans from $0.65/GB. Use code **RAPID10** for 10% off.
 
-**ThorData** provides residential proxies and web data APIs for OSINT research, username lookup, and search reconnaissance. Access **100M+ residential IPs** across **190+ countries** to reduce failed requests, 403 errors, and location-based restrictions. Use SERP API for structured search results or Web Scraper API to collect public web data.  
-**Special Offer:** Get a free 3-day trial and **10% OFF** with code **SOXOJ10**.
+**Your logo here**
+
+**This spot is open.** Maigret is used by OSINT researchers, journalists and investigators. If your product is made for them, it could be here: maigret@soxoj.com
 
 Contents
 --------
@@ -238,6 +239,14 @@ Web Interface Screenshots
 maigret --web 5000
 
 Open http://127.0.0.1:5000, enter a username, and view results.
+
+### Scripts and AI agents
+
+**For a program or an AI agent, ask for a machine-readable report and read the file, not the terminal:**
+
+maigret user -J ndjson -fo ./out --no-color --no-progressbar
+
+The username is positional (there is no `--username`), the default scan covers the top 500 sites, and `--print-errors` tells a blocked check from a real miss. To test a result for a false positive, search the same site for a name that cannot exist: `maigret qzxvw93kfpl2 --site SiteName`. Details: running Maigret from a script or an AI agent.
 
 ### Python library
 

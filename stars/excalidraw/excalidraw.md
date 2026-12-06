@@ -1,6 +1,6 @@
 ---
 project: excalidraw
-stars: 136471
+stars: 136960
 description: Virtual whiteboard for sketching hand-drawn like diagrams
 url: https://github.com/excalidraw/excalidraw
 ---
@@ -47,9 +47,13 @@ Quick start
 
 **Note:** the following instructions are for installing the Excalidraw npm package when integrating Excalidraw into your own app. To run the repository locally for development, please refer to our Development Guide.
 
+Use `npm`, `yarn` or `pnpm` to install the package.
+
 npm install react react-dom @excalidraw/excalidraw
 # or
 yarn add react react-dom @excalidraw/excalidraw
+# or
+pnpm add react react-dom @excalidraw/excalidraw
 
 To try unreleased changes, use `@excalidraw/excalidraw@next`.
 

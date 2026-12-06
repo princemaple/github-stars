@@ -1,6 +1,6 @@
 ---
 project: delta
-stars: 32910
+stars: 33097
 description: A syntax-highlighting interface for git, diff, blame, and grep/ripgrep
 url: https://github.com/dandavison/delta
 ---
@@ -37,6 +37,8 @@ Alternatively, delta can be used as a TUI based on gitu, with many keybindings f
     diff \= delta tui
     show \= delta tui
     log \= delta tui
+
+The TUI is experimental: unlike delta itself, the TUI will for the time being make breaking changes to its UI, CLI, and config as it evolves.
 
 See below for videos.
 
@@ -180,7 +182,9 @@ Side-by-side view wraps long lines automatically:
 
 \[User manual\]
 
-`delta tui` is an interactive git client and pager that renders with delta: navigate, fold, stage and discard in delta's output. It is based on gitu by altsem, a git client inspired by Magit, and is embedded via a fork.
+`delta tui` is an interactive git client and pager that renders with delta: navigate, fold, stage and discard in delta's output. Its codebase started as a fork of gitu by altsem, the UI of which was inspired by Magit.
+
+The TUI is experimental: unlike delta itself, the TUI will for the time being make breaking changes to its UI, CLI, and config as it evolves.
 
 ### git diff
 

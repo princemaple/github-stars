@@ -1,6 +1,6 @@
 ---
 project: glicol
-stars: 3024
+stars: 3025
 description: Graph-oriented live coding language and music/audio DSP library written in Rust
 url: https://github.com/chaosprint/glicol
 ---
@@ -44,6 +44,10 @@ Description
 NPM Docs
 
 Safe, performant, light-weight and ergonomic audio lib for web apps
+
+Native N-API (Bun / Node.js)
+
+Native out-of-browser bindings for 128-sample stepping & offline WAV rendering
 
 Rust Audio Lib
 

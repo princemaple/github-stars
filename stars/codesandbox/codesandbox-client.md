@@ -1,6 +1,6 @@
 ---
 project: codesandbox-client
-stars: 13662
+stars: 13669
 description: An online IDE for rapid web development
 url: https://github.com/codesandbox/codesandbox-client
 ---

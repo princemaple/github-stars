@@ -1,6 +1,6 @@
 ---
 project: opendataloader-pdf
-stars: 30381
+stars: 30385
 description: PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.
 url: https://github.com/opendataloader-project/opendataloader-pdf
 ---
@@ -824,6 +824,8 @@ Advanced Features
 ### Tagged PDF Support
 
 When a PDF has structure tags, OpenDataLoader extracts the **exact layout** the author intended — no guessing, no heuristics. Headings, lists, tables, and reading order are preserved from the source. Printed check boxes and radio buttons (`Form` elements with `PrintField` attributes) become `form field` elements in JSON and task list items (`- [x]`, `- [ ]`) in Markdown.
+
+The content keeps the order of the structure tree. To sort it by position on the page instead, as earlier versions did, add `--reading-order xycut`.
 
 > **Output quality depends on tag quality.** Not all tagged PDFs are well-tagged. For PDFs with sparse or incorrect tags, the default heuristic mode or `--hybrid docling-fast` often produces better results.
 

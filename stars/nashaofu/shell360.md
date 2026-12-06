@@ -1,6 +1,6 @@
 ---
 project: shell360
-stars: 1161
+stars: 1163
 description: Shell360 is a cross-platform SSH and SFTP client.
 url: https://github.com/nashaofu/shell360
 ---

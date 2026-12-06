@@ -1,6 +1,6 @@
 ---
 project: btop
-stars: 35570
+stars: 35659
 description: A monitor of resources
 url: https://github.com/aristocratos/btop
 ---
@@ -124,20 +124,24 @@ If you want to help out, test for bugs/fix bugs or just try out the branches:
 
 **macOS / OSX**
 
+```
 # Install and use Homebrew or MacPorts package managers for easy dependency installation
 brew install coreutils make gcc@11 lowdown
 git clone https://github.com/aristocratos/btop.git
 cd btop
 git checkout OSX
 gmake
+```
 
 **FreeBSD**
 
+```
 sudo pkg install gmake gcc11 coreutils git lowdown
 git clone https://github.com/aristocratos/btop.git
 cd btop
 git checkout freebsd
 gmake
+```
 
 Note that GNU make (`gmake`) is recommended but not required for macOS/OSX but it is required on FreeBSD.
 
@@ -340,9 +344,11 @@ Installation
     
     -   **Run:**
     
+    ```
     # use "make install PREFIX=/target/dir" to set target, default: /usr/local
     # only use "sudo" when installing to a NON user owned directory
     sudo make install
+    ```
     
 3.  **(Optional/Required for Intel GPU and CPU wattage) Set extended capabilities or suid bit to btop**
     
@@ -352,63 +358,85 @@ Installation
     
     -   **Run:**
     
+    ```
     # run after make install and use same PREFIX if any was used at install
     sudo make setcap
+    ```
     
     -   **or**
     
+    ```
     # run after make install and use same PREFIX if any was used at install
-    # set SU\_USER and SU\_GROUP to select user and group, default is root:root
+    # set SU_USER and SU_GROUP to select user and group, default is root:root
     sudo make setuid
+    ```
     
 
 -   **Uninstall**
     
     -   **Run:**
     
+    ```
     sudo make uninstall
+    ```
     
 -   **Show help**
     
+    ```
     make help
+    ```
     
 
 **Binary release (from native os repo)**
 
 -   **Ubuntu/Debian**
     
+    ```
     sudo apt install btop
+    ```
     
     -   A PPA supporting Ubuntu 22.04 and newer is provided by Quentin Lienhardt that offers an up-to-date version of `btop`.
 -   **Fedora**
     
+    ```
     sudo dnf install btop
+    ```
     
 -   **openSUSE**
     -   **Tumbleweed:**
         
+        ```
         sudo zypper install btop
+        ```
         
     -   For all other versions, see openSUSE Software: btop
 -   **RHEL/Rocky/AlmaLinux 8+**
     
+    ```
     sudo dnf install epel-release
     sudo dnf install btop
+    ```
     
 -   **FreeBSD**
     
+    ```
      pkg install btop
+    ```
     
 -   **NetBSD**
     
-     pkg\_add btop
+    ```
+     pkg_add btop
+    ```
     
 
 **Binary release on Homebrew (macOS (x86\_64 & ARM64) / Linux (x86\_64))**
 
 -   **Homebrew**
     
+    ```
     brew install btop
+    ```
     
 
 Compilation Linux
@@ -440,23 +468,31 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
     This flag expects the ROCm SMI source code in `lib/rocm_smi_lib`, and compilation will fail if it's not there. The latest tested version is 5.6.x, which can be obtained with the following command:
     
-    git clone https://github.com/rocm/rocm\_smi\_lib.git --depth 1 -b rocm-5.6.x lib/rocm\_smi\_lib
+    ```
+    git clone https://github.com/rocm/rocm_smi_lib.git --depth 1 -b rocm-5.6.x lib/rocm_smi_lib
+    ```
     
 
 ### With Make
 
 1.  **Install dependencies (example for Ubuntu 24.04 Noble)**
     
+    ```
     sudo apt install coreutils sed git build-essential lowdown
+    ```
     
 2.  **Clone repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git
     cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     make
+    ```
     
     Options for make:
     
@@ -510,7 +546,9 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
 4.  **Install**
     
+    ```
     sudo make install
+    ```
     
     Append `PREFIX=/target/dir` to set target, default: `/usr/local`
     
@@ -524,32 +562,42 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
     Run after make install and use same PREFIX if any was used at install.
     
+    ```
     sudo make setcap
+    ```
     
     or
     
     Set `SU_USER` and `SU_GROUP` to select user and group, default is `root` and `root`
     
+    ```
     sudo make setuid
+    ```
     
 
 -   **Uninstall**
     
+    ```
     sudo make uninstall
+    ```
     
 -   **Remove any object files from source dir**
     
+    ```
     make clean
+    ```
     
 -   **Remove all object files, binaries and created directories in source dir**
     
+    ```
     make distclean
+    ```
     
 -   **Show help**
     
+    ```
     make help
-    
-
+    ```
 ### With CMake (Community maintained)
 
 1.  **Install build dependencies**
@@ -558,18 +606,24 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
     For example, with Debian Bookworm:
     
+    ```
     sudo apt install cmake git g++ ninja-build lowdown
+    ```
     
 2.  **Clone the repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git && cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     # Configure
     cmake -B build -G Ninja
     # Build
     cmake --build build
+    ```
     
     This will automatically build a release version of btop.
     
@@ -603,7 +657,9 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
 4.  **Install**
     
+    ```
     cmake --install build
+    ```
     
     May require root privileges
     
@@ -617,8 +673,9 @@ For x86\_64 Linux the flag `GPU_SUPPORT` is automatically set to `true`, to manu
     
 6.  **Cleanup build directory**
     
+    ```
     cmake --build build -t clean
-    
+    ```
 
 Compilation macOS OSX
 ---------------------
@@ -633,16 +690,22 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
 
 1.  **Install dependencies (example for Homebrew)**
     
+    ```
     brew install coreutils make gcc@15 lowdown
+    ```
     
 2.  **Clone repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git
     cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     gmake
+    ```
     
     Options for make:
     
@@ -690,7 +753,9 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
     
 4.  **Install**
     
+    ```
     sudo gmake install
+    ```
     
     Append `PREFIX=/target/dir` to set target, default: `/usr/local`
     
@@ -698,7 +763,9 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
     
 5.  **(Recommended) Set suid bit to make btop always run as root (or other user)**
     
+    ```
     sudo gmake setuid
+    ```
     
     No need for `sudo` to see information for non user owned processes and to enable signal sending to any process.
     
@@ -709,44 +776,56 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
 
 -   **Uninstall**
     
+    ```
     sudo gmake uninstall
+    ```
     
 -   **Remove any object files from source dir**
     
+    ```
     gmake clean
+    ```
     
 -   **Remove all object files, binaries and created directories in source dir**
     
+    ```
     gmake distclean
+    ```
     
 -   **Show help**
     
+    ```
     gmake help
-    
-
+    ```
 ### With CMake (Community maintained)
 
 1.  **Install build dependencies**
     
     Requires Clang, CMake, Ninja, Lowdown and Git
     
+    ```
     brew update --quiet
     brew install cmake git llvm ninja lowdown
+    ```
     
 2.  **Clone the repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git && cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     # Configure
-    export LLVM\_PREFIX="$(brew --prefix llvm)"
-    export CXX="$LLVM\_PREFIX/bin/clang++"
-    export CPPFLAGS="\-I$LLVM\_PREFIX/include"
-    export LDFLAGS="\-L$LLVM\_PREFIX/lib -L$LLVM\_PREFIX/lib/c++ -Wl,-rpath,$LLVM\_PREFIX/lib/c++ -fuse-ld=$LLVM\_PREFIX/bin/ld64.lld"
+    export LLVM_PREFIX="$(brew --prefix llvm)"
+    export CXX="$LLVM_PREFIX/bin/clang++"
+    export CPPFLAGS="-I$LLVM_PREFIX/include"
+    export LDFLAGS="-L$LLVM_PREFIX/lib -L$LLVM_PREFIX/lib/c++ -Wl,-rpath,$LLVM_PREFIX/lib/c++ -fuse-ld=$LLVM_PREFIX/bin/ld64.lld"
     cmake -B build -G Ninja
     # Build
     cmake --build build
+    ```
     
     This will automatically build a release version of btop.
     
@@ -772,7 +851,9 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
     
 4.  **Install**
     
+    ```
     cmake --install build
+    ```
     
     May require root privileges
     
@@ -786,8 +867,9 @@ Install and use Homebrew or MacPorts package managers for easy dependency instal
     
 6.  **Cleanup build directory**
     
+    ```
     cmake --build build -t clean
-    
+    ```
 
 Compilation FreeBSD
 -------------------
@@ -800,16 +882,22 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
 
 1.  **Install dependencies**
     
+    ```
     sudo pkg install gmake coreutils git lowdown
+    ```
     
 2.  **Clone repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git
     cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     gmake
+    ```
     
     Options for make:
     
@@ -853,7 +941,9 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
     
 4.  **Install**
     
+    ```
     sudo gmake install
+    ```
     
     Append `PREFIX=/target/dir` to set target, default: `/usr/local`
     
@@ -861,7 +951,9 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
     
 5.  **(Recommended) Set suid bit to make btop always run as root (or other user)**
     
+    ```
     sudo gmake setuid
+    ```
     
     No need for `sudo` to see information for non user owned processes and to enable signal sending to any process.
     
@@ -872,39 +964,51 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
 
 -   **Uninstall**
     
+    ```
     sudo gmake uninstall
+    ```
     
 -   **Remove any object files from source dir**
     
+    ```
     gmake clean
+    ```
     
 -   **Remove all object files, binaries and created directories in source dir**
     
+    ```
     gmake distclean
+    ```
     
 -   **Show help**
     
+    ```
     gmake help
-    
-
+    ```
 ### With CMake (Community maintained)
 
 1.  **Install build dependencies**
     
     Requires Clang / GCC, CMake, Ninja, Lowdown and Git
     
+    ```
     pkg install cmake ninja lowdown
+    ```
     
 2.  **Clone the repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git && cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     # Configure
     cmake -B build -G Ninja
     # Build
     cmake --build build
+    ```
     
     This will automatically build a release version of btop.
     
@@ -932,7 +1036,9 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
     
 4.  **Install**
     
+    ```
     cmake --install build
+    ```
     
     May require root privileges
     
@@ -946,8 +1052,9 @@ Note that GNU make (`gmake`) is required to compile on FreeBSD.
     
 6.  **Cleanup build directory**
     
+    ```
     cmake --build build -t clean
-    
+    ```
 
 Compilation NetBSD
 ------------------
@@ -960,17 +1067,23 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
 
 1.  **Install dependencies**
     
-    /usr/sbin/pkg\_add pkgin
+    ```
+    /usr/sbin/pkg_add pkgin
     pkgin install -y coregutils gcc14 git gmake
+    ```
     
 2.  **Clone repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git
     cd btop
+    ```
     
 3.  **Compile**
     
-    CXX=/usr/pkg/gcc14/bin/g++ gmake CXXFLAGS="\-DNDEBUG"
+    ```
+    CXX=/usr/pkg/gcc14/bin/g++ gmake CXXFLAGS="-DNDEBUG"
+    ```
     
     Options for make:
     
@@ -1014,7 +1127,9 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
     
 4.  **Install**
     
+    ```
     sudo gmake install
+    ```
     
     Append `PREFIX=/target/dir` to set target, default: `/usr/local`
     
@@ -1022,7 +1137,9 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
     
 5.  **(Recommended) Set suid bit to make btop always run as root (or other user)**
     
+    ```
     sudo gmake setuid
+    ```
     
     No need for `sudo` to see information for non user owned processes and to enable signal sending to any process.
     
@@ -1033,40 +1150,52 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
 
 -   **Uninstall**
     
+    ```
     sudo gmake uninstall
+    ```
     
 -   **Remove any object files from source dir**
     
+    ```
     gmake clean
+    ```
     
 -   **Remove all object files, binaries and created directories in source dir**
     
+    ```
     gmake distclean
+    ```
     
 -   **Show help**
     
+    ```
     gmake help
-    
-
+    ```
 ### With CMake (Community maintained)
 
 1.  **Install build dependencies**
     
     Requires GCC, CMake, Ninja and Git
     
-    /usr/sbin/pkg\_add pkgin
+    ```
+    /usr/sbin/pkg_add pkgin
     pkgin install cmake ninja-build gcc14 git
+    ```
     
 2.  **Clone the repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git && cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     # Configure
     CXX="/usr/pkg/gcc14/bin/g++" cmake -B build -G Ninja
     # Build
     cmake --build build
+    ```
     
     This will automatically build a release version of btop.
     
@@ -1088,7 +1217,9 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
     
 4.  **Install**
     
+    ```
     cmake --install build
+    ```
     
     May require root privileges
     
@@ -1102,8 +1233,9 @@ Note that GNU make (`gmake`) is required to compile on NetBSD.
     
 6.  **Cleanup build directory**
     
+    ```
     cmake --build build -t clean
-    
+    ```
 
 Compilation OpenBSD
 -------------------
@@ -1114,16 +1246,22 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
 
 1.  **Install dependencies**
     
-    pkg\_add coreutils git gmake lowdown
+    ```
+    pkg_add coreutils git gmake lowdown
+    ```
     
 2.  **Clone repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git
     cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     gmake
+    ```
     
     Options for make:
     
@@ -1167,7 +1305,9 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
     
 4.  **Install**
     
+    ```
     sudo gmake install
+    ```
     
     Append `PREFIX=/target/dir` to set target, default: `/usr/local`
     
@@ -1175,7 +1315,9 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
     
 5.  **(Recommended) Set suid bit to make btop always run as root (or other user)**
     
+    ```
     sudo gmake setuid
+    ```
     
     No need for `sudo` to see information for non user owned processes and to enable signal sending to any process.
     
@@ -1186,21 +1328,27 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
 
 -   **Uninstall**
     
+    ```
     sudo gmake uninstall
+    ```
     
 -   **Remove any object files from source dir**
     
+    ```
     gmake clean
+    ```
     
 -   **Remove all object files, binaries and created directories in source dir**
     
+    ```
     gmake distclean
+    ```
     
 -   **Show help**
     
+    ```
     gmake help
-    
-
+    ```
 ### With CMake (Community maintained)
 
 1.  **Install build dependencies**
@@ -1209,18 +1357,24 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
     
     _**Note:** LLVM's libc++ shipped with OpenBSD 7.4 is too old and cannot compile btop._
     
-    pkg\_add cmake git ninja lowdown
+    ```
+    pkg_add cmake git ninja lowdown
+    ```
     
 2.  **Clone the repository**
     
+    ```
     git clone https://github.com/aristocratos/btop.git && cd btop
+    ```
     
 3.  **Compile**
     
+    ```
     # Configure
     cmake -B build -G Ninja
     # Build
     cmake --build build
+    ```
     
     This will automatically build a release version of btop.
     
@@ -1242,7 +1396,9 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
     
 4.  **Install**
     
+    ```
     cmake --install build
+    ```
     
     May require root privileges
     
@@ -1256,8 +1412,9 @@ Note that GNU make (`gmake`) is required to compile on OpenBSD.
     
 6.  **Cleanup build directory**
     
+    ```
     cmake --build build -t clean
-    
+    ```
 
 Testing
 -------
@@ -1273,9 +1430,11 @@ Installing the snap
 
 -   **Install the snap**
     
+    ```
     sudo snap install btop
     or
     sudo snap install btop-desktop
+    ```
     
 -   **Install the latest snap from the edge channel**
     
@@ -1287,9 +1446,11 @@ Installing the snap
     
 -   **Connect the interface**
     
+    ```
     sudo snap connect btop:removable-media
     or
     sudo snap connect btop-desktop:removable-media
+    ```
     
 
 Configurability
@@ -1299,246 +1460,248 @@ All options changeable from within UI. Config and log files stored in `$XDG_CONF
 
 #### btop.conf: (auto generated if not found)
 
+```
 #? Config file for btop v.1.4.5
 
-#\* Name of a btop++/bpytop/bashtop formatted ".theme" file, "Default" and "TTY" for builtin themes.
-#\* Themes should be placed in "../share/btop/themes" relative to binary or "$HOME/.config/btop/themes"
-color\_theme = "Default"
+#* Name of a btop++/bpytop/bashtop formatted ".theme" file, "Default" and "TTY" for builtin themes.
+#* Themes should be placed in "../share/btop/themes" relative to binary or "$HOME/.config/btop/themes"
+color_theme = "Default"
 
-#\* If the theme set background should be shown, set to False if you want terminal background transparency.
-theme\_background = true
+#* If the theme set background should be shown, set to False if you want terminal background transparency.
+theme_background = true
 
-#\* Sets if 24-bit truecolor should be used, will convert 24-bit colors to 256 color (6x6x6 color cube) if false.
+#* Sets if 24-bit truecolor should be used, will convert 24-bit colors to 256 color (6x6x6 color cube) if false.
 truecolor = true
 
-#\* Set to true to force tty mode regardless if a real tty has been detected or not.
-#\* Will force 16-color mode and TTY theme, set all graph symbols to "tty" and swap out other non tty friendly symbols.
-force\_tty = false
+#* Set to true to force tty mode regardless if a real tty has been detected or not.
+#* Will force 16-color mode and TTY theme, set all graph symbols to "tty" and swap out other non tty friendly symbols.
+force_tty = false
 
-#\* Define presets for the layout of the boxes. Preset 0 is always all boxes shown with default settings. Max 9 presets.
-#\* Format: "box\_name:P:G,box\_name:P:G" P=(0 or 1) for alternate positions, G=graph symbol to use for box.
-#\* Use whitespace " " as separator between different presets.
-#\* Example: "cpu:0:default,mem:0:tty,proc:1:default cpu:0:braille,proc:0:tty"
+#* Define presets for the layout of the boxes. Preset 0 is always all boxes shown with default settings. Max 9 presets.
+#* Format: "box_name:P:G,box_name:P:G" P=(0 or 1) for alternate positions, G=graph symbol to use for box.
+#* Use whitespace " " as separator between different presets.
+#* Example: "cpu:0:default,mem:0:tty,proc:1:default cpu:0:braille,proc:0:tty"
 presets = "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty"
 
-#\* Set to True to enable "h,j,k,l,g,G" keys for directional control in lists.
-#\* Conflicting keys for h:"help" and k:"kill" is accessible while holding shift.
-vim\_keys = false
+#* Set to True to enable "h,j,k,l,g,G" keys for directional control in lists.
+#* Conflicting keys for h:"help" and k:"kill" is accessible while holding shift.
+vim_keys = false
 
-#\* Rounded corners on boxes, is ignored if TTY mode is ON.
-rounded\_corners = true
+#* Rounded corners on boxes, is ignored if TTY mode is ON.
+rounded_corners = true
 
-#\* Use terminal synchronized output sequences to reduce flickering on supported terminals.
-terminal\_sync = true
+#* Use terminal synchronized output sequences to reduce flickering on supported terminals.
+terminal_sync = true
 
-#\* Default symbols to use for graph creation, "braille", "block" or "tty".
-#\* "braille" offers the highest resolution but might not be included in all fonts.
-#\* "block" has half the resolution of braille but uses more common characters.
-#\* "tty" uses only 3 different symbols but will work with most fonts and should work in a real TTY.
-#\* Note that "tty" only has half the horizontal resolution of the other two, so will show a shorter historical view.
-graph\_symbol = "braille"
-
-# Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
-graph\_symbol\_cpu = "default"
+#* Default symbols to use for graph creation, "braille", "block" or "tty".
+#* "braille" offers the highest resolution but might not be included in all fonts.
+#* "block" has half the resolution of braille but uses more common characters.
+#* "tty" uses only 3 different symbols but will work with most fonts and should work in a real TTY.
+#* Note that "tty" only has half the horizontal resolution of the other two, so will show a shorter historical view.
+graph_symbol = "braille"
 
 # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
-graph\_symbol\_mem = "default"
+graph_symbol_cpu = "default"
 
 # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
-graph\_symbol\_net = "default"
+graph_symbol_mem = "default"
 
 # Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
-graph\_symbol\_proc = "default"
+graph_symbol_net = "default"
 
-#\* Manually set which boxes to show. Available values are "cpu mem net proc" and "gpu0" through "gpu5", separate values with whitespace.
-shown\_boxes = "cpu mem net proc"
+# Graph symbol to use for graphs in cpu box, "default", "braille", "block" or "tty".
+graph_symbol_proc = "default"
 
-#\* Update time in milliseconds, recommended 2000 ms or above for better sample times for graphs.
-update\_ms = 2000
+#* Manually set which boxes to show. Available values are "cpu mem net proc" and "gpu0" through "gpu5", separate values with whitespace.
+shown_boxes = "cpu mem net proc"
 
-#\* Processes sorting, "pid" "program" "arguments" "threads" "user" "memory" "cpu lazy" "cpu direct",
-#\* "cpu lazy" sorts top process over time (easier to follow), "cpu direct" updates top process directly.
-proc\_sorting = "cpu lazy"
+#* Update time in milliseconds, recommended 2000 ms or above for better sample times for graphs.
+update_ms = 2000
 
-#\* Reverse sorting order, True or False.
-proc\_reversed = false
+#* Processes sorting, "pid" "program" "arguments" "threads" "user" "memory" "cpu lazy" "cpu direct",
+#* "cpu lazy" sorts top process over time (easier to follow), "cpu direct" updates top process directly.
+proc_sorting = "cpu lazy"
 
-#\* Show processes as a tree.
-proc\_tree = false
+#* Reverse sorting order, True or False.
+proc_reversed = false
 
-#\* Use the cpu graph colors in the process list.
-proc\_colors = true
+#* Show processes as a tree.
+proc_tree = false
 
-#\* Use a darkening gradient in the process list.
-proc\_gradient = true
+#* Use the cpu graph colors in the process list.
+proc_colors = true
 
-#\* If process cpu usage should be of the core it's running on or usage of the total available cpu power.
-proc\_per\_core = false
+#* Use a darkening gradient in the process list.
+proc_gradient = true
 
-#\* Show process memory as bytes instead of percent.
-proc\_mem\_bytes = true
+#* If process cpu usage should be of the core it's running on or usage of the total available cpu power.
+proc_per_core = false
 
-#\* Show cpu graph for each process.
-proc\_cpu\_graphs = true
+#* Show process memory as bytes instead of percent.
+proc_mem_bytes = true
 
-#\* Use /proc/\[pid\]/smaps for memory information in the process info box (very slow but more accurate)
-proc\_info\_smaps = false
+#* Show cpu graph for each process.
+proc_cpu_graphs = true
 
-#\* Show proc box on left side of screen instead of right.
-proc\_left = false
+#* Use /proc/[pid]/smaps for memory information in the process info box (very slow but more accurate)
+proc_info_smaps = false
 
-#\* (Linux) Filter processes tied to the Linux kernel(similar behavior to htop).
-proc\_filter\_kernel = false
+#* Show proc box on left side of screen instead of right.
+proc_left = false
 
-#\* Should the process list follow the selected process when detailed view is open.
-proc\_follow\_detailed = true
+#* (Linux) Filter processes tied to the Linux kernel(similar behavior to htop).
+proc_filter_kernel = false
 
-#\* In tree-view, always accumulate child process resources in the parent process.
-proc\_aggregate = false
+#* Should the process list follow the selected process when detailed view is open.
+proc_follow_detailed = true
 
-#\* In tree-view, auto-collapse processes with this many or more direct children when
-#\* entering tree mode. 0 to disable. Useful for collapsing multi-process apps like browsers.
-proc\_tree\_auto\_collapse = 0
+#* In tree-view, always accumulate child process resources in the parent process.
+proc_aggregate = false
 
-#\* Should cpu and memory usage display be preserved for dead processes when paused.
-keep\_dead\_proc\_usage = false
+#* In tree-view, auto-collapse processes with this many or more direct children when
+#* entering tree mode. 0 to disable. Useful for collapsing multi-process apps like browsers.
+proc_tree_auto_collapse = 0
 
-#\* Sets the CPU stat shown in upper half of the CPU graph, "total" is always available.
-#\* Select from a list of detected attributes from the options menu.
-cpu\_graph\_upper = "Auto"
+#* Should cpu and memory usage display be preserved for dead processes when paused.
+keep_dead_proc_usage = false
 
-#\* Sets the CPU stat shown in lower half of the CPU graph, "total" is always available.
-#\* Select from a list of detected attributes from the options menu.
-cpu\_graph\_lower = "Auto"
+#* Sets the CPU stat shown in upper half of the CPU graph, "total" is always available.
+#* Select from a list of detected attributes from the options menu.
+cpu_graph_upper = "Auto"
 
-#\* Toggles if the lower CPU graph should be inverted.
-cpu\_invert\_lower = true
+#* Sets the CPU stat shown in lower half of the CPU graph, "total" is always available.
+#* Select from a list of detected attributes from the options menu.
+cpu_graph_lower = "Auto"
 
-#\* Set to True to completely disable the lower CPU graph.
-cpu\_single\_graph = false
+#* Toggles if the lower CPU graph should be inverted.
+cpu_invert_lower = true
 
-#\* Show cpu box at bottom of screen instead of top.
-cpu\_bottom = false
+#* Set to True to completely disable the lower CPU graph.
+cpu_single_graph = false
 
-#\* Shows the system uptime in the CPU box.
-show\_uptime = true
+#* Show cpu box at bottom of screen instead of top.
+cpu_bottom = false
 
-#\* Shows the CPU package current power consumption in watts. Requires running \`make setcap\` or \`make setuid\` or running with sudo.
-show\_cpu\_watts = true
+#* Shows the system uptime in the CPU box.
+show_uptime = true
 
-#\* Show cpu temperature.
-check\_temp = true
+#* Shows the CPU package current power consumption in watts. Requires running `make setcap` or `make setuid` or running with sudo.
+show_cpu_watts = true
 
-#\* Which sensor to use for cpu temperature, use options menu to select from list of available sensors.
-cpu\_sensor = "Auto"
+#* Show cpu temperature.
+check_temp = true
 
-#\* Show temperatures for cpu cores also if check\_temp is True and sensors has been found.
-show\_coretemp = true
+#* Which sensor to use for cpu temperature, use options menu to select from list of available sensors.
+cpu_sensor = "Auto"
 
-#\* Set a custom mapping between core and coretemp, can be needed on certain cpus to get correct temperature for correct core.
-#\* Use lm-sensors or similar to see which cores are reporting temperatures on your machine.
-#\* Format "x:y" x=core with wrong temp, y=core with correct temp, use space as separator between multiple entries.
-#\* Example: "4:0 5:1 6:3"
-cpu\_core\_map = ""
+#* Show temperatures for cpu cores also if check_temp is True and sensors has been found.
+show_coretemp = true
 
-#\* Which temperature scale to use, available values: "celsius", "fahrenheit", "kelvin" and "rankine".
-temp\_scale = "celsius"
+#* Set a custom mapping between core and coretemp, can be needed on certain cpus to get correct temperature for correct core.
+#* Use lm-sensors or similar to see which cores are reporting temperatures on your machine.
+#* Format "x:y" x=core with wrong temp, y=core with correct temp, use space as separator between multiple entries.
+#* Example: "4:0 5:1 6:3"
+cpu_core_map = ""
 
-#\* Use base 10 for bits/bytes sizes, KB = 1000 instead of KiB = 1024.
-base\_10\_sizes = false
+#* Which temperature scale to use, available values: "celsius", "fahrenheit", "kelvin" and "rankine".
+temp_scale = "celsius"
 
-#\* Show CPU frequency.
-show\_cpu\_freq = true
+#* Use base 10 for bits/bytes sizes, KB = 1000 instead of KiB = 1024.
+base_10_sizes = false
 
-#\* How to calculate CPU frequency, available values: "first", "range", "lowest", "highest" and "average".
-freq\_mode = "first"
+#* Show CPU frequency.
+show_cpu_freq = true
 
-#\* Draw a clock at top of screen, formatting according to strftime, empty string to disable.
-#\* Special formatting: /host = hostname | /user = username | /uptime = system uptime
-clock\_format = "%X"
+#* How to calculate CPU frequency, available values: "first", "range", "lowest", "highest" and "average".
+freq_mode = "first"
 
-#\* Update main ui in background when menus are showing, set this to false if the menus is flickering too much for comfort.
-background\_update = true
+#* Draw a clock at top of screen, formatting according to strftime, empty string to disable.
+#* Special formatting: /host = hostname | /user = username | /uptime = system uptime
+clock_format = "%X"
 
-#\* Custom cpu model name, empty string to disable.
-custom\_cpu\_name = ""
+#* Update main ui in background when menus are showing, set this to false if the menus is flickering too much for comfort.
+background_update = true
 
-#\* Optional filter for shown disks, should be full path of a mountpoint, separate multiple values with whitespace " ".
-#\* Only disks matching the filter will be shown. Prepend exclude= to only show disks not matching the filter. Examples: disks\_filter="/boot /home/user", disks\_filter="exclude=/boot /home/user"
-disks\_filter = ""
+#* Custom cpu model name, empty string to disable.
+custom_cpu_name = ""
 
-#\* Show graphs instead of meters for memory values.
-mem\_graphs = true
+#* Optional filter for shown disks, should be full path of a mountpoint, separate multiple values with whitespace " ".
+#* Only disks matching the filter will be shown. Prepend exclude= to only show disks not matching the filter. Examples: disks_filter="/boot /home/user", disks_filter="exclude=/boot /home/user"
+disks_filter = ""
 
-#\* Show mem box below net box instead of above.
-mem\_below\_net = false
+#* Show graphs instead of meters for memory values.
+mem_graphs = true
 
-#\* Count ZFS ARC in cached and available memory.
-zfs\_arc\_cached = true
+#* Show mem box below net box instead of above.
+mem_below_net = false
 
-#\* If swap memory should be shown in memory box.
-show\_swap = true
+#* Count ZFS ARC in cached and available memory.
+zfs_arc_cached = true
 
-#\* Show swap as a disk, ignores show\_swap value above, inserts itself after first disk.
-swap\_disk = true
+#* If swap memory should be shown in memory box.
+show_swap = true
 
-#\* If mem box should be split to also show disks info.
-show\_disks = true
+#* Show swap as a disk, ignores show_swap value above, inserts itself after first disk.
+swap_disk = true
 
-#\* Filter out non physical disks. Set this to False to include network disks, RAM disks and similar.
-only\_physical = true
+#* If mem box should be split to also show disks info.
+show_disks = true
 
-#\* Read disks list from /etc/fstab. This also disables only\_physical.
-use\_fstab = true
+#* Filter out non physical disks. Set this to False to include network disks, RAM disks and similar.
+only_physical = true
 
-#\* Setting this to True will hide all datasets, and only show ZFS pools. (IO stats will be calculated per-pool)
-zfs\_hide\_datasets = false
+#* Read disks list from /etc/fstab. This also disables only_physical.
+use_fstab = true
 
-#\* Set to true to show available disk space for privileged users.
-disk\_free\_priv = false
+#* Setting this to True will hide all datasets, and only show ZFS pools. (IO stats will be calculated per-pool)
+zfs_hide_datasets = false
 
-#\* Toggles if io activity % (disk busy time) should be shown in regular disk usage view.
-show\_io\_stat = true
+#* Set to true to show available disk space for privileged users.
+disk_free_priv = false
 
-#\* Toggles io mode for disks, showing big graphs for disk read/write speeds.
-io\_mode = false
+#* Toggles if io activity % (disk busy time) should be shown in regular disk usage view.
+show_io_stat = true
 
-#\* Set to True to show combined read/write io graphs in io mode.
-io\_graph\_combined = false
+#* Toggles io mode for disks, showing big graphs for disk read/write speeds.
+io_mode = false
 
-#\* Set the top speed for the io graphs in MiB/s (100 by default), use format "mountpoint:speed" separate disks with whitespace " ".
-#\* Example: "/mnt/media:100 /:20 /boot:1".
-io\_graph\_speeds = ""
+#* Set to True to show combined read/write io graphs in io mode.
+io_graph_combined = false
 
-#\* Set fixed values for network graphs in Mebibits. Is only used if net\_auto is also set to False.
-net\_download = 100
+#* Set the top speed for the io graphs in MiB/s (100 by default), use format "mountpoint:speed" separate disks with whitespace " ".
+#* Example: "/mnt/media:100 /:20 /boot:1".
+io_graph_speeds = ""
 
-net\_upload = 100
+#* Set fixed values for network graphs in Mebibits. Is only used if net_auto is also set to False.
+net_download = 100
 
-#\* Use network graphs auto rescaling mode, ignores any values set above and rescales down to 10 Kibibytes at the lowest.
-net\_auto = true
+net_upload = 100
 
-#\* Sync the auto scaling for download and upload to whichever currently has the highest scale.
-net\_sync = true
+#* Use network graphs auto rescaling mode, ignores any values set above and rescales down to 10 Kibibytes at the lowest.
+net_auto = true
 
-#\* Starts with the Network Interface specified here.
-net\_iface = ""
+#* Sync the auto scaling for download and upload to whichever currently has the highest scale.
+net_sync = true
 
-#\* "True" shows bitrates in base 10 (Kbps, Mbps). "False" shows bitrates in binary sizes (Kibps, Mibps, etc.). "Auto" uses base\_10\_sizes.
-base\_10\_bitrate = "Auto"
+#* Starts with the Network Interface specified here.
+net_iface = ""
 
-#\* Show battery stats in top right if battery is present.
-show\_battery = true
+#* "True" shows bitrates in base 10 (Kbps, Mbps). "False" shows bitrates in binary sizes (Kibps, Mibps, etc.). "Auto" uses base_10_sizes.
+base_10_bitrate = "Auto"
 
-#\* Which battery to use if multiple are present. "Auto" for auto detection.
-selected\_battery = "Auto"
+#* Show battery stats in top right if battery is present.
+show_battery = true
 
-#\* Show power stats of battery next to charge indicator.
-show\_battery\_watts = true
+#* Which battery to use if multiple are present. "Auto" for auto detection.
+selected_battery = "Auto"
 
-#\* Set loglevel for "~/.local/state/btop.log" levels are: "ERROR" "WARNING" "INFO" "DEBUG".
-#\* The level set includes all lower levels, i.e. "DEBUG" will show all logging info.
-log\_level = "WARNING"
+#* Show power stats of battery next to charge indicator.
+show_battery_watts = true
+
+#* Set loglevel for "~/.local/state/btop.log" levels are: "ERROR" "WARNING" "INFO" "DEBUG".
+#* The level set includes all lower levels, i.e. "DEBUG" will show all logging info.
+log_level = "WARNING"
+```
 
 #### Command line options
 

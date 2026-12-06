@@ -1,6 +1,6 @@
 ---
 project: tflearn
-stars: 9556
+stars: 9553
 description: Deep learning library featuring a higher-level API for TensorFlow.
 url: https://github.com/tflearn/tflearn
 ---

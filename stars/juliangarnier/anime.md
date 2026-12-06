@@ -1,6 +1,6 @@
 ---
 project: anime
-stars: 75225
+stars: 75522
 description: JavaScript animation engine
 url: https://github.com/juliangarnier/anime
 ---
@@ -8,8 +8,8 @@ url: https://github.com/juliangarnier/anime
 Anime.js
 ========
 
-**_Anime.js_ is a fast, multipurpose and lightweight JavaScript animation library with a simple, yet powerful API.  
-It works with CSS properties, SVG, DOM attributes and JavaScript Objects.**
+**_Anime.js_ is a fast, versatile and lightweight animation engine for the web, with a simple yet powerful API and a visual editor.  
+It works with CSS, SVG, HTML, WebGL, WebGPU and Canvas2D objects.**
 
 Sponsors
 --------
@@ -25,7 +25,7 @@ Get featured here by becoming a GitHub Sponsor.
 Usage
 -----
 
-Anime.js V4 works by importing ES modules like so:
+Anime.js works by importing ES modules like so:
 
 import {
   animate,
@@ -42,15 +42,15 @@ animate('.square', {
   alternate: true
 });
 
-V4 Documentation
-----------------
+Documentation
+-------------
 
 The full documentation is available here.
 
-V3 Migration guide
-------------------
+Migration guides
+----------------
 
-You can find the v3 to v4 migration guide here.
+Coming from V4, the breaking changes are listed in the V5 release notes. Coming from V3, follow the v3 to v4 migration guide here first.
 
 NPM development scripts
 -----------------------
@@ -63,26 +63,46 @@ action
 
 `dev`
 
-Watches for changes in `src/**/*.js`, bundles the ESM version to `lib/` and creates type declarations in `types/`
-
-`dev:test`
-
-Runs `dev` and `test:browser` concurrently
+Watches for changes in `src/**/*.js`, builds the ESM and CJS modules to `dist/modules/` and creates type declarations next to them
 
 `build`
 
-Bundles ESM / UMD / CJS / IIFE versions to `lib/` and creates type declarations in `types/`
+Builds the ESM and CJS modules to `dist/modules/`, the ESM and UMD bundles to `dist/bundles/`, and creates type declarations in `dist/modules/`
+
+`test`
+
+Builds, then runs the type checks and the Node and browser test suites
 
 `test:browser`
 
 Starts a local server and runs all browser-related tests
 
+`test:headless`
+
+Runs the browser test suite in headless Chrome and reports pass / fail
+
 `test:node`
 
 Starts Node-related tests
 
+`typecheck`
+
+Checks the types of the source, the tests and the examples
+
 `open:examples`
 
-Starts a local server to browse the examples locally
+Serves the examples with an index of all pages. They run `dist/modules/`, so run `dev` beside it
+
+`open:examples:editor`
+
+Serves the examples with the Anime.js editor
+
+`open:playground`
+
+Serves the test playground pages with an index of all pages, run `dev` beside it
+
+`open:playground:editor`
+
+Serves the test playground pages with the Anime.js editor
 
 © Julian Garnier | MIT License

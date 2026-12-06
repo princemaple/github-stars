@@ -1,6 +1,6 @@
 ---
 project: lexical
-stars: 24063
+stars: 24081
 description: Lexical is an extensible text editor framework that provides excellent reliability, accessibility and performance.
 url: https://github.com/meta/lexical
 ---

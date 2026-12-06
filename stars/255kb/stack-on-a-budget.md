@@ -1,6 +1,6 @@
 ---
 project: stack-on-a-budget
-stars: 12498
+stars: 12499
 description: A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com
 url: https://github.com/255kb/stack-on-a-budget
 ---
@@ -131,6 +131,7 @@ Table of Contents
     -   Railway
     -   Redis Cloud
     -   Supabase Postgres
+    -   Ulabase
 -   **Database management**
     -   KS DB Merge Tools
     -   Redsmin
@@ -147,6 +148,7 @@ Table of Contents
     -   prod.page
 -   **Emailing**
     -   AliasMail
+    -   anon.li
     -   Elastic Email
     -   Emaillabs
     -   FairValid
@@ -196,9 +198,11 @@ Table of Contents
     -   FXMacroData
     -   Geocodio
     -   Indexed
+    -   IndieAPIs
     -   ipapi.is
     -   Let's Encrypt
     -   ostr.io
+    -   PinnFeed
     -   QRMint
     -   Svix
     -   Taskade
@@ -256,6 +260,7 @@ Table of Contents
     -   Convika
     -   deed.page
     -   Firebase hosting
+    -   flypod
     -   GitHub Pages
     -   GitLab Pages
     -   Netlify
@@ -282,6 +287,8 @@ Table of Contents
 -   **Web Scraping**
     -   Apify
     -   Crawlbase
+    -   Firecrawl
+    -   Groundsocial
     -   LurkAPI
     -   PageShot
     -   Scraper API
@@ -293,6 +300,8 @@ Table of Contents
 -   **Website audit**
     -   Checkbot
     -   CiteReady
+    -   Growth Radar
     -   RatedWithAI
+    -   SearchVitals
     -   Vaneform
     -   VibeShield

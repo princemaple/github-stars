@@ -1,6 +1,6 @@
 ---
 project: lens
-stars: 23244
+stars: 23237
 description: Lens - The way the world runs Kubernetes
 url: https://github.com/lensapp/lens
 ---

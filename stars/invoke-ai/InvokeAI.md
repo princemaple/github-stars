@@ -1,139 +1,258 @@
 ---
 project: InvokeAI
-stars: 29185
+stars: 29243
 description: Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.
 url: https://github.com/invoke-ai/InvokeAI
 ---
 
-Invoke - Professional Creative AI Tools for Visual Media
-========================================================
+Invoke is a free, open-source creative engine that runs on your own hardware. Generate images and video, compose them on a layered canvas and build node workflows with the latest open models, all in one workbench.
 
-Invoke is a leading creative engine built to empower professionals and enthusiasts alike. Generate and create stunning visual media using the latest AI-driven technologies. Invoke offers an industry leading web-based UI, and serves as the foundation for multiple commercial products.
+   
 
--   Free to use under a commercially-friendly license
--   Download and install on compatible hardware
--   Generate, refine, iterate on images, and build workflows
+Windows · macOS · Linux  ·  NVIDIA · AMD · Intel Arc · Apple Silicon  ·  Apache 2.0
 
-Documentation
-=============
+What's new in Invoke 7
+----------------------
 
-**Quick Links**
+Read the release notes →
 
-Installation and Updates - Documentation and Tutorials - Bug Reports - Contributing
+Paint exactly where it matters
+------------------------------
 
-Installation
-============
+Mask an area, describe what belongs there and accept the result to a layer. Inpainting, outpainting, regional prompts and control layers all work on one canvas, beside pressure-sensitive brushes, 16 blend modes and PSD export.
 
-To get started with Invoke, Download the Launcher.
+Canvas introduction →
 
-Troubleshooting, FAQ and Support
---------------------------------
+Wire up your own pipeline
+-------------------------
 
-Please review our FAQ for solutions to common installation problems and other issues.
+Chain steps into a node graph and run it from a simple form. Add community node packs with the Custom Node Manager, or follow the ComfyUI migration guide to the nodes you already know.
 
-For more help, please join our Discord.
+Workflows guide →
 
-Features
---------
+Every image, easy to find
+-------------------------
 
-Full details on features can be found in our documentation.
+Boards and stars keep your images and videos in order, per project and across all of them. Search by prompt, or turn on image indexing and browse everything by what it shows on the Image Map.
 
-### Web Server & UI
+Gallery guide → · Image Map →
 
-Invoke runs a locally hosted web server & React UI with an industry-leading user experience.
+The latest open models, on your own hardware
+--------------------------------------------
 
-### Unified Canvas
+Each model family has a guide to its variants, hardware needs and settings. Hosted providers add models such as GPT Image and Gemini, billed to your own account.
 
-The Unified Canvas is a fully integrated canvas implementation with support for all core generation capabilities, in/out-painting, brush tools, and more. This creative tool unlocks the capability for artists to create with AI as a creative collaborator, and can be used to augment AI-generated imagery, sketches, photography, renders, and more.
+Model families as a list, with minimum VRAM
 
-### Workflows & Nodes
+Family
 
-Invoke offers a fully featured workflow management solution, enabling users to combine the power of node-based workflows with the ease of a UI. This allows for customizable generation pipelines to be developed and shared by users looking to create specific workflows to support their production use-cases.
+Type
 
-### Board & Gallery Management
+License
 
-Invoke features an organized gallery system for easily storing, accessing, and remixing your content in the Invoke workspace. Images can be dragged/dropped onto any Image-base UI element in the application, and rich metadata within the Image allows for easy recall of key prompts or settings used in your workflow.
+Min. VRAM
 
-### Model Support
+FLUX.2
 
--   SD 1.5
--   SD 2.0
--   SDXL
--   SD 3.5 Medium
--   SD 3.5 Large
--   CogView 4
--   Flux.1 Dev
--   Flux.1 Schnell
--   Flux.1 Kontext
--   Flux.1 Krea
--   Flux Redux
--   Flux Fill
--   Flux.2 Dev
--   Flux.2 Klein 4B
--   Flux.2 Klein 9B
--   Z-Image Turbo
--   Z-Image Base
--   Krea 2 Turbo
--   Krea 2 Raw
--   Anima
--   Qwen Image
--   Qwen Image Edit
--   Ideogram 4
--   ERNIE-Image
--   ERNIE-Image-Turbo
--   Nano Banana (API Only)
--   GPT Image (API Only)
--   Wan (API Only)
+Image
 
-### Other features
+Varies by model
 
--   Support for ckpt, diffusers, and some gguf models
--   Upscaling Tools
--   Embedding Manager & Support
--   Model Manager & Support
--   Workflow creation & management
--   Node-Based Architecture
--   Object Segmentation & Selection Models (SAM / SAM2)
+8 GB
+
+FLUX.3
+
+Image
+
+FLUX Kommunity
+
+12 GB
+
+FLUX.1
+
+Image
+
+Varies by model
+
+10 GB
+
+Z-Image
+
+Image
+
+Apache 2.0
+
+8 GB
+
+Qwen-Image-2.1
+
+Image
+
+Qwen Research
+
+16 GB
+
+Qwen Image
+
+Image
+
+Apache 2.0
+
+Krea-2
+
+Image
+
+Krea 2 Community
+
+16 GB
+
+Ideogram 4
+
+Image
+
+Non-commercial
+
+24 GB
+
+ERNIE-Image
+
+Image
+
+Apache 2.0
+
+24 GB
+
+CogView4
+
+Image
+
+Apache 2.0
+
+Anima
+
+Image
+
+Non-commercial
+
+SD 3.5
+
+Image
+
+Stability Community
+
+SDXL
+
+Image
+
+OpenRAIL++-M
+
+8 GB
+
+SD 1.5 / 2.x
+
+Image
+
+OpenRAIL-M
+
+4 GB
+
+Wan 2.2
+
+Video
+
+Apache 2.0
+
+6 GB
+
+LTX-2
+
+Video
+
+LTX-2 Community
+
+MiniMax H3
+
+Video
+
+MiniMax Community
+
+Hosted providers: OpenAI, Google Gemini, BytePlus Seedream and Alibaba Cloud.
+
+Compare model families →
+
+Install
+-------
+
+The Invoke Launcher installs, updates and launches Invoke. Pick your platform:
+
+Check the system requirements first. Prefer to set things up yourself? Use the manual install or Docker. Trouble installing? The FAQ and Discord can help.
+
+Made with Invoke
+----------------
+
+Winners of the weekly Discord challenges. Browse the showcase → · See every challenge →
+
+Find your way in
+----------------
+
+Create
+
+Run
+
+Build
+
+Get started
+
+Configuration
+
+Developer guide
+
+Canvas
+
+Docker
 
 Contributing
-------------
 
-Anyone who wishes to contribute to this project - whether documentation, features, bug fixes, code cleanup, testing, or code reviews - is very much encouraged to do so.
+Workflows
 
-Get started with contributing by reading our contribution documentation, joining the #dev-chat or the GitHub discussion board.
+Multi-user mode
 
-We hope you enjoy using Invoke as much as we enjoy creating it, and we hope you will elect to become part of our community.
+Creating nodes
+
+Models
+
+Low-VRAM mode
+
+Node packs
+
+Built in the open
+-----------------
+
+Invoke is free software under the Apache 2.0 license, made by contributors around the world. The hosted Invoke.ai platform has shut down since its founding team joined Adobe. The open-source project carries on, stewarded by long-time core maintainers Lincoln Stein (lstein) and Vic (Blessedcoolant).
+
+-   **Contribute code, docs or tests.** Start with the contributing guide and say hi in #dev-chat.
+-   **Translate.** The app on Weblate, the docs on Crowdin.
+-   **Train your own LoRAs** with Invoke Training.
+-   **Report a bug** in GitHub issues.
 
 Sponsors
 --------
 
-Invoke's open-source development is powered by our sponsors. If Invoke is valuable to you or your business, please consider sponsoring us — it directly funds maintenance, new features, and community support.
+Invoke's open-source development is funded by its sponsors. If Invoke is valuable to you or your business, sponsor us; it pays for maintenance, new features and community support.
 
-We very much thank the following sponsors:
+Blacksmith runs Invoke's continuous integration on its virtual machines.
 
-### Blacksmith
+**Power users ($50/mo)**
 
-Blacksmith provides InvokeAI with virtual machines for continuous integration and continuous deployment.
+mickr777   Astroburner   and 2 anonymous donors
 
-### Backers ($15/mo)
+**Backers ($15/mo)**
 
--   apokolypsse
--   Romeotechguy
--   Pynshe9
--   CarstenD74
--   zamjoor
--   FusionBreak
--   and 2 anonymous donors
-
-### Power Users ($50/mo)
-
--   mickr777
--   Astroburner
--   and 2 anonymous donors
+apokolypsse   Romeotechguy   Pynshe9   CarstenD74   zamjoor   FusionBreak   and 2 anonymous donors
 
 Thanks
 ------
 
-Invoke is a combined effort of passionate and talented people from across the world. We thank them for their time, hard work and effort.
+Invoke is the combined effort of hundreds of people. Thank you for your time, work and care.
 
 Copyright 2022-2026 InvokeAI Contributors. See NOTICE.

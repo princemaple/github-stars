@@ -1,6 +1,6 @@
 ---
 project: scrcpy
-stars: 156031
+stars: 156666
 description: Display and control your Android device
 url: https://github.com/Genymobile/scrcpy
 ---

@@ -1,6 +1,6 @@
 ---
 project: self-hosted
-stars: 740
+stars: 745
 description: Self-hosted version of webtor.io implemented as an all-in-one Docker image
 url: https://github.com/webtor-io/self-hosted
 ---
@@ -192,8 +192,40 @@ A private torrent (one whose `.torrent` sets `private`, as private trackers' do)
     
 -   A tracker on your local network (a private address) is refused unless you set `ALLOW_LOCAL_NETWORKS=true`.
     
--   **PRIVATE\_ACCESS\_ENFORCE** (default: false; temporary, it will go away once enforcing is the only mode) — `true` refuses every account without its own record right away. `false` only counts those refusals, so private torrents added before this release keep playing as they did until their users upload them again.
+-   Access is always enforced: there is no setting that lets an account without its own record through, or that only logs the refusal.
     
+-   Private torrents added before v2.2.0 have no record for any account, so their users may have to upload the `.torrent` again. Before v2.2.0 torrent-store had no S3 and kept torrents only inside the container, so many of those may be gone already.
+    
+
+Links to media files
+--------------------
+
+A web address can be added like a magnet: `POST /resource` with the address as the body. Links are off until you turn them on:
+
+docker run -e LINKS=true -e DOMAIN=https://webtor.example.lan ... ghcr.io/webtor-io/self-hosted
+
+-   `LINKS=true` opens both kinds of address: links to torrents and links to media files. `LINK_DOORS` (torrents) and `LINK_MEDIA_DOORS` (files) are derived from the host of `DOMAIN`; an explicit value wins. Set `LINK_MEDIA_DOORS=off` to accept torrent links only.
+-   `LINK_SOURCES_ALLOW_PRIVATE=true` lets a link point at a source in your own network. Loopback and link-local addresses are refused always. Enable it only if you trust the instance's users with your network: any user can make the instance request any host of your local network on ports 80 and 443.
+-   The chunk cache lives in `/data` next to the seeder's files and is cleaned by the same autocleaner (see above).
+-   Links have no bans here: abuse-store is not in the image.
+
+Supported combinations (each one is covered by a smoke test):
+
+Settings
+
+Result
+
+nothing
+
+links are off
+
+`LINKS=true LINK_MEDIA_DOORS=off`
+
+torrent links only (`73-links.sh`)
+
+`LINKS=true`
+
+torrent links and media files, with the built-in S3 and no abuse-store (`74-link-seeder.sh`)
 
 Notifications
 -------------

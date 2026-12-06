@@ -1,6 +1,6 @@
 ---
 project: filestash
-stars: 14937
+stars: 14956
 description: :file_folder: Universal File Management Platform (for humans and agents)
 url: https://github.com/mickael-kerjean/filestash
 ---
@@ -57,8 +57,9 @@ Taken literally, the "truths of the universe" are a set of core interfaces, one 
 
 The oldest one is the storage interface, the one at work whenever you connect to a storage:
 
+```
 type IBackend interface {
-	Ls(path string) (\[\]os.FileInfo, error)
+	Ls(path string) ([]os.FileInfo, error)
 	Stat(path string) (os.FileInfo, error)
 	Cat(path string) (io.ReadCloser, error)
 	Mkdir(path string) error
@@ -67,28 +68,30 @@ type IBackend interface {
 	Save(path string, file io.Reader) error
 	Touch(path string) error
 }
+```
 
 Historically, plugins were made in Go and compiled in. Today there's a second path: runtime plugins, a zip you drop in the plugins folder. The zip can reshape the frontend and it can carry wasm implementing the very same core interfaces. That wasm runs in a VM with tight control on permissions: no declared network host, no way to phone home. Installing a plugin doesn't mean trusting it with everything.
 
 For example:
 
-use filestash::\*;
+```
+use filestash::*;
 
-#\[derive(Default)\]
+#[derive(Default)]
 pub struct Plugin;
 
 impl Authorisation for Plugin {
-    fn ls(&self, \_ctx: &Context, path: &str) -> Decision {
+    fn ls(&self, _ctx: &Context, path: &str) -> Decision {
         self.check(path)
     }
-    fn cat(&self, \_ctx: &Context, path: &str) -> Decision { ... }
-    fn stat(&self, \_ctx: &Context, path: &str) -> Decision { ... }
+    fn cat(&self, _ctx: &Context, path: &str) -> Decision { ... }
+    fn stat(&self, _ctx: &Context, path: &str) -> Decision { ... }
 }
 
 impl Plugin {
     fn check(&self, path: &str) -> Decision {
-        if path.split("/").any(|segment| segment == "top\_secret") {
-            log::warn!("\[TOPSECRET\] access denied: beware of the leopard");
+        if path.split("/").any(|segment| segment == "top_secret") {
+            log::warn!("[TOPSECRET] access denied: beware of the leopard");
             return Decision::Deny;
         }
         Decision::Allow
@@ -96,6 +99,7 @@ impl Plugin {
 }
 
 register!(Plugin: Authorisation);
+```
 
 These few lines give you a readonly view of your data where every folder named "top\_secret" is off limits. For more examples, browse the plugin folder, the runtime plugin cookbook, and the plugin marketplace.
 

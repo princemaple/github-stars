@@ -1,6 +1,6 @@
 ---
 project: browser
-stars: 42704
+stars: 42909
 description: Lightpanda: the headless browser designed for AI and automation
 url: https://github.com/lightpanda-io/browser
 ---
@@ -45,6 +45,12 @@ Execution time (100 pages)
 
 Quick start
 -----------
+
+Tip
+
+Working from Claude Code, Codex, Cursor or another coding agent? Add the Lightpanda skill: the agent installs Lightpanda and picks the right interface (MCP, `fetch`, CDP or agent mode).
+
+npx skills add lightpanda-io/agent-skill
 
 ### Install
 
@@ -263,6 +269,7 @@ Here are the key features we have implemented. For full details, see our Web Pla
 -   Respect `robots.txt` with option `--obey-robots`
 -   CDP and Webdriver Bidi
 -   Adblocker
+-   Layout built for agents (still improving)
 
 Build from sources
 ------------------
@@ -467,4 +474,4 @@ Supporting Javascript with real performance meant building from scratch rather t
 
 -   Not based on Chromium, Blink, or WebKit
 -   Written in Zig, a low-level language with explicit memory control
--   No graphical rendering engine
+-   Sees pages the way an agent needs to, not the way a human does

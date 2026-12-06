@@ -1,6 +1,6 @@
 ---
 project: gyroflow
-stars: 9784
+stars: 9813
 description: Video stabilization using gyroscope data
 url: https://github.com/gyroflow/gyroflow
 ---

@@ -1,6 +1,6 @@
 ---
 project: meet
-stars: 2325
+stars: 2324
 description: null
 url: https://github.com/cloudflare/meet
 ---

@@ -1,6 +1,6 @@
 ---
 project: pythonx
-stars: 322
+stars: 324
 description: Python interpreter embedded in Elixir
 url: https://github.com/livebook-dev/pythonx
 ---

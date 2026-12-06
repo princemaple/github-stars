@@ -1,6 +1,6 @@
 ---
 project: xh
-stars: 8259
+stars: 8324
 description: Friendly and fast tool for sending HTTP requests
 url: https://github.com/ducaale/xh
 ---
@@ -99,6 +99,12 @@ pkgsrc
 
 `pkgin install xh`
 
+openSUSE
+
+Zypper
+
+`sudo zypper install xh`
+
 Linux & macOS
 
 Nixpkgs
@@ -147,7 +153,7 @@ Winget
 
 `winget add ducaale.xh`
 
-\* Make sure that you have Rust 1.85 or later installed
+\* Make sure that you have Rust 1.87 or later installed
 
 \*\* You will need to install the MMRL CLI
 

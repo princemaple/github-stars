@@ -1,6 +1,6 @@
 ---
 project: monaspace
-stars: 19859
+stars: 19931
 description: An innovative superfamily of fonts for code
 url: https://github.com/githubnext/monaspace
 ---

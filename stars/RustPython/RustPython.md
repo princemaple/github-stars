@@ -1,6 +1,6 @@
 ---
 project: RustPython
-stars: 22511
+stars: 22524
 description: A Python Interpreter written in Rust
 url: https://github.com/RustPython/RustPython
 ---

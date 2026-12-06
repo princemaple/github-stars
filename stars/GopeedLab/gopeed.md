@@ -1,6 +1,6 @@
 ---
 project: gopeed
-stars: 28133
+stars: 28916
 description:   A fast, modern download manager for HTTP, BitTorrent, Magnet, HlS(m3u8), FTP and ed2k. Cross-platform, built with Golang and Flutter.
 url: https://github.com/GopeedLab/gopeed
 ---

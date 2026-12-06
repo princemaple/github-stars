@@ -1,11 +1,11 @@
 ---
 project: usql
-stars: 10183
+stars: 10191
 description: Universal command-line interface for SQL databases
 url: https://github.com/xo/usql
 ---
 
-Installing | Building | Database Support | Using | Features and Compatibility | Releases | Contributing
+Documentation | Installing | Building | Database Support | Using | Features and Compatibility | Releases | Contributing
 
   
 
@@ -14,6 +14,8 @@ Installing | Building | Database Support | Using | Features and Compatibility | 
 `usql` works with SQL and NoSQL databases from a command line modelled on PostgreSQL's `psql`. `usql` supports most of the core `psql` features, such as variables, backticks, backslash commands and has additional features that `psql` does not, such as multiple database support, copying between databases, context-based completion, and terminal graphics.
 
 Database administrators and developers that would prefer to work with a tool like `psql` with non-PostgreSQL databases, will find `usql` intuitive, easy-to-use, and a great replacement for the command-line clients/tools for other databases.
+
+The documentation of `usql`, with guides and a reference, is at usql.app.
 
 Installing
 ----------
@@ -26,6 +28,13 @@ Installing
 2.  Extract the `usql` or `usql.exe` file from the `.tar.bz2` or `.zip` file
 3.  Move the extracted executable to somewhere on your `$PATH` (Linux/macOS) or `%PATH%` (Windows)
 
+Each archive also holds three man pages. `usql.1` is the command line, `usql-commands.1` is the meta commands and the variables, and `usqlrc.5` is the configuration files. On Linux and macOS, copy `usql.1` and `usql-commands.1` to `/usr/local/share/man/man1`, and `usqlrc.5` to `/usr/local/share/man/man5`. Then `man usql`, `man usql-commands` and `man usqlrc` show them.
+
+The Windows Package Manager (`winget`) does not have `usql` yet. When the package `usql.usql` is published there, this command installs `usql`:
+
+# install usql, once the package is published
+winget install usql.usql
+
 ### Installing via Homebrew (macOS and Linux)
 
 Install `usql` from the `xo/xo` tap in the usual way with the `brew` command:
@@ -33,13 +42,7 @@ Install `usql` from the `xo/xo` tap in the usual way with the `brew` command:
 # install usql
 $ brew install xo/xo/usql
 
-Support for ODBC databases is available through the `--with-odbc` install flag:
-
-# add xo tap
-$ brew tap xo/xo
-
-# install usql with odbc support
-$ brew install --with-odbc usql
+`usql` includes the driver for ODBC databases, and the formula needs no option for it. To connect through ODBC, install an ODBC driver manager, such as `unixodbc`, and the ODBC driver of your database.
 
 ### Installing via AUR (Arch Linux)
 
@@ -103,9 +106,9 @@ $ docker run --rm -it docker.io/usql/usql:0.21.5
 Building
 --------
 
-usql has one build. A `go build` or `go install` with no build tags includes every driver and the chart renderer:
+usql has one build. A `go build` or `go install` with no build tags includes every driver, except the opt-in drivers, and the chart renderer:
 
-# build/install with every driver
+# build/install with every driver except the opt-in drivers
 $ go install github.com/xo/usql@main
 
 Each driver has a build tag, which the table of drivers lists in its `Scheme / Tag` column. The build tag `no_<tag>` leaves that driver out:
@@ -123,6 +126,14 @@ $ go install -tags 'no\_drivers pgx mysql' github.com/xo/usql@main
 
 `no_drivers` also leaves out the chart renderer. Add the tag `charts` to keep it. The tag `no_charts` leaves it out of any build.
 
+The table of drivers marks the opt-in drivers with ‡. A build includes an opt-in driver only when it names the tag of that driver, with or without `no_drivers`. The release builds of usql do not include them. Each opt-in driver changes the global state of the process when it loads, and usql does not permit that. Each one leaves usql if its upstream project does not fix this.
+
+# build/install with every driver and the opt-in chai driver
+$ go install -tags chai github.com/xo/usql@main
+
+# build/install with only the opt-in SAP HANA driver
+$ go install -tags 'no\_drivers saphana' github.com/xo/usql@main
+
 Database Support
 ----------------
 
@@ -139,7 +150,7 @@ $ go build -tags 'no\_drivers cassandra moderncsqlite mysql'
 $ ./usql -c '\\drivers'
 Available Drivers:
   cassandra \[ca, cql, scy, cass, scylla, datastax\]
-  moderncsqlite \[sq, mq, sqlite, sqlite3, modernsqlite\]
+  moderncsqlite \[mq, sq, sqlite, sqlite3, modernsqlite\]
   mysql \[my, maria, aurora, mariadb, percona\]
 
 The above shows that `usql` was built with only the `cassandra`, `moderncsqlite` and `mysql` drivers. Each line names the scheme of a driver, and its aliases in `[...]`. Without `sqlite3`, `moderncsqlite` also answers to the `sqlite3` scheme and its aliases.
@@ -322,7 +333,7 @@ ChaiSQL
 
 `ci`, `genji`, `chaisql`
 
-github.com/chaisql/chai §
+github.com/chaisql/chai § ‡
 
 ClickHouse
 
@@ -418,7 +429,7 @@ FlightSQL
 
 `fl`, `flight`
 
-github.com/apache/arrow-go/v18/arrow/flight/flightsql/driver
+github.com/apache/arrow-go/v18/arrow/flight/flightsql/driver ‡
 
 Google BigQuery
 
@@ -530,7 +541,7 @@ SAP HANA
 
 `sa`, `sap`, `hana`, `hdb`
 
-github.com/SAP/go-hdb/driver
+github.com/SAP/go-hdb/driver ‡
 
 SingleStore MemSQL
 
@@ -602,7 +613,7 @@ YDB
 
 `yd`
 
-github.com/ydb-platform/ydb-go-sdk/v3
+github.com/ydb-platform/ydb-go-sdk/v3 ‡
 
 **NO DRIVERS**
 
@@ -618,7 +629,8 @@ _leave out the driver with `<tag>`_
 
 _† Requires CGO  
 § Embedded, with no server to run  
-¶ Hosted service, with no server you can run_
+¶ Hosted service, with no server you can run  
+‡ Opt-in: only a build that names its tag includes it_
 
 Any of the protocol schemes/aliases above can be used in conjunction when connecting to a database via the command-line or with the `\connect` and `\copy` commands:
 
@@ -678,6 +690,9 @@ General options:
       --help=variables     list variables and settings, then exit
 
 Input and output options:
+  -a, --echo-all           echo all input from script
+  -b, --echo-errors        echo failed commands
+  -e, --echo-queries       echo commands sent to server
   -E, --echo-hidden        display queries that internal commands generate
   -o, --output=FILE        send query results to file
   -q, --quiet              run quietly (no messages, only query output)
@@ -774,7 +789,7 @@ _± Some databases, such as Microsoft SQL Server, or Oracle Database support a p
 
 ##### Short Aliases
 
-All database drivers have a two character short form that is usually the first two letters of the database driver. For example, `pg` for `postgres`, `my` for `mysql`, `ms` for `sqlserver`, `or` for `oracle`, or `sq` for `sqlite3`.
+All database drivers have a short form of 2 characters, which is usually the first 2 letters of the database driver. For example, `pg` for `postgres`, `my` for `mysql`, `ms` for `sqlserver`, `or` for `oracle`, or `sq` for `sqlite3`.
 
 #### Passing Driver Options
 
@@ -923,26 +938,26 @@ $ usql sqlserver://sa:pass@localhost
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
 Type "help" for help.
 
-ms:sa@localhost/master=\> select \* from authors;
+ms:sa@localhost/master=# select \* from authors;
  author\_id |     name
 -----------+--------------
          1 | Isaac Asimov
          2 | Stephen King
 (2 rows)
 
-ms:sa@localhost/master=\> select title from books
-ms:sa@localhost/master-\> where author\_id = 2
-ms:sa@localhost/master-\> \\p
+ms:sa@localhost/master=# select title from books
+ms:sa@localhost/master-# where author\_id = 2
+ms:sa@localhost/master-# \\p
 select title from books
 where author\_id = 2
-ms:sa@localhost/master-\> \\g
+ms:sa@localhost/master-# \\g
  title
 --------
  Carrie
  Cujo
 (2 rows)
 
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
 A command takes one or more parameters. A parameter can be quoted with either `'` or `"`, and can also be backticked.
 
@@ -960,6 +975,48 @@ A command takes one or more parameters. A parameter can be quoted with either `'
 #### Line editing
 
 The interactive interpreter edits lines with `rline`, which reads `~/.inputrc` (or the file that `INPUTRC` names) as GNU Readline does. For example, `set editing-mode vi` turns on vi mode, and `"\e[A": history-search-backward` makes Up search the history for entries that start with what is typed. Settings inside `$if usql` ... `$endif` apply only to `usql`.
+
+The section `editor` of `config.yaml` sets the line editor, with the same keys as the shell hail. Its keys win over `~/.inputrc`:
+
+Key
+
+Default
+
+Description
+
+`editor.vi`
+
+`false`
+
+edits in vi mode
+
+`editor.color`
+
+`true`
+
+colors the input, and the text of `\p`, `\sv` and `\sf`
+
+`editor.style`
+
+`onedark`
+
+the style of the colors, as Syntax Highlighting describes
+
+`editor.styles`
+
+the style of one kind of word, by the capture name of the grammar
+
+`editor.bindings`
+
+key bindings, as the lines of an inputrc file, read after the inputrc file of the user
+
+editor:
+  vi: true
+  bindings:
+    - '"\\C-o": "\\\\x on\\n"'
+    - 'set completion-ignore-case on'
+
+`editor.vi` and `editor.bindings` are not `usql.editor`, which names the external editor of `\e`.
 
 ### Backslash Commands
 
@@ -1025,8 +1082,8 @@ Informational
                                     sequence, or index
   \\da\[Sx+\] \[PATTERN\]                list aggregates
   \\dA\[x+\] \[PATTERN\]                 list access methods
-  \\dAc\[x+\] \[AMPTRN \[PATTERN\]\]       list operator classes
-  \\dAf\[x+\] \[AMPTRN \[PATTERN\]\]       list operator families
+  \\dAc\[x+\] \[AMPTRN \[TYPEPTRN\]\]      list operator classes
+  \\dAf\[x+\] \[AMPTRN \[TYPEPTRN\]\]      list operator families
   \\dAo\[x+\] \[AMPTRN \[PATTERN\]\]       list operators of operator families
   \\dAp\[x+\] \[AMPTRN \[PATTERN\]\]       list support functions of operator families
   \\db\[x+\] \[PATTERN\]                 list tablespaces
@@ -1095,11 +1152,12 @@ Input/Output
                                     destination database
   \\copy SRC DST QUERY TABLE(A,...)  copy results of query from source database into table's
                                     columns on destination database
-  \\dump \[OPTIONS\] \[FILE\]            write the database as a usql script to the output, a file
-                                    or |pipe (OPTIONS: -target DRIVER, -schema-only,
-                                    -data-only, -schema PATTERN, -exclude-schema PATTERN,
-                                    -table PATTERN, -exclude-table PATTERN, -allow-lossy,
-                                    -allow-text, -restrict-key KEY)
+  \\dump \[OPTIONS\] \[FILE\]            write the database as a usql script, or its schema as json
+                                    or yaml, to the output, a file or |pipe (OPTIONS: -format
+                                    FORMAT, -target DRIVER, -schema-only, -data-only, -schema
+                                    PATTERN, -exclude-schema PATTERN, -table PATTERN,
+                                    -exclude-table PATTERN, -allow-lossy, -allow-text,
+                                    -restrict-key KEY)
 
 Control/Conditional
   \\set \[NAME \[VALUE\]\]               set script variable, or show all script variables if no
@@ -1195,6 +1253,18 @@ the named connections
 
 `\cset`
 
+`history`
+
+the history of the input
+
+`\config`
+
+`editor`
+
+the line editor, and the colors of the input
+
+`\config`
+
 `aliases`
 
 meta commands of the user, set only in `config.yaml`
@@ -1206,7 +1276,12 @@ Border style is 2.
 (not connected)=\> \\config print.border
 print.border 2
 (not connected)=\> \\config vars
-vars.FOO 'bar'
+vars.FOO                 'bar'
+vars.LAST\_ERROR\_MESSAGE  ''
+vars.LAST\_ERROR\_SQLSTATE '00000'
+vars.VERSION             'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+vars.VERSION\_NAME        '0.0.0-dev'
+vars.VERSION\_NUM         '0'
 (not connected)=\>
 
 `\config` with no arguments shows the sections `usql` and `print`. `\config -all` shows every section, and `\config SECTION` shows one section. The password of a connection URL shows as `xxxxx`, unless `-password` is given. Nothing that `\config` sets is saved.
@@ -1218,6 +1293,8 @@ vars.FOO 'bar'
 1.  The file that `--config` names.
 2.  The file that the `USQL_CONFIG` environment variable names.
 3.  `usql/config.yaml`, or `usql/config.yml`, in the configuration directory of the system: `%AppData%\usql\config.yaml` on Windows, `$HOME/Library/Application Support/usql/config.yaml` on macOS, and `$XDG_CONFIG_HOME/usql/config.yaml` on Linux and other Unix systems, which is `$HOME/.config/usql/config.yaml` when `XDG_CONFIG_HOME` is not set. macOS does not read `XDG_CONFIG_HOME`. Set `USQL_CONFIG` to use another file there.
+
+When `usql` starts at a terminal and its configuration directory does not exist, it makes the directory. It writes a `config.yaml` in which each key is commented out and shows its default, and an `init.sql` that holds only comments. To change a key, remove the `#` in front of it and in front of its section. When the directory exists, `usql` writes nothing, even when a file is missing. A run that is not at a terminal, or that has `-c` or `-f`, writes nothing.
 
 Each section of the file is a map of names and values:
 
@@ -1242,6 +1319,11 @@ connections:
     hostname: localhost
     port: 1521
     database: free
+history:
+  size: 10000
+  control: \[ignoreboth, erasedups\]
+editor:
+  style: dracula
 aliases:
   tables: '\\dt+'
 
@@ -1266,13 +1348,53 @@ Type "help" for help.
 
 or:system@localhost/free=\>
 
+##### Password Commands
+
+A password command is a command that writes the password of a connection, such as a command of a password manager. `usql` runs it when it opens a connection whose URL has no password. Put `password_command` in the map of a named connection, or set `usql.password_command` for every connection:
+
+usql:
+  password\_command: pass show databases/default
+connections:
+  ora-prod:
+    protocol: oracle
+    username: system
+    hostname: ora-prod.example.com
+    port: 1521
+    database: free
+    password\_command: op read op://Databases/ora-prod/password
+
+The command of a named connection wins over `usql.password_command`. `usql` runs the command through the shell, as it runs `\!`. The command reads the parts of the URL on its standard input, with one `KEY=VALUE` line for each part, as git gives them to its credential helpers:
+
+```
+protocol=oracle
+host=ora-prod.example.com
+port=1521
+database=free
+username=system
+```
+
+`protocol` is the full name of the driver. A key with no value is left out. When the URL has no user name, `username` is the user of the system.
+
+The first line of the standard output of the command is the password. The standard error of the command goes to the standard error of `usql`. When the command exits with a status other than 0, or writes nothing, `usql` connects with no password, and `-W` asks for one. When the command runs for more than 10 seconds, `usql` stops it, writes an error that names the command, and connects with no password. `usql` does not show the password, and does not put it in a variable.
+
+`\connect`, `\copy` and `-W` run the command. `usql` runs no command for a URL that has a password, for a database file such as a SQLite file, for a named connection of a driver and its parameters, or for a connection that `dbfwd` forwards.
+
 ##### `env:`
 
 The settings of `env` are added to the environment of each command that `usql` runs: a shell command of `\!`, a backtick, `\g |command`, `\o |command`, the pager and the editor. They do not change the environment of `usql` itself, so `env.USQL_PAGER` does not set the pager. `\setenv NAME VALUE` sets `env.NAME`, and `\setenv NAME` removes `NAME` from the environment of the commands.
 
 ##### `aliases:`
 
-An alias is a meta command of the user. With the alias `tables: '\dt+'`, the input `\tables` runs `\dt+`. The text of an alias can be meta commands, SQL, or several lines, and runs as the text of `-c` does. A statement that it leaves in the query buffer stays there. An alias takes no arguments, and cannot take the name of a meta command of `usql`. Only `config.yaml` sets an alias. `\? commands` lists the aliases after the meta commands.
+An alias is a meta command of the user. With the alias `tables: '\dt+'`, the input `\tables` runs `\dt+`. The text of an alias can be meta commands, SQL, or several lines, and runs as the text of `-c` does. An alias cannot take the name of a meta command of `usql`. Only `config.yaml` sets an alias. `\? commands` lists the aliases after the meta commands.
+
+The words after the name of an alias are its arguments. `usql` reads them as it reads the arguments of `\set`. Quotes are removed, a variable is replaced by its value, and a command between backticks runs. While the alias runs, the first word is the variable `arg1`, the second is `arg2`, and so on. The text uses them as other variables, as `:arg1`, `:'arg1'` and `:"arg1"`:
+
+aliases:
+  rows: 'select count(\*) from :"arg1";'
+
+With this alias, `\rows books` runs `select count(*) from "books";`. A word that is not given leaves its variable unset, so `:arg2` stays as it is written, as in `psql`. An alias with no words also runs, and then no `argN` variable is set. An alias that runs another alias gives it its own words.
+
+When the alias ends, each `argN` variable gets back the value that it had before the alias, and a variable that was not set is unset again. A statement that the alias leaves in the query buffer stays there. Its variables are replaced when it is sent, after `arg1` and the others have their old values again. To use a word in a statement, end the statement with `;` in the text of the alias.
 
 #### Variables
 
@@ -1290,37 +1412,42 @@ Script variables can be displayed with `\set`:
 
 (not connected)=\> \\set
 FOO = 'bar'
+LAST\_ERROR\_MESSAGE = ''
+LAST\_ERROR\_SQLSTATE = '00000'
+VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+VERSION\_NAME = '0.0.0-dev'
+VERSION\_NUM = '0'
 (not connected)=\>
 
 ###### Variable Interpolation
 
 When a script variable `NAME` has been `\set`, then `:NAME`, `:'NAME'`, and `:"NAME"` will be interpolated into the query buffer:
 
-ms:sa@localhost/master=\> \\set FOO 'Stephen King'
-ms:sa@localhost/master=\> select \* from authors where name = :'FOO';
+ms:sa@localhost/master=# \\set FOO 'Stephen King'
+ms:sa@localhost/master=# select \* from authors where name = :'FOO';
  author\_id |     name
 -----------+--------------
          2 | Stephen King
 (1 row)
 
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
-Where a runtime variable is used as `:'NAME'` or `:"NAME"` the interpolated value will be quoted using `'` or `"` respectively:
+Where a runtime variable is used as `:'NAME'` or `:"NAME"`, the interpolated value is quoted as a string literal or as a quoted name, as the database of the connection reads it. On SQL Server, `:'NAME'` gives `N'...'` and `:"NAME"` gives `[...]`. On MySQL, `:"NAME"` gives a name between backticks. On PostgreSQL, a value with a backslash gives `E'...'`, as in `psql`. When `usql` is not connected, the value is quoted with `'` or `"`, and each `'` or `"` in it is doubled. When a value cannot be quoted for the database, `usql` reports an error and leaves the variable as it is written:
 
-ms:sa@localhost/master=\> \\set TBLNAME authors
-ms:sa@localhost/master=\> \\set COLNAME name
-ms:sa@localhost/master=\> \\set FOO 'Isaac Asimov'
-ms:sa@localhost/master=\> select \* from :TBLNAME where :"COLNAME" = :'FOO'
-ms:sa@localhost/master-\>
+ms:sa@localhost/master=# \\set TBLNAME authors
+ms:sa@localhost/master=# \\set COLNAME name
+ms:sa@localhost/master=# \\set FOO 'Isaac Asimov'
+ms:sa@localhost/master=# select \* from :TBLNAME where :"COLNAME" = :'FOO'
+ms:sa@localhost/master-#
 
 The query buffer and interpolated values can be displayed with `\p` and `\print`, or the raw query buffer can be displayed with `\raw`:
 
-ms:sa@localhost/master=\> select \* from :TBLNAME where :"COLNAME" = :'FOO'
-ms:sa@localhost/master-\> \\p
-select \* from authors where "name" = 'Isaac Asimov'
-ms:sa@localhost/master-\> \\raw
+ms:sa@localhost/master=# select \* from :TBLNAME where :"COLNAME" = :'FOO'
+ms:sa@localhost/master-# \\p
+select \* from authors where \[name\] = N'Isaac Asimov'
+ms:sa@localhost/master-# \\raw
 select \* from :TBLNAME where :"COLNAME" = :'FOO'
-ms:sa@localhost/master-\>
+ms:sa@localhost/master-#
 
 * * *
 
@@ -1328,15 +1455,15 @@ ms:sa@localhost/master-\>
 > 
 > Variables contained within other strings **will not** be interpolated:
 
-ms:sa@localhost/master=\> select ':FOO' as foo;
+ms:sa@localhost/master=# select ':FOO' as foo;
  foo
 ------
  :FOO
 (1 row)
 
-ms:sa@localhost/master=\> \\p
+ms:sa@localhost/master=# \\p
 select ':FOO' as foo;
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
 * * *
 
@@ -1347,7 +1474,7 @@ Connection variables work similarly to runtime variables, and are managed with `
 (not connected)=\> \\cset my\_conn sqlserver://sa:pass@localhost
 (not connected)=\> \\c my\_conn
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
 Connection variables are not interpolated into queries. See the configuration section for information on defining persistent connection variables.
 
@@ -1408,21 +1535,20 @@ pager is "less -R"
 (not connected)=\> \\uset on\_error\_stop on
 on\_error\_stop is on
 (not connected)=\> \\uset
+echo                  none
 echo\_hidden           off
 editor                ""
 encoding              utf-8
 fetch\_count           0
 on\_error\_stop         on
 pager                 "less -R"
+password\_command      ""
 prompt1               "%S%N%m%/%R%# "
 prompt2               "%S%N%m%/%R%# "
+prompt3               "\>> "
 quiet                 off
 show\_host\_information true
 sslmode               retry
-syntax\_hl             true
-syntax\_hl\_format      terminal256
-syntax\_hl\_override\_bg true
-syntax\_hl\_style       monokai
 term\_graphics
 (not connected)=\>
 
@@ -1450,7 +1576,14 @@ Welcome user -- running on: ( Linux )
 
 (not connected)=\> \\set MYVAR \`uname -s\`
 (not connected)=\> \\set
+LAST\_ERROR\_MESSAGE = ''
+LAST\_ERROR\_SQLSTATE = '00000'
 MYVAR = 'Linux'
+SHELL\_ERROR = 'false'
+SHELL\_EXIT\_CODE = '0'
+VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+VERSION\_NAME = '0.0.0-dev'
+VERSION\_NUM = '0'
 (not connected)=\> \\echo :MYVAR
 Linux
 (not connected)=\>
@@ -1469,6 +1602,8 @@ Any valid URL or DSN name can be used for the source and destination database:
 
 (not connected)=\> \\cset MYDSN mysql://user:pass@localhost
 (not connected)=\> \\copy postgres://user:pass@localhost MYDSN 'select book\_id, author\_id from books' 'books(id, author\_id)'
+
+`usql` writes the rows to the destination in batches, and each batch commits alone. If a copy fails, the rows of the batches before the error stay in the table. The destination must be a database whose tables dbmeta can read and fill, and `\copy` refuses any other database with an error that names it.
 
 * * *
 
@@ -1511,15 +1646,15 @@ The `QUERY` **_must_** return the same number of columns as defined by the `TABL
 
 $ usql
 (not connected)=\> \\copy csvq:. sq:test.db 'select \* from authors' authors
-error: failed to prepare insert query: 2 values for 1 columns
+error: the query gives 2 columns, and the copy into authors fills 1: name
 (not connected)=\> \\copy csvq:. sq:test.db 'select name from authors' authors(name)
 COPY 2
 
 ###### Datatype Compatibility and Casting
 
-The `\copy` command does not attempt to perform any kind of datatype conversion.
+`usql` finds `TABLE` as the destination database finds it, and reads its columns from the catalog of the destination. It converts each value to the type of its column, such as the text `1` to an integer. It reads each value by the rules of the driver of the source, so a MySQL `TIMESTAMP` keeps its instant in any time zone of the client, and a SQL Server `UNIQUEIDENTIFIER` keeps the order of its bytes. A value that the column cannot hold stops the copy with an error that names the column and the row.
 
-If a `QUERY` returns columns with different datatypes than expected by the `TABLE`'s column, the `QUERY` can use the source database's conversion/casting functionality to cast columns to a datatype that will work for `TABLE`'s columns:
+If a `QUERY` returns a value that `usql` cannot convert, the `QUERY` can use the conversion functions of the source database to cast the column to a type that `TABLE`'s column takes:
 
 $ usql
 (not connected)=\> \\copy postgres://user:pass@localhost mysql://user:pass@localhost 'SELECT uuid\_column::TEXT FROM myPgTable' myMyTable
@@ -1611,19 +1746,27 @@ COPY 18
 
 `usql` writes a database as a `usql` script, which `usql -f` runs to make the database again. The script holds the schema and the rows, in the order that pg\_dump writes them. `--target` writes it for another database, such as DuckDB.
 
+`--format json` and `--format yaml` write the schema with no rows, as dbmeta reads it. This is dbmeta's snapshot of the schema. It lists the tables, columns, indexes, views and other objects in a fixed order, so the same database gives the same file. A `diff` of two files shows how two schemas differ. The YAML file has the keys of the JSON file, in the same order. The default format is `sql`, the script.
+
 On the command line, `--dump`, or `-D`, writes the dump to standard output, or to the file that `-o` names, and then exits. Inside `usql`, `\dump` writes it to the output, to a file, or to a command after `|`:
 
 $ usql pg://localhost/app --dump -o app.sql
 $ usql pg://localhost/app --dump --target duckdb --exclude-table 'audit%'
+$ usql pg://localhost/app --dump --format json -o app.json
 (not connected)=\> \\c pg://localhost/app
 pg:user@localhost/app=\> \\dump -schema-only schema.sql
 pg:user@localhost/app=\> \\dump -table 'app.%' |gzip \> app.sql.gz
+pg:user@localhost/app=\> \\dump -format yaml app.yaml
 
 `--dump` and `\dump` take the same options. The command line writes them as `--NAME`, and `\dump` as `-NAME`:
 
 Option
 
 What it does
+
+`format FORMAT`
+
+`sql`, the default, or `json` or `yaml` for the schema with no rows
 
 `target DRIVER`
 
@@ -1667,61 +1810,53 @@ the key of the `\restrict` line of the dump, random by default
 
 A pattern is a pattern of SQL `LIKE`. A table pattern with a dot, such as `app.%`, matches the schema and the table together.
 
-The dump reads the schema and the rows in one transaction, so that they agree. Inside a transaction that `\begin` started, `\dump` reads in that transaction, and so it includes the changes that are not committed yet. Outside such a transaction, the dump goes to a temporary file that only its owner can read, and its destination gets the dump only when it is complete. So standard output or a command gets a whole script or nothing. When the database fails to read the rows, the dump waits and starts again in a new transaction, at most three times. A value that the dump cannot write stops it at once. Oracle refuses to read a table that was made a few seconds before the transaction started, and a new try a little later reads it. A file is written whole or not at all, and only its owner can read it. `--dump` runs no `init.sql`. Neither form reads its options from `config.yaml`, `-O` or a `USQL_` variable, so that a setting cannot change what a dump writes.
+The formats `json` and `yaml` take the patterns and `schema-only`. They refuse `data-only`, `target`, `allow-lossy`, `allow-text` and `restrict-key`, because the snapshot holds no rows, is not written for a target and is not a script.
+
+The dump reads the schema and the rows in one transaction, so that they agree. Inside a transaction that `\begin` started, `\dump` reads in that transaction, and so it includes the changes that are not committed yet. Outside such a transaction, the dump goes to a temporary file that only its owner can read, and its destination gets the dump only when it is complete. So standard output or a command gets a whole script or nothing. When the database fails to read the rows, the dump waits and starts again in a new transaction, at most 3 times. A value that the dump cannot write stops it at once. Oracle refuses to read a table that was made a few seconds before the transaction started, and a new try a little later reads it. A file is written whole or not at all, and only its owner can read it. `--dump` runs no `init.sql`. Neither form reads its options from `config.yaml`, `-O` or a `USQL_` variable, so that a setting cannot change what a dump writes.
 
 #### Syntax Highlighting
 
-Interactive input is highlighted as you type it. `usql` parses the input with the grammar of transit, and the SQL of each statement with the grammar of the dialect of the connection. The colors come from a style of transit, which has the styles of Chroma. The settings that control highlighting are:
+Interactive input is highlighted as you type it. `usql` parses the input with the grammar of transit, and the SQL of each statement with the grammar of the dialect of the connection. The body of a PostgreSQL function or `DO` block in PL/pgSQL or SQL, and the SQL in a string of `EXECUTE IMMEDIATE`, `EXEC` or `PREPARE`, have the colors of their own grammar. A body in another language, such as PL/Python, is a string. The colors come from a style of transit, which has the styles of Chroma. The section `editor` of `config.yaml` controls highlighting:
 
-Setting
+Key
 
 Default
 
-Values
-
 Description
 
-`syntax_hl`
+`editor.color`
 
 `true`
-
-`true` or `false`
 
 turns highlighting on and off
 
-`syntax_hl_format`
+`editor.style`
 
-_dependent on terminal support_
+`onedark`
 
-`noop`, `terminal`, `terminal256`, `terminal16m`
+the name of a style, or the path of a style file of transit
 
-the number of colors: none, 16, 256 or 24 bits
+`editor.styles`
 
-`syntax_hl_override_bg`
+the style of one kind of word, by the capture name of the grammar, over `editor.style`
 
-`true`
+`\config` sets them in a session, and the change shows at once. `\? styles` lists the names of the styles, and names the style in use. A relative path of `editor.style` is relative to the directory of `config.yaml`. The line editor finds the depth of the colors of the terminal, and a `NO_COLOR` variable turns them off.
 
-`true` or `false`
+A value of `editor.styles` is a style of transit, such as `bold #c678dd`, or a style of `rline`, such as `bold ansi-fuchsia`. An empty value takes the color off. `\config editor.styles.NAME VALUE` sets one of them:
 
-keeps the background of the terminal, and not the style's
-
-`syntax_hl_style`
-
-`monokai`
-
-style name
-
-the name of a style
-
-They are set with `\uset`. `\? styles` lists the names of the styles, and names the style in use. A terminal with no color, or a `NO_COLOR` variable, turns highlighting off by default:
+editor:
+  style: dracula
+  styles:
+    keyword: 'bold #ff79c6'
+    comment: 'italic #6272a4'
 
 $ usql
 Type "help" for help.
 
-(not connected)=\> \\uset syntax\_hl\_style dracula
-syntax\_hl\_style is dracula
-(not connected)=\> \\uset syntax\_hl off
-syntax\_hl is false
+(not connected)=\> \\config editor.style dracula
+(not connected)=\> \\config editor.style
+editor.style "dracula"
+(not connected)=\> \\config editor.color off
 (not connected)=\>
 
 #### Context Completion
@@ -1732,7 +1867,7 @@ $ usql sqlserver://sa:pass@localhost
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
 Type "help" for help.
 
-ms:sa@localhost/master=\> select \* f
+ms:sa@localhost/master=# select \* f
  1 from
  2 fetch
  3 full outer join
@@ -1743,7 +1878,7 @@ $ usql sqlserver://sa:pass@localhost
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
 Type "help" for help.
 
-ms:sa@localhost/master=\> \\g
+ms:sa@localhost/master=# \\g
  1 \\g        4 \\gset     7 \\getenv
  2 \\go       5 \\gdesc
  3 \\gx       6 \\gexec
@@ -1754,27 +1889,57 @@ Command completion can be canceled with `<Control-C>`.
 
 #### Time Formatting
 
-Some databases support time/date columns that support formatting. By default, `usql` formats time/date columns as RFC3339Nano, and can be set using `\pset time FORMAT`:
+By default, `usql` prints a date, a time and a timestamp as `psql` prints them, on every database that it knows the time types of:
+
+Type
+
+Display
+
+date
+
+`2026-10-10`
+
+time
+
+`12:34:56.5`
+
+time with time zone
+
+`12:34:56+05:30`
+
+timestamp
+
+`2026-10-10 12:34:56.5`
+
+timestamp with time zone
+
+`2026-10-10 12:34:56+07`
+
+A fraction of a second has no zeros at its end. An offset has its minutes only when they are not zero. A timestamp with a time zone prints in the zone that `\pset timezone` sets. When it is not set, a timestamp of PostgreSQL prints in the time zone of the session, as psql prints it, and `SET TIME ZONE` changes that zone. On another database, it prints in the zone that the driver gives it. A value of a column whose type `usql` does not know prints in RFC3339Nano.
+
+`\pset time FORMAT` prints every time/date column with one Go time format instead. `\pset time ''` goes back to the default:
 
 $ usql sqlserver://sa:pass@localhost
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
 Type "help" for help.
 
-ms:sa@localhost/master=\> \\pset time
-Time display is "RFC3339Nano" ("2006-01-02T15:04:05.999999999Z07:00").
-ms:sa@localhost/master=\> select cast('2026-10-31 09:41:27.123456' as datetime2) as stamp;
-            stamp
-\-----------------------------
- 2026-10-31T09:41:27.123456Z
+ms:sa@localhost/master=# \\pset time
+Time display is unset. Each date and time prints as psql prints its type.
+ms:sa@localhost/master=# select cast('2026-10-31 09:41:27.123456' as datetime2) as stamp;
+           stamp
+----------------------------
+ 2026-10-31 09:41:27.123456
 (1 row)
-ms:sa@localhost/master=> \\pset time Kitchen
+
+ms:sa@localhost/master=# \\pset time Kitchen
 Time display is "Kitchen" ("3:04PM").
-ms:sa@localhost/master=> select cast('2026-10-31 09:41:27.123456' as datetime2) as stamp;
+ms:sa@localhost/master=# select cast('2026-10-31 09:41:27.123456' as datetime2) as stamp;
  stamp
-\--------
+--------
  9:41AM
 (1 row)
-ms:sa@localhost/master=>
+
+ms:sa@localhost/master=#
 
 `usql`'s time format supports any Go supported time format, or can be any standard Go const name, such as `Kitchen` above. See below for an overview of the available time constants.
 
@@ -1889,18 +2054,18 @@ $ export USQL\_SHOW\_HOST\_INFORMATION=false
 $ usql sqlserver://sa:pass@localhost
 Type "help" for help.
 
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
 `show_host_information` is a setting of `usql`, and is set with `\uset`. Additionally, it can be passed via the command-line using `--uset`:
 
 $ usql --uset show\_host\_information=false sqlserver://sa:pass@localhost
 Type "help" for help.
 
-ms:sa@localhost/master=\> \\uset show\_host\_information true
+ms:sa@localhost/master=# \\uset show\_host\_information true
 show\_host\_information is true
-ms:sa@localhost/master=\> \\connect sqlserver://sa:pass@localhost
+ms:sa@localhost/master=# \\connect sqlserver://sa:pass@localhost
 Connected with driver sqlserver (Microsoft SQL Server 2025 17.0.5005.3, RTM-CU9, Enterprise Developer Edition (64-bit))
-ms:sa@localhost/master=\>
+ms:sa@localhost/master=#
 
 #### Terminal Graphics
 
@@ -1919,6 +2084,29 @@ The `\chart` command can be used to display a chart directly in the terminal:
 `\chart help` lists the charts and their options. `\chart file=NAME` writes the chart to a file as SVG, and does not need a terminal with graphics. See `_samples/chart.sql` for a sample that makes a PostgreSQL table and draws it.
 
 The renderer is zuzu, which draws charts in pure Go, so a build with `CGO_ENABLED=0` has the renderer too. The text of a chart uses the IBM Plex Sans font that zuzu holds, so a chart looks the same on every machine. Every build has it, unless its build tags leave it out. The tag `no_charts` leaves it out, and so does `no_drivers` unless the tag `charts` is also given. A build without it reports that it has no chart renderer.
+
+##### Charts from a Vega-Lite File
+
+`\chart spec=NAME` draws a Vega-Lite spec that you write, with the rows of the query as its data. usql reads the file `NAME`, `NAME.json` or `NAME.vl.json`, in that order, in the directory of the setting `charts.path`. That directory is `charts` in the directory of the configuration file, unless the setting names another.
+
+usql sets the `data` of the spec to the rows, with one object for each row and the column names as the keys. A column of numbers gives numbers, and a NULL in it gives `null`. Every other column gives strings, and a NULL in it gives an empty string. `size` and `bg` apply only when the spec has no `width`, `height` or `background`. `title`, `subtitle` and `type` cannot be used with `spec`. `file` and the terminal graphics work as for any chart.
+
+For example, put this spec in `charts/bars.json`:
+
+{
+  "mark": "bar",
+  "encoding": {
+    "x": {"field": "fruit", "type": "nominal"},
+    "y": {"field": "sold", "type": "quantitative"}
+  }
+}
+
+Then this query writes a bar chart to `out.svg`:
+
+select 'Apples' as fruit, 28 as sold union all select 'Figs', 81
+\\chart spec\=bars file\=out.svg
+
+zuzu draws the marks `bar`, `line`, `area`, `point`, `circle`, `square`, `tick`, `rect`, `rule`, `text`, `arc` and `trail`, and the composite marks `boxplot`, `errorbar` and `errorband`. It leaves out a feature of the spec that it does not support, and usql does not report it.
 
 ##### Enabling/Disabling Terminal Graphics
 
@@ -1977,7 +2165,7 @@ The `USQLRC` environment variable names another file. `usql` reads the file as i
 
 $ cat $HOME/.config/usql/init.sql
 \\echo WELCOME TO THE JUNGLE \`date\`
-\\uset syntax\_hl\_style paraiso-dark
+\\config editor.style paraiso-dark
 
 -- set a color prompt (the default prompt is "%S%N%m%/%R%# ")
 \\uset prompt1 "\\033\[32m%S%m%/%R%#\\033\[0m"
@@ -1985,8 +2173,8 @@ $ usql
 WELCOME TO THE JUNGLE Thu Jun 14 02:36:53 WIB 2018
 Type "help" for help.
 
-(not connected)=\> \\uset syntax\_hl\_style
-syntax\_hl\_style is "paraiso-dark"
+(not connected)=\> \\config editor.style
+editor.style "paraiso-dark"
 (not connected)=\>
 
 See `_samples/init.sql` for a sample.
@@ -2006,6 +2194,53 @@ At a terminal, `usql` keeps the history of what was typed in the file `history` 
 3.  `%LocalAppData%\usql\history` on Windows.
 
 The `USQL_HISTORY` environment variable names another file. `usql` prints a warning at startup when it cannot read the file, and then does not save the history. It does not read `$HOME/.usql_history`.
+
+The section `history` of `config.yaml` sets the history, with the meanings of the history variables of bash. The shell hail reads the same keys. `\config` changes them in a session, and a new `history.file` reads that file:
+
+Key
+
+Default
+
+Description
+
+`history.file`
+
+`history` in the state directory
+
+the history file, as `HISTFILE`. `USQL_HISTORY` wins over it
+
+`history.size`
+
+`500`
+
+the lines that the history holds, as `HISTSIZE`. A negative number holds all of them
+
+`history.file_size`
+
+the size of the history
+
+the lines that the history file holds, as `HISTFILESIZE`
+
+`history.control`
+
+a list of `ignorespace`, `ignoredups`, `ignoreboth` and `erasedups`, as `HISTCONTROL`
+
+`history.ignore`
+
+a list of patterns, as `HISTIGNORE`. A line that one matches stays out of the history
+
+`history.extglob`
+
+`false`
+
+reads the forms of extglob in `history.ignore`, such as `@(a|b)`
+
+With no `history.control`, every line goes into the history, as in bash with `HISTCONTROL` unset. `psql`'s variables `HISTFILE`, `HISTSIZE` and `HISTCONTROL` are plain variables in `usql`, and do not set the history:
+
+history:
+  size: 10000
+  control: \[ignoreboth, erasedups\]
+  ignore: \['\\\\q', '\\\\x'\]
 
 Additional Notes
 ----------------

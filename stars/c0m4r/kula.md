@@ -165,6 +165,10 @@ cd kula
 
 ### Docker
 
+The examples use the "latest" tag, which pulls the most recent version; however, using this tag does not verify the image. I recommend pinning a specific version and its checksum. A trade-off of this approach is that you must manually check and update both the tag and the checksum whenever you want to move to a newer version.
+
+https://docs.docker.com/dhi/explore/security-concepts/digests/
+
 Kula needs the host's PID and network namespaces and a read-only `/proc`, and no capabilities.
 
 Temporary, no persistent storage:

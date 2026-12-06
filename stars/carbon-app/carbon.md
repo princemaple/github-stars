@@ -1,6 +1,6 @@
 ---
 project: carbon
-stars: 36153
+stars: 36161
 description: :black_heart: Create and share beautiful images of your source code
 url: https://github.com/carbon-app/carbon
 ---

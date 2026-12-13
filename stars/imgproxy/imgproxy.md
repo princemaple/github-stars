@@ -1,6 +1,6 @@
 ---
 project: imgproxy
-stars: 11231
+stars: 11247
 description: Fast and secure standalone server for resizing, processing, and converting images on the fly
 url: https://github.com/imgproxy/imgproxy
 ---

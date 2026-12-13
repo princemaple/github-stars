@@ -1,6 +1,6 @@
 ---
 project: TVAPP
-stars: 30327
+stars: 31006
 description:  收集全网 Android TV电视盒子应用，涵盖影视、直播、K歌、工具、游戏等类型，整理优质APK资源，支持便捷下载与自动更新。提供安全验证、分类索引与兼容性标注，助力用户打造家庭影音娱乐中心！              ✅ TVBox/影视仓等影音壳接口配置源。
 url: https://github.com/youhunwl/TVAPP
 ---
@@ -39,7 +39,7 @@ TVBox
 
 影视仓
 
-v6.2.10
+v6.2.14
 
 下载
 
@@ -99,7 +99,7 @@ PLUS版本功能较全，支持点播+直播，内置宝盒没宝数据源
 
 FongMi影视
 
-v5.9.0
+v5.9.3
 
 下载
 
@@ -409,7 +409,7 @@ v20260520
 
 麦动KTV
 
-v2.1.18
+v3.0.1
 
 下载
 
@@ -599,7 +599,7 @@ webview同类型的直播应用软件，节目资源丰富，包括央视、卫�
 
 VsTV
 
-v2.8.5
+v2.8.6
 
 下载
 
@@ -1089,7 +1089,7 @@ v1.5.7
 
 NewBox
 
-v2.2.2
+v2.2.4
 
 下载
 
@@ -1119,7 +1119,7 @@ v0.9.44
 
 i短剧
 
-v1.0.8
+v1.0.19
 
 下载
 
@@ -1129,7 +1129,7 @@ v1.0.8
 
 红果TV
 
-v0.16.27
+v0.16.34
 
 下载
 
@@ -1211,6 +1211,7 @@ v0.16.27
  https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u   # IPTV IPv6
  https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv4.m3u # myIPTV IPv4
  https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv6.m3u # myIPTV IPv6
+ https://freetv.us.ci/live.m3u # FreeTV
 
 纯 IPv4 源：
  https://live.zbds.top/tv/iptv4.txt # 自动扫描直播源 IPTV4

@@ -1,6 +1,6 @@
 ---
 project: wax
-stars: 234
+stars: 235
 description: WebAuthn for Elixir
 url: https://github.com/tanguilp/wax
 ---
@@ -275,6 +275,16 @@ registration & authentication
 `{Wax, :origins_match?, []}`
 
 The origin can be checked against a unique origin or a list of origin, using the `:origin` option. This option allows to modify the verify function so as to, for example, check subdomains of an allowed origin. It accepts an MFA tuple. The origins from the client data and the challenge are appended to the arguments
+
+`allowed_cose_algs`
+
+`[t:Wax.CoseKey.cose_alg/0]` or `nil`
+
+registration & authentication
+
+`nil`
+
+COSE algorithm identifiers (e.g. `-7` for ES256, `-257` for RS256) the relying party accepts. `nil` accepts any supported algorithm. When set, `register/3` refuses a new credential whose public key uses another algorithm, and `authenticate/6` refuses a stored key whose algorithm is not in the list. The list is available as `challenge.allowed_cose_algs`, so it can be sent to the browser as `pubKeyCredParams`
 
 FIDO2 Metadata
 --------------

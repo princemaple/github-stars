@@ -1,6 +1,6 @@
 ---
 project: map-print
-stars: 99
+stars: 100
 description: Print a map on a mug
 url: https://github.com/anvaka/map-print
 ---

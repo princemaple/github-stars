@@ -1,6 +1,6 @@
 ---
 project: setup-ipsec-vpn
-stars: 29206
+stars: 29257
 description: Set up your own IPsec VPN server in just a few minutes, with IPsec/L2TP, Cisco IPsec and IKEv2. Supports Ubuntu, Debian, CentOS/RHEL, Alpine Linux and Raspberry Pi OS. Includes client config and management scripts.
 url: https://github.com/hwdsl2/setup-ipsec-vpn
 ---
@@ -26,9 +26,9 @@ We will use Libreswan as the IPsec server, and xl2tpd as the L2TP provider.
 
 **Also available:**
 
+-   **Books:** Build Your Own VPN Server · The Self-Hosted AI Builder’s Guide ($0.99)
 -   **Docker VPN:** IPsec VPN, WireGuard, OpenVPN, Headscale
 -   **AI:** Self-Hosted AI Stack for local LLMs, chat, RAG, voice and AI tools
--   **Books:** VPN and privacy · The Self-Hosted AI Builder’s Guide
 
 Quick start
 -----------

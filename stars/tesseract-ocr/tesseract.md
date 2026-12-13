@@ -1,6 +1,6 @@
 ---
 project: tesseract
-stars: 77796
+stars: 77910
 description: Tesseract Open Source OCR Engine (main repository)
 url: https://github.com/tesseract-ocr/tesseract
 ---
@@ -21,6 +21,7 @@ Table of Contents
     -   For developers
     -   Support
     -   License
+    -   Code signing policy
     -   Dependencies
     -   Latest Version of README
 
@@ -117,6 +118,21 @@ limitations under the License.
 **NOTE**: This software depends on other packages that may be licensed under different open source licenses.
 
 Tesseract uses the Leptonica library which essentially uses a BSD 2-clause license.
+
+Code signing policy
+-------------------
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+The signature covers the Tesseract installer for Windows and the Windows executables and libraries (PE files) in it which are built from the code in this repository, including the uninstaller that the installer writes to the target system. DLLs from other open source projects, the trained data and the Java ScrollView jar are not signed.
+
+Team roles and their members:
+
+-   Contributors: Anybody can propose changes with a pull request. Changes from contributors who are not committers are only merged after a review by a committer.
+-   Committers and reviewers: The owners of the tesseract-ocr organisation and the other members and collaborators with write access to this repository. They can approve and merge pull requests.
+-   Approvers of signing requests: The owners of the organisation.
+
+Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
 Dependencies
 ------------

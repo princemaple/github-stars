@@ -1,6 +1,6 @@
 ---
 project: delta
-stars: 33097
+stars: 33104
 description: A syntax-highlighting interface for git, diff, blame, and grep/ripgrep
 url: https://github.com/dandavison/delta
 ---

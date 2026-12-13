@@ -1,6 +1,6 @@
 ---
 project: faas
-stars: 26270
+stars: 26276
 description: OpenFaaS - Serverless Functions Made Simple
 url: https://github.com/openfaas/faas
 ---

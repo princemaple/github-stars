@@ -1,6 +1,6 @@
 ---
 project: yjs
-stars: 23144
+stars: 23175
 description: Shared data types for building collaborative software
 url: https://github.com/yjs/yjs
 ---
@@ -97,6 +97,7 @@ Who is using Yjs
 -   Breatic - A collaborative AI workspace with shared documents and canvases for creative teams, synchronized with Yjs and Hocuspocus.
 -   Oxynote - Self-hosted documentation with live metric charts inside pages and pull-request-style reviews.
 -   Folio - Open-source workspace for pages, databases and team chat, on the web and desktop. Pages are co-edited in real time with Tiptap over Yjs, synced through Hocuspocus.
+-   Relay - Real-time collaboration on Obsidian notes with Yjs. Notes stay as Markdown files on disk.
 
 Table of Contents
 -----------------

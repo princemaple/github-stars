@@ -1,6 +1,6 @@
 ---
 project: tabby
-stars: 75726
+stars: 75832
 description: A terminal for a more modern age
 url: https://github.com/Eugeny/tabby
 ---

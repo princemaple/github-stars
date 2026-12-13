@@ -1,6 +1,6 @@
 ---
 project: pev2
-stars: 3623
+stars: 3625
 description: Postgres Explain Visualizer 2
 url: https://github.com/dalibo/pev2
 ---

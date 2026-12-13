@@ -1,6 +1,6 @@
 ---
 project: workerd
-stars: 9611
+stars: 9811
 description: The JavaScript / Wasm runtime that powers Cloudflare Workers
 url: https://github.com/cloudflare/workerd
 ---
@@ -65,7 +65,7 @@ curl http://localhost:8787/alice
 # Hello, alice! (visit 1)
 # Hello, alice! (visit 2)
 
-`"no_bundle": true` skips esbuild; without it, `workerd` bundles `main` with esbuild as Wrangler does. State persists in `.wrangler/state/workerd/` (or `--data-dir`). Pass `--watch` to reload on edits, `-s http=*:8080` to change the listen address, or `npx workerd --help` for all commands (`serve`, `test`, `bench`, `compile`, and experimental `repl`).
+`"no_bundle": true` skips esbuild; without it, `workerd` bundles `main` with esbuild as Wrangler does. Bundling a `.wasm` imported with `import source`, as worker-build's output does, needs esbuild 0.25 or later. State persists in `.wrangler/state/workerd/` (or `--data-dir`). Pass `--watch` to reload on edits, `-s http=*:8080` to change the listen address, or `npx workerd --help` for all commands (`serve`, `test`, `bench`, `compile`, and experimental `repl`). With `--inspector-addr`, a `.wasm` module's relative source map URL is made absolute, resolved against the `.wasm` file's location, so DevTools finds the map. Only a `sourceMappingURL` section after the code section is rewritten, since code offsets must not move.
 
 What is a Durable Object?
 -------------------------
@@ -83,7 +83,7 @@ Common uses: **AI agents** (one object per agent with its memory, schedule, and 
 Clustering (experimental)
 -------------------------
 
-Point several `workerd` processes at one object store bucket (`s3://`, such as Cloudflare R2, or `gs://`) to form a cluster. Each Durable Object has one leader at a time, any instance forwards requests to the leader, and when a leader stops or loses its lease, another instance picks its objects up from the bucket—no external consensus service.
+Point several `workerd` processes at one object store bucket (`s3://`, such as Cloudflare R2, `gs://` or `az://`) to form a cluster. Each Durable Object has one leader at a time, any instance forwards requests to the leader, and when a leader stops or loses its lease, another instance picks its objects up from the bucket—no external consensus service.
 
 Start each instance with the same 32-byte key (`openssl rand -hex 32`), bucket, and that machine's private address:
 

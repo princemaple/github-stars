@@ -1,6 +1,6 @@
 ---
 project: idb
-stars: 7449
+stars: 7454
 description: IndexedDB, but with promises
 url: https://github.com/jakearchibald/idb
 ---

@@ -1,6 +1,6 @@
 ---
 project: Python
-stars: 226660
+stars: 226789
 description: All Algorithms implemented in Python
 url: https://github.com/TheAlgorithms/Python
 ---

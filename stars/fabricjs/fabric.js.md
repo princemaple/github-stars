@@ -1,6 +1,6 @@
 ---
 project: fabric.js
-stars: 31570
+stars: 31584
 description: Javascript Canvas Library, SVG-to-Canvas (& canvas-to-SVG) Parser
 url: https://github.com/fabricjs/fabric.js
 ---

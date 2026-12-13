@@ -1,14 +1,14 @@
 ---
 project: docker-android
-stars: 16245
+stars: 16292
 description: Android in docker solution with noVNC supported, video recording, mcp server and AI-agent
 url: https://github.com/budtmo/docker-android
 ---
 
 Docker-Android is a docker image built to be used for everything related to Android. It can be used for Application development and testing (native, web and hybrid-app).
 
-Sponsors
---------
+Gold Sponsors
+-------------
 
 Webshare **offers premium residential, ISP, and datacenter proxies at the lowest prices**, with HTTP(S) and SOCKS5 support. 80M+ IPs in 195 countries, a 99.97% success rate, and 10 free proxies to start (no card required). **Get 20% off your first purchase with code BUDTMO20**. Try this now!.
 
@@ -665,6 +665,11 @@ budtmo2/docker-android-pro:selenium
 budtmo2/docker-android-pro:selenium\_<release\_version>
 
 This document contains detail information about how to use docker-android-pro.
+
+Bronze Sponsors
+---------------
+
+Byteful supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. **Use code DOCKERANDROID10: 10% off residential proxies.**
 
 LICENSE
 -------

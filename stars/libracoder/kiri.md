@@ -1,7 +1,7 @@
 ---
 project: kiri
-stars: 16239
-description: Small, fast containers on macOS, Windows and Linux, plus free public links to share what you're running.
+stars: 17633
+description: Small, fast containers on macOS, Windows and Linux, plus free public links to share what your containers 
 url: https://github.com/libracoder/kiri
 ---
 

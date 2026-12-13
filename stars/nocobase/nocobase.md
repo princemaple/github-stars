@@ -1,6 +1,6 @@
 ---
 project: nocobase
-stars: 25147
+stars: 25259
 description: NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.
 url: https://github.com/nocobase/nocobase
 ---
@@ -200,7 +200,7 @@ Standalone libraries (`db` + 5 SQL dialects, `lifecycle`, `authorization`, `secr
 
 `packages/templates/`
 
-Runnable starter templates scaffolded by `create-app` (`app-template-default`, `app-template-examples`)
+Runnable starter template scaffolded by `create-app` (`app-template-default`)
 
 `packages/examples/`
 

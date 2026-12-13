@@ -1,6 +1,6 @@
 ---
 project: PIME
-stars: 1545
+stars: 1548
 description: Develop input methods for Windows easily with Python and node.js
 url: https://github.com/EasyIME/PIME
 ---

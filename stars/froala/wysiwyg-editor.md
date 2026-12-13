@@ -1,6 +1,6 @@
 ---
 project: wysiwyg-editor
-stars: 5392
+stars: 5395
 description: The next generation Javascript WYSIWYG HTML Editor.
 url: https://github.com/froala/wysiwyg-editor
 ---

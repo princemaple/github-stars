@@ -1,6 +1,6 @@
 ---
 project: ohm
-stars: 5559
+stars: 5560
 description: A library and language for building parsers, interpreters, compilers, etc.
 url: https://github.com/ohmjs/ohm
 ---

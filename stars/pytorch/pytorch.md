@@ -1,6 +1,6 @@
 ---
 project: pytorch
-stars: 105990
+stars: 105955
 description: Tensors and Dynamic neural networks in Python with strong GPU acceleration
 url: https://github.com/pytorch/pytorch
 ---
@@ -222,9 +222,6 @@ pip install --group dev
 **On Linux**
 
 pip install mkl-static mkl-include
-# CUDA only: Add LAPACK support for the GPU if needed
-# magma installation: run with active conda environment. specify CUDA version to install
-.ci/docker/common/install\_magma\_conda.sh 12.4
 
 # (optional) If using torch.compile with inductor/triton, install the matching version of triton
 # Run from the pytorch directory after cloning

@@ -1,6 +1,6 @@
 ---
 project: uPlot
-stars: 10701
+stars: 10718
 description: 📈 A small, fast chart for time series, lines, areas, ohlc & bars
 url: https://github.com/leeoniya/uPlot
 ---

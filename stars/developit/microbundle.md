@@ -1,6 +1,6 @@
 ---
 project: microbundle
-stars: 8256
+stars: 8297
 description: 📦 Zero-configuration bundler for tiny modules.
 url: https://github.com/developit/microbundle
 ---

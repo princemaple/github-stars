@@ -1,6 +1,6 @@
 ---
 project: alacritty
-stars: 66507
+stars: 66524
 description: A cross-platform, OpenGL terminal emulator.
 url: https://github.com/alacritty/alacritty
 ---

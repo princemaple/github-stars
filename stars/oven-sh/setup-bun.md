@@ -1,6 +1,6 @@
 ---
 project: setup-bun
-stars: 739
+stars: 740
 description: Set up your GitHub Actions workflow with a specific version of Bun
 url: https://github.com/oven-sh/setup-bun
 ---

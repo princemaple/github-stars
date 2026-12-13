@@ -1,6 +1,6 @@
 ---
 project: openclaw
-stars: 395705
+stars: 396090
 description: The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 
 url: https://github.com/openclaw/openclaw
 ---

@@ -1,6 +1,6 @@
 ---
 project: openebs
-stars: 9855
+stars: 9859
 description: A popular & widely deployed Open Source Container Native Storage platform for Stateful Persistent Applications on Kubernetes.
 url: https://github.com/openebs/openebs
 ---

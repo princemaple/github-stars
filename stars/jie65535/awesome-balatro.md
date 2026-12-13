@@ -1,6 +1,6 @@
 ---
 project: awesome-balatro
-stars: 1305
+stars: 1309
 description: A list of Balatro Mods and Tools
 url: https://github.com/jie65535/awesome-balatro
 ---
@@ -115,7 +115,7 @@ Mods (Require **Steamodded**)
 
 ### API
 
--   After-Five-Api - An api for adding custom hand poker hands, 6 of a kind, 7 royal flush, 8 eights whatever you want. by @RakibRyan
+-   After-Five-Api - An api for adding custom poker hands, 6 of a kind, 6 of different suits, 7 royal flush, 8 eights, whatever you want.Currently added hands upto 8 cards. (u can play more cards if u have the necessary joker) by @RakibRyan
 -   Balatrobot - A Botting API for Balatro. by @Besteon
 -   EnhanceAPI - Allows for the easy addition of custom enhancements. by @Numbuh214
 -   FederAPI - An API library mod that allows to register vouchers, blinds, tarots, sounds, etc. by @itayfeder
@@ -366,7 +366,7 @@ Mods (Require **Steamodded**)
     
 -   Colored Card Pack - 7 3 common, 2 uncommon, and 2 rare jokers similar to Red Card, by @benjistokman
     
--   Cursed Gifts - Taiwanese ghost-month folk horror: 19 Jokers, a Joss Paper pack and 3 challenges. Cursed gifts can't be destroyed, only passed on. by @William-Z14
+-   Cursed Gifts - Taiwanese ghost-month folk horror: 21 Jokers (2 Legendary), a deck, ghost-month bosses, a seal, vouchers and 3 challenges. Cursed gifts can't be destroyed, only passed on; hold too many and _it_ comes for a Joker. EN / 简中 / 繁中. by @William-Z14
     
 -   D6 Jokers | discord - Adds D6 Jokers that have their effects determined by a die roll. by @ItsFlowwey
     

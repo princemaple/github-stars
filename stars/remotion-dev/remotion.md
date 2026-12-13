@@ -1,6 +1,6 @@
 ---
 project: remotion
-stars: 77850
+stars: 79206
 description: 🎥      Make videos programmatically with React
 url: https://github.com/remotion-dev/remotion
 ---

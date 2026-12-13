@@ -1,6 +1,6 @@
 ---
 project: ultralytics
-stars: 64026
+stars: 64219
 description: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking
 url: https://github.com/ultralytics/ultralytics
 ---
@@ -860,7 +860,7 @@ YOLO26x-obb
 🧩 Integrations
 ---------------
 
-Our key integrations with leading AI platforms extend the functionality of Ultralytics' offerings, enhancing tasks like dataset labeling, training, visualization, and model management. Discover how Ultralytics, in collaboration with partners like Weights & Biases, Comet ML, Roboflow, and Intel OpenVINO, can optimize your AI workflow. Explore more at Ultralytics Integrations.
+Track training metrics and compare runs with Ultralytics Platform or Weights & Biases. See all integrations for dataset labeling with Roboflow and deployment with Intel OpenVINO.
 
 🤝 Contribute
 -------------

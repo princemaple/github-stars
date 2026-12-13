@@ -1,6 +1,6 @@
 ---
 project: pipenv
-stars: 25019
+stars: 25015
 description:  Python Development Workflow for Humans.
 url: https://github.com/pypa/pipenv
 ---

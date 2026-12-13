@@ -1,6 +1,6 @@
 ---
 project: tabler-icons
-stars: 22950
+stars: 23022
 description: A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.
 url: https://github.com/tabler/tabler-icons
 ---
@@ -8,7 +8,7 @@ url: https://github.com/tabler/tabler-icons
 Tabler Icons
 ============
 
-A set of 6898 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+A set of 6952 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 
 **Browse all icons at tabler.io →**
 
@@ -20,7 +20,7 @@ Sponsors
 Preview
 -------
 
-### Outline version (5525 icons)
+### Outline version (5579 icons)
 
 ### Filled version (1373 icons)
 
@@ -70,6 +70,12 @@ React Native
 Preact components
 
 Preact
+
+`@tabler/icons-hono`
+
+Hono JSX components
+
+Hono
 
 `@tabler/icons-vue`
 
@@ -259,9 +265,10 @@ const MyComponent \= () \=> {
 
 `@tabler/icons-react` ships its own TypeScript declarations.
 
-The same API is available for Preact, SolidJS, and React Native:
+The same API is available for Preact, Hono, SolidJS, and React Native:
 
 import { IconArrowDown } from '@tabler/icons-preact';
+import { IconArrowUp } from '@tabler/icons-hono';
 import { IconArrowRight } from '@tabler/icons-solidjs';
 import { IconArrowLeft } from '@tabler/icons-react-native';
 

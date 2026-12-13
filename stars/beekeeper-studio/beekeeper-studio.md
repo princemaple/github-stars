@@ -1,6 +1,6 @@
 ---
 project: beekeeper-studio
-stars: 23960
+stars: 23983
 description: Modern and easy to use database GUI & SQL client for MySQL, Postgres, SQLite, SQL Server, ClickHouse, and more. Linux, MacOS, and Windows.
 url: https://github.com/beekeeper-studio/beekeeper-studio
 ---
@@ -177,7 +177,7 @@ Firebird
 
 Features, Docs
 
-LibSQL
+LibSQL/Turso
 
 ⭐ Full Support
 

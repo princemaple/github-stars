@@ -1,6 +1,6 @@
 ---
 project: build-your-own-x
-stars: 567630
+stars: 568984
 description: Master programming by recreating your favorite technologies from scratch.
 url: https://github.com/codecrafters-io/build-your-own-x
 ---

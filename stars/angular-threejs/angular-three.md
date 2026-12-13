@@ -1,6 +1,6 @@
 ---
 project: angular-three
-stars: 303
+stars: 301
 description: Angular Renderer for THREE.js
 url: https://github.com/angular-threejs/angular-three
 ---
@@ -38,6 +38,23 @@ True breaking changes: API changes, Angular major bumps, or other peer dependenc
 `4.x.x` → `5.0.0`
 
 > **Why this approach?** Three.js releases frequently, and following true semver would exhaust major version numbers quickly. By using minor versions for Three.js breaking changes, we maintain a practical versioning scheme while clearly communicating compatibility boundaries.
+
+Angular compatibility
+---------------------
+
+Angular version
+
+Angular Three
+
+20.x, 21.x, or 22 before 22.3.2
+
+Stay on `4.3.0`.
+
+22.3.2 and later 22.x
+
+Use `5.x`.
+
+Keep Angular Three and its companion packages on the same major version.
 
 Netlify Status
 --------------

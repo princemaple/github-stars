@@ -1,6 +1,6 @@
 ---
 project: jscpd
-stars: 6659
+stars: 6689
 description: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 url: https://github.com/kucherenko/jscpd
 ---
@@ -116,6 +116,10 @@ Rust API (`cpd-finder` crate)
 CI & Pre-Commit Hooks
 
 GitHub Action, Docker image, pre-commit hooks
+
+Monorepos
+
+Root or per-package runs, `--skip-isolated`, Turborepo task settings
 
 Packages
 

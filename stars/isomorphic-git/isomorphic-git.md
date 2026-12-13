@@ -1,6 +1,6 @@
 ---
 project: isomorphic-git
-stars: 8407
+stars: 8411
 description: A pure JavaScript implementation of git for node and browsers!
 url: https://github.com/isomorphic-git/isomorphic-git
 ---
@@ -728,6 +728,10 @@ Thanks goes to these wonderful people (emoji key):
   
 **Luan Taraschi**  
 💻 👀 🚧
+
+  
+**Michael Caines**  
+💻 ⚠️
 
 This project follows the all-contributors specification. Contributions of any kind welcome!
 

@@ -1,6 +1,6 @@
 ---
 project: scalar
-stars: 16496
+stars: 16549
 description: Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support
 url: https://github.com/scalar/scalar
 ---
@@ -108,6 +108,7 @@ And there's an ever-growing list of plugins and integrations:
 -   .NET ASP.NET Core
 -   Aspire
 -   AdonisJS
+-   Angular
 -   Astro
 -   Django Ninja
 -   Django
@@ -325,13 +326,16 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **lazerg**
 
   
-**bielu**
-
-  
 **bgrcs**
 
   
+**bielu**
+
+  
 **kunalgoesbyken**
+
+  
+**DanShinde**
 
   
 **AbdelhamidKhald**
@@ -340,22 +344,19 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **charan-rathore**
 
   
-**DanShinde**
-
-  
-**alonfaraj**
+**AdzerKI**
 
   
 **gevann**
 
   
-**AdzerKI**
-
-  
-**federicobond**
+**alonfaraj**
 
   
 **AshishKumarPathak**
+
+  
+**federicobond**
 
   
 **ahmedrangel**
@@ -385,6 +386,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **ivanagas**
 
   
+**aslanmuradov**
+
+  
 **Edgaraszs**
 
   
@@ -392,6 +396,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **adjsky**
+
+  
+**dalkedev**
 
   
 **RemcoGoy**
@@ -433,7 +440,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **ATREAY**
 
   
-**SimonVadier**
+**Duncanma**
 
   
 **ledgersteve**
@@ -460,6 +467,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **trusta**
 
   
+**josunghoon53**
+
+  
 **dinwwwh**
 
   
@@ -470,9 +480,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **soulchild**
-
-  
-**Duncanma**
 
   
 **aqeelat**
@@ -491,6 +498,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **kou029w**
+
+  
+**SimonVadier**
 
   
 **SebastianBienert**
@@ -515,9 +525,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **rcollas**
-
-  
-**bobheadxi**
 
   
 **rbange**
@@ -583,7 +590,10 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **sinh117801**
 
   
-**dalkedev**
+**smrtfl**
+
+  
+**tinchoz49**
 
   
 **MatteoH2O1999**
@@ -599,9 +609,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **mvt147**
-
-  
-**theluckystrike**
 
   
 **michielbdejong**
@@ -656,6 +663,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **robert-dean**
+
+  
+**bobheadxi**
 
   
 **bardrop**
@@ -727,9 +737,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Huliiiiii**
 
   
-**smrtfl**
-
-  
 **stratosblue**
 
   
@@ -761,6 +768,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **ubay1**
+
+  
+**Ultranmus**
 
   
 **mveselov-stack-wizard**
@@ -797,9 +807,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **Chinlinlee**
-
-  
-**cactyx**
 
   
 **foxfriends**
@@ -874,6 +881,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **facus26**
 
   
+**filiabel**
+
+  
 **abdulamite**
 
   
@@ -887,9 +897,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **alewin**
-
-  
-**aslanmuradov**
 
   
 **Anandb71**
@@ -949,7 +956,7 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **Smyrcu**
 
   
-**Tholdrim**
+**cactyx**
 
   
 **Jefwillems**
@@ -965,6 +972,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **joeseverino**
+
+  
+**keonik**
 
   
 **jonataw**
@@ -1000,6 +1010,9 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 **sanscontext**
 
   
+**rogervokma-stack**
+
+  
 **mrIubos**
 
   
@@ -1019,12 +1032,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **not-my-profile**
-
-  
-**tinchoz49**
-
-  
-**filiabel**
 
   
 **flovouin**
@@ -1097,3 +1104,6 @@ Contributions are welcome! Read the `CONTRIBUTING` guide.
 
   
 **jan-krueger**
+
+  
+**Tholdrim**

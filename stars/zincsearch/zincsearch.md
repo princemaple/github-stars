@@ -1,6 +1,6 @@
 ---
 project: zincsearch
-stars: 17927
+stars: 17924
 description: ZincSearch . A lightweight alternative to elasticsearch that requires minimal resources, written in Go.
 url: https://github.com/zincsearch/zincsearch
 ---

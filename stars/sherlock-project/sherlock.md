@@ -1,6 +1,6 @@
 ---
 project: sherlock
-stars: 121365
+stars: 122641
 description: Hunt down social media accounts by username across social networks
 url: https://github.com/sherlock-project/sherlock
 ---

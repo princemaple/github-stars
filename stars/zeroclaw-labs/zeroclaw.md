@@ -1,6 +1,6 @@
 ---
 project: zeroclaw
-stars: 33692
+stars: 33759
 description: Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀
 url: https://github.com/zeroclaw-labs/zeroclaw
 ---
@@ -17,6 +17,8 @@ Website · Docs · Philosophy · Quick start · Architecture · Discord
 ZeroClaw is an agent runtime — a single Rust binary you configure and run. It talks to LLM providers (Anthropic, OpenAI, Ollama, and ~20 others), reaches the world through 30+ channels (Discord, Telegram, Matrix, email, voice, webhooks, your own CLI), and acts through tools (shell, browser, HTTP, hardware, custom MCP servers). Everything runs on your machine, with your keys, in your workspace.
 
 Read the Philosophy for the four opinions that shape it.
+
+Coming from Hermes Agent or OpenClaw? See how ZeroClaw compares: vs Hermes Agent · vs OpenClaw.
 
 Install
 -------

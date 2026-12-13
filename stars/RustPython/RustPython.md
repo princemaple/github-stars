@@ -1,6 +1,6 @@
 ---
 project: RustPython
-stars: 22524
+stars: 22544
 description: A Python Interpreter written in Rust
 url: https://github.com/RustPython/RustPython
 ---
@@ -15,7 +15,7 @@ Usage
 
 **Check out our online demo running on WebAssembly.**
 
-RustPython requires Rust latest stable version (e.g 1.67.1 at February 7th 2023). If you don't currently have Rust installed on your system you can do so by following the instructions at rustup.rs.
+RustPython requires Rust latest stable version (e.g 1.92.0 as of Jan 7 2026). If you don't currently have Rust installed on your system you can do so by following the instructions at rustup.rs.
 
 To check the version of Rust you're currently running, use `rustc --version`. If you wish to update, `rustup update stable` will update your Rust installation to the most recent stable release.
 

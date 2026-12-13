@@ -1,6 +1,6 @@
 ---
 project: Data-Science-For-Beginners
-stars: 38271
+stars: 38330
 description: 10 Weeks, 20 Lessons, Data Science for All!
 url: https://github.com/microsoft/Data-Science-For-Beginners
 ---
@@ -16,9 +16,10 @@ Azure Cloud Advocates at Microsoft are pleased to offer a 10-week, 20-lesson cur
 
 Data Science For Beginners - _Sketchnote by @nitya_
 
-### 🌐 Multi-Language Support
+🌐 Multi-Language Support
+-------------------------
 
-#### Supported via GitHub Action (Automated & Always Up-to-Date)
+### Translations maintained with Co-op Translator
 
 Arabic | Bengali | Bulgarian | Burmese (Myanmar) | Chinese (Simplified) | Chinese (Traditional, Hong Kong) | Chinese (Traditional, Macau) | Chinese (Traditional, Taiwan) | Croatian | Czech | Danish | Dutch | Estonian | Finnish | French | German | Greek | Hebrew | Hindi | Hungarian | Indonesian | Italian | Japanese | Kannada | Khmer | Korean | Lithuanian | Malay | Malayalam | Marathi | Nepali | Nigerian Pidgin | Norwegian | Persian (Farsi) | Polish | Portuguese (Brazil) | Portuguese (Portugal) | Punjabi (Gurmukhi) | Romanian | Russian | Serbian (Cyrillic) | Slovak | Slovenian | Spanish | Swahili | Swedish | Tagalog (Filipino) | Tamil | Telugu | Thai | Turkish | Ukrainian | Urdu | Vietnamese
 
@@ -40,46 +41,46 @@ Arabic | Bengali | Bulgarian | Burmese (Myanmar) | Chinese (Simplified) | Chines
 > 
 > This gives you everything you need to complete the course with a much faster download.
 
-**If you wish to have additional translations languages supported are listed here**
+**If you wish to have additional translations, supported languages are listed here**
 
 #### Join Our Community
 
-We have a Discord learn with AI series ongoing, learn more and join us at Learn with AI Series from 18 - 30 September, 2025. You will get tips and tricks of using GitHub Copilot for Data Science.
+Find current community sessions and learning discussions through Learn with AI. Check each event's date and prerequisites before joining.
 
 Are you a student?
-==================
+------------------
 
 Get started with the following resources:
 
--   Student Hub page In this page, you will find beginner resources, Student packs and even ways to get a free cert voucher. This is one page you want to bookmark and check from time to time as we switch out content at least monthly.
--   Microsoft Learn Student Ambassadors Join a global community of student ambassadors, this could be your way into Microsoft.
+-   Microsoft Learn Student Hub offers beginner learning paths and student resources. Check the current eligibility and availability of any student offers.
+-   Microsoft Learn Student Ambassadors is a community for students to develop technical and leadership skills. Check the current program requirements before applying.
 
 Getting Started
-===============
+---------------
 
-📚 Documentation
-----------------
+### 📚 Documentation
 
+-   **Study Guide** - A ten-week route, learning checkpoints and guided practice
 -   **Installation Guide** - Step-by-step setup instructions for beginners
 -   **Usage Guide** - Examples and common workflows
 -   **Troubleshooting** - Solutions to common issues
 -   **Contributing Guide** - How to contribute to this project
 -   **For Teachers** - Teaching guidance and classroom resources
+-   **Validation Guide** - Reproduce English sample checks and understand manual/cloud validation boundaries
+-   **Changelog** - What changed in the English curriculum and its validation
 
-👨‍🎓 For Students
-------------------
+### 👨‍🎓 For Students
 
 > **Complete Beginners**: New to data science? Start with our beginner-friendly examples! These simple, well-commented examples will help you understand the basics before diving into the full curriculum. **Students**: to use this curriculum on your own, fork the entire repo and complete the exercises on your own, starting with a pre-lecture quiz. Then read the lecture and complete the rest of the activities. Try to create the projects by comprehending the lessons rather than copying the solution code; however, that code is available in the /solutions folders in each project-oriented lesson. Another idea would be to form a study group with friends and go through the content together. For further study, we recommend Microsoft Learn.
 
 **Quick Start:**
 
 1.  Check the Installation Guide to set up your environment
-2.  Review the Usage Guide to learn how to work with the curriculum
+2.  Use the Study Guide to plan your route and the Usage Guide for practical workflows
 3.  Start with Lesson 1 and work through sequentially
 4.  Join our Discord community for support
 
-👩‍🏫 For Teachers
-------------------
+### 👩‍🏫 For Teachers
 
 > **Teachers**: we have included some suggestions on how to use this curriculum. We'd love your feedback in our discussion forum!
 
@@ -88,7 +89,7 @@ Meet the Team
 
 **Gif by** Mohit Jaisal
 
-> 🎥 Click the image above for a video about the project the folks who created it!
+> 🎥 Click the image above for a video about the project and the people who created it!
 
 Pedagogy
 --------
@@ -400,24 +401,29 @@ VSCode Remote - Containers
 
 Follow these steps to open this repo in a container using your local machine and VSCode using the VS Code Remote - Containers extension:
 
-1.  If this is your first time using a development container, please ensure your system meets the pre-reqs (i.e. have Docker installed) in the getting started documentation.
-
-To use this repository, you can either open the repository in an isolated Docker volume:
-
-**Note**: Under the hood, this will use the Remote-Containers: **Clone Repository in Container Volume...** command to clone the source code in a Docker volume instead of the local filesystem. Volumes are the preferred mechanism for persisting container data.
-
-Or open a locally cloned or downloaded version of the repository:
-
--   Clone this repository to your local filesystem.
--   Press F1 and select the **Remote-Containers: Open Folder in Container...** command.
--   Select the cloned copy of this folder, wait for the container to start, and try things out.
+Use VS Code's Python and Jupyter extensions with the environment in the Installation Guide. This repository does not include a `.devcontainer` configuration. If you create a custom container, install the same course dependency profile and verify it before using it with learners; opening the repository in a container does not by itself install the course.
 
 Offline access
 --------------
 
-You can run this documentation offline by using Docsify. Fork this repo, install Docsify on your local machine, then in the root folder of this repo, type `docsify serve`. The website will be served on port 3000 on your localhost: `localhost:3000`.
+You can serve this documentation locally with Docsify. Clone the repository, install Docsify, then run `docsify serve` from its root and open `http://localhost:3000`. CDN assets, videos, external datasets and cloud exercises still need internet access. Installed Python libraries and bundled datasets can be used offline; test your chosen activities before an offline class.
 
 > Note, notebooks will not be rendered via Docsify, so when you need to run a notebook, do that separately in VS Code running a Python kernel.
+
+### Export the curriculum to PDF
+
+With Node.js 22.12 or newer, run these commands from the repository root:
+
+npm ci
+npm run convert
+
+The maintained `md-to-pdf` renderer uses Puppeteer to create `pdf/readme.pdf`. Installation downloads Chrome for Testing, so internet access and the Chrome system dependencies are required. To use an already installed compatible Chrome instead, set `PUPPETEER_SKIP_DOWNLOAD=true` before installation and `PUPPETEER_EXECUTABLE_PATH` to its executable before conversion.
+
+`docsifytopdf.js` remains the configuration file: `contents` lists sidebar files whose local Markdown links are expanded in order; `pathToPublic` selects the PDF destination; `pdfOptions` passes Puppeteer PDF options (including margins); `emulateMedia` selects `print` or `screen`. Lesson-relative Markdown and HTML images are resolved from each lesson, and links between exported chapters become PDF-internal links. Links to other local files refer to the checkout. Remote images require internet access. This exports lesson Markdown, not notebooks or Docsify plugins.
+
+With `removeTemp: true`, no intermediate files are written; set it to `false` to retain the assembled HTML beside the PDF for inspection. Missing local chapters or images, unsupported configuration options, and rendering errors fail the command with a nonzero exit code. Convert only trusted repository content: Markdown can contain HTML, and the renderer briefly serves the checkout locally. To use a different configuration, run `npm run convert -- path/to/config.js` (all configured paths remain relative to the repository root).
+
+Run `npm run test:pdf` for focused adapter tests and a real, local-image PDF conversion test. Generated PDFs and retained HTML are local artifacts; do not commit them.
 
 Other Curricula
 ---------------
@@ -445,6 +451,8 @@ Getting Help
 
 **Encountering issues?** Check our Troubleshooting Guide for solutions to common problems.
 
-If you get stuck or have any questions about building AI apps. Join fellow learners and experienced developers in discussions about MCP. It's a supportive community where questions are welcome and knowledge is shared freely.
+For course questions, use the repository's Discussions. For a reproducible lesson or sample defect, open an issue with the lesson, steps and environment versions; do not include credentials or private data.
 
-If you have product feedback or errors while building visit:
+This curriculum focuses on data science and classical machine learning. If you want a separate introduction to generative AI and Microsoft Foundry, continue with Generative AI for Beginners. The following community links are optional resources for that extension:
+
+For Microsoft Foundry product feedback, visit:

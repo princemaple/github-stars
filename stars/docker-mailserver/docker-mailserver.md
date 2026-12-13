@@ -1,6 +1,6 @@
 ---
 project: docker-mailserver
-stars: 19798
+stars: 19803
 description: Production-ready fullstack but simple mail server running inside a container.
 url: https://github.com/docker-mailserver/docker-mailserver
 ---

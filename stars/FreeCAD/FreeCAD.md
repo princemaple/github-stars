@@ -1,6 +1,6 @@
 ---
 project: FreeCAD
-stars: 36132
+stars: 36505
 description: Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler.
 url: https://github.com/FreeCAD/FreeCAD
 ---
@@ -36,8 +36,6 @@ On most Linux distributions, FreeCAD is also directly installable from the softw
 
 For weekly development releases visit the releases page.
 
-Other options are described on the wiki Download page.
-
 Compiling
 ---------
 
@@ -48,18 +46,17 @@ Reporting Issues
 
 To report an issue please:
 
--   Consider posting to the Forum, Discord channel, or Reddit to verify the issue;
--   Search the existing issues for potential duplicates;
--   Use the most updated stable or development versions of FreeCAD;
--   Post version info from `Help > About FreeCAD > Copy to clipboard`;
+-   Consider posting to the Forum, Discord channel, or Reddit to verify the issue.
+-   Search the existing issues for potential duplicates.
+-   Use the latest development version of FreeCAD;
+-   Post version info from `Help > About FreeCAD > Copy to clipboard`.
 -   Restart FreeCAD in safe mode `Help > Restart in safe mode` and try to reproduce the issue again. If the issue is resolved it can be fixed by deleting the FreeCAD config files.
--   Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue;
--   Post a Step-By-Step explanation on how to recreate the issue;
--   Upload an example file (FCStd as ZIP file) to demonstrate the problem;
+-   Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue.
+-   Post a Step-By-Step explanation on how to recreate the issue.
+-   Upload an example file (FCStd as ZIP file) to demonstrate the problem.
 
 For more details see:
 
--   Bug Tracker
 -   Reporting Issues and Requesting Features
 -   Contributing
 -   Help Forum

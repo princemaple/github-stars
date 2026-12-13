@@ -1,6 +1,6 @@
 ---
 project: keymaster
-stars: 6496
+stars: 6494
 description: A simple micro-library for defining and  dispatching keyboard shortcuts. It has no dependencies.
 url: https://github.com/madrobby/keymaster
 ---

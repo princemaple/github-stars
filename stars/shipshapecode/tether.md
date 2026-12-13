@@ -1,6 +1,6 @@
 ---
 project: tether
-stars: 8480
+stars: 8479
 description:  A positioning engine to make overlays, tooltips and dropdowns better
 url: https://github.com/shipshapecode/tether
 ---

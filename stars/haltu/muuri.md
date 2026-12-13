@@ -1,6 +1,6 @@
 ---
 project: muuri
-stars: 10935
+stars: 10937
 description: Infinite responsive, sortable, filterable and draggable layouts
 url: https://github.com/haltu/muuri
 ---

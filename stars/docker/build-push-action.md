@@ -1,9 +1,21 @@
 ---
 project: build-push-action
-stars: 5446
+stars: 5451
 description: GitHub Action to build and push Docker images with Buildx
 url: https://github.com/docker/build-push-action
 ---
+
+Tip
+
+**Publishing images or build artifacts?**
+
+Docker GitHub Builder is the recommended way to use Docker's build actions in a secure, Docker-maintained workflow. It runs the same actions internally and accepts similar inputs. For a typical build, keep your Dockerfile or Bake definition and call the reusable workflow at the job level. Use this action directly when you need to compose the steps yourself.
+
+GitHub Builder can publish images with signed SLSA provenance and optional SBOMs. It can also sign binaries and other files for upload as GitHub Actions artifacts.
+
+Its workflows handle registry authentication, metadata, and builder setup. For multi-platform images, they can distribute builds across native runners and assemble the image manifest. With GitHub OIDC, they sign GitHub Actions cache entries and verify them before reuse.
+
+Follow the setup guide or explore the architecture.
 
 About
 -----

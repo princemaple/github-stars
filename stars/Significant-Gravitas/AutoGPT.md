@@ -1,12 +1,14 @@
 ---
 project: AutoGPT
-stars: 188298
+stars: 188483
 description: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.
 url: https://github.com/Significant-Gravitas/AutoGPT
 ---
 
 AutoGPT — Your team of AI Experts
 =================================
+
+**English** · 简体中文 · Deutsch · Español · français · 日本語 · 한국어 · Português · Русский
 
 Bring in specialists for content, sales, research, and recurring work.  
 Brief them in plain English. Let **Otto** coordinate.
@@ -207,7 +209,3 @@ Contributors
 ------------
 
 **Sign up for a trial →**
-
-* * *
-
-Deutsch | Español | français | 日本語 | 한국어 | Português | Русский | 中文

@@ -1,6 +1,6 @@
 ---
 project: just
-stars: 37032
+stars: 37157
 description: 🤖 Just a command runner
 url: https://github.com/casey/just
 ---
@@ -1307,6 +1307,13 @@ Available recipes:
 
 This is useful for helper recipes which are only meant to be used as dependencies of other recipes.
 
+Use `--include-private` to include private recipes in listings:
+
+$ just --list --include-private
+Available recipes:
+    bar # \[alias: b\]
+    foo
+
 ### Enabling and Disabling Items
 
 The `[android]`, `[dragonfly]`, `[freebsd]`, `[linux]`, `[macos]`, `[netbsd]`, `[openbsd]`, `[unix]`, and `[windows]` attributes are conditional attributes. By default, items are always enabled. An item with one or more conditional attributes will only be enabled when one or more of those conditional attributes is active.
@@ -1689,7 +1696,7 @@ Each element of the value of `set dotenv-command` is run as a command, with vari
 
 The `[arg(flag)]` attribute makes the parameter a flag which does not take a value on the command line. For example, with `[arg('foo', long, flag)]`, `foo` will be `"true"` when `--foo` is passed, and `[]` otherwise. Flag parameters may not have a default.
 
-The `[arg(multiple)]` attribute allows an option or flag to be passed more than once, assigning the list of passed values to the parameter. When combined with `flag` or `value=VALUE`, `"true"` or `VALUE`, respectively, are repeated for each occurance of the flag.
+The `[arg(multiple)]` attribute allows an option or flag to be passed more than once, assigning the list of passed values to the parameter. When combined with `flag` or `value=VALUE`, `"true"` or `VALUE`, respectively, are repeated for each occurrence of the flag.
 
 The `[arg(min=MIN)]` and `[arg(max=MAX)]` attributes1.56.0 can be used to limit the number of values an option or flag may receive.
 
@@ -2987,7 +2994,7 @@ set default-list := true
 
 The setting is per-module, so invoking a module path with `default-list` enabled lists that module's recipes.
 
-You can also default to listing recipes this behavior by settting the environment variable `JUST_DEFAULT_LIST=true` or passing `--default-list`1.52.0.
+You can also default to listing recipes by setting the environment variable `JUST_DEFAULT_LIST=true` or passing `--default-list`1.52.0.
 
 The heading text can be customized with `--list-heading`:
 
@@ -3166,11 +3173,11 @@ two
 By default, timestamps are formatted as `HH:MM:SS`. The format can be changed with `--timestamp-format`:
 
 ```
-$ just --timestamp recipe --timestamp-format '%H:%M:%S%.3f %Z'
-[07:32:11:.349 UTC] echo one
+$ just --timestamp recipe --timestamp-format '%H:%M:%S%.3f %z'
+[07:32:11.349 +0000] echo one
 one
-[07:32:11:.350 UTC] sleep 2
-[07:32:13:.352 UTC] echo two
+[07:32:11.350 +0000] sleep 2
+[07:32:13.352 +0000] echo two
 two
 ```
 
@@ -3259,12 +3266,12 @@ $ just --completions bash \> just
 
 #### Bash
 
-The recommended approach is to use the `bash-completions` package to lazy-load the completion script:
+The recommended approach is to use the `bash-completion` package to lazy-load the completion script:
 
 mkdir -p ~/.local/share/bash-completion/completions
 just --completions bash \> ~/.local/share/bash-completion/completions/just
 
-If `bash-completions` is not installed, you can source the completion script in your `.bashrc`:
+If `bash-completion` is not installed, you can source the completion script in your `.bashrc`:
 
 source <(just --completions bash)
 
@@ -4776,7 +4783,7 @@ Integration tests use the `Test` struct, a builder which allows for easily invok
     
 2.  Settle on the design of the feature. If the feature has multiple possible implementations or syntaxes, make sure to nail down the details in the issue.
     
-3.  Clone `just` and start hacking. The best workflow is to have the code you're working on in an editor alongside a job that re-runs tests whenever a file changes. You can run such a job by installing cargo-watch with `cargo install cargo-watch` and running `just watch test`.
+3.  Clone `just` and start hacking. Note that the recipes in `just`'s own justfile require cargo-limit. The best workflow is to have the code you're working on in an editor alongside a job that re-runs tests whenever a file changes. You can run such a job by installing cargo-watch with `cargo install cargo-watch` and running `just watch test`.
     
 4.  Add a failing test for your feature. Most of the time this will be an integration test which exercises the feature end-to-end. Look for an appropriate file to put the test in tests, or add a new file in tests and add a `mod` statement importing that file in tests/lib.rs.
     

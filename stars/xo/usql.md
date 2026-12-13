@@ -1,6 +1,6 @@
 ---
 project: usql
-stars: 10191
+stars: 10201
 description: Universal command-line interface for SQL databases
 url: https://github.com/xo/usql
 ---
@@ -20,7 +20,7 @@ The documentation of `usql`, with guides and a reference, is at usql.app.
 Installing
 ----------
 
-`usql` can be installed via Release, via Homebrew, via AUR, via Go or via Docker:
+`usql` can be installed via Release, via apt, via dnf, via Homebrew, via AUR, via Go or via Docker:
 
 ### Installing via Release
 
@@ -30,10 +30,42 @@ Installing
 
 Each archive also holds three man pages. `usql.1` is the command line, `usql-commands.1` is the meta commands and the variables, and `usqlrc.5` is the configuration files. On Linux and macOS, copy `usql.1` and `usql-commands.1` to `/usr/local/share/man/man1`, and `usqlrc.5` to `/usr/local/share/man/man5`. Then `man usql`, `man usql-commands` and `man usqlrc` show them.
 
+From a coming release, the Windows executable is signed by SignPath Foundation, and the macOS executables are signed with a Developer ID and notarized by Apple. Free code signing provided by SignPath.io, certificate by SignPath Foundation. See the Code signing policy.
+
 The Windows Package Manager (`winget`) does not have `usql` yet. When the package `usql.usql` is published there, this command installs `usql`:
 
 # install usql, once the package is published
 winget install usql.usql
+
+### Installing via apt (Debian and Ubuntu)
+
+Install `usql` from the apt repository at `apt.usql.app`, for amd64 and arm64. The package holds the static binary of a release, so it depends on nothing, and one package installs on every release of Debian and Ubuntu:
+
+# add the signing key and the repository
+$ sudo install -d -m 0755 /etc/apt/keyrings
+$ sudo curl -fsSLo /etc/apt/keyrings/usql.gpg https://apt.usql.app/usql.gpg
+$ echo 'deb \[signed-by=/etc/apt/keyrings/usql.gpg\] https://apt.usql.app stable main' \\
+    | sudo tee /etc/apt/sources.list.d/usql.list
+
+# install usql
+$ sudo apt update
+$ sudo apt install usql
+
+The fingerprint of the signing key is `4C6300F4960A98D408109437FB6FCA29DBB4FBA2`. `gpg --show-keys /etc/apt/keyrings/usql.gpg` shows the fingerprint of the key that you installed. `apt upgrade` installs each new release.
+
+### Installing via dnf (RHEL, Fedora and others)
+
+Install `usql` from the RPM repository at `rpm.usql.app`, for x86\_64 and aarch64. It works with dnf and yum on RHEL, CentOS Stream, Rocky Linux, AlmaLinux, Oracle Linux, Fedora and Amazon Linux, and with zypper on openSUSE. The package holds the static binary of a release, so it depends on nothing:
+
+# add the repository
+$ sudo curl -fsSLo /etc/yum.repos.d/usql.repo https://rpm.usql.app/usql.repo
+
+# install usql
+$ sudo dnf install usql
+
+On openSUSE, add the repository with `sudo zypper addrepo https://rpm.usql.app/usql.repo`, then run `sudo zypper install usql`.
+
+dnf asks to import the signing key the first time. It is the key of the apt repository, with the fingerprint `4C6300F4960A98D408109437FB6FCA29DBB4FBA2`. `sudo dnf upgrade` installs each new release.
 
 ### Installing via Homebrew (macOS and Linux)
 
@@ -65,7 +97,7 @@ $ makepkg -si
 
 Install `usql` in the usual Go fashion:
 
-# install the latest usql version, with every driver
+# install the latest usql version, with every driver except the opt-in drivers
 $ go install github.com/xo/usql@latest
 
 See below for information on the build tags that leave drivers out.
@@ -125,6 +157,8 @@ $ go install -tags 'no\_drivers sqlite3' github.com/xo/usql@main
 $ go install -tags 'no\_drivers pgx mysql' github.com/xo/usql@main
 
 `no_drivers` also leaves out the chart renderer. Add the tag `charts` to keep it. The tag `no_charts` leaves it out of any build.
+
+A build has the metadata of a database, which the describe commands read, and the grammar that colors its SQL, only when it has a driver for that database. So a build with only the SQLite3 driver colors only the SQL of SQLite, and `\dump` writes a script only for SQLite.
 
 The table of drivers marks the opt-in drivers with ‡. A build includes an opt-in driver only when it names the tag of that driver, with or without `no_drivers`. The release builds of usql do not include them. Each opt-in driver changes the global state of the process when it loads, and usql does not permit that. Each one leaves usql if its upstream project does not fix this.
 
@@ -1130,6 +1164,7 @@ Informational
   \\sf\[+\] FUNCNAME                   show a function's definition
   \\sv\[+\] VIEWNAME                   show a view's definition
   \\ss\[+\] TABLE \[k\]                  show stats for the columns of a table
+  \\erd \[(OPTIONS)\]                  draw an entity relationship diagram of the current schema
   \\k\[+\] \[OPTIONS\] \[SCOPE\]           list databases in Kubernetes, with the URL for \\c (OPTIONS:
                                     -A, -n NAMESPACE, --context NAME)
 Settings
@@ -1205,7 +1240,7 @@ An overview of `usql`'s features, functionality, and compatibility with `psql`:
 -   Startup Script
 -   History
 
-The `usql` project's goal is to support as much of `psql`'s core features and functionality, and aims to be as compatible as possible - contributions are always appreciated!
+The `usql` project's goal is to support as much of `psql`'s core features and functionality, and aims to be as compatible as possible. Contributions are always appreciated!
 
 #### Configuration
 
@@ -1279,7 +1314,7 @@ print.border 2
 vars.FOO                 'bar'
 vars.LAST\_ERROR\_MESSAGE  ''
 vars.LAST\_ERROR\_SQLSTATE '00000'
-vars.VERSION             'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+vars.VERSION             'usql 0.0.0-dev on linux/amd64, compiled by go1.27.5'
 vars.VERSION\_NAME        '0.0.0-dev'
 vars.VERSION\_NUM         '0'
 (not connected)=\>
@@ -1294,7 +1329,7 @@ vars.VERSION\_NUM         '0'
 2.  The file that the `USQL_CONFIG` environment variable names.
 3.  `usql/config.yaml`, or `usql/config.yml`, in the configuration directory of the system: `%AppData%\usql\config.yaml` on Windows, `$HOME/Library/Application Support/usql/config.yaml` on macOS, and `$XDG_CONFIG_HOME/usql/config.yaml` on Linux and other Unix systems, which is `$HOME/.config/usql/config.yaml` when `XDG_CONFIG_HOME` is not set. macOS does not read `XDG_CONFIG_HOME`. Set `USQL_CONFIG` to use another file there.
 
-When `usql` starts at a terminal and its configuration directory does not exist, it makes the directory. It writes a `config.yaml` in which each key is commented out and shows its default, and an `init.sql` that holds only comments. To change a key, remove the `#` in front of it and in front of its section. When the directory exists, `usql` writes nothing, even when a file is missing. A run that is not at a terminal, or that has `-c` or `-f`, writes nothing.
+When `usql` starts at a terminal and its configuration directory does not exist, it makes the directory. It writes a `config.yaml` in which each key is commented out and shows its default, and an `init.sql` that holds only comments. To change a key, remove the `#` in front of it and in front of its section. When the directory exists, `usql` writes nothing, even when a file is missing. A run that is not at a terminal, or that has `-c`, `-f` or `--dump`, writes nothing.
 
 Each section of the file is a map of names and values:
 
@@ -1414,7 +1449,7 @@ Script variables can be displayed with `\set`:
 FOO = 'bar'
 LAST\_ERROR\_MESSAGE = ''
 LAST\_ERROR\_SQLSTATE = '00000'
-VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.5'
 VERSION\_NAME = '0.0.0-dev'
 VERSION\_NUM = '0'
 (not connected)=\>
@@ -1581,7 +1616,7 @@ LAST\_ERROR\_SQLSTATE = '00000'
 MYVAR = 'Linux'
 SHELL\_ERROR = 'false'
 SHELL\_EXIT\_CODE = '0'
-VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.4'
+VERSION = 'usql 0.0.0-dev on linux/amd64, compiled by go1.27.5'
 VERSION\_NAME = '0.0.0-dev'
 VERSION\_NUM = '0'
 (not connected)=\> \\echo :MYVAR
@@ -2108,6 +2143,17 @@ select 'Apples' as fruit, 28 as sold union all select 'Figs', 81
 
 zuzu draws the marks `bar`, `line`, `area`, `point`, `circle`, `square`, `tick`, `rect`, `rule`, `text`, `arc` and `trail`, and the composite marks `boxplot`, `errorbar` and `errorband`. It leaves out a feature of the spec that it does not support, and usql does not report it.
 
+##### Entity Relationship Diagrams
+
+`\erd` draws an entity relationship diagram of the tables of the schema that the connection uses by default, such as `public` on PostgreSQL. Each table is a box with its columns, their types and their keys. Each foreign key is a line between two tables. Tables that no foreign key joins are packed in rows. `schema=NAME` draws another schema.
+
+usql writes the diagram as the source of a Mermaid `erDiagram`, or of a graph of Graphviz DOT with `syntax=dot`, and zuzu draws it. `\erd source` writes the source and does not draw it, so it also works in a build without the chart renderer. `file`, `bg` and `title` work as for `\chart`. A file whose name ends in `.png` gets a PNG image, and any other file gets SVG. `size=WxH` sets the size of the image or of the SVG file, and scales the diagram to fit in it. `\erd help` lists the options.
+
+\\erd file\=northwind.png
+\\erd syntax\=dot source file\=northwind.dot
+
+The tables, the columns, the keys and the foreign keys come from dbmeta, so `\erd` works on a database that dbmeta has a model for.
+
 ##### Enabling/Disabling Terminal Graphics
 
 Terminal graphics can be forced enabled or disabled by setting the `USQL_TERM_GRAPHICS` or the `TERM_GRAPHICS` environment variable:
@@ -2249,7 +2295,7 @@ The following are additional notes and miscellania related to `usql`:
 
 ### Release Builds
 
-Release builds include every driver, and are built with additional SQLite3 build tags (see: `build.sh`). The 32 bit arm build leaves out ChaiSQL and DuckDB.
+Release builds include every driver except the opt-in drivers, and are built with additional SQLite3 build tags (see: `build.sh`). The 32 bit arm build leaves out ChaiSQL and DuckDB.
 
 ### macOS
 

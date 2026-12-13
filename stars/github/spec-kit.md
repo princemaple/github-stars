@@ -1,6 +1,6 @@
 ---
 project: spec-kit
-stars: 154004
+stars: 155383
 description: 💫 Toolkit to help you get started with SDD or any other process!
 url: https://github.com/github/spec-kit
 ---
@@ -131,7 +131,7 @@ Search the active catalogs with commands such as `specify extension search`, `sp
 Get started
 -----------
 
-You need Python 3.11+, uv, and a supported AI coding agent on Linux, macOS, or Windows.
+You need Python 3.11+, uv, and a supported AI coding agent on Linux, macOS, or Windows. The PowerShell scripts, the default on Windows, require PowerShell 7+.
 
 Run these commands in your terminal to install Spec Kit and create a project. This example uses GitHub Copilot.
 
@@ -244,11 +244,11 @@ Documentation
 In the news
 -----------
 
--   Open Source Friday: Spec Kit Part 2 (October 16, 2026) — Manfred Riem and Nicole Haugen discuss Spec Kit 1.0 and the expanded toolkit.
--   Living Specs in SpecKit (October 15, 2026) — Alfredo Perez explores maintaining capability-level specifications as a project evolves.
--   Spec Kit Customization Series (October 8–10, 2026) — Jesse Liberty walks through presets and extension authoring, including testing and publishing.
--   From Spec-First to Enterprise-Ready: Extending GitHub Spec Kit (October 7, 2026) — Apoorv Gupta explains enterprise customization through presets, extensions, bundles, workflows, and governed catalogs.
--   Open Source Friday with Spec Kit (May 8, 2026) — An introduction and SDD demonstration with Manfred Riem.
+-   From User Story to Pull Request: Harness Engineering with GitHub Copilot (November 30, 2026) — Dinesh Kumar shows how Spec Kit artifacts support a Copilot engineering workflow.
+-   How to set up GitHub Spec Kit (Windows, macOS and Linux) (November 27, 2026) — PluginStack walks through installation and setup across supported platforms.
+-   Getting Started with GitHub Spec Kit (November 25, 2026) — Tom Vaidyan walks through an orders CSV export using Spec Kit.
+-   Build Flappy Ghost with Spec Kit, GitHub Copilot and Test-Driven Development (November 20, 2026) — Siddhesh Prabhugaonkar builds a browser game using Spec Kit and test-driven development.
+-   Spec Kit now stamps a version on every skill it generates. Here's why that matters (November 17, 2026) — Louis Esterhuizen explains the addition of version provenance to generated skills.
 
 Star history
 ------------

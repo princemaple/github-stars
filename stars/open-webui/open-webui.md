@@ -1,6 +1,6 @@
 ---
 project: open-webui
-stars: 160327
+stars: 160939
 description: User-friendly AI Interface (Supports Ollama, OpenAI API, ...)
 url: https://github.com/open-webui/open-webui
 ---

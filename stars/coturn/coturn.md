@@ -1,6 +1,6 @@
 ---
 project: coturn
-stars: 14616
+stars: 14623
 description: coturn TURN server project
 url: https://github.com/coturn/coturn
 ---

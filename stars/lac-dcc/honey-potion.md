@@ -1,6 +1,6 @@
 ---
 project: honey-potion
-stars: 298
+stars: 299
 description: Writing eBPF programs with Elixir!
 url: https://github.com/lac-dcc/honey-potion
 ---
@@ -8,8 +8,8 @@ url: https://github.com/lac-dcc/honey-potion
 🍯 Honey Potion - Writing eBPF with Elixir 🍯
 =============================================
 
-🐝 About
---------
+About
+-----
 
 **Honey Potion** is a framework that brings the power of **eBPF** to Elixir, allowing users to write Elixir code that is transformed into eBPF bytecode.
 
@@ -17,8 +17,8 @@ In this alpha version, Honey Potion translates Elixir code into a subset of C th
 
 * * *
 
-📦 Dependencies
----------------
+Dependencies
+------------
 
 Honey Potion requires the following dependencies, listed with their Ubuntu package names (equivalents exist for other distributions):
 
@@ -30,19 +30,19 @@ Honey Potion requires the following dependencies, listed with their Ubuntu packa
 -   **clang** – Required for compilation
 -   **bpftool** – Used for skeleton generation
 
-> ℹ️ **Note:** You can manually compile `clang`, `llc`, and `bpftool`, as long as they are available in your `$PATH`.
+> Note: You can manually compile `clang`, `llc`, and `bpftool`, as long as they are available in your `$PATH`.
 
 * * *
 
-🎥 Video Guide
---------------
+Video Guide
+-----------
 
 Prefer a video tutorial? Check out the Honey Potion YouTube playlist with step-by-step guides.
 
 * * *
 
-🚀 Installation
----------------
+Installation
+------------
 
 Add `honey` to your project's dependencies in `mix.exs`:
 
@@ -54,8 +54,8 @@ end
 
 * * *
 
-📝 Usage
---------
+Usage
+-----
 
 When you `use Honey` in your module, it will be translated to C the next time you compile your project.
 
@@ -72,12 +72,12 @@ This generates the following directories:
 
 To run your program, navigate to the `bin/` directory and execute the binary with appropriate privileges.
 
-### 🔧 Command-line Options
+### Command-line Options
 
 -   `-p` → Prints all eBPF maps
 -   `-t <seconds>` → Specifies the duration the program should run
 
-#### 🎯 The `main/1` Function
+#### The `main/1` Function
 
 Every module using `Honey` must define a `main/1` function that serves as the entry point for the eBPF program.
 
@@ -97,6 +97,9 @@ end
 For detailed documentation and examples, see:
 
 -   `Language`
+-   `Getting Started`
+-   `Advanced Topics`
+-   `Cheatsheets`
 -   Example programs in `/examples`:
     -   `hello_world`
     -   `maps`
@@ -107,8 +110,8 @@ Or watch the YouTube tutorial.
 
 * * *
 
-⚠️ Runtime Exceptions
----------------------
+Runtime Exceptions
+------------------
 
 As Elixir is a dynamically typed language, we simulate runtime exceptions when translating programs to eBPF.
 
@@ -116,8 +119,8 @@ In this Alpha version, if an exception occurs, it will be printed to the debug p
 
 * * *
 
-🚧 Current Limitations
-----------------------
+Current Limitations
+-------------------
 
 Honey Potion is still in **Alpha**, and many features are still being developed. Some known limitations include:
 
@@ -134,8 +137,8 @@ We are actively working to improve Honey Potion. Stay tuned!
 
 * * *
 
-🤝 Contributing
----------------
+Contributing
+------------
 
 Contributions are welcome! To avoid redundant work, please reach out before submitting major changes.
 
@@ -146,8 +149,8 @@ Feedback and suggestions are highly appreciated! You can:
 
 * * *
 
-📜 License
-----------
+License
+-------
 
 **Honey Potion** is maintained by the **Compilers Laboratory** at the **Federal University of Minas Gerais (UFMG), Brazil**.
 

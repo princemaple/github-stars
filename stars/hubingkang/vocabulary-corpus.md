@@ -1,6 +1,6 @@
 ---
 project: vocabulary-corpus
-stars: 446
+stars: 447
 description: 44000+ 词汇语料库
 url: https://github.com/hubingkang/vocabulary-corpus
 ---

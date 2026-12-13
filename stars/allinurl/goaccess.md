@@ -1,6 +1,6 @@
 ---
 project: goaccess
-stars: 21190
+stars: 21207
 description: GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through your browser.
 url: https://github.com/allinurl/goaccess
 ---
@@ -18,10 +18,10 @@ More info at: https://goaccess.io.
 Features
 --------
 
-GoAccess parses the specified web log file and outputs the data to the X terminal. Features include:
+GoAccess parses web logs and displays the results in the terminal or an HTML, JSON, or CSV report. Features include:
 
 -   **Completely Real Time**  
-    All panels and metrics are timed to be updated every 200 ms on the terminal output and every second on the HTML output.
+    Follow incoming traffic with terminal updates every 200 ms and real-time HTML updates every second by default.
     
 -   **Minimal Configuration needed**  
     You can just run it against your access log file, pick the log format and let GoAccess parse the access log and show you the stats.
@@ -38,14 +38,20 @@ GoAccess parses the specified web log file and outputs the data to the X termina
 -   **Incremental Log Processing**  
     Need data persistence? GoAccess has the ability to process logs incrementally through the on-disk persistence options.
     
--   **Only one dependency**  
-    GoAccess is written in C. To run it, you only need ncurses as a dependency. That's it. It even features its own Web Socket server — http://gwsocket.io/.
+-   **Minimal dependencies**  
+    GoAccess is written in C, with ncurses as its required library. Optional libraries enable geolocation, TLS, JWT authentication, and gzip input. It includes its own WebSocket server.
     
 -   **Visitors**  
     Determine the amount of hits, visitors, bandwidth, and metrics for slowest running requests by the hour, or date.
     
+-   **Overall Comparisons**  
+    Compare traffic, visitors, bandwidth and errors across completed hours or days in the terminal or HTML report, with interactive charts in HTML. Choose windows from one hour to 30 days with `--compare-window`. Comparison history is bounded by the chosen limit.
+    
 -   **Metrics per Virtual Host**  
     Have multiple Virtual Hosts (Server Blocks)? It features a panel that displays which virtual host is consuming most of the web server resources.
+    
+-   **IP Version**  
+    Break down requests, visitors and bandwidth by IPv4 and IPv6, without requiring a geolocation database.
     
 -   **UTM Campaign Tracking**  
     Breaks down campaign traffic by medium, source, campaign, content and term, all extracted from the requested URL.
@@ -106,59 +112,75 @@ Installation
 
 ### Build from release
 
-GoAccess can be compiled and used on \*nix systems.
+GoAccess can be compiled and used on \*nix systems. You need a C compiler, `make`, and ncurses development headers. The build below also enables GeoIP2 and gzip support. On Debian or Ubuntu, install the dependencies first:
+
+```
+$ sudo apt-get update
+$ sudo apt-get install build-essential libncurses-dev libmaxminddb-dev zlib1g-dev ca-certificates wget
+```
 
 Download, extract and compile GoAccess with:
 
 ```
-$ wget https://tar.goaccess.io/goaccess-1.12.tar.gz
-$ tar -xzvf goaccess-1.12.tar.gz
-$ cd goaccess-1.12/
+$ wget https://tar.goaccess.io/goaccess-1.13.1.tar.gz
+$ tar -xzvf goaccess-1.13.1.tar.gz
+$ cd goaccess-1.13.1/
 $ ./configure --enable-utf8 --enable-geoip=mmdb --with-zlib
 $ make
 # make install
 ```
 
+For TLS and JWT WebSocket authentication, also install the OpenSSL development package, such as `libssl-dev` on Debian/Ubuntu, and add `--with-openssl` to the configure command. GeoIP2 needs `libmaxminddb`, and gzip input needs `zlib`. Omit their configure options if you do not need those features.
+
 ### Build from GitHub (Development)
+
+Install the source-build dependencies above, plus Git, Autoconf, Automake, gettext, and autopoint. On Debian or Ubuntu:
+
+```
+$ sudo apt-get install git autoconf automake gettext autopoint
+```
+
+Then clone and build the development branch. Release tarballs already include `configure` and do not need the `autoreconf` step.
 
 ```
 $ git clone https://github.com/allinurl/goaccess.git
 $ cd goaccess
 $ autoreconf -fiv
-$ ./configure --enable-utf8 --enable-geoip=mmdb
+$ ./configure --enable-utf8 --enable-geoip=mmdb --with-zlib
 $ make
 # make install
 ```
 
 ### Distributions
 
-It is easiest to install GoAccess on GNU+Linux using the preferred package manager of your GNU+Linux distribution. Please note that not all distributions will have the latest version of GoAccess available.
+It is easiest to install GoAccess on Linux using your distribution's package manager. Package updates may follow the source release. Check the installed version with `goaccess --version`, or build from the v1.13.1 source archive above.
 
 #### Debian/Ubuntu
 
 ```
+# apt-get update
 # apt-get install goaccess
 ```
 
-**Note:** It is likely this will install an outdated version of GoAccess. To make sure that you're running the latest stable version of GoAccess see alternative option below.
+**Note:** Your distribution may package an older version. The official repository below is another option for Debian and Ubuntu users.
 
 #### Official GoAccess Debian & Ubuntu repository
 
 ```
+$ sudo apt-get update
+$ sudo apt-get install ca-certificates gnupg lsb-release wget
 $ wget -O - https://deb.goaccess.io/gnugpg.key | gpg --dearmor | sudo tee /usr/share/keyrings/goaccess.gpg >/dev/null
 $ echo "deb [signed-by=/usr/share/keyrings/goaccess.gpg arch=$(dpkg --print-architecture)] https://deb.goaccess.io/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/goaccess.list
 $ sudo apt-get update
 $ sudo apt-get install goaccess
 ```
 
-**Note**:
-
--   `.deb` packages in the official repo are available through HTTPS as well. You may need to install `apt-transport-https`.
+On Debian or Ubuntu derivatives, use the codename of the underlying Debian or Ubuntu release in the repository entry. If APT reports a missing or expired signing key, repeat the key import above and run `sudo apt-get update`.
 
 #### Fedora
 
 ```
-# yum install goaccess
+# dnf install goaccess
 ```
 
 #### Arch
@@ -173,31 +195,33 @@ $ sudo apt-get install goaccess
 # emerge net-analyzer/goaccess
 ```
 
-#### OS X / Homebrew
+#### macOS / Homebrew
 
 ```
-# brew install goaccess
+$ brew update
+$ brew install goaccess
 ```
+
+The Homebrew formula includes GeoIP2 support. Supply a compatible City, Country, or ASN database with `--geoip-database`.
 
 #### FreeBSD
 
 ```
-# cd /usr/ports/sysutils/goaccess/ && make install clean
 # pkg install sysutils/goaccess
 ```
 
 #### OpenBSD
 
 ```
-# cd /usr/ports/www/goaccess && make install clean
 # pkg_add goaccess
 ```
 
 #### openSUSE
 
+Check the available packages for your openSUSE release and add the listed repository if needed, then install:
+
 ```
-# zypper ar -f obs://server:http http
-# zypper in goaccess
+# zypper install goaccess
 ```
 
 #### OpenIndiana
@@ -214,102 +238,108 @@ $ sudo apt-get install goaccess
 
 #### Windows
 
-GoAccess can be used in Windows through Cygwin. See Cygwin's packages. Or through the GNU+Linux Subsystem on Windows 10.
+On Windows, install a Linux distribution through Windows Subsystem for Linux (WSL), then follow the Linux instructions above inside that distribution. GoAccess can also run through Cygwin. See the required Cygwin packages.
 
 #### Docker
 
-A Docker image has been updated, capable of directing output from an access log. If you only want to output a report, you can pipe a log from the external environment to a Docker-based process:
+Pull the published image, then pipe an access log into GoAccess to generate a report on the host:
 
 ```
-touch report.html
-cat access.log | docker run --rm -i -v ./report.html:/report.html -e LANG=$LANG allinurl/goaccess -a -o report.html --log-format COMBINED -
+docker pull allinurl/goaccess
+cat access.log | docker run --rm -i -e LANG=$LANG allinurl/goaccess -a -o html --log-format COMBINED - > report.html
 ```
 
-OR real-time
+Or for a real-time report:
 
 ```
-tail -F access.log | docker run -p 7890:7890 --rm -i -e LANG=$LANG allinurl/goaccess -a -o report.html --log-format COMBINED --real-time-html -
+tail -F access.log | docker run -p 7890:7890 --rm -i -e LANG=$LANG allinurl/goaccess -a -o html --log-format COMBINED --real-time-html - > report.html
 ```
 
-There is also documentation how to use docker-compose.
+Serve `report.html` through your web server. The browser must be able to reach the WebSocket endpoint, directly on port 7890 or through a reverse proxy. Use `--ws-url` if its address differs from the report host.
+
+Image updates may follow the source release. Check the image version with `docker run --rm allinurl/goaccess --version`. See also the Docker Compose instructions.
 
 ##### Build in isolated container
 
 You can also build the binary for Debian based systems in an isolated container environment to prevent cluttering your local system with the development libraries:
 
 ```
-$ curl -L "https://github.com/allinurl/goaccess/archive/refs/heads/master.tar.gz" | tar -xz && cd goaccess-master
+$ curl -L "https://github.com/allinurl/goaccess/archive/refs/heads/master.tar.gz" | tar -xz
+$ cd goaccess-master
 $ docker build -t goaccess/build.debian-12 -f Dockerfile.debian-12 .
-$ docker run -i --rm -v $PWD:/goaccess goaccess/build.debian-12 > goaccess
+$ docker run -i --rm -v "$PWD:/goaccess" goaccess/build.debian-12 > goaccess-debian-12
+$ chmod +x goaccess-debian-12
 ```
+
+Use a different output filename from the `goaccess` binary built inside the mounted source directory. The resulting binary needs compatible runtime libraries on the target system.
 
 You can read more about using the docker image in DOCKER.md.
 
 #### Distribution Packages
 
-GoAccess has minimal requirements, it's written in C and requires only ncurses. However, below is a table of some optional dependencies in some distros to build GoAccess from source.
+GoAccess requires ncurses development files and a C build toolchain. Install the optional libraries below for the configure options you enable. Package names may vary by distribution release.
 
 Distro
 
 NCurses
 
-GeoIP (opt)
+GeoIP2 (optional)
 
-GeoIP2 (opt)
+OpenSSL (optional)
 
-OpenSSL (opt)
+zlib (optional)
 
 **Ubuntu/Debian**
 
 libncurses-dev
 
-libgeoip-dev
-
 libmaxminddb-dev
 
 libssl-dev
 
-**RHEL/CentOS**
+zlib1g-dev
+
+**Fedora/RHEL/CentOS**
 
 ncurses-devel
-
-geoip-devel
 
 libmaxminddb-devel
 
 openssl-devel
 
+zlib-devel
+
 **Arch**
 
 ncurses
 
-geoip
-
 libmaxminddb
 
 openssl
+
+zlib
 
 **Gentoo**
 
 sys-libs/ncurses
 
-dev-libs/geoip
-
 dev-libs/libmaxminddb
 
 dev-libs/openssl
+
+sys-libs/zlib
 
 **Slackware**
 
 ncurses
 
-GeoIP
-
 libmaxminddb
 
 openssl
 
-**Note**: You may need to install build tools like `gcc`, `autoconf`, `gettext`, `autopoint` etc. for compiling/building software from source. e.g., `base-devel`, `build-essential`, `"Development Tools"`.
+zlib
+
+GeoIP2 support uses `--enable-geoip=mmdb`, TLS and JWT authentication use `--with-openssl`, and gzip input uses `--with-zlib`. A compatible GeoIP2 database is also needed at runtime for geolocation or ASN filtering.
 
 Storage
 -------
@@ -321,7 +351,7 @@ In-memory storage provides better performance at the cost of limiting the datase
 Command Line / Config Options
 -----------------------------
 
-See **options** that can be supplied to the command or specified in the configuration file. If specified in the configuration file, long options need to be used without prepending `--`.
+See **options** that can be supplied to the command or specified in the configuration file. If specified in the configuration file, long options need to be used without prepending `--`, with a space instead of `=` between the option and its value, for example `compare-window 1d`.
 
 Usage / Examples
 ----------------
@@ -339,7 +369,7 @@ To output to a terminal and generate an interactive report:
 To generate an HTML report:
 
 ```
-# goaccess access.log -a > report.html
+# goaccess access.log -a -o report.html
 ```
 
 To generate a JSON report file:
@@ -394,7 +424,13 @@ Now if we want to add more flexibility to GoAccess, we can use `zcat --force` to
 # zcat --force access.log* | goaccess -
 ```
 
-_Note_: On Mac OS X, use `gunzip -c` instead of `zcat`.
+_Note_: On macOS, use `gunzip -c` instead of `zcat`.
+
+With zlib support enabled at build time, GoAccess can read `.gz` files directly:
+
+```
+# goaccess access.log access.log.1.gz
+```
 
 ### Multi-thread Support
 
@@ -410,13 +446,31 @@ And use `--chunk-size=<256-32768>` to adjust chunk size, the default chunk size 
 # goaccess access.log -o report.html -j 4 --chunk-size=8192
 ```
 
+### Overall comparisons
+
+The overview groups metrics into Traffic, Content & Errors, and Log. It includes Average Bytes per Request and HTTP Error Rate, with interactive comparison charts in the HTML report.
+
+Use `--compare-window` to compare a selected period with the preceding period of equal length. It sets the maximum available window and the initial selection; supported values are `off` (the default), `1h`, `6h`, `12h`, `1d`, `3d`, `7d`, `14d` and `30d`:
+
+```
+# goaccess access.log -o report.html --compare-window=1d
+```
+
+Use the HTML Compare selector, or `w`/`W` in the terminal, to switch between windows within that limit. Static HTML reports can also switch windows. Overall totals and panel date ranges stay the same.
+
+Comparison totals and percentage changes use completed log hours or days, excluding the hour or day in progress. With the newest log entry at 11:30, `1h` compares 10:00 to 11:00 against 09:00 to 10:00. A `1d` comparison uses the previous calendar day against the day before it. The periods advance when a log entry reaches the next hour or day, not simply as wall-clock time passes.
+
+HTML charts extend into the current hour or day using the same retained history. The interval size appears below the selector, and the newest selected interval is labeled **In progress**. For example, at 10:02 a `6h` chart includes the 10:00 to 10:10 interval, updating as requests arrive. The previous sample covers its full interval, so no partial-interval percentage is shown. Comparison totals and change badges continue to use the completed periods. Tooltips stay open and refresh during live updates. This adds a few chart points without increasing retention or changing the five-minute history.
+
+Larger limits retain more history and can use more memory. Both periods need complete history. The first partial hour or day is excluded, and `--keep-last` can limit the available history. Increasing the limit on a restored database requires reprocessing logs or collecting enough new data to cover both periods. The default `off` collects no extra comparison history. Selecting Off in a report hides comparisons while history continues to be collected up to the startup limit.
+
 ### Real-time HTML outputs
 
-GoAccess has the ability the output real-time data in the HTML report. You can even email the HTML file since it is composed of a single file with no external file dependencies, how neat is that!
+GoAccess can output real-time data in a single HTML file with no external asset dependencies. You can share the file, and live updates work while the browser can reach the running GoAccess WebSocket server.
 
 The process of generating a real-time HTML report is very similar to the process of creating a static report. Only `--real-time-html` is needed to make it real-time.
 
-The General panel displays `Total Requests / Req/s` while following live logs. The request rate is sampled once per second from changes in Total Requests and starts after the initial import, so historical parsing speed is not reported as live traffic. `--html-refresh` controls how often those samples reach the browser, not the sampling window itself.
+The General panel displays Total Requests and live Req/s as separate cards in the Log group while following live logs. The request rate is sampled once per second from changes in Total Requests and starts after the initial import, so historical parsing speed is not reported as live traffic. `--html-refresh` controls how often those samples reach the browser, not the sampling window itself.
 
 ```
 # goaccess access.log -o /usr/share/nginx/html/your_site/report.html --real-time-html
@@ -442,7 +496,9 @@ And to bind the WebSocket server to a different address other than 0.0.0.0, you 
 # goaccess access.log -o report.html --real-time-html --addr=127.0.0.1
 ```
 
-**Note**: To output real time data over a TLS/SSL connection, you need to use `--ssl-cert=<cert.crt>` and `--ssl-key=<priv.key>`.
+**Note**: To output real-time data over a TLS/SSL connection, build with `--with-openssl` and use `--ssl-cert=<cert.crt>` and `--ssl-key=<priv.key>`.
+
+WebSocket JWT authentication also requires OpenSSL support. In v1.13, configured `--ws-auth` secrets must be at least 32 bytes long. GoAccess stops at startup if a configured secret is missing, too short, or unreadable. Generate a suitable random secret with `openssl rand -hex 32`, and replace any shorter secret before upgrading. See the authentication options for local JWTs, external verification, and token refresh.
 
 ### Filtering
 
@@ -558,7 +614,7 @@ To do the opposite and only keep traffic from specific networks, use `--include-
 # goaccess access.log --geoip-database=/usr/local/share/GeoIP/GeoLite2-ASN.mmdb --include-asn=AS15169
 ```
 
-Exclusions apply to records as they are read, so they won't remove matching records already restored from persistent storage.
+ASN filters apply to records as they are read. They do not change records already restored from persistent storage.
 
 ### Tips
 
@@ -589,18 +645,20 @@ We receive many questions and issues that have been answered previously.
 
 GoAccess has the ability to process logs incrementally through its internal storage and dump its data to disk. It works in the following way:
 
-1.  A dataset must be persisted first with `--persist`, then the same dataset can be loaded with.
-2.  `--restore`. If new data is passed (piped or through a log file), it will append it to the original dataset.
+1.  Save a dataset with `--persist`.
+2.  Load it with `--restore`. New data passed through a pipe or log file is appended to the restored dataset. Add `--persist` to save the updated data.
 
 The `--http-method` and `--http-protocol` settings must match those used to create the database because they determine how request keys are grouped. A restore with mismatched settings is rejected, while databases created before GoAccess recorded this metadata report a warning instead.
 
 ##### NOTES
 
-GoAccess keeps track of inodes of all the files processed (assuming files will stay on the same partition), in addition, it extracts a snippet of data from the log along with the last line parsed of each file and the timestamp of the last line parsed. e.g., `inode:29627417|line:20012|ts:20171231235059`
+GoAccess stores each file's inode, size, parsed line count, latest timestamp and a SHA-256 fingerprint of its prefix. The fingerprint replaces raw log snippets in persisted resume markers. Older markers are converted when the database is next saved; use an updated GoAccess to resume from that database.
 
-First, it compares if the snippet matches the log being parsed, if it does, it assumes the log hasn't changed drastically, e.g., hasn't been truncated. If the inode does not match the current file, it parses all lines. If the current file matches the inode, it then reads the remaining lines and updates the count of lines parsed and the timestamp. As an extra precaution, it won't parse log lines with a timestamp ≤ than the one stored.
+For a recognized file that has grown, GoAccess skips previously parsed lines and processes the appended records. If the stored prefix no longer matches, it falls back to timestamp checks to avoid counting records twice.
 
-Piped data works based off the timestamp of the last line read. For instance, it will parse and discard all incoming entries until it finds a timestamp >= than the one stored.
+Piped input uses the latest persisted timestamp. Each incoming record is checked independently, including records arriving out of order; records at or before that timestamp are skipped.
+
+With `--anonymize-ip`, host addresses are masked before aggregation and persistence while distinct visitors remain separately counted. Keep the generated `IP_PRIVACY.key` with the database when backing up or moving it; restoration requires that key. Visitor fingerprints are pseudonymous, so protect the database and key as sensitive data. This option does not remove personal data from other fields, such as URLs or referrers.
 
 ##### Examples
 

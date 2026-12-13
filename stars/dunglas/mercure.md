@@ -1,6 +1,6 @@
 ---
 project: mercure
-stars: 5372
+stars: 5378
 description: 🪽 An open, easy, fast, reliable and battery-efficient solution for real-time communications
 url: https://github.com/dunglas/mercure
 ---
@@ -12,6 +12,7 @@ Mercure is a protocol for pushing data updates to web browsers and other HTTP cl
 -   Getting started
 -   Full documentation
 -   Demo
+-   Managed hub: Mercure Cloud
 
 The protocol is maintained in this repository and is also available as an Internet-Draft.
 

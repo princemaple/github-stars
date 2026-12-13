@@ -1,6 +1,6 @@
 ---
 project: reqable-app
-stars: 7021
+stars: 7062
 description: Reqable issue track repo
 url: https://github.com/reqable/reqable-app
 ---

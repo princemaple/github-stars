@@ -1,6 +1,6 @@
 ---
 project: firecracker
-stars: 38365
+stars: 38473
 description: Secure and fast microVMs for serverless computing.
 url: https://github.com/firecracker-microvm/firecracker
 ---
@@ -169,7 +169,7 @@ You can get in touch with the Firecracker community in the following ways:
 
 -   Security-related issues, see our security policy document.
 -   Chat with us on our Slack workspace _Note: most of the maintainers are on a European time zone._
--   Open a GitHub issue in this repository.
+-   Open a GitHub issue in this repository for a problem you have hit using Firecracker or a feature your use case needs (see CONTRIBUTING.md first; AI coding agents, see AGENTS.md).
 -   Email the maintainers at firecracker-maintainers@amazon.com.
 
 When communicating within the Firecracker community, please mind our code of conduct.

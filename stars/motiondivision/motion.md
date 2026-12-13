@@ -1,6 +1,6 @@
 ---
 project: motion
-stars: 36119
+stars: 36345
 description: A modern animation library for React and JavaScript
 url: https://github.com/motiondivision/motion
 ---
@@ -133,8 +133,6 @@ Become a sponsor
 ### Partners
 
 Motion powers the animations for all websites built with Framer, the web builder for creative pros. The Motion website itself is built on Framer, for its delightful canvas-based editing and powerful CMS features.
-
-Motion drives the animations on the Cursor homepage, and is working with Cursor to bring powerful AI workflows to the Motion examples and docs.
 
 Motion collaborates with Figma to ensure code export stability.
 

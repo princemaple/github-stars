@@ -1,6 +1,6 @@
 ---
 project: crush
-stars: 29277
+stars: 29641
 description: Glamourous agentic coding for all 💘
 url: https://github.com/charmbracelet/crush
 ---
@@ -26,7 +26,7 @@ Features
 -   **Extensible:** add capabilities via MCPs (`http`, `stdio`, and `sse`)
 -   **Channel-Ready:** MCP servers can push real-time events into your session via Claude Channels — CI failures, webhooks, and more, acting on them without you typing a thing
 -   **Works Everywhere:** first-class support in every terminal on macOS, Linux, Windows (PowerShell and WSL), Android, FreeBSD, OpenBSD, and NetBSD
--   **Industrial Grade:** built on the Charm ecosystem, powering 25k+ applications, from leading open source projects to business-critical infrastructure
+-   **Industrial Grade:** built on the Charm ecosystem, powering 40k+ applications, from leading open source projects to business-critical infrastructure
 
 Installation
 ------------
@@ -42,6 +42,9 @@ yay -S crush
 
 # Windows (Winget)
 winget install charmbracelet.crush
+
+# FreeBSD
+pkg install crush
 
 # Go
 go install github.com/charmbracelet/crush@latest
@@ -75,6 +78,10 @@ Everything else lives at crush.charm.land:
 -   Reference: CLI and environment variables
 
 Crush also ships with a builtin skill for configuring itself, so most of the time you can just tell it what you want.
+
+### By the Way
+
+Is there a provider you’d like to see in Crush? Is there an existing model that needs an update?
 
 Crush’s default model listing is managed in Catwalk, a community-supported, open source repository of Crush-compatible models, and you’re welcome to contribute.
 

@@ -1,6 +1,6 @@
 ---
 project: edgeever
-stars: 4035
+stars: 4271
 description: AI-native note-taking app & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.
 url: https://github.com/tianma-if/edgeever
 ---
@@ -83,7 +83,7 @@ Core Capabilities & Features
 **Omni-Channel Capture, Connectors & Migration**
 
 • **Browser Clipping & 20+ Platform Parsers**: Extract clean articles, clip text/image selections, capture custom webpage regions, and adjust notebooks/tags after saving; purpose-built parsers for Xiaohongshu, X, Instagram, Zhihu, Reddit, GitHub, Discourse, Feishu Docs, YouTube, Bilibili, and more  
-• **External Connectors**: Native integration with Notion and Feishu / Lark Docs (browsing, incremental pull, conflict-guarded two-way push, and scheduled bidirectional sync) plus desktop IMAP email ingestion by folder/sender/subject rules, with linked source badges on notes  
+• **External Connectors**: Native integration with Notion and Feishu / Lark Docs (scheduled bidirectional sync) plus desktop IMAP email ingestion by folder/sender/subject rules, with linked source badges on notes; more connectors are on the way—community PRs welcome  
 • **Mobile Share, Desktop Capture & WeChat Archiving**: Save photos and articles via the mobile share sheet; capture screen regions directly into notes via a global desktop shortcut; archive merged WeChat chat transcripts in one click with timestamps, quotes, and media  
 • **One-Click Third-Party & Spreadsheet Migration**: Native GUI import for Evernote, Obsidian, Notion, SiYuan, flomo, Joplin, Markdown folders, and CSV / XLSX worksheets (as multi-dimensional tables) with full hierarchies and attachments
 
@@ -102,16 +102,16 @@ Core Capabilities & Features
 
 **Plugin & Theme Ecosystem**
 
-• **Community Marketplace & Cross-Device Sync**: Install extensions in one click from the official/community marketplace (with download counts, update-time sorting, and prefilled GitHub PR submissions), GitHub repositories, or a Manifest URL, syncing installed plugins and themes across web and desktop workspaces  
+• **Community Marketplace & Cross-Device Sync**: Install extensions in one click from the official/community marketplace, GitHub repositories, or a Manifest URL, syncing installed plugins and themes across web and desktop workspaces  
 • **Full-Featured Plugin API (`@edgeever/plugin-api`)**: Programmatic access to notes, templates, attachments, editor selections & custom embeds, sidebar panels, global commands, built-in AI, and desktop scheduled tasks  
-• **Codeless Themes & Host-Managed Settings**: Declarative JSON theme packages customizing the UI and rich-text code blocks (synced across desktop windows), plus host-rendered plugin settings forms, isolated key-value storage, and encrypted secrets management
+• **Codeless Themes**: Declarative JSON theme packages customizing the UI and rich-text code blocks (synced across desktop windows)
 
 **Multi-Device Sync & Self-Hosted Foundation**
 
 • **Cross-Platform Instant Sync, Offline-First & 9 UI Languages**: Official apps for Web, macOS, Windows, Linux, iOS, and Android with no device limits and 9 built-in UI languages; smooth offline writing with incremental sync, backed by SQLite and lossless ZIP import & export  
 • **Zero-Cost Serverless & Docker Self-Hosting**: Run 100% free on Cloudflare (~150k short notes & ~50k images), or deploy the exact same codebase on a private VPS / NAS with Docker in one click  
 • **Storage Extension & Image Hosting**: S3-compatible object storage (OSS) per instance; direct uploads via PicGo / PicList on desktop and CloudFlare ImgBed on web and desktop  
-• **Desktop Auto-Backup & Enterprise Security**: Scheduled local backups (multi-snapshot retention, optional `.edgeever.enc` encryption, and WebDAV off-site sync); multi-account workspace isolation with internal read-only sharing, brute-force rate limiting, TOTP 2FA, and session management
+• **Desktop Auto-Backup & Enterprise Security**: Scheduled local backups (multi-snapshot retention, optional `.edgeever.enc` encryption, and WebDAV off-site sync for triple local + server + off-site protection); multi-account workspace isolation with internal read-only sharing, brute-force rate limiting, TOTP 2FA, and session management
 
 More Than Notes
 ---------------
@@ -317,7 +317,7 @@ Welcome to the EdgeEver community, bringing together developers and creators exp
 Related Projects
 ----------------
 
--   LeeeFReader — An e-book reader by the same author that can automatically sync your book highlights and excerpts to EdgeEver.
+-   Leeef Reader — An open-source cross-platform e-book reader by the same author with native MCP support that automatically syncs book excerpts and reading stats to EdgeEver.
 
 Friendly Links
 --------------
@@ -344,7 +344,7 @@ Acknowledgements
 Trademark and Brand Use
 -----------------------
 
-The EdgeEver name, logo, and other brand identifiers distinguish the official project. Forks and modified versions may state that they are based on EdgeEver, but must not imply official status or mislead users. The open-source license does not grant trademark rights; other uses require prior written permission from the project maintainers.
+The EdgeEver name, logo, and other brand identifiers distinguish the official project. Forks and modified versions may state that they are based on EdgeEver, but must not imply official status or mislead users. The open-source license does not grant trademark rights; other uses require prior written permission from the project maintainers. For full guidelines—including branding requirements when distributing modified clients or third-party integrations—see TRADEMARK.md.
 
 Disclaimer
 ----------

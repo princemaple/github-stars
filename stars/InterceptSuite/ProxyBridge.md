@@ -1,6 +1,6 @@
 ---
 project: ProxyBridge
-stars: 7587
+stars: 7746
 description: Proxy Client to force proxy to any Windows, MacOS, Linux, Android & iOS Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
@@ -34,14 +34,31 @@ _If you find ProxyBridge useful, consider sponsoring to support ongoing developm
 Download
 --------
 
-**Download ProxyBridge**  
-Windows x64 · macOS (x64 & arm64) · Linux (x64 & ARM64)
+  
 
-The Android app is in closed testing on Google Play. To get access, join the ProxyBridge testers group with the Google account you use on your phone, then install the app from Google Play. You can also build it from source, see Android.
+Platform
 
-The iOS app is still in testing, so there is no public release for it yet. You can build it from source, see iOS.
+Requirements
 
-Older versions
+Windows
+
+Windows 10 or 11 (x64), or Windows Server 2016 or later (x64)
+
+macOS
+
+macOS 13 or later, Intel (x64) and Apple silicon (ARM64)
+
+Linux
+
+x64 or ARM64, kernel 5.11 or later with BTF and cgroup v2 (Ubuntu 22.04, Debian 12, RHEL 9 and newer). WSL is not supported
+
+Android
+
+Android 10 (API 29) or later
+
+iOS
+
+iOS 16 or later
 
 Caution
 

@@ -1,6 +1,6 @@
 ---
 project: cypress
-stars: 51081
+stars: 51062
 description: Fast, easy and reliable testing for anything that runs in a browser.
 url: https://github.com/cypress-io/cypress
 ---

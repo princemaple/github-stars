@@ -1,6 +1,6 @@
 ---
 project: v2ray-wss
-stars: 3791
+stars: 3789
 description: A proxy script with multiple protocols.
 url: https://github.com/yeahwu/v2ray-wss
 ---

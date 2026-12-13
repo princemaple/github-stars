@@ -208,7 +208,7 @@ defmodule HTTP1Pool do
          {:ok, conn} <- Mint.HTTP1.set\_mode(conn, :active) do
       {:ok, conn, pool\_state}
     else
-      {:error, \_} \-> {:remove, :closed, pool\_state}
+      \_ \-> {:remove, :closed, pool\_state}
     end
   end
 

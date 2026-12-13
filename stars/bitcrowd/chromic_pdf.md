@@ -69,7 +69,7 @@ ChromicPDF is a supervision tree (rather than an application). You will need to 
 
 def deps do
   \[
-    {:chromic\_pdf, "~> 1.17"}
+    {:chromic\_pdf, "~> 1.18"}
   \]
 end
 

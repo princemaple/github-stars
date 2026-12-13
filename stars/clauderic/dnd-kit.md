@@ -1,6 +1,6 @@
 ---
 project: dnd-kit
-stars: 17912
+stars: 17936
 description: The modern toolkit for building drag and drop interfaces
 url: https://github.com/clauderic/dnd-kit
 ---

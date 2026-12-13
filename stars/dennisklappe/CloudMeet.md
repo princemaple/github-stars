@@ -1,6 +1,6 @@
 ---
 project: CloudMeet
-stars: 567
+stars: 571
 description: Open-source Calendly alternative running on Cloudflare's free tier. Meeting scheduler with Google Calendar and Outlook sync.
 url: https://github.com/dennisklappe/CloudMeet
 ---
@@ -275,7 +275,13 @@ your global availability
 
 Own weekly hours for this event type only
 
-Existing installs need migration `0009_event_type_overrides.sql`; the deploy workflow applies it automatically.
+Google calendars
+
+your global calendar selection
+
+Only events in the checked Google calendars block times for this event type
+
+Existing installs need migrations `0009_event_type_overrides.sql` and `0010_event_type_google_calendars.sql`; the deploy workflow applies them automatically.
 
 Manual Deployment
 -----------------

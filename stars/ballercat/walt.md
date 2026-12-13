@@ -1,6 +1,6 @@
 ---
 project: walt
-stars: 4626
+stars: 4625
 description: :zap: Walt is a JavaScript-like syntax for WebAssembly text format :zap:
 url: https://github.com/ballercat/walt
 ---

@@ -1,6 +1,6 @@
 ---
 project: localsend
-stars: 102380
+stars: 103631
 description: An open-source cross-platform alternative to AirDrop
 url: https://github.com/localsend/localsend
 ---
@@ -106,12 +106,6 @@ DEB
 AppImage
 
 Read more about distribution channels.
-
-Windows binaries are signed. Read more about the Code signing policy.
-
-Caution
-
-**Unofficial MSIX preview:** you can try builds from the latest commits at localsend.ob-buff.dev. Stability is not guaranteed and all custom code tweaks are listed on that site.
 
 **Compatibility**
 
@@ -273,11 +267,9 @@ We welcome contributions from anyone interested in helping improve LocalSend. If
 
 ### Translation
 
-You can help translate LocalSend into other languages. We use the Weblate platform to manage translations.
+You can help translate LocalSend into other languages by forking this repository and opening a pull request.
 
-Alternatively, you can also contribute by forking this repository and adding translations manually.
-
-The translations are located in the app/assets/i18n directory. Edit the `_missing_translations_<locale>.json` or `strings_<locale>.i18n.json` file to add or update translations.
+The translations are located in the app/assets/i18n directory. Edit the `_missing_translations_<locale>.json` or `<locale>.json` file to add or update translations.
 
 **_Take note:_ Fields decorated with `@` are not meant to be translated; they are not used in the app in any way, being merely informative text about the file or to give context to the translator.**
 

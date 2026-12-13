@@ -1,6 +1,6 @@
 ---
 project: pyo3
-stars: 16480
+stars: 16544
 description: Rust bindings for the Python interpreter
 url: https://github.com/PyO3/pyo3
 ---
@@ -234,6 +234,7 @@ Examples
 -   tzfpy _A fast package to convert longitude/latitude to timezone name._
 -   toml-rs _A High-Performance TOML v1.0.0 and v1.1.0 parser for Python written in Rust._
 -   utiles _Fast Python web-map tile utilities_
+-   workclock _Business-time arithmetic (working hours, SLAs, shifts, holidays, time zones), with a compatibility layer for businesstimedelta._
 
 Articles and other media
 ------------------------

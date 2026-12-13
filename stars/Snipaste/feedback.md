@@ -1,6 +1,6 @@
 ---
 project: feedback
-stars: 3794
+stars: 3812
 description: Feedback & wiki for Snipaste https://snipaste.com
 url: https://github.com/Snipaste/feedback
 ---

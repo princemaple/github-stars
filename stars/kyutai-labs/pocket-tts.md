@@ -1,6 +1,6 @@
 ---
 project: pocket-tts
-stars: 10512
+stars: 10589
 description: A TTS that fits in your CPU (and pocket)
 url: https://github.com/kyutai-labs/pocket-tts
 ---
@@ -234,8 +234,8 @@ Pocket TTS is small enough to run directly in your browser in WebAssembly/JavaSc
 -   pocket-tts by @babybirdprd: Candle version (Rust) with WebAssembly and PyO3 bindings, meaning it can run on the web too.
 -   jax-js by @ekzhang: Using jax-js, a ML library for the web. Demo here
 
-Alterative implementations
---------------------------
+Alternative implementations
+---------------------------
 
 -   pocket-tts-mlx by @jishnuvenugopal - MLX backend optimized for Apple Silicon
 -   pocket-tts-xn by @LaurentMazare - A Rust port of Pocket TTS implemented with XN.

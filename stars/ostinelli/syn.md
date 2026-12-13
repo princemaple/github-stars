@@ -1,6 +1,6 @@
 ---
 project: syn
-stars: 705
+stars: 704
 description: A scalable global Process Registry and Process Group manager for Erlang and Elixir.
 url: https://github.com/ostinelli/syn
 ---
@@ -17,6 +17,8 @@ Syn is a replacement for Erlang/OTP global's registry and pg modules. The main d
 -   Syn implements cluster-wide callbacks on the main events, which are also properly triggered after net splits.
 
 \[Documentation\]
+
+Coming from Elixir's `Registry`? Read this guide.
 
 Introduction
 ------------
@@ -67,7 +69,7 @@ Installation
 Add it to your deps:
 
 defp deps do
-  \[{:syn, "~> 3.5"}\]
+  \[{:syn, "~> 3.7"}\]
 end
 
 #### Erlang
@@ -75,13 +77,13 @@ end
 If you're using rebar3, add `syn` as a dependency in your project's `rebar.config` file:
 
 {deps, \[
-  {syn, {git, "git://github.com/ostinelli/syn.git", {tag, "3.5.0"}}}
+  {syn, {git, "git://github.com/ostinelli/syn.git", {tag, "3.7.0"}}}
 \]}.
 
 Or, if you're using Hex.pm as package manager (with the rebar3\_hex plugin):
 
 {deps, \[
-  {syn, "3.5.0"}
+  {syn, "3.7.0"}
 \]}.
 
 Ensure that `syn` is started with your application, for example by adding it in your `.app` file to the list of `applications`:
@@ -175,20 +177,20 @@ true
 Shell got "hello lombardy!"
 ok
 
-⚠️ Upgrading to 3.5 from an earlier version
--------------------------------------------
+⚠️ Upgrading from 3.4 or earlier
+--------------------------------
 
-Syn 3.5 nodes don't sync with nodes running Syn 3.4 or earlier. The two versions ignore each other's messages.
+Nodes running Syn 3.5 or later don't sync with nodes running Syn 3.4 or earlier. The two sides ignore each other's messages.
 
-A cluster that runs both versions behaves as two separate clusters, one per version. Each has its own registry and its own process groups. While both versions run:
+A cluster that runs both versions behaves as two separate clusters, one per side. Each has its own registry and its own process groups. While both versions run:
 
--   The same name can be registered once on each side, so two processes can hold it at the same time. Syn doesn't resolve this conflict. It ends when the nodes of one version stop.
+-   The same name can be registered once on each side, so two processes can hold it at the same time. Syn doesn't resolve this conflict. It ends when the nodes of one side stop.
 -   A process group only has the members of its own side, and a message published to it only reaches those.
--   A call for a process on a node of the other version fails. On a 3.5 node it raises `{invalid_remote_scope, Scope, Node}`. On an older node the calling process exits with `{case_clause, undefined}`.
--   Each node logs a warning for every message it gets from the other version. On a 3.5 node the warning has the event `incompatible_version`, with the version and the node the message comes from.
--   `syn:subcluster_nodes/2` only lists the nodes of the same version.
+-   A call for a process on a node of the other side fails. On a 3.5 or later node it raises `{invalid_remote_scope, Scope, Node}`. On a 3.4 or earlier node the calling process exits with `{case_clause, undefined}`.
+-   Each node logs a warning for every message it gets from the other side. On a 3.5 or later node the warning has the event `incompatible_version`, with the version and the node the message comes from.
+-   `syn:subcluster_nodes/2` only lists the nodes of the same side.
 
-The changelog lists what else differs from 3.4.
+The changelog lists what else changed since 3.4.
 
 Contributing
 ------------
@@ -197,7 +199,7 @@ So you want to contribute? That's great! Please follow the guidelines below. It 
 
 Before implementing a new feature, please submit a ticket to discuss what you intend to do. Your feature might already be in the works, or an alternative implementation might have already been discussed.
 
-Do not commit to master in your fork. Provide a clean branch without merge commits. Every pull request should have its own topic branch. In this way, every additional adjustments to the original pull request might be done easily, and squashed with `git rebase -i`. The updated branch will be visible in the same pull request, so there will be no need to open new pull requests when there are changes to be applied.
+Do not commit to main in your fork. Provide a clean branch without merge commits. Every pull request should have its own topic branch. In this way, every additional adjustments to the original pull request might be done easily, and squashed with `git rebase -i`. The updated branch will be visible in the same pull request, so there will be no need to open new pull requests when there are changes to be applied.
 
 Ensure that proper testing is included. To run Syn tests you simply have to be in the project's root directory and run:
 

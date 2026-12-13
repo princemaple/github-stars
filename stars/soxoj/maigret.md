@@ -1,6 +1,6 @@
 ---
 project: maigret
-stars: 41621
+stars: 41916
 description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
 url: https://github.com/soxoj/maigret
 ---
@@ -37,9 +37,9 @@ _**Go beyond account enumeration.** WebVetted turns an email or username into a 
 **RapidProxy** provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction. 90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic.  
 **Special Offer**: Try it free — Plans from $0.65/GB. Use code **RAPID10** for 10% off.
 
-**Your logo here**
+**Swiftproxy** provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code **PROXY90**.
 
-**This spot is open.** Maigret is used by OSINT researchers, journalists and investigators. If your product is made for them, it could be here: maigret@soxoj.com
+**User Scanner:** Email & phone carrier lookups, data breach intel, and Google Maps activity. Get Started Free →
 
 Contents
 --------
@@ -258,6 +258,7 @@ See the full library usage guide for a working example, async patterns, and how 
 
 -   `--parse URL` — parse a profile page, extract IDs/usernames, and use them to kick off a recursive search.
 -   `--permute` — generate likely username variants from two or more inputs (e.g. `john doe` → `johndoe`, `j.doe`, …) and search for all of them.
+-   `--confidence` — label every found account `high`, `medium` or `low` by the evidence behind it: extracted profile data or both page markers, a single marker or a page that names the user, or just a status code. See confidence levels.
 -   `--self-check [--auto-disable]` — verify `usernameClaimed` / `usernameUnclaimed` pairs against live sites for maintainers auditing the database.
 -   `--ai` / `--ai-model` — run the AI analysis over the search results and stream a short investigation summary to the terminal.
 

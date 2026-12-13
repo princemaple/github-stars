@@ -1,6 +1,6 @@
 ---
 project: wekan
-stars: 21184
+stars: 21189
 description: FLOSS kanban, built with Meteor. Official Public Support at GitHub issues only. Official Private Pre-Paid Support at https://wekan.fi/commercial-support/ only. Translation PRs to imports/i18n/data/en.i18n.json, other translations at https://app.transifex.com/wekan/wekan . No telemetry.
 url: https://github.com/wekan/wekan
 ---
@@ -30,9 +30,24 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
 -   WeKan ® has been translated into 234 locale catalogs; 234 have non-English text for over 90% of source keys. This measures text coverage, not translation quality; language review and remaining translations are ongoing.
 -   Databases:
     -   FerretDB v1 with SQLite, the default on every platform - bundle, Docker, Snap and Kubernetes - so no database server is needed.
-    -   FerretDB v1 with PostgreSQL works; with MySQL, MariaDB or SAP HANA it is experimental.
-    -   MongoDB 6, 7, 8 and 9. MongoDB refuses to start on Linux kernels 6.19 to 7.0.13, which FerretDB is not affected by.
-    -   All of them - SAP HANA only when asked - answer the same 110-query conformance catalogue the same way, checked by EVERYTHING in build.sh and build.bat.
+    -   FerretDB v1 versions that passed the WeKan database checks on December 9, 2026:
+        -   SQLite: 3.54.1 (embedded).
+        -   PostgreSQL: 14, 15, 16, 17, 18, 19.0.
+        -   pgrust: 0.4 beta.
+        -   YugabyteDB YSQL: 2025.2.6.0-b111, 2026.1.3.2-b1.
+        -   MySQL: 8.0, 8.4, 9.7.4, 26.10.0.
+        -   MariaDB: 10.11, 11.4, 11.8, 12.3.4, 13.1.2.
+        -   Percona Server for MySQL: 8.0, 8.4.
+        -   TiDB: 7.5.1.
+        -   Dolt SQL Server: 2.8.0.
+        -   Firebird: 3.0, 4.0, 5.0.
+        -   Oracle Database: 21c XE (21.3), 26ai Free.
+        -   Microsoft SQL Server: 2017, 2019, 2022, 2025.
+        -   SAP HANA Express: 2.0 SPS 08 (revision 88, image `2.00.088.00.20251110.1`).
+        -   Turso Database: Go bindings `v0.8.4`, local database file.
+        -   DuckDB: Go driver `v2.20001.0`, local database file.
+        -   libSQL Server: `sqld 0.24.33`, official Docker image.
+    -   Direct MongoDB 6, 7, 8 and 9 pass database checks. MongoDB refuses to start on some Linux kernels from 6.19 to 7.0.13. See the database matrix.
 -   Features:
     -   Real-time user interface
     -   Help button: a ? at every feature place - board views, sidebar, Board and Member Settings, card sections, Admin Panel panes - shows What is it? and How it works? in your own language

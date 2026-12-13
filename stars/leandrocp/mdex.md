@@ -1,6 +1,6 @@
 ---
 project: mdex
-stars: 458
+stars: 460
 description: Markdown for Elixir. Fast, Extensible, Phoenix-native. AI-ready. Built on top of comrak, ammonia, lumis, and syntect.
 url: https://github.com/leandrocp/mdex
 ---

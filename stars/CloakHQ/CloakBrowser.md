@@ -1,6 +1,6 @@
 ---
 project: CloakBrowser
-stars: 35486
+stars: 35837
 description: Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 50+ tests passed.
 url: https://github.com/CloakHQ/CloakBrowser
 ---
@@ -92,7 +92,7 @@ npm install cloakbrowser puppeteer-core
 
 dotnet add package CloakBrowser
 
-> Community-maintained .NET client built on Microsoft.Playwright. See `dotnet/README.md` for the full API.
+> .NET 8 / C# client built on Microsoft.Playwright, mirroring the Python and JS wrappers. See `dotnet/README.md` for the full API.
 
 * * *
 
@@ -290,7 +290,7 @@ UA string
 
 `HeadlessChrome`
 
-**`Chrome/156.0.0.0`**
+**`Chrome/158.0.0.0`**
 
 No headless leak
 
@@ -1586,6 +1586,11 @@ certutil -d sql:$HOME/.pki/nssdb -N --empty-password   # only if ~/.pki/nssdb ha
 certutil -d sql:$HOME/.pki/nssdb -A -t C,, -n proxy-ca -i /path/to/proxy-ca.pem
 
 1.  **Proxy credentials are sent after a `407` challenge.** Like regular Chrome, the browser sends the proxy username and password only when the proxy answers `407 Proxy Authentication Required`. If the proxy refuses the connection with another status (for example `403`), the credentials are never sent and the launch fails. curl sends credentials up front, so curl working through the proxy doesn't prove the browser will.
+2.  **If the proxy refuses the browser's own connections, put a local relay in front of it.** Some sandboxes run an egress proxy that accepts curl and Python but answers the browser's `CONNECT` with `403` (e.g. `policy_denied`). A local TCP relay gets through:
+
+socat TCP-LISTEN:3129,bind=127.0.0.1,reuseaddr,fork TCP:proxy-host:3128 &
+
+Then launch with `proxy="http://user:pass@127.0.0.1:3129"`. Any local TCP relay works (a few lines of Python do the same if `socat` isn't installed).
 
 `cloakbrowser info` shows "Launch: ✓" when the binary runs (`--version`). That check doesn't contact the license server or use your proxy.
 

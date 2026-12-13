@@ -1,6 +1,6 @@
 ---
 project: scenic
-stars: 2060
+stars: 2061
 description: Core Scenic library
 url: https://github.com/ScenicFramework/scenic
 ---

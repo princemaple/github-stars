@@ -1,14 +1,14 @@
 ---
 project: opendataloader-pdf
-stars: 30385
-description: PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.
+stars: 30452
+description: PDF Parser for AI-ready data. Open-source.
 url: https://github.com/opendataloader-project/opendataloader-pdf
 ---
 
 OpenDataLoader PDF
 ==================
 
-**PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.**
+**PDF Parser for AI-ready data. Open-source.**
 
 🔍 **PDF parser for AI data extraction** — Extract Markdown, JSON (with bounding boxes), and HTML from any PDF. #1 in benchmarks (0.907 overall). Deterministic local mode + AI hybrid mode for complex pages.
 
@@ -16,13 +16,6 @@ OpenDataLoader PDF
 -   **Scanned PDFs and OCR?** — Yes. Built-in OCR (80+ languages) in hybrid mode. Works with poor-quality scans at 300 DPI+ (hybrid mode)
 -   **Tables, formulas, images, charts?** — Yes. Complex/borderless tables, LaTeX formulas, and AI-generated picture/chart descriptions all via hybrid mode (hybrid mode)
 -   **How do I use this for RAG?** — `pip install opendataloader-pdf`, convert in 3 lines. Outputs structured Markdown for chunking, JSON with bounding boxes for source citations, and HTML. LangChain integration available. Python, Node.js, Java SDKs (quick start | LangChain)
-
-♿ **PDF accessibility automation** — Auto-tag untagged PDFs into screen-reader-ready Tagged PDFs at scale. First open-source tool to generate Tagged PDFs end-to-end.
-
--   **What's the problem?** — Accessibility regulations are now enforced worldwide. Manual PDF remediation costs $50–200 per document and doesn't scale (regulations)
--   **What's free?** — Layout analysis + auto-tagging (Apache 2.0). Untagged PDF in → Tagged PDF out. No proprietary SDK dependency (auto-tagging)
--   **What about PDF/UA compliance?** — Converting Tagged PDF to PDF/UA-1 or PDF/UA-2 is an enterprise add-on. Auto-tagging generates the Tagged PDF; PDF/UA export is the final step (pipeline)
--   **Why trust this?** — Built in collaboration with Dual Lab (veraPDF developers) based on PDF Association specifications, best practice guides and expertise of the PDF Community. Auto-tagging follows the Well-Tagged PDF specification, validated with veraPDF (collaboration)
 
 Get Started in 30 Seconds
 -------------------------
@@ -64,12 +57,6 @@ Shipped
 Hybrid mode routes complex pages to AI backend (#1 in benchmarks)
 
 Shipped
-
-**Manual PDF remediation cost** — Accessibility regulations (EAA, ADA, Section 508) demand Tagged PDFs. Manual remediation costs $50–200/doc
-
-Auto-tag untagged PDFs into Tagged PDFs (free, Apache 2.0). Foundation for PDF/UA workflows; full PDF/UA-1/2 export is an enterprise add-on
-
-Auto-tag: Shipped. PDF/UA export: Enterprise
 
 Capability Matrix
 -----------------
@@ -148,6 +135,12 @@ Yes
 
 Free
 
+Auto-tagging (untagged PDF → Tagged PDF)
+
+Yes, in OpenDataLoader PDF Accessure
+
+Free
+
 AI safety (prompt injection filtering)
 
 Yes
@@ -159,26 +152,6 @@ Header/footer/watermark filtering
 Yes
 
 Free
-
-**Accessibility**
-
-Auto-tagging → Tagged PDF for untagged PDFs
-
-Yes
-
-Free (Apache 2.0)
-
-PDF/UA-1, PDF/UA-2 export
-
-💼 Available
-
-Enterprise
-
-Accessibility studio (visual editor)
-
-💼 Available
-
-Enterprise
 
 **Limitations**
 
@@ -466,16 +439,6 @@ Hybrid + heading levels
 
 `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/`
 
-Untagged PDFs needing accessibility
-
-Auto-tagging → Tagged PDF
-
-`pip install opendataloader-pdf`
-
-None needed
-
-`opendataloader-pdf --format tagged-pdf file1.pdf file2.pdf folder/`
-
 Quick Start
 -----------
 
@@ -674,7 +637,7 @@ Output in JSON:
 
 ### Chart & Image Description
 
-Generate AI descriptions for charts and images — useful for RAG search and accessibility alt text:
+Generate AI descriptions for charts and images — useful for RAG search and alt text:
 
 # Server
 opendataloader-pdf-hybrid --enrich-picture-description
@@ -769,6 +732,8 @@ Plain text extraction
 
 Combine formats: `format="json,markdown"`
 
+The tagged PDF output (`--format tagged-pdf`) moved to OpenDataLoader PDF Accessure.
+
 ### JSON Output Example
 
 {
@@ -839,6 +804,8 @@ opendataloader\_pdf.convert(
 )
 
 Most PDF parsers ignore structure tags entirely. Learn more
+
+> **Need to make untagged PDFs accessible?** OpenDataLoader PDF Accessure, built on OpenDataLoader PDF, auto-tags them into Tagged PDFs under Apache 2.0.
 
 ### AI Safety: Prompt Injection Protection
 
@@ -952,139 +919,6 @@ const jsonText \= await convertBytes(pdfBuffer, { format: 'json', pages: '1-3' }
 -   The bytes go to a private temporary file, which is removed after the call. Each call starts one Java process: for many files, `convert()` with a list of paths is faster.
 -   For a file, `convert(..., format="markdown", to_stdout=True)` (`toStdout: true`) also returns the output as a string.
 
-PDF Accessibility & PDF/UA Conversion
--------------------------------------
-
-**Problem**: Millions of existing PDFs lack structure tags, failing accessibility regulations (EAA, ADA/Section 508, Korea Digital Inclusion Act). Manual remediation costs $50–200 per document and doesn't scale.
-
-**OpenDataLoader's approach**: Built in collaboration with PDF Association and Dual Lab (developers of veraPDF, the industry-reference open-source PDF/A and PDF/UA validator). Auto-tagging follows the Well-Tagged PDF specification and is validated programmatically using veraPDF — automated conformance checks against PDF accessibility standards, not manual review. No existing open-source tool generates Tagged PDFs end-to-end — most rely on proprietary SDKs for the tag-writing step. OpenDataLoader does it all under Apache 2.0. (collaboration details)
-
-Regulation
-
-Deadline
-
-Requirement
-
-**European Accessibility Act (EAA)**
-
-June 28, 2025
-
-Accessible digital products across the EU
-
-**ADA & Section 508**
-
-In effect
-
-U.S. federal agencies and public accommodations
-
-**Digital Inclusion Act**
-
-In effect
-
-South Korea digital service accessibility
-
-### Standards & Validation
-
-Aspect
-
-Detail
-
-**Specification**
-
-Well-Tagged PDF by PDF Association
-
-**Validation**
-
-veraPDF — industry-reference open-source PDF/A & PDF/UA validator
-
-**Collaboration**
-
-PDF Association + Dual Lab (veraPDF developers) co-develop tagging and validation
-
-**License**
-
-Auto-tagging → Tagged PDF: Apache 2.0 (free). PDF/UA export: Enterprise
-
-### Accessibility Pipeline
-
-Step
-
-Feature
-
-Status
-
-Tier
-
-1\. **Audit**
-
-Read existing PDF tags, detect untagged PDFs
-
-Shipped
-
-Free
-
-2\. **Auto-tag → Tagged PDF**
-
-Generate structure tags for untagged PDFs
-
-Shipped
-
-Free (Apache 2.0)
-
-3\. **Export PDF/UA**
-
-Convert to PDF/UA-1 or PDF/UA-2 compliant files
-
-💼 Available
-
-Enterprise
-
-4\. **Visual editing**
-
-Accessibility studio — review and fix tags
-
-💼 Available
-
-Enterprise
-
-> **💼 Enterprise features** are available on request. Contact us to get started.
-
-### Auto-Tagging
-
-Generate Tagged PDFs from untagged PDFs — output is a screen-reader-ready PDF with structure tags (headings, paragraphs, lists, tables, reading order).
-
-import opendataloader\_pdf
-
-\# Untagged PDF in → Tagged PDF out
-opendataloader\_pdf.convert(
-    input\_path\=\["file1.pdf", "file2.pdf", "folder/"\],
-    output\_dir\="output/",
-    format\="tagged-pdf"
-)
-
-# CLI
-opendataloader-pdf --format tagged-pdf file1.pdf file2.pdf folder/
-
-Combine with other formats: `format="json,tagged-pdf"`.
-
-### End-to-End Compliance Workflow
-
-```
-Existing PDFs (untagged)
-    │
-    ▼
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐    ┌──────────────────┐
-│  1. Audit       │───>│  2. Auto-Tag     │───>│  3. Export      │───>│  4. Studio       │
-│  (check tags)   │    │  (→ Tagged PDF)  │    │  (PDF/UA)       │    │  (visual editor) │
-└─────────────────┘    └──────────────────┘    └─────────────────┘    └──────────────────┘
-        │                       │                       │                      │
-        ▼                       ▼                       ▼                      ▼
-  use_struct_tree      format="tagged-pdf"        PDF/UA export       Accessibility Studio
-  (Available now)      (Available, Apache 2.0)    (Enterprise)        (Enterprise)
-```
-
-PDF Accessibility Guide
-
 Roadmap
 -------
 
@@ -1100,12 +934,6 @@ Q2-Q3 2026
 
 Planned
 
-**Structure validation** — Verify PDF tag trees
-
-Q3 2026
-
-Planned
-
 Full Roadmap
 
 Frequently Asked Questions
@@ -1117,7 +945,7 @@ For RAG pipelines, you need a parser that preserves document structure, maintain
 
 ### What is the best open-source PDF parser?
 
-OpenDataLoader PDF is the only open-source parser that combines: rule-based deterministic extraction (no GPU), bounding boxes for every element, XY-Cut++ reading order, built-in AI safety filters, native Tagged PDF support, and hybrid AI mode for complex documents. It ranks #1 in overall accuracy (0.907) while running locally on CPU.
+OpenDataLoader PDF is the only open-source parser that combines: rule-based deterministic extraction (no GPU), bounding boxes for every element, XY-Cut++ reading order, built-in AI safety filters, Tagged PDF structure extraction, and hybrid AI mode for complex documents. It ranks #1 in overall accuracy (0.907) while running locally on CPU.
 
 ### How do I extract tables from PDF for LLM?
 
@@ -1184,25 +1012,9 @@ opendataloader\_pdf.convert(
 
 OpenDataLoader preserves heading hierarchy, table structure, and reading order in the Markdown output. For complex documents with borderless tables or scanned pages, use hybrid mode (`hybrid="docling-fast"`) for higher accuracy. The output is clean enough to feed directly into LLM context windows or RAG chunking pipelines.
 
-### Is there an automated PDF accessibility remediation tool?
-
-Yes. OpenDataLoader is the first open-source tool that automates PDF accessibility end-to-end. Built in collaboration with PDF Association and Dual Lab (veraPDF developers), auto-tagging follows the Well-Tagged PDF specification and is validated programmatically using veraPDF. The layout analysis engine detects document structure (headings, tables, lists, reading order) and generates accessibility tags automatically. Auto-tagging converts untagged PDFs into Tagged PDFs under Apache 2.0 — no proprietary SDK dependency. Use `format="tagged-pdf"` (Python/Node.js) or `--format tagged-pdf` (CLI). For organizations needing full PDF/UA compliance, enterprise add-ons provide PDF/UA export and a visual tag editor. This replaces manual remediation workflows that typically cost $50–200+ per document.
-
-### Is this really the first open-source PDF auto-tagging tool?
-
-Yes. Existing tools either depend on proprietary SDKs for writing structure tags, only output non-PDF formats (e.g., Docling outputs Markdown/JSON but cannot produce Tagged PDFs), or require manual intervention. OpenDataLoader is the first to do layout analysis → tag generation → Tagged PDF output entirely under an open-source license (Apache 2.0), with no proprietary dependency. Auto-tagging follows the PDF Association's Well-Tagged PDF specification and is validated using veraPDF, the industry-reference open-source PDF/A and PDF/UA validator.
-
-### How do I convert existing PDFs to PDF/UA?
-
-OpenDataLoader provides an end-to-end pipeline: audit existing PDFs for tags (`use_struct_tree=True`), auto-tag untagged PDFs into Tagged PDFs (`format="tagged-pdf"`, free under Apache 2.0), and export as PDF/UA-1 or PDF/UA-2 (enterprise add-on). Auto-tagging follows the PDF Association's Well-Tagged PDF specification and is validated using veraPDF. Auto-tagging generates the Tagged PDF; PDF/UA export is the final step. Contact us for enterprise integration.
-
-### How do I make my PDFs accessible for EAA compliance?
-
-The European Accessibility Act requires accessible digital products by June 28, 2025. OpenDataLoader supports the full remediation workflow: audit → auto-tag → Tagged PDF → PDF/UA export. Auto-tagging follows the PDF Association's Well-Tagged PDF specification and is validated using veraPDF, ensuring standards-compliant output. Auto-tagging to Tagged PDF is open-source under Apache 2.0. PDF/UA export and accessibility studio are enterprise add-ons. See our Accessibility Guide.
-
 ### Is OpenDataLoader PDF free?
 
-The core library is **open-source under Apache 2.0** — free for commercial use. This includes all extraction features (text, tables, images, OCR, formulas, charts via hybrid mode), AI safety filters, Tagged PDF support, and auto-tagging to Tagged PDF. We are committed to keeping the core accessibility pipeline (layout analysis → auto-tagging → Tagged PDF) free and open-source. Enterprise add-ons (PDF/UA export, accessibility studio) are available for organizations needing end-to-end regulatory compliance.
+The core library is **open-source under Apache 2.0** — free for commercial use. This includes all extraction features (text, tables, images, OCR, formulas, charts via hybrid mode), AI safety filters, and Tagged PDF structure extraction.
 
 ### Why did the license change from MPL 2.0 to Apache 2.0?
 
@@ -1219,7 +1031,7 @@ Documentation
 -   Hybrid Mode Guide
 -   Tagged PDF Support
 -   AI Safety Features
--   PDF Accessibility
+-   OpenDataLoader PDF Accessure: auto-tag untagged PDFs into Tagged PDFs
 
 Contributing
 ------------

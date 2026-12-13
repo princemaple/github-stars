@@ -1,6 +1,6 @@
 ---
 project: libgraph
-stars: 571
+stars: 572
 description: A graph data structure library for Elixir projects
 url: https://github.com/bitwalker/libgraph
 ---

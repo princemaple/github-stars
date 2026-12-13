@@ -1,6 +1,6 @@
 ---
 project: pluely
-stars: 2817
+stars: 2821
 description: Pluely is the AI assistant that stays on top of everything you do. Live transcription, instant answers, meeting recaps and screen understanding in one lightweight overlay for meetings, calls, coding and research. Built with Tauri for macOS, Windows and Linux. Available in 22 languages. 62,000+ downloads.
 url: https://github.com/iamsrikanthnani/pluely
 ---

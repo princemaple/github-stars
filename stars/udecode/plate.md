@@ -1,6 +1,6 @@
 ---
 project: plate
-stars: 16737
+stars: 16750
 description: Rich-text editor with AI and shadcn/ui
 url: https://github.com/udecode/plate
 ---
@@ -8,10 +8,12 @@ url: https://github.com/udecode/plate
 Plate
 =====
 
-Templates
----------
+Starters & Templates
+--------------------
 
-You can choose one of the following templates to get started:
+Start a new project with the shadcn CLI or customize one at platejs.org/create:
+
+npx shadcn@latest create @plate/editor-markdown --preset b0 --base ui-sdk
 
 Option
 
@@ -23,7 +25,7 @@ AI
 
 Backend
 
-Notion-like template
+Plate Space, Paper & Agent (Pro)
 
 ✅
 
@@ -33,7 +35,7 @@ Notion-like template
 
 ✅
 
-Plate playground template
+AI editor starter (`@plate/editor-ai`)
 
 ✅
 
@@ -41,7 +43,9 @@ Plate playground template
 
 ✅
 
-Plate minimal template
+MIT editor starters (`/create`)
+
+✅
 
 ✅
 
@@ -76,3 +80,10 @@ Need more help? Join us on Discord. We're always here to guide you.
 您可以通过查看我们的中文文档了解更多关于Plate的信息。如果您需要中文支持，欢迎加入我们的Discord中文频道，我们的社区成员将很乐意用中文为您解答问题。
 
 对于贡献者，我们也提供了中文贡献指南，帮助您参与到Plate的开发中。
+
+License
+-------
+
+Open-source Plate packages, copied UI kits, and public skills in this repository are licensed under the MIT License.
+
+Commercial templates, `@plate-pro/*` modules, `@plate-business/*` security modules, and `plate verify` CI are licensed by **UDECODE SRL** under the Commercial License and Terms of Service. See our Privacy Policy and Security pages.

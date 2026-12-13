@@ -1,6 +1,6 @@
 ---
 project: stack-on-a-budget
-stars: 12499
+stars: 12503
 description: A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com
 url: https://github.com/255kb/stack-on-a-budget
 ---
@@ -56,6 +56,7 @@ Table of Contents
     -   Prisma Compute
     -   Qoddi
     -   Render
+    -   Simafri
     -   The Vibe Hosting
     -   Vercel
 -   **Application performance monitoring**
@@ -86,6 +87,7 @@ Table of Contents
     -   FakeJSON
     -   Image Charts
     -   Localizely
+    -   Mint Free 3D Models
     -   Motomarks
     -   OGForge
     -   prismic.io
@@ -169,6 +171,7 @@ Table of Contents
     -   Sentry
     -   Telemetry Tracker
 -   **File transformation**
+    -   AudioConvert
     -   Cloudinary
     -   CurlShot
     -   Filestack
@@ -188,9 +191,11 @@ Table of Contents
     -   CloudAMQP
     -   Google Cloud Pub/Sub
 -   **Misc**
+    -   AllRatesToday
     -   APIVerve
     -   Argonaut
     -   Equibles
+    -   EU B2B Compliance API
     -   ExchangeRate-API
     -   Fair Value Calculator
     -   FingerprintJS Pro
@@ -206,6 +211,7 @@ Table of Contents
     -   QRMint
     -   Svix
     -   Taskade
+    -   Tivrin
 -   **Mobile analytics**
     -   Amazon Mobile Analytics
     -   Countly Analytics
@@ -263,6 +269,7 @@ Table of Contents
     -   flypod
     -   GitHub Pages
     -   GitLab Pages
+    -   Livops
     -   Netlify
     -   Pagehaus
     -   Reliant
@@ -289,6 +296,7 @@ Table of Contents
     -   Crawlbase
     -   Firecrawl
     -   Groundsocial
+    -   Keenable
     -   LurkAPI
     -   PageShot
     -   Scraper API
@@ -296,6 +304,7 @@ Table of Contents
     -   SocialCrawl
     -   Social Fetch
     -   SocialScrape
+    -   SocialTap
     -   PhantomJsCloud
 -   **Website audit**
     -   Checkbot

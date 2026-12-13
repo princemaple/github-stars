@@ -1,6 +1,6 @@
 ---
 project: snapdom
-stars: 8262
+stars: 8270
 description: High-performance engine for capturing, modifying, and converting DOM elements into any format.
 url: https://github.com/zumerlab/snapdom
 ---
@@ -12,7 +12,7 @@ SnapDOM
 
 SnapDOM is a high-performance DOM engine that captures a rendered element in the browser and exports it as PNG, SVG or canvas. Plugins turn the same capture into self-contained HTML, PDF, editable vectors, GIF, video or context for agents. Everything runs in the page, with no core dependencies.
 
-Documentation and demos · Technical features · Official plugins · SnapStudio for Chrome · 简体中文
+Documentation and demos · Technical features · Official plugins · SnapStudio for Chrome and Firefox · 简体中文
 
 Why SnapDOM
 -----------
@@ -116,7 +116,9 @@ Toolbox: the twelve smaller plugins are `redact-inputs`, `timestamp-overlay`, `r
 
 Browser extension:
 
--   SnapStudio: SnapDOM and its plugins in a Chrome side panel. Click any part of a page and save it as an image, a PDF, an editable SVG, a GIF or a video, with no code. It can also show the capture as SnapDOM code to paste into your project. Free, and nothing leaves the browser.
+-   SnapStudio: SnapDOM and its plugins in a side panel, for Chrome and Firefox. Click any part of a page and save it as an image, a PDF, an editable SVG, a GIF or a video, with no code. It can also show the capture as SnapDOM code to paste into your project. Free, and nothing leaves the browser.
+
+Add to Chrome · Add to Firefox
 
 Tools built on SnapDOM:
 

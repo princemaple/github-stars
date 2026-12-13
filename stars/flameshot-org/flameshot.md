@@ -1,6 +1,6 @@
 ---
 project: flameshot
-stars: 31809
+stars: 31895
 description: Powerful yet simple to use screenshot software :desktop_computer: :camera_flash:
 url: https://github.com/flameshot-org/flameshot
 ---
@@ -564,6 +564,19 @@ brew install cmake
 ### Build
 
 After installing all the dependencies, Flameshot can be built.
+
+#### Optional Imgur uploads
+
+Imgur uploading is disabled by default in Flameshot. If you want to use it, you can enable it when building Flameshot from source.
+
+To do this, add `-DENABLE_IMGUR=ON` to the CMake command.
+
+For example:
+
+cmake -S . -B build -DENABLE\_IMGUR=ON
+cmake --build build
+
+This builds Flameshot with Imgur uploading enabled. If you previously installed Flameshot through a method other than building from source, uninstall the existing version before building and installing Flameshot with this option. This avoids having two versions of Flameshot installed on the same system.
 
 #### Installation/build dir
 

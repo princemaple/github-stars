@@ -1,6 +1,6 @@
 ---
 project: glusterfs
-stars: 5275
+stars: 5276
 description: Gluster Filesystem : Build your distributed storage in minutes
 url: https://github.com/gluster/glusterfs
 ---

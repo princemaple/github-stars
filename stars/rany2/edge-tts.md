@@ -1,6 +1,6 @@
 ---
 project: edge-tts
-stars: 12724
+stars: 12795
 description: Python library and CLI for Microsoft Edge's online text-to-speech: neural voices, MP3 output, SRT subtitles. No Edge or API key needed.
 url: https://github.com/rany2/edge-tts
 ---

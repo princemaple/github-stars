@@ -1,6 +1,6 @@
 ---
 project: documenso
-stars: 16015
+stars: 16088
 description: The Open Source DocuSign Alternative.
 url: https://github.com/documenso/documenso
 ---

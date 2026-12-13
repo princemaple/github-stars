@@ -1,6 +1,6 @@
 ---
 project: tailcat
-stars: 12153
+stars: 12459
 description: like netcat, but over Tailscale's data plane, without Tailscale's control plane
 url: https://github.com/tailscale/tailcat
 ---

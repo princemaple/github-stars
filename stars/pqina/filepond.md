@@ -1,6 +1,6 @@
 ---
 project: filepond
-stars: 16398
+stars: 16403
 description: 🌊 A flexible and fun JavaScript file upload library
 url: https://github.com/pqina/filepond
 ---
@@ -40,6 +40,13 @@ Getting started
         locale,
     });
 </script\>
+
+Need Image Editing With That?
+-----------------------------
+
+**Pintura is the modern JavaScript Image Editor** that you're looking for. Pintura supports setting **crop aspect ratios**, **resizing**, **rotating**, **cropping**, and **flipping** images. Extend with image annotation, color adjustment, frames, color filters, and much more. Above all, it integrates beautifully with FilePond.
+
+Learn more about Pintura
 
 Integrating FilePond With a Framework
 -------------------------------------

@@ -1,6 +1,6 @@
 ---
 project: vega
-stars: 12064
+stars: 12073
 description: A visualization grammar.
 url: https://github.com/vega/vega
 ---
@@ -10,7 +10,7 @@ Vega: A Visualization Grammar
 
 **Vega** is a _visualization grammar_, a declarative format for creating, saving, and sharing interactive visualization designs. With Vega you can describe data visualizations in a JSON format, and generate interactive views using HTML5 Canvas or SVG.
 
-For documentation, tutorials, and examples, see the Vega website. For a description of changes between Vega 2 and later versions, please refer to the Vega Porting Guide.
+For documentation, tutorials, and examples, see the Vega website.
 
 Try using Vega in the online Vega Editor.
 

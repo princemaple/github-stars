@@ -1,6 +1,6 @@
 ---
 project: erldns
-stars: 497
+stars: 498
 description: DNS server, in Erlang.
 url: https://github.com/dnsimple/erldns
 ---

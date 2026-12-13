@@ -1,6 +1,6 @@
 ---
 project: TradingAgents
-stars: 125470
+stars: 126209
 description: TradingAgents: Towards Agentic Finance Research
 url: https://github.com/TauricResearch/TradingAgents
 ---

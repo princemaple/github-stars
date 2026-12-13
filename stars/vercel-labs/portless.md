@@ -1,6 +1,6 @@
 ---
 project: portless
-stars: 13000
+stars: 13046
 description: Replace port numbers with stable, named local URLs. For humans and agents.
 url: https://github.com/vercel-labs/portless
 ---
@@ -67,6 +67,10 @@ Use `portless list` to see active routes or `portless get myapp` to print a URL 
 Open a dev server on another device
 
 Use LAN mode on macOS or Linux, or share through a tunnel such as localtunnel.
+
+Stop the proxy when idle
+
+Start with `portless proxy start --idle-exit` or `PORTLESS_IDLE_EXIT=1` to stop the proxy after the last app exits.
 
 Run `portless doctor` if a URL doesn't load. If a route hostname will not resolve, the command that registered it warns and points to `portless hosts sync`.
 

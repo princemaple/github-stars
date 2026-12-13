@@ -1,6 +1,6 @@
 ---
 project: docker-pgautoupgrade
-stars: 1204
+stars: 1206
 description: A PostgreSQL Docker container that automatically upgrades your database
 url: https://github.com/pgautoupgrade/docker-pgautoupgrade
 ---
@@ -121,15 +121,16 @@ As of writing this paragraph (5th of October, 2025), we tested upgrading from Bi
 
 You can run `pgautoupgrade` as an `initContainer` in Kubernetes to enable one-shot mode. Below you can find an example for an upgrade for a Bitnami Postgres container.
 
+```
 initContainers:
 - env:
-  - name: PGAUTO\_ONESHOT
+  - name: PGAUTO_ONESHOT
     value: "yes"
-  - name: POSTGRES\_DB
+  - name: POSTGRES_DB
     value: XXX
   - name: PGDATA
     value: /bitnami/postgresql/data
-  - name: POSTGRES\_PASSWORD
+  - name: POSTGRES_PASSWORD
     value: password
 image: pgautoupgrade/pgautoupgrade:19-trixie
 name: upgrade-postgres
@@ -138,6 +139,7 @@ securityContext:
 volumeMounts:
   - mountPath: /bitnami/postgresql
     name: YYY
+```
 
 The value for `POSTGRES_PASSWORD` does not really matter, as it's never used in one-shot mode.
 

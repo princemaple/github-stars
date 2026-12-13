@@ -1,6 +1,6 @@
 ---
 project: cc-switch
-stars: 159349
+stars: 160842
 description: A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io
 url: https://github.com/farion1231/cc-switch
 ---
@@ -483,7 +483,7 @@ AGENTS.md
 
 –
 
-CodeBuddy
+CodeBuddy CLI
 
 Coexist
 
@@ -560,7 +560,7 @@ AGENTS.md
 
 ### MCP, Prompts & Skills
 
--   **Unified MCP panel** — Manage all MCP servers in one place, choose which tools to sync each one to (Claude Code, Codex, Gemini CLI, Grok Build, OpenCode, Hermes, Pi, MiniMax Code, Kimi Code, Oh My Pi, CodeBuddy), import existing configs from each tool, and import via Deep Link
+-   **Unified MCP panel** — Manage all MCP servers in one place, choose which tools to sync each one to (Claude Code, Codex, Gemini CLI, Grok Build, OpenCode, Hermes, Pi, MiniMax Code, Kimi Code, Oh My Pi, CodeBuddy CLI), import existing configs from each tool, and import via Deep Link
 -   **Prompts** — A per-tool prompt library with a Markdown editor; enabling a prompt writes it to that tool's prompt file (CLAUDE.md / AGENTS.md / GEMINI.md), and the file's existing content is saved back to the library first, so nothing is lost. Pi can also edit SYSTEM.md, APPEND\_SYSTEM.md, and prompt templates
 -   **Skills** — Search skills.sh, or install in one click from GitHub repos or ZIP files; check for updates and update all in one click; sync to each tool automatically, via symlinks only, or via copies only; you can optionally store them in `~/.agents/skills`
 -   All three panels support search, and MCP and Skills can also be enabled or disabled all at once per tool; providers, MCP servers, and prompts are edited full-page in the content area, and you're warned before leaving with unsaved changes
@@ -697,7 +697,7 @@ If you launch from a desktop icon, add it to the `.desktop` `Exec=` line (e.g. `
 
 **Linux: switch WebView to software rendering**
 
-On WebKitGTK 2.44 or newer with accessible GPU render devices, CC Switch enables WebView acceleration and uses shared memory to transfer frames. If you see a blank window, drawing artifacts, or crashes when resizing, quit CC Switch and relaunch with `CC_SWITCH_DISABLE_GPU=1`.
+On WebKitGTK 2.54.4 or newer with accessible GPU render devices, CC Switch enables WebView acceleration and uses shared memory to transfer frames. If you see a blank window, drawing artifacts, or crashes when resizing, quit CC Switch and relaunch with `CC_SWITCH_DISABLE_GPU=1`.
 
 CC\_SWITCH\_DISABLE\_GPU=1 ./CC-Switch-\*.AppImage
 

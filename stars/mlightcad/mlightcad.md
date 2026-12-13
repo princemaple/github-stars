@@ -1,6 +1,6 @@
 ---
 project: mlightcad
-stars: 1311
+stars: 1346
 description: The world’s first fully web-based DXF/DWG viewer and editor that runs entirely in the browser — no backend server required.
 url: https://github.com/mlightcad/mlightcad
 ---
@@ -12,7 +12,7 @@ English | 简体中文 | 日本語 | 한국어 | Español | Português | Рус�
 
 MLightCAD is `the first web-based DXF/DWG viewing, comparison, and editing platform in the world that operates entirely in browser, without relying on any backend services`. By performing DWG/DXF parsing, geometry processing, and rendering directly in the browser, MLightCAD enables true serverless CAD viewing and editing, ideal for cloud apps, offline usage, and privacy-sensitive workflows.
 
-MLightCAD is more than a CAD viewer—it is a **browser-native CAD infrastructure** that ships three ready-to-use products on one engine:
+MLightCAD is more than a CAD viewer—it is a **browser-native CAD infrastructure** that ships four ready-to-use products on one engine:
 
 Sub-project
 
@@ -38,7 +38,13 @@ Edit and draw: AutoCAD-style menus, ribbon, command line, and status bar; open a
 
 `@mlightcad/cad-editor`
 
-All three share the same entity model, rendering engine, and plugin bus. UI, export, and AI capabilities load on demand instead of being reimplemented—viewing, comparing, and editing are different product forms of one CAD kernel, not unrelated tools.
+**CAD Flow**
+
+AI drawing workflow: attach a DWG/DXF or a drawing image and chat with an agent to extract title blocks, BOMs and dimensions, restore an editable DXF from an image, or export to PDF / HTML / PNG
+
+`cad-flow`
+
+All four share the same entity model, rendering engine, and plugin bus. UI, export, and AI capabilities load on demand instead of being reimplemented—viewing, comparing, editing, and AI-driven understanding are different product forms of one CAD kernel, not unrelated tools.
 
 On top of that, MLightCAD offers something you will rarely find in other CAD software—**one-click export to a single, self-contained HTML file**. The downloaded `.html` embeds the drawing snapshot and a lightweight viewer runtime, so recipients can open, pan, zoom, toggle layers, and measure distances in any modern browser with **no CAD app, no server, and no install**. Most desktop and web CAD tools only let you view inside their own product; MLightCAD turns a live drawing into a portable, offline artifact you can email, archive, or drop on a static file host—ideal for sharing with clients, compliance archives, and air-gapped workflows. The offline viewer also uses far less memory than traditional desktop tools when opening the same drawing (see memory comparison below).
 

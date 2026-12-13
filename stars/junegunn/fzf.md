@@ -1,6 +1,6 @@
 ---
 project: fzf
-stars: 84869
+stars: 84955
 description: :cherry_blossom: A command-line fuzzy finder
 url: https://github.com/junegunn/fzf
 ---
@@ -574,17 +574,14 @@ By setting up shell integration, you can use the following key bindings in bash,
         -   Press `ALT-T` to cycle through command prefix (timestamp, date/time, none)
     -   Set `FZF_CTRL_R_OPTS` to pass additional options to fzf
         
-        # CTRL-Y to copy the command into clipboard using pbcopy
+        # Bash/Zsh: CTRL-Y to copy the command into clipboard using pbcopy
         export FZF\_CTRL\_R\_OPTS="
           --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
           --color header:italic
           --header 'Press CTRL-Y to copy command into clipboard'"
         
-        # Fish shell: Set date/time as default prefix
-        set \-gx FZF\_CTRL\_R\_OPTS "\--with-nth 1,3.. --bind 'alt-t:change-with-nth(2..|3..|1,3..)'"
-        
-        # Or display no prefix by default
-        set \-gx FZF\_CTRL\_R\_OPTS "\--with-nth 3.. --bind 'alt-t:change-with-nth(2..|1,3..|3..)'"
+        # Fish: Set date/time as fixed prefix that doesn't change on resize
+        set \-gx FZF\_CTRL\_R\_OPTS "\--with-nth 1,3.." # use 2.. for timestamp or 3.. for none
         
     -   Can be disabled by setting `FZF_CTRL_R_COMMAND` to an empty string when sourcing the script
     -   Custom override via a non-empty `FZF_CTRL_R_COMMAND` is not yet supported and will emit a warning

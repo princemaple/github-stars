@@ -1,6 +1,6 @@
 ---
 project: floating-ui
-stars: 32917
+stars: 32949
 description: A JavaScript library to position floating elements and create interactions for them.
 url: https://github.com/floating-ui/floating-ui
 ---

@@ -1,6 +1,6 @@
 ---
 project: paper.js
-stars: 15236
+stars: 15248
 description: The Swiss Army Knife of Vector Graphics Scripting – Scriptographer ported to JavaScript and the browser, using HTML5 Canvas. Created by @lehni & @puckey
 url: https://github.com/paperjs/paper.js
 ---
@@ -105,6 +105,8 @@ paper.Path.circle({ center: \[150, 100\], radius: 50, fillColor: 'red' })
 await paper.view.exportImage('circle.png')
 
 Views on Node.js can write their image with `exportImage(path)`, and the frames of their animation with `exportFrames(options)`. Fonts for text are registered with the exported `GlobalFonts`, e.g. `GlobalFonts.registerFromPath('fonts/Inter.ttf', 'Inter')`. Paper.js needs Node.js 22.22 or newer.
+
+Import untrusted SVG with `importSVG(svg, { fetchImages: false })`: the `<image>` elements in it could otherwise read local files and make requests from the server.
 
 #### Running PaperScript on Node.js
 

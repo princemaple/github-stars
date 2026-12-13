@@ -1,6 +1,6 @@
 ---
 project: mneme
-stars: 141
+stars: 142
 description: Snapshot testing for Elixir
 url: https://github.com/zachallaun/mneme
 ---

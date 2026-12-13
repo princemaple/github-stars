@@ -1,6 +1,6 @@
 ---
 project: cs-video-courses
-stars: 85132
+stars: 85167
 description: List of Computer Science courses with video lectures.
 url: https://github.com/Developer-Y/cs-video-courses
 ---
@@ -359,6 +359,7 @@ Courses
     -   CS 164 Software Engineering - Harvard
     -   System Analysis and Design - IISC Bangalore
     -   Software Engineering - IIT Bombay
+    -   Program Analysis (WS 2020/21)- University of Stuttgart
     -   Dependable Systems (SS 2014)- HPI University of Potsdam
     -   Automated Software Testing - ETH Zürich | Spring 2024
     -   Software Testing - IIT Kharagpur
@@ -777,6 +778,7 @@ Courses
     -   Build DeepSeek from Scratch - Vizuara
     -   Reasoning LLMs from Scratch - Vizuara
     -   KAIST CS492(C): Diffusion and Flow Models (Fall 2025) (2024)
+    -   KAIST CS492(D): Diffusion Models and Their Applications (Fall 2024)
     -   Mathematics of Generative Modelling (Spring 2024) - IIIT Hyderabad (2023)
     -   NYCU Deep Generative Models 2025
     -   COMPSCI 690L | Deep Generative Models | 2024 | Sajjad Amini

@@ -1,6 +1,6 @@
 ---
 project: digler
-stars: 1511
+stars: 1509
 description: Digler is a tool for forensic disk analysis and file recovery. It's designed to help you unearth lost or deleted data from various disk images and raw devices.
 url: https://github.com/ostafen/digler
 ---
@@ -42,11 +42,9 @@ Installation
 
 **From Source:**
 
-```
 git clone https://github.com/ostafen/digler.git
 cd digler
 make build
-```
 
 **From Precompiled Binaries:**
 
@@ -59,53 +57,37 @@ Digler follows a simple but powerful workflow: **scan first, recover later**. Th
 
 ### 1\. Scan a Disk Image or Device
 
-```
-foo@bar$ digler scan <image_or_device>
-```
+foo@bar$ digler scan <image\_or\_device\>
 
 Example:
 
-```
 foo@bar$ digler scan dfrws-2006-challenge.raw
-```
 
 or, to scan an entire disk partition:
 
-```
 foo@bar$ digler scan /dev/nvme0n1 # or C: on Windows
-```
 
 By default, the command generates a detailed DFXML report describing the findings, together with a detailed execution log. However, you can optionally specify a dump directory to to recover files immediately during scanning.
 
-```
-foo@bar$ --dump <path/to/dump/dir>
-```
+foo@bar$ --dump <path/to/dump/dir\>
 
 ### 2\. Mount Scan Results as a Filesystem (Linux only)
 
-```
-foo@bar$ digler mount <image_or_device> <report_file.xml> --mountpoint /path/to/mnt
-```
+foo@bar$ digler mount <image\_or\_device\> <report\_file.xml\> --mountpoint /path/to/mnt
 
 Example:
 
-```
 digler mount dfrws-2006-challenge.raw report.xml --mountpoint /mnt/recover
-```
 
 This mounts a FUSE filesystem allowing you to browse and access recovered files directly from the scan report, without copying anything yet.
 
 ### 3\. Recover Files Based on Scan Report
 
-```
-foo@bar$ digler recover <image_or_device> <report_file.xml> --output-dir /path/to/dir
-```
+foo@bar$ digler recover <image\_or\_device\> <report\_file.xml\> --output-dir /path/to/dir
 
 Example:
 
-```
 foo@bar$ digler recover dfrws-2006-challenge.raw report.xml --output-dir ./recover
-```
 
 ### Test Datasets
 
@@ -126,9 +108,7 @@ Even in its early stages, Digler is already capable of recovering a wide range o
 
 To see the complete list of supported formats, run:
 
-```
 foo@bar$ digler formats
-```
 
 Adding Custom Scanners via Plugins
 ----------------------------------
@@ -139,36 +119,28 @@ Digler supports a plugin architecture that allows you to extend the tool with cu
 
 Your plugin must implement the following interface:
 
-```
 type FileScanner interface {
     Ext() string                  // Returns the file extension this scanner handles
     Description() string          // A brief description of the file type
-    Signatures() [][]byte         // Byte signatures used to identify the file type
-    ScanFile(r *Reader) (*ScanResult, error) // Logic to scan and recover files from a Reader
+    Signatures() \[\]\[\]byte         // Byte signatures used to identify the file type
+    ScanFile(r \*Reader) (\*ScanResult, error) // Logic to scan and recover files from a Reader
 }
-```
 
 When your plugin is ready, place its source file in the plugins/ directory and compile all plugins by running:
 
-```
 foo@bar$ make plugins
-```
 
 This will build your plugin(s) as `.so` files and place them in the **bin/plugins/** folder, ready to be loaded by Digler.
 
 To verify that your plugins are correctly loaded, run:
 
-```
 foo@bar$ digler formats --plugins ./bin/plugins
-```
 
 This command will lists all supported file formats, including those provided by your custom plugins.
 
 Finally, use the same --plugins flag when scanning to enable your plugins:
 
-```
-foo@bar$ digler scan <image_or_device> --plugins ./bin/plugins
-```
+foo@bar$ digler scan <image\_or\_device\> --plugins ./bin/plugins
 
 Contributing
 ------------

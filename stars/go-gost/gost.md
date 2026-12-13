@@ -1,6 +1,6 @@
 ---
 project: gost
-stars: 8003
+stars: 8039
 description: GO Simple Tunnel - a simple tunnel written in golang
 url: https://github.com/go-gost/gost
 ---

@@ -1,6 +1,6 @@
 ---
 project: dockhand
-stars: 7325
+stars: 7379
 description: Dockhand - Docker management you will like.
 url: https://github.com/Finsys/dockhand
 ---

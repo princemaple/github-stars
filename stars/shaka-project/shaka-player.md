@@ -1,6 +1,6 @@
 ---
 project: shaka-player
-stars: 8291
+stars: 8297
 description: JavaScript player library / DASH & HLS client / MSE-EME player
 url: https://github.com/shaka-project/shaka-player
 ---
@@ -566,7 +566,7 @@ Features supported:
 -   DRM support for Widevine, PlayReady, FairPlay, WisePlay and ClearKey, using the CMSF ContentProtection
 -   MP4 / CMAF support
 -   LoC draft-2 support
--   LOCMAF draft-1 support (`locmafVersion` 0.3)
+-   LOCMAF draft-2 support (LOCMAF version 0.4)
 -   MPEG-2 TS draft-gregoire-moq-msfts support
 -   Live
 -   Media timeline tracks and templates, with DVR and seeking behind the live edge

@@ -1,6 +1,6 @@
 ---
 project: pgbackweb
-stars: 2660
+stars: 2662
 description: 🐘 Effortless PostgreSQL backups with a user-friendly web interface! 🌐💾
 url: https://github.com/eduardolat/pgbackweb
 ---

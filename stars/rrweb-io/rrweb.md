@@ -1,6 +1,6 @@
 ---
 project: rrweb
-stars: 20547
+stars: 20567
 description: record and replay the web
 url: https://github.com/rrweb-io/rrweb
 ---
@@ -24,6 +24,8 @@ Guide
 **🍳 Recipes 🍳**
 
 **📺 Presentation:** Hacking the browser to digital twin your users 📺
+
+Record replay proof for pull requests with a coding agent
 
 Project Structure
 -----------------

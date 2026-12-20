@@ -1,6 +1,6 @@
 ---
 project: OpenVoice
-stars: 38434
+stars: 38454
 description: Instant voice cloning by MIT and MyShell. Audio foundation model.
 url: https://github.com/myshell-ai/OpenVoice
 ---

@@ -66,7 +66,7 @@ Check for existing pull requests addressing the same issue, and share feedback a
 Security Disclosures
 --------------------
 
-To report a security vulnerability, please use the Tidelift security contact. Tidelift will coordinate the fix and disclosure with maintainers.
+To report a security vulnerability privately, go to GitHub Security Advisories and select **Report a vulnerability**.
 
 See the repository Security Policy for more details.
 
@@ -90,8 +90,3 @@ Sponsorship
 -----------
 
 If your company benefits from this library, please consider sponsoring its development.
-
-For Enterprise
---------------
-
-Professional support for urllib3 is available as part of the Tidelift Subscription. Tidelift gives software development teams a single source for purchasing and maintaining their software, with professional grade assurances from the experts who know it best, while seamlessly integrating with existing tools.

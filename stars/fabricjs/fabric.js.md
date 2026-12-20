@@ -1,6 +1,6 @@
 ---
 project: fabric.js
-stars: 31584
+stars: 31596
 description: Javascript Canvas Library, SVG-to-Canvas (& canvas-to-SVG) Parser
 url: https://github.com/fabricjs/fabric.js
 ---
@@ -14,13 +14,6 @@ A **simple and powerful Javascript HTML5 canvas library**.
 -   **Old V5 documentation**
 -   **GOTCHAS**
 -   **Contributing, Developing and More**
-
-Special Thanks
---------------
-
-Here is a section for recognition of companies or individuals that support fabricJS with a sponsorship
-
-Atlas Cloud is a full-modal AI inference platform that gives developers a single AI API to access video generation, image generation, and LLM APIs. Instead of managing multiple vendor integrations, you connect once and get unified access to 300+ curated models across all modalities. Check out Atlas Cloud's new coding plan promotion for more budget-friendly API access：https://www.atlascloud.ai/console/coding-plan
 
 Features
 --------

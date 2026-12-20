@@ -1,6 +1,6 @@
 ---
 project: gltf-compressor
-stars: 364
+stars: 365
 description: The easiest way to compress glTF files!
 url: https://github.com/Shopify/gltf-compressor
 ---

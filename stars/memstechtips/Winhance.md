@@ -1,6 +1,6 @@
 ---
 project: Winhance
-stars: 15672
+stars: 15835
 description: Application designed to optimize, customize and enhance your Windows experience.
 url: https://github.com/memstechtips/Winhance
 ---

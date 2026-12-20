@@ -1,6 +1,6 @@
 ---
 project: upscayl
-stars: 54265
+stars: 54593
 description: 🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.
 url: https://github.com/upscayl/upscayl
 ---

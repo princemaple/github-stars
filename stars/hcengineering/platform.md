@@ -1,6 +1,6 @@
 ---
 project: platform
-stars: 28328
+stars: 28356
 description: Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)
 url: https://github.com/hcengineering/platform
 ---

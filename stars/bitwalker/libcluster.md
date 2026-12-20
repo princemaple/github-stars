@@ -1,6 +1,6 @@
 ---
 project: libcluster
-stars: 2162
+stars: 2163
 description: Automatic cluster formation/healing for Elixir applications
 url: https://github.com/bitwalker/libcluster
 ---

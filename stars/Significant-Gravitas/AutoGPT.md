@@ -1,6 +1,6 @@
 ---
 project: AutoGPT
-stars: 188483
+stars: 188624
 description: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.
 url: https://github.com/Significant-Gravitas/AutoGPT
 ---
@@ -207,5 +207,10 @@ Looking for the original standalone AutoGPT? Explore Classic, Forge, or agbenchm
 
 Contributors
 ------------
+
+Thanks
+------
+
+Thanks to CodeRabbit for reviewing our pull requests.
 
 **Sign up for a trial →**

@@ -1,6 +1,6 @@
 ---
 project: kiri
-stars: 17633
+stars: 18459
 description: Small, fast containers on macOS, Windows and Linux, plus free public links to share what your containers 
 url: https://github.com/libracoder/kiri
 ---
@@ -19,7 +19,7 @@ Before you begin
 
 Make sure you have one of:
 
--   macOS 14 or later, on Apple silicon or Intel
+-   macOS 12.3 or later, on Apple silicon or Intel
 -   Windows 10 or 11 with WSL 2, on x86-64 or Arm
 -   Linux (Ubuntu, Fedora and others)
 
@@ -38,9 +38,9 @@ Platform
 
 Get it
 
-macOS 14+ (Apple silicon or Intel)
+macOS 12.3+ (Apple silicon or Intel)
 
-`.dmg` from runkiri.com/releases, `brew install --cask libracoder/kiri/kiri` (app), or `brew install libracoder/kiri/kiri` (CLI formula)
+`.dmg` from runkiri.com/releases, or Homebrew on macOS 14+: `brew install --cask libracoder/kiri/kiri` (app) / `brew install libracoder/kiri/kiri` (CLI formula)
 
 Windows 10 and 11 (x86-64 or Arm, through WSL 2)
 
@@ -100,7 +100,7 @@ docker --context kiri run --rm alpine echo hello
 docker --context kiri compose up -d
 kiri k8s start                      # single-node Kubernetes as the \`kiri\` kubectl context
 kiri machine create dev --distro ubuntu && kiri machine shell dev
-kiri import                         # bring images, volumes and containers over from OrbStack or Docker Desktop
+kiri import                         # bring images, volumes and containers over from OrbStack or Docker Desktop (macOS and Windows)
 
 Docker's commands also work as `kiri` commands (`kiri run`, `kiri ps`, `kiri compose up`, and so on), and always target Kiri.
 
@@ -171,7 +171,7 @@ Containers, images, volumes and networks, each container with live logs, a comma
 
 **Import**
 
-`kiri import` brings images, volumes and containers over from OrbStack or Docker Desktop.
+`kiri import` brings images, volumes and containers over from OrbStack or Docker Desktop (macOS and Windows).
 
 **Updates**
 
@@ -253,7 +253,7 @@ Share a local port or container on the internet
 
 `kiri import [orbstack | desktop-linux]`
 
-Bring images, volumes and containers over
+Bring images, volumes and containers over (macOS and Windows)
 
 `kiri domains [set --http N --https N | reset] [--json]`
 

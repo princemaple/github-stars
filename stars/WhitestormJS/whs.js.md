@@ -1,6 +1,6 @@
 ---
 project: whs.js
-stars: 6380
+stars: 6384
 description: :rocket: 🌪 Super-fast 3D framework for Web Applications 🥇 & Games 🎮. Based on Three.js
 url: https://github.com/WhitestormJS/whs.js
 ---

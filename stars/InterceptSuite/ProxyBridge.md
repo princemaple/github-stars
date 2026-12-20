@@ -1,6 +1,6 @@
 ---
 project: ProxyBridge
-stars: 7746
+stars: 7862
 description: Proxy Client to force proxy to any Windows, MacOS, Linux, Android & iOS Application TCP and UDP traffic
 url: https://github.com/InterceptSuite/ProxyBridge
 ---
@@ -46,7 +46,7 @@ Windows 10 or 11 (x64), or Windows Server 2016 or later (x64)
 
 macOS
 
-macOS 13 or later, Intel (x64) and Apple silicon (ARM64)
+macOS 15 or later, Intel (x64) and Apple silicon (ARM64)
 
 Linux
 

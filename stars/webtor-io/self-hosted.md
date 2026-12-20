@@ -1,6 +1,6 @@
 ---
 project: self-hosted
-stars: 745
+stars: 746
 description: Self-hosted version of webtor.io implemented as an all-in-one Docker image
 url: https://github.com/webtor-io/self-hosted
 ---
@@ -20,6 +20,7 @@ Features
     -   **Audio:** `mp3`, `wav`, `ogg`, `flac`, `m4a`
 -   **Download Entire Torrent as a ZIP Archive:** Download your torrent as a ZIP archive on-the-fly while preserving the original directory structure, without requiring a torrent client.
 -   **Personal Library:** Organize your own collection by adding torrents to your account. Movies and series will be detected automatically!
+-   **Your own files:** Upload files and folders, then stream or download them like a torrent (see "Uploading your own files").
 -   **Subtitles from OpenSubtitles:** Matching subtitle tracks are found and offered in the player automatically (needs a free OpenSubtitles API key, see "Configuring OpenSubtitles").
 -   **AI subtitles:** Translate subtitle tracks -- embedded, uploaded or found on OpenSubtitles -- into your language on the fly, right in the player (needs an AI API key, see "Configuring AI features").
 -   **Stremio integration** Just install the addon using the link from profile and start watching your library on TV with Stremio.
@@ -125,7 +126,7 @@ Storage Layout
 
 The container writes to three directories, and losing each one costs something different:
 
--   **`/data`** — the torrent download cache. Disposable: Webtor re-downloads whatever it needs from the swarm, so losing it costs time and bandwidth, not data.
+-   **`/data`** — the torrent download cache. Disposable: Webtor re-downloads whatever it needs from the swarm, so losing it costs time and bandwidth, not data. It also holds uploads not saved to Vault (Uploading your own files): losing `/data` loses those.
 -   **`/pgdata`** — the embedded PostgreSQL database (accounts, your library, settings). Not disposable — there is nothing to re-fetch it from.
 -   **`/storage`** — the embedded S3 store. Part of it is a cache (posters, thumbnails) as disposable as `/data`; part of it is user-uploaded subtitles, the `.torrent` files added to the instance (the `torrent-store` bucket) and content saved to Vault, none of them disposable — nobody else has your copy, and Vault exists specifically so that content outlives the torrent's swarm. `/storage` grows as you save things to Vault and add torrents (`.torrent` files are kept with no expiry); that growth is expected, not a leak — see Configuring Vault.
 
@@ -229,6 +230,18 @@ torrent links only (`73-links.sh`)
 `LINKS=true`
 
 torrent links and media files, with the built-in S3 and no abuse-store (`74-link-seeder.sh`)
+
+Uploading your own files
+------------------------
+
+Signed-in users can upload their own files and folders from the drop zone and stream or download them like a torrent. There is nothing to configure, but:
+
+-   The browser sends the files to `$DOMAIN/torrent-http-proxy`, so `DOMAIN` must be the address browsers open (see Setting a Custom Domain). Everything else the instance does with an upload (listing it, saving it to Vault, deleting it) goes from the web UI through the API service and torrent-http-proxy to the seeder and stays inside the container: a host port other than 8080 (`-p 8085:8080`) or a name that resolves only outside the container works.
+-   Files go up in parts of up to 16 MiB. A reverse proxy in front of the instance must accept request bodies that large (nginx: `client_max_body_size 20m;`), or every upload fails.
+-   Only the uploader sees an upload, as with a private torrent. On an open instance (no `ADMIN_PASSWORD`, see Administrator Password) every visitor is the same administrator account and sees every upload.
+-   torrent-http-proxy checks the token of every upload request and tells the seeder what it may do; the seeder trusts that and checks no token itself. So the seeder listens on `127.0.0.1` only and is reached through torrent-http-proxy alone: a published port or another container gets nothing. With `--network host` the container's loopback is the host's, and any process on the host can write to uploads and delete them through the seeder's port (8091): do not run the image with host networking on a host you share with users or containers you do not trust.
+-   Uploads live in `/data` (`DATA_DIR`) next to the torrent cache, and the same autocleaner (Configuring the Autocleaner) removes those that have not been opened for a while when space runs low. Save to Vault what you need to keep. Without Vault (`USE_VAULT=false`) a removed upload is gone and its page answers 404.
+-   Each account can hold up to 50 GiB of uploads not saved to Vault.
 
 Notifications
 -------------

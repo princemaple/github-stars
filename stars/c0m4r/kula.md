@@ -92,6 +92,7 @@ Monitoring NVIDIA GPUs might require additional setup — see GPU troubleshootin
 -   **Prometheus exporter** — scrape Kula into an existing observability stack.
 -   **AI assistant** — optional chat about your metrics, powered by a local Ollama model.
 -   **Authentication** — optional Argon2id login, with multiple users.
+-   **Native HTTPS** — optional, TLS 1.3 only with a post-quantum key exchange and HTTP/2, with your certificate (a renewed one is picked up without a restart) or a self-signed one Kula makes. A reverse proxy works too.
 -   **Backups** — scheduled snapshots of the storage tiers.
 -   **Secure by default** — strict headers, CSRF protection, rate limits, DNS rebinding protection, and a Landlock sandbox that confines file and network access. See the security model.
 
@@ -267,6 +268,16 @@ See: Prometheus metrics for more info.
 
 # Add the output to config.yaml under web.auth
 
+### HTTPS (Optional)
+
+web:
+  tls:
+    enabled: true
+    cert: /etc/kula/tls/fullchain.pem
+    key: /etc/kula/tls/privkey.pem
+
+Kula then serves HTTPS only, TLS 1.3 with a hybrid post-quantum key exchange, redirects a browser's `http://` request on the same port to `https://`, and presents a renewed certificate without a restart. Without `cert` and `key`, it makes a self-signed certificate for `kula.local` and `localhost`, which names nothing of the host, and keeps it. HSTS is sent only with `hsts: true`. Let's Encrypt, self-signed, CA-issued and Docker setups: HTTPS.
+
 ⚙️ Configuration
 ----------------
 
@@ -280,7 +291,7 @@ The documentation has a user guide and a developer guide:
 -   **Get started:** Introduction · Installation · Quick start · Configuration
 -   **Use:** Web dashboard · Terminal UI · CLI reference · Troubleshooting
 -   **Integrate:** Application monitoring · Custom metrics · Prometheus · AI assistant
--   **Operate:** Authentication · Backups · Reverse proxy & TLS · Service management
+-   **Operate:** Authentication · Backups · HTTPS · Reverse proxy · Service management
 -   **Develop:** Architecture · Building · Testing · Adding a metric · Packaging · Contributing
 
 More operational guides are on the wiki.

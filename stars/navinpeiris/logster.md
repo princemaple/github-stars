@@ -1,6 +1,6 @@
 ---
 project: logster
-stars: 214
+stars: 213
 description: Easily parsable single line, plain text and JSON logger for Plug and Phoenix applications
 url: https://github.com/navinpeiris/logster
 ---

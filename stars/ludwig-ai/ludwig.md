@@ -229,7 +229,7 @@ ludwig predict --model\_path results/experiment\_run/model --dataset new\_data.c
 ludwig serve --model\_path results/experiment\_run/model
 # POST http://localhost:8000/predict
 
-Send image and audio inputs as multipart file uploads. For `/batch_predict`, reference each uploaded file by name in the `dataset` form field.
+Send image and audio inputs as multipart file uploads. For `/batch_predict`, reference each uploaded file by name in the `dataset` form field. Prediction requests are limited to 64 MiB total and 16 MiB per media file. Images must have a single frame and are limited to 16 million pixels each and 32 million pixels per request.
 
 * * *
 

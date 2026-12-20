@@ -1,6 +1,6 @@
 ---
 project: awesome-cloudflare
-stars: 15694
+stars: 15702
 description: ⛅️ 精选的 Cloudflare 工具、开源项目、指南、博客和其他资源列表。/ ⛅️ A curated list of Cloudflare tools, open source projects, guides, blogs and other resources.
 url: https://github.com/zhuima/awesome-cloudflare
 ---
@@ -160,6 +160,14 @@ PixR2
 
 维护中
 
+Pixtale
+
+基于 Cloudflare Workers 的瀑布流相册应用，带有同步功能，自动备份电脑照片至云端，支持本地、对象存储、Hugging Face 等方式作为存储空间
+
+https://pixtale.mornglow.top
+
+维护中
+
 邮箱
 --
 
@@ -170,6 +178,22 @@ PixR2
 在线地址
 
 状态
+
+Sente Edge Suite (DMARC / E-Invoice / Remote MCP)
+
+基于 Cloudflare Workers + D1 + DoH 构建的零留存合规与安全边缘工具套件：包含 DMARC/SPF 10-lookup 递归检测与 RUA XML 解析（`dmarc.sente.in`）、欧盟 EN 16931 电子发票校验生成（`sente.in`）、ISO 20022 银行流水转换（`iso.sente.in`）及 12 合 1 Streamable HTTP 远程 MCP（`mcp.sente.in/mcp`）。
+
+https://sente.in
+
+维护中
+
+MailCheck Edge API
+
+基于 Cloudflare Workers + DoH (`1.1.1.1`) 构建的零依赖边缘邮箱校验与域名安全审计 API：支持实时 MX/SPF/DMARC/BIMI/MTA-STS 评分（A+~F）、200+ 一次性邮箱拦截、常见拼写纠错及单次最多 25 个邮箱去重批量验证。
+
+https://mailcheck-edge-api.jiratthapol.workers.dev
+
+维护中
 
 vmail
 
@@ -292,6 +316,68 @@ AliasMail
 基于 Cloudflare 基础设施构建的零日志邮件别名与转发服务，提供即时临时邮箱与 HMAC-SHA256 签名 Webhook 实时投递。
 
 https://aliasmail.space/
+
+维护中
+
+AgentMail
+
+MIT 开源的 AI Agent 邮件基础设施，基于 Cloudflare Workers + Durable Objects + Resend，提供 REST API、签名 Webhook、远程 Streamable HTTP MCP 服务及实时 AI 反垃圾/反钓鱼过滤，支持自托管或托管使用。
+
+https://theagentmail.net/
+
+维护中
+
+MailGate
+
+开源（MIT）自托管只收邮件与 OTP 验证码收件箱，基于 Cloudflare Email Routing + Workers + D1 + Cron 构建。支持严格白名单拒收、PBKDF2 密码保护、OTP/魔法链接自动提取、沙盒 HTML 预览、内置 RFC822 模拟器、零依赖 Playwright/E2E SDK（waitForOtp()）及可选 HMAC-SHA256 Webhook 桥接。
+
+维护中
+
+zerobounce-cloudflare-worker
+
+基于 Cloudflare Worker 的表单邮箱验证中间件：拦截网站表单提交，通过 ZeroBounce API 实时校验邮箱地址，并在到达后端前标记无效地址。
+
+维护中
+
+sendmcp
+
+自托管的 Resend 替代品：兼容 Resend 的邮件 API 和 MCP 服务器，作为一个 Worker 部署在你自己的 Cloudflare 账号里，支持无限域名、收信、Webhook 和模板，AI 智能体可以直接配置和操作。MIT 开源。
+
+https://sendmcp.dev/
+
+维护中
+
+ym-mail
+
+基于 Cloudflare Email Routing + Workers + D1 的多用户邮箱：游客临时邮箱可收验证码，注册用户有长期邮箱，全程跑在免费额度上
+
+维护中
+
+cloudmail
+
+部署在你自己 Cloudflare 账户上的团队邮箱：多域名收发邮件、网页客户端、AI 助手、MCP 服务器（email-mcp-server）、CLI、SDK 和 Webhook，基于 Workers、Durable Objects、R2 和 Email Routing。
+
+https://trycloudmail.com/
+
+维护中
+
+EdgePost
+
+基于 Cloudflare Workers + Email Routing + D1 + R2 的自托管多域名邮箱，支持完整 Webmail、多发信通道（Resend/Brevo/Mailgun/SES）、AI 摘要翻译及 AI Agent 专用 API 与 Remote/stdio MCP Server（验证码/验证链接长轮询提取、提示词注入清洗）。
+
+维护中
+
+flaremail
+
+部署在你自己 Cloudflare 账户里的开源邮箱，支持多个域名和邮箱：经 Email Routing 收信，存入 Durable Objects 和 R2，经 Email Sending 发信。提供网页收件箱，通过一个小型代理支持 IMAP、POP3、SMTP 邮件客户端，并提供 HTTP API 和 Webhook。MIT。
+
+维护中
+
+Ownsend
+
+自托管的事务邮件服务，基于 Cloudflare Email Service，发信 API 兼容 Resend：每个应用独立的 API Key、完整的发信日志、Webhook、模板、收信路由规则，以及根据退信自动维护的抑制名单。单个 Worker 加 D1、KV、R2 和 Queues，全部运行在你自己的 Cloudflare 账号里，MIT 开源。
+
+https://ownsend.dev
 
 维护中
 
@@ -422,6 +508,14 @@ https://aiovtue-blog.pages.dev/
 
 维护中
 
+ym-blog
+
+基于 Cloudflare Pages + D1 + R2 的自研动态博客：手机后台发文、图片视频直传、评论审核、自动备份
+
+https://blog.ymblog.cc.cd
+
+维护中
+
 脚手架
 ---
 
@@ -476,6 +570,54 @@ TANSHIP Template
 面向 Cloudflare Workers 的付费 TanStack Start SaaS 模板，集成 Better Auth、Creem/Stripe/PayPal、Drizzle/D1、Resend、Workers AI 和中英文路由；一次付费、永久许可。
 
 https://tanship.app
+
+维护中
+
+telegram-stars-bot-boilerplate
+
+基于 Cloudflare Workers + D1 的 Telegram Stars (XTR) 收款机器人模板：一个文件、零依赖，/buy 发票、pre\_checkout 校验、幂等的订阅入账、/refund 退款，免费套餐即可运行。MIT。
+
+https://t.me/crypto\_price\_alerts\_777\_bot
+
+维护中
+
+EdgePay
+
+基于 Cloudflare Workers + Hono + D1 + PayPal Business Orders API v2 的轻量级 USD 收款 SaaS 脚手架，无需 Stripe 即可面向全球收款。仓库免费开源 PayPal 兼容 CSP 安全头辅助代码与服务端 Capture 校验清单，完整模板一次付费 $19。
+
+https://edgepay.feedmycode.com
+
+维护中
+
+Sextant
+
+Cloudflare 原生开源 SaaS 模板（MIT）：TanStack Start + Hono + Better Auth + Stripe，独立 Astro 内容站做 SEO/GEO（sitemap/llms.txt/Pagefind），D1 或 PostgreSQL + Drizzle，R2/KV/Queues/Cron，可选 PostHog、Ghost、Chatwoot，CLI 一键创建独立项目。
+
+https://sextant.785777.xyz
+
+维护中
+
+DeepSpace
+
+基于 Cloudflare Workers + Durable Objects 的实时协作应用 SDK：认证与角色、实时数据同步、消息、文件存储、支付，一条命令部署到 app.space。
+
+https://deep.space
+
+维护中
+
+SaaSy Land
+
+全栈 TanStack Start (React 19) SaaS 起步套件，即 saasyland.com 的网站源码，运行在 Cloudflare Workers 上，使用 D1 + KV + R2 + Analytics Engine，用 Cloudflare 的 cf CLI 管理。内置 Better Auth（邮箱密码、GitHub / Google 登录、两步验证、角色与管理后台）、Polar 支付（Merchant of Record）、Resend 邮件、Drizzle ORM、Fumadocs 文档、9 种语言、Playwright 端到端测试和 100% 测试覆盖率。网站代码为 MIT 协议（编辑内容与美术素材除外）；生成新项目的 CLI 为付费产品。
+
+https://saasyland.com
+
+维护中
+
+a7S Builder
+
+基于 TanStack Start 与 Cloudflare 原生全家桶（Workers + Static Assets、D1、R2、Containers / `@cloudflare/sandbox`、Email Service、可选 Turnstile）的免费 MIT 开源全栈 AI 产品与 SaaS 脚手架，全程使用官方 `cf` CLI 与 `cloudflare.config.ts`（零 wrangler）。面向 Coding Agent（`start.md` 驱动）支持 10 个按需模块与 `$0` 免 Docker 本地预览，内置邮箱魔法链接 / 密码 / Google 登录、个人与团队账本隔离、Waffo Pancake / Dodo Payments / Stripe 三网关（订阅 / 积分包 / 买断）、对外 REST `/api/v1/media/*` 与 `/mcp` 端点、8 语 i18n，以及可选的隐私优先 A7s Analytics 行为分析集成。
+
+https://builder.a7s.ai
 
 维护中
 
@@ -642,6 +784,52 @@ Replayowl
 可自托管的网站会话录制与回放工具。服务端运行于 Cloudflare Workers，会话摘要存 D1/Postgres，录像存 R2/S3，支持浏览器端输入打码。AGPL-3.0。
 
 https://replayowl.com/
+
+维护中
+
+FounderData
+
+开源的网站与 iOS 分析工具，把每笔付款（Stripe、App Store、Dodo Payments、RevenueCat）对应到带来买家的那次访问。作为一个 Worker 加一个 D1 数据库运行在你自己的 Cloudflare 账号上，个人项目级别的流量下可用 Cloudflare 免费套餐。核心部分 MIT 许可。
+
+https://founderdata.app
+
+维护中
+
+ProofOfCite AI-Inflow
+
+零依赖、无 Cookie 的 AI 爬虫与 AI 搜索引擎来源归因中间件，提供即插即用的 Cloudflare Worker 适配器。可识别 OAI-SearchBot、PerplexityBot、GPTBot、ClaudeBot 等爬虫及来自 ChatGPT、Perplexity、Claude、Gemini、Grok 的引荐访问，并配套免费的 Cloudflare WAF 403 与 /llms.txt 在线检测工具。MIT 开源。
+
+https://proofofcite.com/tools/ai-crawler-checker
+
+维护中
+
+FlarePanel
+
+开源、无 Cookie 的网站与产品分析（OpenPanel 的 Cloudflare 原生分支）：漏斗、留存、会话回放、AI 爬虫统计、来自 ChatGPT 等 AI 助手的访问归类，以及 MCP 服务器。基于 Workers + D1 + Durable Objects + R2，无需 ClickHouse/Postgres/Redis，可一键部署到自己的 Cloudflare 账号，也支持 Docker。AGPL-3.0。
+
+https://flarepanel.dev/
+
+维护中
+
+edge-funnel
+
+基于 Cloudflare Workers + D1 + Cron Triggers 构建的无服务器第一方内容归因与同龄群组分析引擎（D+1/D+3/D+7）。支持无 Cookie 追踪、<10ms 智能跳转、<2KB 采集脚本与收入归因 Webhook。MIT 开源。
+
+维护中
+
+A7s
+
+为 AI Agent 时代打造的轻量级（`< 2 KB`）网站与 AI 爬虫分析工具：原生接入 Cloudflare 边缘日志永久归档非 JS AI 爬虫（GPTBot/ClaudeBot/PerplexityBot）与 `4xx`/`5xx` 路径，交叉比对 Google Search Console 自然点击、收入归因与 41 工具远程 MCP（`https://a7s.ai/mcp`）；配套 MIT 开源离线代码审计与爬虫体检套件。
+
+https://a7s.ai/zh/share/demo
+
+维护中
+
+HeatmapSEO
+
+面向 SEO 代理机构的开源本地 SEO 工具。它在网格上的每个点运行同一个 Google 地图搜索，并把商家在每个点的排名画成彩色热力图；还能审核 Google 商家资料（GBP）、检查引用（citations），并生成白标客户报告门户。部署到你自己的 Cloudflare 账号（Workers、D1 和 Cron），使用你自己的 DataForSEO 密钥。需要 Workers 付费计划（每月 5 美元）。AGPL-3.0 许可。
+
+https://heatmapseo.com
 
 维护中
 
@@ -844,6 +1032,20 @@ https://cv.cm/zh-cn/clip/
 
 维护中
 
+ym-transfer
+
+浏览器直传的文件分享工具（Pages + R2 + D1）：免注册，单文件最大 5 GB，文件 24 小时后自动删除、每个链接最多下载 3 次
+
+维护中
+
+mshare
+
+把本地 HTML 报告、交互原型或前端预览 10 秒变成带密码、默认 7 天自动过期的私有链接，完整运行在你自己的 Cloudflare 免费账号（Workers + R2 + KV）下。适合发给客户或团队点开即看、又不放心放公网的场景：支持全子资源拦截、默认防收录、独立管理域隔离、CLI、内置后台与 AI 3 分钟代部署，MIT 开源。
+
+https://share.minorcell.dev/mshare/
+
+维护中
+
 对象存储
 ----
 
@@ -860,6 +1062,14 @@ awesome-object-storage
 21个S3兼容对象存储提供商的全面比较，包括Cloudflare R2。涵盖定价、陷阱和迁移成本。
 
 https://storage.mixpeek.com
+
+维护中
+
+Nubbo
+
+Take control of your object storage. One workspace for all your S3-compatible storage, on your own or with your team.
+
+https://nubbo.app/
 
 维护中
 
@@ -897,6 +1107,20 @@ Me2Cloud
 在浏览器里测你自己的网络到 AWS、Azure、Google Cloud、阿里云等 17 家云厂商 361 个区域的延迟、抖动和丢包，能识别代理并生成直连规则。纯静态站点，部署在 Cloudflare Workers 静态资源上。
 
 https://m2c.1ms.dog
+
+维护中
+
+freeguard-protocol-benchmark
+
+零依赖的 Cloudflare Workers 边缘测速端点与 Node.js CLI 工具，支持自部署到个人 Cloudflare 账号并可复现测量延迟、抖动、TTFB 与吞吐量（含隐私脱敏 JSON 输出）。
+
+https://freeguardvpn.com/tools/speed-test/
+
+维护中
+
+ym-cfip
+
+Cloudflare 优选 IP 聚合站：多源自动聚合 1000+ 条、60+ 地区自选，浏览器本地实测可用性与真实落地地区，可生成自动更新的订阅链接
 
 维护中
 
@@ -1012,6 +1236,36 @@ upbeat
 面向 UptimeRobot 的动态状态页，使用只读 API Key，无需数据库；提供 90 天可用率、响应时间、事件记录、徽章和 Atom 订阅。支持 Cloudflare Workers、Vercel 与 Docker。
 
 https://status.webgooh.tech
+
+维护中
+
+workerfuse
+
+运行在 Cloudflare Workers 上的费用保险丝：每 5 分钟经 GraphQL Analytics API 读取用量，按标价估算每个 Worker 脚本的费用。某个脚本超过每小时或每日上限时，只给这个脚本部署一个 stub 版本（Durable Object 存储保留），并发邮件告警，其他 Worker 照常运行。覆盖 Workers、Durable Objects、D1、KV、R2、Queues、Workers AI 等，提供 MCP 服务器。MIT 开源，可一键自部署，也可用托管版。
+
+https://workerfuse.com/
+
+维护中
+
+ym-dash
+
+自部署的站点状态总览面板（Pages + KV）：独立 Worker 每 30 分钟自动探活，记录可用率与掉线/恢复事件，站长可在页面上增删站点
+
+https://dash.ymblog.cc.cd
+
+维护中
+
+edge-pulse
+
+基于纯 Web Standard API 构建的零运行时依赖、100% 免费套餐多边缘服务器与 HTTP 可用性监控系统。同一份代码可部署到 Cloudflare Workers + D1（以及 Vercel/Netlify/Deno + Turso 或 Node 22），内置 365 天聚合统计、事件时间线、SVG 状态徽章与 Webhook 告警。MIT 开源。
+
+维护中
+
+lastping
+
+定时任务的“死人开关”（心跳监控，类似 healthchecks.io 的轻量版）：任务定期 ping 一个 URL，超时未 ping 就通过 Slack/Discord/ntfy webhook 告警，恢复时再通知。Worker + D1 + Cron 触发器，首次 ping 自动创建检查项，带状态页、徽章和 JSON，一键部署。
+
+https://ping.unitwakes.dev/
 
 维护中
 
@@ -1382,6 +1636,280 @@ https://nostairsplease.com/mcp
 
 维护中
 
+Waflare
+
+基于单个 Cloudflare Worker + Durable Objects + D1 构建的零运行时依赖自托管 WhatsApp 操作系统：集成 24h CRM 收件箱、28 工具双模式 MCP 服务器（Streamable HTTP + stdio/Glama）、Workers AI Whisper/TTS 语音管线与 Cloudflare Plexi 密钥透明度审计。MIT 开源。
+
+https://ridlo.id/waflare
+
+维护中
+
+siteprobe
+
+零依赖的网站安全头检查与扫描工具，约 100 项安全、SEO 和速度检查，可作为 CLI 或库运行在 Cloudflare Workers、Node、Deno 和 Bun 上。
+
+https://oss.saimulislam.com/siteprobe/
+
+维护中
+
+redirect-lint
+
+Cloudflare Pages `_redirects` 重定向规则检查工具：发现循环、重定向链和冲突，并把每条重定向链压平为一跳。
+
+https://oss.saimulislam.com/redirect-lint/
+
+维护中
+
+sendm8
+
+免费开源的表单后端（Form Backend），基于 Cloudflare Workers、D1、R2 与 Workers AI 构建，全部运行在 Cloudflare 免费套餐内。把任意 HTML 表单的 action 指向 `https://sendm8.com/f/你的邮箱` 即可使用，无需注册；登录后提供收件箱、CSV 导出、AI 垃圾信息过滤，以及邮件、Discord、Slack、Telegram 和签名 Webhook 推送。可部署到自己的 Cloudflare 账号，也可用 Docker 自托管。AGPL-3.0 开源。
+
+https://sendm8.com
+
+维护中
+
+Lantern Works GPU Prices MCP
+
+基于 Cloudflare Workers + D1 的免费 MCP 服务器，查询 GPU 云租赁价格（H100、A100、RTX 4090 等）、价格变动和优惠，定期刷新并标注每个价格的数据时间。托管端点无需 API Key，另提供可选的价格监控与提醒；本地 `uvx lantern-works-deals-mcp` 为只读。示例工具调用：`compare_gpu_prices({"gpu": "H100"})`。MIT 开源，源码。
+
+https://lantern-works-mcp.lantern-works.workers.dev/mcp
+
+维护中
+
+DomainCheck
+
+零依赖单文件 Cloudflare Worker 域名与邮箱安全体检工具，一键检测 SPF/DMARC/MX/CAA/DNSSEC + HSTS/CSP/XFO 等 HTTP 安全头并给 A+~F 评级与修复建议，支持生成实时 README SVG 安全徽章与 x402 批量审计 API。
+
+https://domaincheck.clytjpgemini.workers.dev
+
+维护中
+
+MongoLite
+
+在 Durable Objects 自带的 SQLite（`ctx.storage.sql`）上提供 MongoDB Node 驱动风格的 API：insertOne、find、$set、聚合管道、索引、watch() 变更流，以及基于 undo log 模拟的事务。同一套代码也能运行在 Node 和浏览器（sql.js）上，每个 PR 都与真实 MongoDB 7.0 对照测试。MIT 开源。
+
+https://www.npmjs.com/package/@semics-tech/mongolite
+
+维护中
+
+ShipCheck
+
+基于 Cloudflare Workers + D1 构建的开源（MIT）5 秒上线前诊断 CLI 与免费网页扫描工具，检测 HTTP 安全头（HSTS/CSP/XFO）、`/llms.txt` 与 AI 爬虫策略、OpenGraph 卡片可达性及技术 SEO，无需注册。
+
+https://shipcheck.feedmycode.com
+
+维护中
+
+ym-cf-panel
+
+多账号 Cloudflare 管理面板（Pages + KV）：用量监控对照免费额度进度条，并可在线管理 DNS、WAF、KV/D1、R2 文件与 Workers，令牌加密存于自己的 KV
+
+维护中
+
+KilnVM
+
+基于 Cloudflare Workers、Containers、Durable Objects 与 D1 构建的可嵌入 Linux 容器终端与交互式 CLI 教程沙箱。只需两行 HTML 或 React/Docusaurus 插件即可嵌入开发者文档，支持通过 GitHub Actions 自动同步 YAML 教程、Turnstile 防滥用与 HTTPS 出站白名单。
+
+https://kilnvm.dev/
+
+维护中
+
+SqueezyBridge
+
+开源（MIT）Lemon Squeezy `/v1/licenses/*` 协议兼容规范、零上传浏览器 CSV 许可证审计器与 Cloudflare Workers + KV 参考架构，支持在不更新已发布客户端的前提下将激活与校验平滑迁至 Stripe 或 Polar.sh。
+
+https://luxiaolei.github.io/lemon-squeezy-stripe-license-spec/
+
+维护中
+
+kvport
+
+基于 Cloudflare SQLite Durable Object 的 Deno.Kv 兼容客户端（支持原子操作、版本戳、过期时间、队列和 watch），附带扫描、导出、导入和校验 Deno KV 数据的 CLI，用于在 Deno Deploy 停止服务前迁移到 Cloudflare。
+
+维护中
+
+cf-x402-mcp
+
+基于 Cloudflare Workers 与 TypeScript 构建的远程 Streamable HTTP MCP 服务器（MIT 开源，可自部署），集成 x402 Base-USDC 按次计费、LLM 路由成本估算、CI 日志压缩与仓库安全初筛工具，并提供免费预览端点。
+
+https://cf-x402-mcp.yan8925298.workers.dev/mcp
+
+维护中
+
+linkpeek
+
+轻量的链接预览 / Open Graph 元数据提取库，可直接在 Cloudflare Workers 中运行（也支持 Node、Bun、Deno、Vercel Edge）。只有一个运行时依赖，读到 `</head>` 就停止下载，自动识别 GBK、Shift\_JIS 等编码，校验每一次重定向并默认拦截内网 IP（防 SSRF）。MIT 开源。
+
+https://linkpeek.js.org
+
+维护中
+
+BugSnap
+
+18 KB 零依赖开源（MIT）网页 Bug 上报小组件，基于 Cloudflare Workers + D1 + Pages（$0 免费额度可运行）或 Node 自托管。平时完全隐藏，仅在 JS 崩溃、死点击、API 失败或页面卡顿时弹出；截图前自动遮罩密码、邮箱、银行卡和支付 iframe，支持一键复制 Markdown 给 Claude Code / Cursor / Codex，或转发至 GitHub Issues / Slack / Discord / Webhook。
+
+https://getbugsnap.pages.dev
+
+维护中
+
+edge-anything
+
+面向 AI 代理的后端边缘迁移与行为一致性验证引擎，可将现有后端迁移至 Cloudflare Workers、D1、KV、R2、Queues 与 Containers 并验证行为等价性。零运行时依赖，提供 CLI、MCP 服务器与 Agent Skills。MIT 开源。
+
+维护中
+
+memit
+
+给 AI 用的自托管 wiki，扁平字段合约 + 服务端审核，跑在 Cloudflare Workers + D1 上，MCP 接入
+
+https://memit.motofans.club
+
+维护中
+
+QuantForge MCP Hub
+
+基于 Cloudflare Workers 的免鉴权 Streamable HTTP 远程 MCP 沙盒与零依赖开源本地 MCP 服务器（域名 DNS/RDAP/SPF/DMARC 审计、学术论文/BibTeX、RSS 摘要、CSV/JSONL 去重与 PII 脱敏），附带 7 套 MIT 协议 BYOK n8n 工作流模板，固定成本 $0。
+
+https://quantforge-hub.quantforge-data.workers.dev
+
+维护中
+
+Cloud Egress & R2 2027 FinOps Guard
+
+零依赖 Python FinOps CLI 与 Infracost GitHub Action，基于精确分数对比 AWS/GCP 出网税、Cloudflare R2 2027（+23.3% 存储调价）与 Backblaze B2 Bandwidth Alliance 成本，自动生成 Terraform HCL 迁移补丁。
+
+在线计算器
+
+正常
+
+AI Relay
+
+轻量个人多中转 AI API 网关，基于 Cloudflare Workers（KV + D1）可一键免费部署，也支持 Vercel、Docker 与零依赖本地 CLI。同时提供 OpenAI（含 `/v1/responses`）、Claude（`/v1/messages`）与 Gemini 原生（`/v1beta`）三协议互通，适配 Claude Code / Codex / Antigravity；支持多中转站（NewAPI/OneAPI）分级路由、429 冷却、402/401 自动隔离、统一余额探测与免登录在线演示。MIT 开源。
+
+https://airelay.moyuday.com/demo
+
+维护中
+
+KDP & AI-GEO Preflight Micro-API
+
+基于 Cloudflare Workers 的 MIT 开源 Amazon KDP 出版预检与 `/llms.txt` AI-GEO / EU AI Act Article 50 审计微 API；内置防 SSRF 多跳重定向校验与流式读取上限，附 OpenAPI 3.1 规范。
+
+https://kdp-geo-micro-api.f76560453.workers.dev/health
+
+维护中
+
+AutoHorse
+
+基于 Cloudflare Workers + Static Assets + D1 构建的零成本自动化效率手册、XKCD 1205 脚本回本计算器与 GitHub 动态工单卡片生成器，支持纸质/暗黑双主题 SVG 边缘缓存与免登录一键嵌入 README。
+
+https://autohorse.top
+
+维护中
+
+Forge
+
+基于 Cloudflare Workers（D1/KV/R2）的 AI 建站工具：用自然语言描述需求，编程智能体规划并写出多文件 React 站点，可以对话式修改、回退版本、导出源码，一键发布到 app.1forgen.site 的子域名。注册送 5 积分，按积分付费。源码公开（PolyForm Noncommercial 1.0.0），可自部署，商用需授权。
+
+https://app.1forgen.site/
+
+维护中
+
+77eggs Pricing Packs
+
+开源（MIT）声明式云与 AI 定价包及零依赖 Node CLI/SDK（`@77eggs/pricing-packs`），覆盖 Cloudflare Workers、D1、R2（含 2027 计费方案）、Durable Objects、KV、Queues、Images、Stream、Vectorize 与 Workers AI，内置高精度十进制一致性测试与免登录在线计算器。
+
+https://77eggs.com/calculators/cloudflare-full-stack
+
+维护中
+
+EXSPEEDITE Freight MCP & Agentic Edge
+
+Deployed on Cloudflare Pages Functions: zero-auth, strictly read-only Streamable HTTP MCP v1.5.0 (24 North America freight/EDI/IFTA/FMCSA tools), A2A v1.0 JSON-RPC (`/a2a`), Microsoft NLWeb (`/ask`), and Edge Markdown (`Accept: text/markdown`) negotiation. MIT licensed, 132.7 ms avg live latency.
+
+https://exspeedite.com/agentic-web-discovery
+
+维护中
+
+EU B2B Compliance & Factur-X API
+
+基于 Cloudflare Workers 构建的零依赖欧洲/法国 2026 B2B 合规与 Factur-X PDF/A-3 电子发票 REST API 及远程 MCP / A2A 服务器。支持 31 国欧盟 VAT 校验、实时 VIES Art. 138 凭证、法国 INSEE SIRENE、SEPA IBAN 与 JSON 转 EN 16931 CII/Peppol UBL XML 生成，零数据留存并附 SHA-256 审计回执，提供免注册沙箱。
+
+https://compliance.bltech.tech/
+
+维护中
+
+wrangler-local-mcp
+
+只读本地 MCP 服务器与诊断 CLI，无需运行 `wrangler dev` 即可离线检查 `.wrangler/state/v3` 本地状态（D1、KV、R2、Durable Objects、Observability traces），并提供绑定预检。MIT 开源。
+
+https://www.npmjs.com/package/wrangler-local-mcp
+
+维护中
+
+HailBytes Security MCP
+
+基于 Cloudflare Workers 的远程 MCP 服务器，提供 21 个只读安全工具：CVSS 评分、CVE 查询（含 CISA KEV 与 EPSS）、SBOM 漏洞扫描与比对、网站安全响应头与 CSP 评级、SPF/DKIM/DMARC 检查及 MCP 配置安全扫描。工具调用需自备 RapidAPI Key（各 API 有免费 Basic 套餐），也可本地以 stdio 运行。MIT 开源。
+
+https://hailbytes.com/mcp/
+
+维护中
+
+Sentient Gateway
+
+基于 Cloudflare Workers + KV 的 100% 免费 AI 推理网关（MIT 开源），兼容 OpenAI、Anthropic 和 MCP（18 个内置工具），聚合 20+ 免费模型提供配额自动切换、余量均衡、Cron 自愈恢复和深度研究。
+
+https://thesentientproject.github.io/
+
+维护中
+
+Webin x402 MCP Gateway
+
+基于 Cloudflare Workers 的零冷启动 MCP (Streamable HTTP & Stdio) 与 x402 (Base USDC) 微付费智能网关，内置 `<1ms` 提示词注入/隐藏 Unicode 防火墙、GitHub/DNS/OSV 安全审计、URL 转 Markdown 与交互式免费预览 Playground。
+
+Playground
+
+维护中
+
+Holosol
+
+基于 Cloudflare Workers + KV + Durable Objects 与自建节点构建的多链 HTTP 402 (x402 v2) SuperRPC、实时 SSE Pulse 流（`/pulse`）及 Streamable HTTP MCP 网关，覆盖 Solana 与 13 条 EVM 主网及 11 个链上可验证策略源，免 API Key 按次 USDC 结算，MIT 开源可自部署。
+
+https://holosol.xyz/mcp
+
+维护中
+
+FreeWebApp
+
+90+ free online tools in one place: PDF tools, image and video editors, whiteboard, file viewer, developer utilities, converters and generators. No signup, runs in your browser, hosted on Cloudflare Pages.
+
+https://freewebapp.pages.dev/
+
+Actively maintained
+
+Onyxcine PDF API & MCP
+
+运行在 Cloudflare Workers 边缘节点的无 Chromium HTML/Markdown/JSON 转 PDF 与 1200x630 OG 图生成 API（含 50 次/月沙盒、零依赖 MIT MCP Server 与 n8n 工作流套件，无需运维 Puppeteer/Gotenberg 容器）。
+
+https://onyxcine.com/pdf
+
+维护中
+
+CleanPage Edge API
+
+基于 Cloudflare Workers 构建的零依赖、零代理边缘 API：将任意公开网页转换为干净的 LLM Markdown（含 Token 估算）、提取 OpenGraph/Schema.org JSON-LD、识别技术栈与公开联系信号，支持 5 分钟边缘缓存、SSRF 防护与 MCP/n8n 集成。
+
+https://cleanpage-landing.pages.dev
+
+维护中
+
+Korean Romanize
+
+基于 Cloudflare Pages Functions 的韩文罗马字转写 API，按韩国官方《国语罗马字标记法》将韩文转为拉丁字母。免注册、免 API Key，一次 GET 即可调用（`/api/romanize?text=한글` → `hangeul`），同时提供 OpenAPI 规范和 MCP 端点（`/mcp`）。
+
+https://korean-romanize.pages.dev
+
+维护中
+
 文章
 --
 
@@ -1492,6 +2020,46 @@ Active
 https://exia.de5.net
 
 有效中
+
+We only needed one Durable Object
+
+Vibes DIY 把三个 Durable Object 类合并为一个按分片键打开的类：设计思路与取舍。How we collapsed three Durable Object classes into one class opened against three shard keys.
+
+https://vibes.diy
+
+有效中
+
+Bot Scans Were Burning Our Next.js Cloudflare Worker CPU — How We Stopped Unknown Routes in 0–4ms
+
+生产实战记录：OpenNext + Cloudflare Workers 遭遇恶意扫描导致 404 路由触发 Next.js SSR 与 D1 查询飙高 CPU，如何在 Worker 入口最前层加 Fail-Fast 路由门禁将未知探测压到 0–4ms 且零数据库消耗（附实测日志与规则）。
+
+https://aiwget.com
+
+有效中
+
+Cloudflare workerd Cross-Request Promise Poisoning & Astro 7 Edge Caching
+
+Cloudflare Workers + D1 + Astro 7 生产排障与优化复盘：含 25 行 Miniflare 5 可复现 `workerd` 跨请求 Promise 隔离毒化 Bug 脚本、`caches.default` 边缘缓存 5 个踩坑点，以及将服务端 SSR TTFB 从 1.92s 压降至 ~20ms 的完整架构方案。
+
+https://gmv.dev/engineering
+
+有效中
+
+Making a Static Site Agent-Ready on the Cloudflare Workers Free Plan
+
+How to serve Accept: text/markdown on a Cloudflare Free Plan zone by generating static .md files alongside HTML and routing them with two Transform Rules instead of using Workers request quota.
+
+https://s.conao3.com
+
+Active
+
+Building PedalSort on Cloudflare + Astro 5
+
+Production architecture walkthrough of running a 9,376-pedal guitar effects & 72-circuit lineage catalog on Astro 5 Hybrid SSR + 10 Cloudflare primitives (Workers, D1/FTS5, R2, Queues, Workflows, Workers AI `bge-m3`, Vectorize, KV, Turnstile, Cron Triggers) with zero external servers.
+
+https://pedalsort.com
+
+Active
 
 其他
 --
@@ -2135,6 +2703,104 @@ https://wxq.whatsyour.fun
 
 维护中
 
+Rowflare
+
+开源（AGPL-3.0）的 Airtable 替代品，部署在你自己的 Cloudflare 账号上：每个 base 是一个 SQLite Durable Object，支持表格、看板、日历、时间线视图，Airtable 语法公式、自动化、AI 字段、REST API 和 MCP。整个团队只需 Workers Paid（$5/月）。
+
+https://app.rowflare.com/demo
+
+维护中
+
+prisma-on-cloudflare-workers
+
+本文介绍了如何在 Cloudflare Worker 中使用 Prisma ORM，通过 nodejs\_compat 标志在 fetch 处理程序中查询 PostgreSQL（包括 Prisma Postgres），并使用 Wrangler 部署。
+
+有效中
+
+Markdown Chess
+
+在 GitHub README 里运行的国际象棋。访客直接点击棋盘图片来走棋，利用 HTML 的 ismap 属性实现，无需 JavaScript。一个 Worker 把棋盘渲染成 SVG，对局保存在 Durable Object 中，免费套餐即可自行部署。
+
+https://github.com/DBordeleau
+
+维护中
+
+Telegram Rug Checker
+
+跑在 Cloudflare Workers 上的 Telegram 机器人（Workers、KV、D1、Cron、Workers AI）：买币前检查 Solana 或 EVM 代币的貔貅风险、买卖税、合约权限、持币集中度和流动性锁定，流动性下降时在群里提醒。只用免费数据源，MIT 开源。
+
+维护中
+
+Reddit Lead Finder
+
+用 Cloudflare Workers AI 的 Chrome 扩展：在 Reddit 上找正为你的产品所解决的问题发愁的帖子，用你自己 Cloudflare 账号里的 Workers AI 起草回复，由你修改后自己发。MIT 开源。
+
+维护中
+
+ploq-server
+
+Ploq（MuseScore 实时协作）的同步服务器：一个 Worker，每个共享乐谱一个 Durable Object，D1 存账号，R2 存乐谱。多人可同时编辑同一份乐谱，实时看到彼此的光标和选区。支持一键部署到 Cloudflare，AGPL-3.0 许可。
+
+https://ploq.app
+
+维护中
+
+PdfWord
+
+61 free PDF tools that run 100% in your browser, no signup, no watermark.
+
+https://pdfwordtools.pages.dev
+
+维护中
+
+HelpPuff
+
+开源的网站 AI 客服聊天组件，一条命令部署到你自己的 Cloudflare 账户：Workers + Workers AI 回答访客问题，自动抓取你的网站建立知识库（D1 全文检索 + Vectorize），Durable Objects 实现人工接管的实时聊天，并附带对话与线索管理后台。默认配置可在 Workers 免费套餐运行。MIT 开源。
+
+https://knowtific.github.io/helppuff/
+
+维护中
+
+Ads Autonomous CLI
+
+部署在 Cloudflare Pages、Workers 与 Workers AI 上的自主多智能体 AI 营销助手，支持抓取 Meta 广告库并并行运行 4 个 AI 代理（文案、分析、策略、审计）生成营销报告面板。MIT 开源。
+
+https://main.ads-dashboard-4ce.pages.dev
+
+维护中
+
+Play Size Comparison
+
+基于 Cloudflare Workers + R2 边缘托管的 3D 真实比例尺视觉估算与 1:1 尺寸对比实验室：涵盖 269 项真实测量物体/恐龙/建筑/行星与 84 个等面积国家投影，支持 7 语种、零广告课堂嵌入与 CC0 开源数据集 real-world-scale-247。
+
+https://playsizecomparison.com/
+
+维护中
+
+Signal Brief（信号早报）
+
+零成本无服务器中英双语财经与 AI 情报终端，基于 Cloudflare Pages + 3 个 Workers（实时行情与技术指标、7 工具免鉴权 Remote MCP、D1 独立访客统计与邮件订阅）+ GitHub Actions 构建，聚合 116 全球信源、45 资产 K 线、每日双人 AI 播客与 45 标的 SEO 页面，MIT 开源。
+
+https://signal-brief-e8i.pages.dev
+
+维护中
+
+TrueDraft CAD
+
+基于 Cloudflare Workers + D1 与 SvelteKit + Three.js 构建的开源（AGPL-3.0）浏览器端 2D/3D 多层平面图 CAD 编辑器，支持客户端 AutoCAD DXF 导入/导出、1/4"=1' 比例蓝图 PDF、可 3D 打印 STL/OBJ 模型与实时材料清单，无需注册即可免费绘图。
+
+https://www.truedraftcad.com
+
+维护中
+
+order-activation-gate
+
+在小红书店铺、闲鱼等平台卖数字商品时，自动发货只能发固定链接+提取码、做不到一单一码；本项目用 Workers+KV 补上按订单校验：买家用提取码+自己的订单号激活，每单限绑设备数，付费内容激活后才下发，支持一键换码防泄露。零依赖，免费版够用。
+
+https://order-activation-gate-demo.sky-radar.workers.dev/
+
+维护中
+
 教程
 --
 
@@ -2179,6 +2845,14 @@ Cloudflare setup and troubleshooting guide (Korean)
 https://futureinfra.ai/blog/cloudflare
 
 维护中
+
+Cloudflare Pages & Workers 安全加固指南 (MIT)
+
+针对 Cloudflare Pages/Workers 的生产安全头加固清单与 MIT 模板（`cloudflare-headers.js` + `_headers`），附 116 项只读 HTTPS 安全在线体检与零安装 `curl` 复验。
+
+交互式检查清单
+
+更新中
 
 Contributors
 ------------

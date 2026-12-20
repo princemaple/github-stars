@@ -1,6 +1,6 @@
 ---
 project: feather
-stars: 26046
+stars: 26044
 description: Simply beautiful open-source icons
 url: https://github.com/feathericons/feather
 ---

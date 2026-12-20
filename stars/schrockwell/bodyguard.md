@@ -1,6 +1,6 @@
 ---
 project: bodyguard
-stars: 797
+stars: 798
 description: Simple authorization conventions for Phoenix apps
 url: https://github.com/schrockwell/bodyguard
 ---

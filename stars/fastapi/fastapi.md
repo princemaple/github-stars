@@ -1,6 +1,6 @@
 ---
 project: fastapi
-stars: 105357
+stars: 105567
 description: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 url: https://github.com/fastapi/fastapi
 ---

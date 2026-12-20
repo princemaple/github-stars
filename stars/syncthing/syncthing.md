@@ -1,6 +1,6 @@
 ---
 project: syncthing
-stars: 91645
+stars: 91865
 description: Open Source Continuous File Synchronization
 url: https://github.com/syncthing/syncthing
 ---

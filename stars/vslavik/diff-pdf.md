@@ -1,6 +1,6 @@
 ---
 project: diff-pdf
-stars: 4371
+stars: 4378
 description: A simple tool for visually comparing two PDF files
 url: https://github.com/vslavik/diff-pdf
 ---

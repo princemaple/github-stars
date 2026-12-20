@@ -1,6 +1,6 @@
 ---
 project: usql
-stars: 10201
+stars: 10212
 description: Universal command-line interface for SQL databases
 url: https://github.com/xo/usql
 ---
@@ -30,7 +30,7 @@ Installing
 
 Each archive also holds three man pages. `usql.1` is the command line, `usql-commands.1` is the meta commands and the variables, and `usqlrc.5` is the configuration files. On Linux and macOS, copy `usql.1` and `usql-commands.1` to `/usr/local/share/man/man1`, and `usqlrc.5` to `/usr/local/share/man/man5`. Then `man usql`, `man usql-commands` and `man usqlrc` show them.
 
-From a coming release, the Windows executable is signed by SignPath Foundation, and the macOS executables are signed with a Developer ID and notarized by Apple. Free code signing provided by SignPath.io, certificate by SignPath Foundation. See the Code signing policy.
+The executables of v0.22.0 are not signed. From v0.23.0, the Windows executable is to be signed by SignPath Foundation, and the macOS executables are to be signed with a Developer ID and notarized by Apple. Free code signing provided by SignPath.io, certificate by SignPath Foundation. See the Code signing policy.
 
 The Windows Package Manager (`winget`) does not have `usql` yet. When the package `usql.usql` is published there, this command installs `usql`:
 
@@ -2296,26 +2296,6 @@ The following are additional notes and miscellania related to `usql`:
 ### Release Builds
 
 Release builds include every driver except the opt-in drivers, and are built with additional SQLite3 build tags (see: `build.sh`). The 32 bit arm build leaves out ChaiSQL and DuckDB.
-
-### macOS
-
-The recommended installation method on macOS is via `brew` due to the way library dependencies for the `sqlite3` driver are done on macOS. If the following (or similar) error is encountered when attempting to run `usql`:
-
-$ usql
-dyld: Library not loaded: /usr/local/opt/icu4c/lib/libicuuc.68.dylib
-  Referenced from: /Users/user/.local/bin/usql
-  Reason: image not found
-Abort trap: 6
-
-Then missing library dependency can be fixed by installing `icu4c` using `brew`:
-
-$ brew install icu4c
-Running \`brew update --auto-update\`...
-==\> Downloading ...
-...
-
-$ usql
-(not connected)=\>
 
 ### ODBC FAQ
 

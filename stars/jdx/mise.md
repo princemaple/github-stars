@@ -1,6 +1,6 @@
 ---
 project: mise
-stars: 37007
+stars: 37210
 description: dev tools, env vars, task runner
 url: https://github.com/jdx/mise
 ---
@@ -51,6 +51,7 @@ run = "pytest && npm test"
 -   Install dev tools such as Node.js, Python, Go, Rust, and Terraform from a registry of 1,000+ tools or directly from backends like GitHub releases, Aqua, Cargo, npm, and PyPI, with separate versions per project.
 -   Load environment variables, `.env` files, `PATH` entries, virtualenvs, and secrets automatically as you enter a directory.
 -   Run tasks defined in `mise.toml` or as scripts in `mise-tasks/`, with dependencies, parallel execution, file watching, and the project's tools and environment already configured.
+-   Keep tools, lockfiles, and project dependencies current with update pull requests that mise opens from a scheduled workflow, in place of Renovate or Dependabot.
 -   Set up a machine with `mise bootstrap` and `mise dot apply` to apply system packages, dotfiles, Git repositories, macOS defaults, and background services.
 
 Each part works without the others, so you can start with a single tool or task. A project that already has `.nvmrc`, `.python-version`, or another idiomatic version file can keep it: mise reads those files once you enable them.

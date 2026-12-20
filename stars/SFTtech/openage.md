@@ -1,6 +1,6 @@
 ---
 project: openage
-stars: 14685
+stars: 14699
 description: Clone of the Age of Empires II engine 🚀 
 url: https://github.com/SFTtech/openage
 ---
@@ -118,10 +118,6 @@ Debian Sid
 Ubuntu 26.04 LTS
 
 macOS
-
-Windows Server 2019
-
-Windows Server 2022
 
 Installation Packages
 ---------------------

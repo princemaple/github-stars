@@ -1,7 +1,7 @@
 ---
 project: pixijs
-stars: 49098
-description: The HTML5 Creation Engine: Create beautiful digital content with the fastest, most flexible 2D WebGL renderer.
+stars: 49183
+description: The HTML5 Creation Engine: Create beautiful games, apps and interactive digital content with the fastest WebGPU/WebGL engine.
 url: https://github.com/pixijs/pixijs
 ---
 
@@ -25,6 +25,7 @@ PixiJS ⚡️
 -   🎭 Masking
 -   🪄 Powerful Filters
 -   🌈 Advanced Blend Modes
+-   🧊 3D with PixiJS 3D
 
 PixiJS is the fastest, most lightweight 2D library available for the web, working across all devices and allowing you to create rich, interactive graphics and cross-platform applications using WebGL and WebGPU.
 
@@ -81,6 +82,14 @@ import { Application, Assets, Sprite } from 'pixi.js';
         bunny.rotation += 0.1 \* time.deltaTime;
     });
 })();
+
+### 3D
+
+For 3D, use PixiJS 3D (`@pixi/3d`), the official 3D extension for PixiJS. A `View3D` is a display object you add to the stage like a sprite, so 3D scenes and 2D content share one app and one renderer. It loads glTF models and has PBR materials, lights and shadows, skinned animation and post-processing.
+
+```
+npm install pixi.js @pixi/3d
+```
 
 ### TypeScript
 

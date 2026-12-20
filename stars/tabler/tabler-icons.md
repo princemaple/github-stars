@@ -1,14 +1,14 @@
 ---
 project: tabler-icons
-stars: 23022
-description: A set of over 6500 free MIT-licensed high-quality SVG icons for you to use in your web projects.
+stars: 23076
+description: A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects.
 url: https://github.com/tabler/tabler-icons
 ---
 
 Tabler Icons
 ============
 
-A set of 6952 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
+A set of 7009 free, MIT-licensed, high-quality SVG icons for your web projects. Each icon is designed on a 24x24 grid with a 2px stroke.
 
 **Browse all icons at tabler.io →**
 
@@ -20,7 +20,7 @@ Sponsors
 Preview
 -------
 
-### Outline version (5579 icons)
+### Outline version (5636 icons)
 
 ### Filled version (1373 icons)
 
@@ -210,17 +210,35 @@ Stroke width
 
 `tabler-icons.css`
 
-Outline
+Outline and filled
 
 2
 
 `tabler-icons-300.css`
 
-Outline
+Outline and filled
 
 1.5
 
 `tabler-icons-200.css`
+
+Outline and filled
+
+1
+
+`tabler-icons-outline.css`
+
+Outline
+
+2
+
+`tabler-icons-300-outline.css`
+
+Outline
+
+1.5
+
+`tabler-icons-200-outline.css`
 
 Outline
 
@@ -239,6 +257,10 @@ Minified variants with the `.min.css` suffix and SCSS sources are included as we
 Use an icon with the `ti` base class and the `ti-{name}` modifier:
 
 <i class\="ti ti-brand-tabler"\></i\>
+
+In the stylesheets with both styles, filled icons have the `-filled` suffix:
+
+<i class\="ti ti-heart-filled"\></i\>
 
 In CSS, use the icon's unicode value. In SCSS, use the generated variable:
 
@@ -387,7 +409,7 @@ The following packages are maintained by the community and are not part of this 
 Contributing
 ------------
 
-Bug reports and icon requests are welcome in the issue tracker. To add an icon or change a package, read the contributing guide. Every release is listed in the changelog.
+Bug reports and icon requests are welcome in the issue tracker. To add an icon or change a package, read the contributing guide. Every release is listed in the changelog. Please follow the Code of Conduct in all project spaces.
 
 License
 -------

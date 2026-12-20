@@ -1,6 +1,6 @@
 ---
 project: ShapeShifter
-stars: 4078
+stars: 4082
 description: SVG icon animation tool for Android, iOS, and the web
 url: https://github.com/alexjlockwood/ShapeShifter
 ---

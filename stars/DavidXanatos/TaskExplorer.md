@@ -1,6 +1,6 @@
 ---
 project: TaskExplorer
-stars: 3885
+stars: 3887
 description: Power full Task Manager for Windows and Linux
 url: https://github.com/DavidXanatos/TaskExplorer
 ---

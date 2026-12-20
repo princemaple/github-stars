@@ -1,6 +1,6 @@
 ---
 project: dvc
-stars: 16040
+stars: 16058
 description: 🦉 Data Versioning and ML Experiments
 url: https://github.com/treeverse/dvc
 ---

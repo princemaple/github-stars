@@ -1,6 +1,6 @@
 ---
 project: octokit.js
-stars: 7892
+stars: 7886
 description: The all-batteries-included GitHub SDK for Browsers, Node.js, and Deno.
 url: https://github.com/octokit/octokit.js
 ---

@@ -1,11 +1,13 @@
 ---
 project: browserless
-stars: 14015
-description: Deploy headless browsers in Docker. Run on our cloud or bring your own. Free for non-commercial uses.
+stars: 14037
+description: Self-hosted headless browsers in Docker for Puppeteer, Playwright and AI agents. Or use our cloud.
 url: https://github.com/browserless/browserless
 ---
 
-### Deploy headless browsers in Docker. Run on our cloud or bring your own.
+### You write the script. We run the browsers, on your servers.
+
+Real browsers for AI agents and automation, in our cloud or yours.
 
      
 
@@ -19,6 +21,7 @@ url: https://github.com/browserless/browserless
 -   Features
 -   Customisable Deployment Options
 -   Why Browserless?
+-   More from Browserless
 -   Licensing
 
 🚀 Get Started in Seconds!
@@ -55,8 +58,8 @@ await browser.close();
 
 import pw from 'playwright-core';
 
-const browser \= await pw.firefox.connect(
-  'ws://localhost:3000/firefox/playwright',
+const browser \= await pw.chromium.connect(
+  'ws://localhost:3000/chromium/playwright',
 );
 
 const page \= await browser.newPage();
@@ -64,7 +67,7 @@ await page.goto('https://example.com');
 console.log(await page.title());
 await browser.close();
 
-**Note:** Use `ghcr.io/browserless/firefox` or `ghcr.io/browserless/multi` for Firefox/Webkit support.
+**Note:** For Firefox or WebKit, run `ghcr.io/browserless/firefox`, `ghcr.io/browserless/webkit` or `ghcr.io/browserless/multi` and connect with `pw.firefox` or `pw.webkit` to `/firefox/playwright` or `/webkit/playwright`.
 
   
 
@@ -130,7 +133,7 @@ Free, self-hosted solution with core browser automation capabilities.
 
 **Best for:** Testing, development, and small projects
 
-↓ Quickstart above
+↓ Quickstart above · Docs
 
 ### 🏢 Enterprise Docker (Self-Hosted)
 
@@ -138,7 +141,7 @@ Full Enterprise features in a self-hosted container.
 
 **Best for:** Production workloads requiring data sovereignty
 
-→ Learn More
+→ Learn More · Docs
 
 ### ☁️ Cloud (Self-Serve)
 
@@ -146,7 +149,7 @@ Fully managed, pay-as-you-go service with automatic scaling.
 
 **Best for:** Quick starts and rapid prototyping
 
-→ Start Free
+→ Start Free · Docs
 
 ### 🔒 Private Deployment
 
@@ -154,13 +157,29 @@ Custom Enterprise infrastructure across major cloud providers.
 
 **Best for:** Large-scale enterprise deployments
 
-→ Contact Sales
+→ Contact Sales · Docs
 
 ### 🚀 One-Click Deploy
 
 Deploy the open source image to your own server with a hosting provider template.
 
 > **Want to dive deeper?** Check out this detailed guide for advanced stuff including Docker configuration, hosting providers, SDK extensions, and more.
+> 
+> Moving from our cloud to self-hosting? See cloud to self-hosted. Still running `browserless/chrome` (v1)? See the v1 migration guide.
+
+### Protected browser egress (Linux)
+
+Protected egress is opt-in. With `BROWSER_EGRESS_NAMESPACE` unset, browser launches do not require network isolation, including for SDK configurations that already configure URL-level network ranges.
+
+1.  Provision a dedicated Linux network namespace and apply your destination policy before starting Browserless. Enforce the configured IPv4 and IPv6 ranges on outbound connections. Allow only the required local services, including the Browserless self-origin on its configured port. If you allow an upstream proxy, enforce the same policy at that proxy and disallow traffic through untrusted forwarders.
+2.  Start the Browserless service in that namespace as an unprivileged user. Keep namespace handles and firewall management outside the control of browser sessions. The launch check is opt-in: it only runs when `BROWSER_EGRESS_NAMESPACE` is set. Set `BROWSER_EGRESS_NAMESPACE` to the absolute path of the operator-pinned namespace handle as seen by the service (for example, `/run/netns/browserless`). Do not use `/proc/self/ns/net` as the handle.
+3.  In that namespace, review and test the policy, including allowed and denied connections. Set `BROWSER_EGRESS_RULESET_SHA256` to the SHA-256 digest of `/usr/sbin/nft --stateless list ruleset` output for that approved policy. Grant the service user passwordless sudo for that exact read-only command only, with no extra arguments. Do not grant firewall write access. At each protected launch Browserless checks the namespace and compares the live ruleset to the pinned digest. Update the pin only after reviewing and testing a policy change. Browserless does not install rules or validate policy on an external proxy.
+
+### Page creation with `/json/new`
+
+With `TOKEN` set, opening a new page through the Chrome or Edge page WebSocket requires either the token or the `webSocketDebuggerUrl` returned by `PUT /json/new`. That URL is signed and works for one minute, so clients that call `/json/new` with the token and then connect to the returned URL keep working unchanged. Connecting to an existing page, installs without `TOKEN`, and `STRICT_TOKEN_USE` behave as before.
+
+The signing key is derived from `TOKEN`, so every worker that shares the token accepts URLs issued by any of them. For a key that does not depend on the token's strength, set the optional `BROWSER_PAGE_SIGNING_KEY` to the same random value on every worker. Nothing needs to be set to upgrade.
 
 💡 Why Browserless?
 -------------------
@@ -173,12 +192,26 @@ Missing fonts. Random crashes. Dependency hell. Lambda limits. You know the dril
 
 You still own your script. You still control your code. We just make sure the Browser runs smoothly, every time.
 
+🧭 More from Browserless
+------------------------
+
+-   `browserless-mcp`: give any AI agent a real browser through the Model Context Protocol.
+-   `browserless-cli`: turn logins from your local browser into reusable cloud profiles, from your terminal.
+-   `bap-py`: Python client for the Browser Automation Protocol (BAP).
+-   Plugins: Claude Code, Cursor, Gemini CLI, n8n, Dify.
+-   Framework examples: LangChain, LlamaIndex, Agno, Mastra.
+-   All repositories
+
+YouTube · Blog · Changelog · Status · X · LinkedIn
+
 📜 Licensing
 ------------
 
 SPDX-License-Identifier: SSPL-1.0 OR Browserless Commercial License.
 
-If you want to use Browserless to build commercial sites, applications, or in a continuous-integration system that's closed-source then you'll need to purchase a commercial license. This allows you to keep your software proprietary whilst still using browserless. You can purchase a commercial license here. A commercial license grants you:
+If you want to use Browserless to build commercial sites, applications, or in a continuous-integration system that's closed-source then you'll need to purchase a commercial license. This allows you to keep your software proprietary whilst still using browserless. You can purchase a commercial license here.
+
+**What a commercial license grants you**
 
 -   Priority support on issues and features.
 -   On-premise running as well as running on public cloud providers for commercial/CI purposes for proprietary systems.
@@ -188,7 +221,5 @@ If you want to use Browserless to build commercial sites, applications, or in a 
 Not only does it grant you a license to run such a critical piece of infrastructure, but you are also supporting further innovation in this space and our ability to contribute to it.
 
 If you are creating an open source application under a license compatible with the Server Side License 1.0, you may use Browserless under those terms.
-
-**Happy hacking!**
 
 Need help? Reach out to us at **support@browserless.io**

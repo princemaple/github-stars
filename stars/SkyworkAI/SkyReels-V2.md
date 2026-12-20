@@ -1,6 +1,6 @@
 ---
 project: SkyReels-V2
-stars: 7871
+stars: 7884
 description: SkyReels-V2: Infinite-length Film Generative model
 url: https://github.com/SkyworkAI/SkyReels-V2
 ---

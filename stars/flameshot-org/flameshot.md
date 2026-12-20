@@ -1,6 +1,6 @@
 ---
 project: flameshot
-stars: 31895
+stars: 31948
 description: Powerful yet simple to use screenshot software :desktop_computer: :camera_flash:
 url: https://github.com/flameshot-org/flameshot
 ---

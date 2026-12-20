@@ -1,6 +1,6 @@
 ---
 project: Nimbus
-stars: 1963
+stars: 1962
 description: The future of file storage
 url: https://github.com/nimbusdotstorage/Nimbus
 ---

@@ -1,6 +1,6 @@
 ---
 project: starship
-stars: 61225
+stars: 61251
 description: ☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!
 url: https://github.com/starship/starship
 ---

@@ -1,6 +1,6 @@
 ---
 project: wekan
-stars: 21189
+stars: 21195
 description: FLOSS kanban, built with Meteor. Official Public Support at GitHub issues only. Official Private Pre-Paid Support at https://wekan.fi/commercial-support/ only. Translation PRs to imports/i18n/data/en.i18n.json, other translations at https://app.transifex.com/wekan/wekan . No telemetry.
 url: https://github.com/wekan/wekan
 ---
@@ -47,6 +47,8 @@ Since WeKan ® is a free software, you don’t have to trust us with your data a
         -   Turso Database: Go bindings `v0.8.4`, local database file.
         -   DuckDB: Go driver `v2.20001.0`, local database file.
         -   libSQL Server: `sqld 0.24.33`, official Docker image.
+    -   Amazon DocumentDB 8.0 via FerretDB v1 is an external proxy option. Live WeKan validation remains open.
+    -   Azure Cosmos DB for MongoDB (RU) has a direct connection example with polling. Live WeKan validation is pending.
     -   Direct MongoDB 6, 7, 8 and 9 pass database checks. MongoDB refuses to start on some Linux kernels from 6.19 to 7.0.13. See the database matrix.
 -   Features:
     -   Real-time user interface
@@ -226,7 +228,7 @@ Requirements
 -   Enough disk space and alerts about low disk space. If you run out of disk space, MongoDB database gets corrupted.
 -   SECURITY: Updating to newest WeKan ® version very often. Please check you do not have automatic updates of Sandstorm or Snap turned off. Old versions have security issues because of old versions Node.js etc. Only newest WeKan ® is supported. WeKan ® on Sandstorm is not usually affected by any Standalone WeKan ® (Snap/Docker/Source) security issues.
 -   Reporting all new bugs immediately. New features and fixes are added to WeKan ® many times a day.
--   Backups of WeKan ® database once a day minimum. Bugs, updates, users deleting list or card, harddrive full, harddrive crash etc can eat your data. There is no undo yet. Some bugs can cause WeKan ® board to not load at all, requiring manual fixing of database content.
+-   Backups of WeKan ® database once a day minimum. Bugs, updates, users deleting list or card, harddrive full, harddrive crash etc can eat your data. Use the Undo / Redo controls for changes that have a history record. Some bugs can cause WeKan ® board to not load at all, requiring manual fixing of database content.
 
 Roadmap and Demo
 ----------------

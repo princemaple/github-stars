@@ -1,6 +1,6 @@
 ---
 project: pdf.js
-stars: 54283
+stars: 54303
 description: PDF Reader in JavaScript
 url: https://github.com/mozilla/pdf.js
 ---

@@ -1,6 +1,6 @@
 ---
 project: just
-stars: 37157
+stars: 37143
 description: 🤖 Just a command runner
 url: https://github.com/casey/just
 ---
@@ -2462,9 +2462,11 @@ HOME is: '/home/myuser'
 
 Environment variables can be propagated to `just` variables using the `env()` function. See environment-variables.
 
-### Dotenv Settings
+### Dotenv
 
-If any of `dotenv-load`, `dotenv-filename`, `dotenv-override`, `dotenv-path`, or `dotenv-required` are set, `just` will try to load environment variables from a file.
+#### Settings
+
+If any of the `dotenv-load`, `dotenv-filename`, `dotenv-override`, `dotenv-path`, or `dotenv-required` settings are set, `just` will try to load environment variables for the current module from a file.
 
 If `dotenv-path` is set, `just` will look for a file at the given path, which may be absolute, or relative to the working directory.
 
@@ -2494,9 +2496,9 @@ The command-line option `--dotenv-command` can be used to set or override `doten
 
 For example, if your `.env` file contains:
 
-\# a comment, will be ignored
-DATABASE\_ADDRESS=localhost:6379
-SERVER\_PORT=1337
+# a comment, will be ignored
+DATABASE\_ADDRESS\=localhost:6379
+SERVER\_PORT\=1337
 
 And your `justfile` contains:
 
@@ -2515,6 +2517,57 @@ Starting server with database localhost:6379 on port 1337…
 Variables in environment files loaded in parent modules are inherited by submodules.
 
 Environment files are loaded in submodules1.49.0 and may override variables defined in parent module environment files.
+
+#### Attribute
+
+The `[dotenv]`master recipe attribute can be used to load environment variables for a single recipe.
+
+The `path`master key accepts an expression that evaluates to a path to a dotenv file:
+
+\[dotenv(path=".env")\]
+foo:
+  echo $VAR
+
+The path may be absolute or relative, in which case it is evaluated relative to the module's working directory. It is an error if the dotenv file does not exist.
+
+#### Syntax
+
+Environment files are parsed and evaluated using a custom recursive descent parser and evaluator. Prior to `just` 1.60.0, environment files were parsed and evaluated by dotenvy. The recursive descent parser is in some cases stricter, so environment files which were accepted may now be rejected.
+
+# assign \`value\` to \`FOO\`
+FOO\=value
+
+# values may be empty
+EMPTY\=
+
+# \`export\` is accepted and ignored for shell compatibility
+export EXPORT\=value
+
+# values may be followed by a comment
+INLINE\=value # comment
+
+# \`$NAME\` evaluates to the value of \`NAME\`, which may be defined in the
+# environment or earlier in the file
+SUB\=$FOO
+
+# \`${NAME}\` may be used instead of \`$NAME\`
+BRACE\=${FOO}\_suffix
+
+# special characters are ignored in single-quoted values
+SINGLE\='two words # $FOOBAR \\n'
+
+# special characters may be used in double-quoted values
+DOUBLE\="${FOO} and \\$"
+
+# escape sequences may be used in unquoted and double-quoted values
+ESCAPE\=\\'\\"\\$\\ \\\\
+
+# quoted values may span multiple lines
+MULTILINE\='hello
+my friend'
+
+# \`${NAME:-FOO}\` evaluates to \`FOO\` if \`$NAME\` is empty or undefined
+DEFAULT\=${UNDEFINED:-default}
 
 ### Export
 
@@ -3611,6 +3664,12 @@ Use recipe as module's default recipe.
 module, recipe
 
 Set recipe or module's documentation comment to `DOC`. May be a const expression1.56.0.
+
+`[dotenv(path=PATH)]`master
+
+recipe
+
+Load environment variables from the dotenv file at `PATH`.
 
 `[dragonfly]`1.47.0
 
@@ -4789,7 +4848,7 @@ Integration tests use the `Test` struct, a builder which allows for easily invok
     
 5.  Implement the feature.
     
-6.  Run `just ci` to make sure that all tests, lints, and checks pass. Requires mdBook and mdbook-linkcheck.
+6.  Run `just ci` to make sure that all tests, lints, and checks pass. Requires mdBook and mdbook-linkcheck2.
     
 7.  Open a PR with the new code that is editable by maintainers. PRs often require rebasing and minor tweaks. If the PR is not editable by maintainers, each rebase and tweak will require a round trip of code review. Your PR may be summarily closed if it is not editable by maintainers.
     

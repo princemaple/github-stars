@@ -1,6 +1,6 @@
 ---
 project: snapdom
-stars: 8270
+stars: 8282
 description: High-performance engine for capturing, modifying, and converting DOM elements into any format.
 url: https://github.com/zumerlab/snapdom
 ---
@@ -108,9 +108,9 @@ Ecosystem
 
 Products, each with its own landing page and reference:
 
--   PDF: a searchable, paginated PDF export with selectable text, links and optional form fields.
--   Vector: editable SVG and Figma clipboard export.
--   Stream: a live element as a canvas that repaints only what changed, for WebGL textures and video overlays.
+-   PDF: a searchable, paginated PDF export with selectable text, links and optional form fields. Source: zumerlab/snapdom-pdf.
+-   Vector: editable SVG and Figma clipboard export. Source: zumerlab/snapdom-vector.
+-   Stream: a live canvas for WebGL textures and video overlays. Try the scoreboard or see the Stream reference.
 
 Toolbox: the twelve smaller plugins are `redact-inputs`, `timestamp-overlay`, `replace-text`, `filter`, `color-tint`, `html-export`, `ascii-export`, `jxl`, `gif-export`, `video-export`, `context-export` and `agent-map`.
 
@@ -136,7 +136,7 @@ Install the core and, when you need them, the official plugins:
 npm i @zumer/snapdom@latest @zumer/snapdom-plugins@latest
 npm i @zumer/snapdom-pdf@latest   # or @zumer/snapdom-vector, @zumer/snapdom-stream
 
-The toolbox requires SnapDOM 3.9.0 or newer within 3.x, Stream 3.4.0, PDF and Vector 3.8.3. `@zumer/snapdom-plugins` 5.x is the toolbox of twelve smaller plugins; PDF, Vector and Stream are their own packages. All MIT, with sources under `packages/`.
+The toolbox requires SnapDOM 3.9.0 or newer within 3.x, Stream 3.4.0, PDF and Vector 3.8.3. `@zumer/snapdom-plugins` 6.x contains twelve plugins. PDF, Vector and Stream have separate npm packages. All MIT. The toolbox and Stream live under `packages/`; PDF and Vector have their own repositories, snapdom-pdf and snapdom-vector, each with its own issues.
 
 Or load it in a browser:
 
@@ -385,7 +385,7 @@ const artwork \= await snapdom(element, { plugins: \[vector()\] });
 const svg \= await artwork.toVector();
 copyButton.addEventListener('click', () \=> artwork.toFigma());
 
-Pass PDF capture settings to `pdf()` and paper, margin and download settings to `toPdf()`. `toFigma()` returns `Promise<void>` and needs the async clipboard API on HTTPS or localhost, called from a user action. Vector requires a connected source element; unsupported paint is diagnosed by the engine. See the PDF options and the Vector contract.
+Pass PDF capture settings to `pdf()` and paper, margin and download settings to `toPdf()`. `toFigma()` returns `Promise<void>` and needs the async clipboard API on HTTPS or localhost, called from a user action. Vector requires a connected source element; unsupported paint is diagnosed by the engine. See the PDF options and the Vector README.
 
 ### Capture HTML strings
 
@@ -602,8 +602,10 @@ From this checkout:
 npm install
 npx playwright install
 npm test            # Chromium; test:firefox, test:webkit, or test:full for all three
+npm run test:plugins:local  # Stream, toolbox and integration tests. Set BROWSER=all for all engines.
+npm run test:plugins        # Also run ../snapdom-pdf and ../snapdom-vector with this build.
 
-Every test script runs `npm run check` (lint, types, release checks, bundle) and then the browser suite, visual demos included. Visual baselines live in `__snapshots__/`, which is not committed: on a fresh clone, record them once with `node scripts/vitest.mjs run --browser.headless` before relying on `npm test`. `npm run site` serves the docs with the local build. `npm test` never changes files; use `npm run lint:fix` to apply lint fixes. See ARCHITECTURE.md for implementation notes.
+The main test commands (`npm test`, `test:firefox`, `test:webkit` and `test:full`) run `npm run check` (lint, types, release checks, bundle) and then the browser suite, visual demos included. Visual baselines live in `__snapshots__/`, which is not committed: on a fresh clone, record them once with `node scripts/vitest.mjs run --browser.headless` before relying on `npm test`. `npm run site` serves the docs with the local build. `npm test` never changes files; use `npm run lint:fix` to apply lint fixes. See ARCHITECTURE.md for implementation notes.
 
 Contributors
 ------------

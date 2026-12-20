@@ -1,6 +1,6 @@
 ---
 project: ZLocation
-stars: 624
+stars: 623
 description: ZLocation is the new Jump-Location
 url: https://github.com/vors/ZLocation
 ---

@@ -1,6 +1,6 @@
 ---
 project: uptime-kuma
-stars: 95492
+stars: 95736
 description: A fancy self-hosted monitoring tool
 url: https://github.com/louislam/uptime-kuma
 ---
@@ -43,10 +43,12 @@ Be careful - the top result in Google, uptimekuma.co, is not our official websit
 
 ### 🐳 Docker Compose
 
+```
 mkdir uptime-kuma
 cd uptime-kuma
 curl -o compose.yaml https://raw.githubusercontent.com/louislam/uptime-kuma/master/compose.yaml
 docker compose up -d
+```
 
 Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
 
@@ -56,13 +58,17 @@ File Systems like **NFS** (Network File System) are **NOT** supported. Please ma
 
 ### 🐳 Docker Command
 
+```
 docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2
+```
 
 Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
 
 If you want to limit exposure to localhost only:
 
+```
 docker run ... -p 127.0.0.1:3001:3001 ...
+```
 
 ### 💪🏻 Non-Docker
 
@@ -77,6 +83,7 @@ Requirements:
 -   Git
 -   pm2 - For running Uptime Kuma in the background
 
+```
 git clone https://github.com/louislam/uptime-kuma.git
 cd uptime-kuma
 npm run setup
@@ -90,16 +97,19 @@ npm install pm2 -g && pm2 install pm2-logrotate
 
 # Start Server
 pm2 start server/server.js --name uptime-kuma
+```
 
 Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
 
 More useful PM2 Commands
 
+```
 # If you want to see the current console output
 pm2 monit
 
 # If you want to add it to startup
 pm2 startup && pm2 save
+```
 
 ### Advanced Installation
 

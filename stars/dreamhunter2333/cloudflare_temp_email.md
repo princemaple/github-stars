@@ -1,6 +1,6 @@
 ---
 project: cloudflare_temp_email
-stars: 12233
+stars: 12264
 description: Self-host temporary email on your own domain with Cloudflare Workers. Send and receive mail with attachments and use SMTP, IMAP, or Telegram. | 基于 Cloudflare Workers 自建域名临时邮箱，支持收发邮件、附件、SMTP、IMAP 和 Telegram。
 url: https://github.com/dreamhunter2333/cloudflare_temp_email
 ---

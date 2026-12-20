@@ -1,6 +1,6 @@
 ---
 project: flv.js
-stars: 23170
+stars: 23166
 description: HTML5 FLV Player
 url: https://github.com/bilibili/flv.js
 ---

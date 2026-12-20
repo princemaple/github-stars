@@ -1,6 +1,6 @@
 ---
 project: pangolin
-stars: 24231
+stars: 24338
 description: Open-source reverse proxy and VPN replacement built on WireGuard®. Identity-aware, zero-trust access to private apps, servers, and AI models from anywhere, without opening ports.
 url: https://github.com/fosrl/pangolin
 ---

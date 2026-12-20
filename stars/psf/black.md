@@ -1,6 +1,6 @@
 ---
 project: black
-stars: 42291
+stars: 42330
 description: The uncompromising Python code formatter
 url: https://github.com/psf/black
 ---

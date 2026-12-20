@@ -1,6 +1,6 @@
 ---
 project: anything-llm
-stars: 69168
+stars: 69429
 description: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 url: https://github.com/Mintplex-Labs/anything-llm
 ---
@@ -31,7 +31,7 @@ Cool Features of AnythingLLM
 -   Dynamic Model Routing - Automatically route chats to the best provider & model for the conversation based on rules you define.
 -   Automatic & User Managed Memories - Have your LLM remember important information about you or your workspace.
 -   Scheduled Tasks - Run recurring tasks or prompts on a cron schedule with full agent capabilities.
--   Intelligent Skill Selection Enable **unlimited** tools for your models while reducing token usage by up to 80% per query
+-   Intelligent Skill Selection - Enable **unlimited** tools for your models while reducing token usage by up to 80% per query.
 -   No-code AI Agent builder
 -   MCP-compatibility
 -   Multi-modal support (both closed and open-source LLMs!)
@@ -39,7 +39,7 @@ Cool Features of AnythingLLM
 -   👤 Multi-user instance support and permissioning _Docker version only_
 -   🔐 Custom Roles - Build your own user roles and choose exactly what each person on your team can do. _Docker version only_
 -   🎨 Custom color themes & white-labeling - Pick a built-in palette like True Dark or create your own from your brand colors, and set it for everyone on your instance. _Docker version only_
--   🦾 Agents inside your workspace (browse the web, etc)
+-   🦾 Agents inside your workspace (browse the web, etc.)
 -   💬 Custom Embeddable Chat widget for your website _Docker version only_
 -   📖 Multiple document type support (PDF, TXT, DOCX, etc)
 -   Intuitive chat UI with drag-and-drop uploads and source citations.
@@ -92,7 +92,7 @@ Cool Features of AnythingLLM
 -   Cerebras (chat models)
 -   oMLX
 
-**Embedder models:**
+**Embedder Models:**
 
 -   AnythingLLM Native Embedder (default)
 -   OpenAI
@@ -251,7 +251,7 @@ Basically, if telemetry is disabled we don't collect anything. However, dependin
 🔗 More Products
 ----------------
 
--   **AnythingLLM Mobile (Open-Source Licensed):** The same AnythingLLM on-device expierence, but on your phone.
+-   **AnythingLLM Mobile (Open-Source Licensed):** The same AnythingLLM on-device experience, but on your phone.
 -   **AnythingLLM Browser Extension:** A browser extension that allows you to use AnythingLLM in your browser.
 -   **AnythingLLM Embed:** A widget that allows you to embed AnythingLLM in your website.
 -   **Open Computer:** A full computer environment for AI agents to use.

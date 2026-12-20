@@ -1,6 +1,6 @@
 ---
 project: InvokeAI
-stars: 29341
+stars: 29390
 description: Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.
 url: https://github.com/invoke-ai/InvokeAI
 ---
@@ -240,15 +240,41 @@ Sponsors
 
 Invoke's open-source development is funded by its sponsors. If Invoke is valuable to you or your business, sponsor us; it pays for maintenance, new features and community support.
 
+### In-kind support providers
+
 Blacksmith runs Invoke's continuous integration on its virtual machines.
 
-**Power users ($50/mo)**
+NVIDIA has provided the development team with hardware for development and testing.
 
-mickr777   Astroburner   and 2 anonymous donors
+OSSign code signs our Windows binaries.
 
-**Backers ($15/mo)**
+### Studio tier ($250/mo)
 
-apokolypsse   Romeotechguy   Pynshe9   CarstenD74   zamjoor   FusionBreak   and 2 anonymous donors
+EverXCloud
+
+### Power users tier ($50/mo)
+
+mickr777
+
+Astroburner
+
+and 2 anonymous donors
+
+### Backers tier ($15/mo)
+
+apokolypsse
+
+Romeotechguy
+
+Pynshe9
+
+CarstenD74
+
+zamjoor
+
+FusionBreak
+
+and 2 anonymous donors
 
 Thanks
 ------

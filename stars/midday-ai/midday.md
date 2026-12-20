@@ -1,6 +1,6 @@
 ---
 project: midday
-stars: 15160
+stars: 15159
 description: Invoicing, Time tracking, File reconciliation, Storage, Financial Overview & your own Assistant made for Freelancers
 url: https://github.com/midday-ai/midday
 ---

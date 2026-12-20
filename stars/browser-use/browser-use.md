@@ -1,6 +1,6 @@
 ---
 project: browser-use
-stars: 123344
+stars: 123929
 description: Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.
 url: https://github.com/browser-use/browser-use
 ---

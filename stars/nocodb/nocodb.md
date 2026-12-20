@@ -1,28 +1,55 @@
 ---
 project: nocodb
-stars: 65735
+stars: 65761
 description: 🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative
 url: https://github.com/nocodb/nocodb
 ---
 
-  
-  
+NocoDB
+======
 
-
-
-==========
-
-NocoDB is the fastest and easiest way to build databases online.
+The no-code platform for databases, internal apps, automations and AI agents.  
+Run it in our cloud or on your own servers.
 
 **Website** • **Discord** • **Community** • **Twitter** • **Reddit** • **Documentation**
 
 **See other languages »**
+
+What is NocoDB?
+===============
+
+Most internal tools start as a spreadsheet somebody outgrew. NocoDB is where teams build the replacement, one layer at a time:
+
+-   **A database.** Start with a table, link it to others, and look at the same records as a grid, kanban board, calendar, gallery or form. Change the view, not the data.
+-   **Internal apps.** Put pages and dashboards on top of the tables for the people who use them, with charts that read live from the records.
+-   **Automations.** Decide what happens to each record: webhooks, workflows and scripts take care of the busywork.
+-   **AI.** Describe what you need in plain words and NocoAI builds the tables, workflows and dashboards, asking before anything destructive. Your own agents reach the same data through the built-in MCP server.
+
+Already run PostgreSQL or MySQL? Skip the import: connect the database and build on the real tables. It stays the source of truth.
+
+65k stars on GitHub. Trusted by 40,000+ companies.
 
 Join Our Community
 ==================
 
 Installation
 ============
+
+To try NocoDB without installing anything, start for free on NocoDB Cloud.
+
+One command, your servers
+-------------------------
+
+Auto-upstall sets up NocoDB on a Linux server for production use. It installs Docker if it is missing and generates a Docker Compose stack with PostgreSQL and Redis.
+
+bash <(curl -sSL https://install.nocodb.com/noco.sh) --quick
+
+That starts NocoDB on port 8080 with no questions asked. For HTTPS on your own domain, with a Let's Encrypt certificate that renews itself:
+
+bash <(curl -sSL https://install.nocodb.com/noco.sh) --quick \\
+  --domain=nocodb.example.com --acme-email=ops@example.com
+
+Leave out `--quick` and the installer asks for a domain and whether to use the bundled PostgreSQL and Redis or ones you already run. Run the command again later to upgrade. The script and all of its flags are in docker-compose/1\_Auto\_Upstall, and ready-made Compose files for managed databases, custom certificates and private CAs are in docker-compose/examples.
 
 Docker with SQLite
 ------------------
@@ -33,8 +60,8 @@ docker run -d \\
   -p 8080:8080 \\
   nocodb/nocodb:latest
 
-Docker with PG
---------------
+Docker with PostgreSQL
+----------------------
 
 docker run -d \\
   --name noco \\
@@ -43,22 +70,6 @@ docker run -d \\
   -e NC\_DB="pg://host.docker.internal:5432?u=root&p=password&d=d1" \\
   -e NC\_AUTH\_JWT\_SECRET="569a1821-0a93-45e8-87ab-eb857f20a010" \\
   nocodb/nocodb:latest
-
-Auto-upstall
-------------
-
-Auto-upstall is a single command that sets up NocoDB on a server for production usage. Behind the scenes it auto-generates docker-compose for you.
-
-bash <(curl -sSL http://install.nocodb.com/noco.sh) <(mktemp)
-
-Auto-upstall does the following: 🕊
-
--   🐳 Automatically installs all pre-requisites like docker, docker-compose
--   🚀 Automatically installs NocoDB with PostgreSQL, Redis, Traefik gateway using Docker Compose. 🐘 🗄️ 🌐
--   🔄 Automatically upgrades NocoDB to the latest version when you run the command again.
--   🔒 Automatically setups SSL and also renews it. Needs a domain or subdomain as input while installation.
-
-> install.nocodb.com/noco.sh script can be found here in our github
 
 Other Methods
 -------------
@@ -72,34 +83,75 @@ For more installation methods such as Docker Compose, Kubernetes and Helm, pleas
 Screenshots
 ===========
 
+  
+**Kanban**
+
+  
+**Calendar**
+
+  
+**Gallery**
+
+  
+**Form**
+
+  
+**Dashboard**
+
+  
+**Gantt**
+
 Features
 ========
 
-### Rich Spreadsheet Interface
+### Database
 
--   ⚡  Basic Operations: Create, Read, Update and Delete Tables, Columns, and Rows
--   ⚡  Fields Operations: Sort, Filter, Group, Hide / Unhide Columns
--   ⚡  Multiple Views Types: Grid (By default), Gallery, Form, Kanban and Calendar View
--   ⚡  View Permissions Types: Collaborative Views, & Locked Views
--   ⚡  Share Bases / Views: either Public or Private (with Password Protected)
--   ⚡  Variant Cell Types: ID, Links, Lookup, Rollup, SingleLineText, Attachment, Currency, Formula, User, etc
--   ⚡  Access Control with Roles: Fine-grained Access Control at different levels
--   ⚡  and more ...
+-   **Views.** Grid, gallery, form, kanban, calendar, map, list, timeline and Gantt, each with its own filters, sorts, grouping and hidden fields. Lock a view, or share it publicly with an optional password.
+-   **Field types.** Text, long and rich text, numbers, currency, percent, duration, rating, dates, single and multi select, attachments, users, checkbox, email, phone, URL, JSON, barcode and QR code.
+-   **Relations.** Link records across tables, then pull values through with lookups and summarise them with rollups and formulas.
+-   **Computed fields.** Formulas with a library of functions, buttons that open a URL or fire a webhook, and created and last-modified stamps on every record.
+-   **Spreadsheet editing.** Copy and paste ranges, drag to fill, update many records at once, undo and redo, and see totals at the foot of every column.
+-   **Forms.** Share a form to collect records, prefill it from a link, or switch to survey mode to ask one question at a time.
+-   **Roles.** Owner, creator, editor, commenter and viewer, set per base.
+-   **Collaboration.** Comments on records, a history of who changed what, and notifications.
+-   **Sharing.** Share a whole base or a single view with a public link, and download any view as CSV or Excel.
+-   **Import.** Bring data in from Airtable, CSV, Excel or JSON.
+-   **Schema tools.** A relationship diagram of every table, and one-click duplication of tables and bases.
+-   **Everyday comfort.** Search within a view, jump anywhere with the command palette, and work in light or dark mode in 40 languages.
 
-### App Store for Workflow Automations
+### Internal apps
 
-We provide different integrations in three main categories. See App Store for details.
+-   **Interfaces.** Build pages on top of your tables for each team that uses them, and choose who sees what.
+-   **Dashboards.** Number tiles and bar, line, pie and donut charts that read live from your records.
+-   **Docs.** Write documents alongside the tables they describe.
 
--   ⚡  Chat: Slack, Discord, Mattermost, and etc
--   ⚡  Email: AWS SES, SMTP, MailerSend, and etc
--   ⚡  Storage: AWS S3, Google Cloud Storage, Minio, and etc
+### Your own database
 
-### Programmatic Access
+-   Connect PostgreSQL, MySQL, SQL Server or Oracle as a data source and work on the live tables alongside the ones NocoDB manages.
 
-We provide the following ways to let users programmatically invoke actions. You can use a token (either JWT or Social Auth) to sign your requests for authorization to NocoDB.
+### Automations and integrations
 
--   ⚡  REST APIs
--   ⚡  NocoDB SDK
+-   **Workflows and scripts.** Chain triggers and actions without code, or write a script when you need more control.
+-   **Webhooks** on record insert, update and delete.
+-   **Chat:** Slack, Discord, Mattermost, Microsoft Teams, Twilio and WhatsApp.
+-   **Email:** SMTP, AWS SES and MailerSend.
+-   **Storage:** AWS S3, Google Cloud Storage, MinIO, Cloudflare R2, Backblaze B2 and other S3-compatible services.
+
+### APIs and AI agents
+
+-   **NocoAI.** Describe what you need in plain words and it builds the tables, workflows and dashboards, asking before anything destructive.
+-   **MCP server** so Claude, Cursor and other AI agents can read and write your bases.
+-   **REST APIs** for every table, with generated Swagger documentation and API tokens.
+-   **NocoDB SDK** for JavaScript and TypeScript.
+
+### Security and administration
+
+-   **Permissions.** Table, field and row-level permissions on top of roles.
+-   **SSO and audit logs.** Single sign-on, and a log of who did what.
+
+### Mobile apps (coming soon)
+
+NocoDB is coming soon to iOS and Android: every view, every record and NocoAI in your pocket, on NocoDB Cloud or your own server.
 
 Contributing
 ============

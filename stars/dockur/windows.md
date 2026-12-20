@@ -1,6 +1,6 @@
 ---
 project: windows
-stars: 54558
+stars: 54608
 description: Windows inside a Docker container.
 url: https://github.com/dockur/windows
 ---

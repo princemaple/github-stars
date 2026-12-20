@@ -1,6 +1,6 @@
 ---
 project: waraft
-stars: 608
+stars: 609
 description: An Erlang implementation of RAFT from WhatsApp
 url: https://github.com/WhatsApp/waraft
 ---

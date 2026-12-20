@@ -1,6 +1,6 @@
 ---
 project: pglite
-stars: 16450
+stars: 16472
 description: Embeddable Postgres with real-time, reactive bindings.
 url: https://github.com/electric-sql/pglite
 ---
@@ -23,7 +23,7 @@ It can be used as an ephemeral in-memory database, or with persistence either to
 
 Unlike previous "Postgres in the browser" projects, PGlite does not use a Linux virtual machine - it is simply Postgres in WASM.
 
-For full documentation and user guides see pglite.dev.
+PGlite is open source and maintained by Neon (part of Databricks). For full documentation and user guides see pglite.dev.
 
 Browser
 -------
@@ -122,6 +122,28 @@ Limitations
 
 -   PGlite is single user/connection.
 
+Moving to cloud Postgres
+------------------------
+
+PGlite is designed for local development, in-browser apps, tests, and sandboxes. When an application needs multiple concurrent connections, a server-side deployment, shared persistent storage, or scaling, consider moving to a cloud or managed Postgres provider — `pgDump` exports standard SQL that restores into any Postgres host. Neon serverless Postgres works particularly well alongside PGlite thanks to standard Postgres compatibility and copy-on-write branching. See Moving from PGlite to cloud Postgres for the dump/restore workflow and a dev-on-PGlite / prod-on-cloud ORM setup.
+
+Using PGlite with AI agents
+---------------------------
+
+-   **Agent skill:** Install the `pglite` skill for Claude Code, Cursor, Codex, and other agent clients:
+    
+    npx skills add electric-sql/pglite
+    
+-   **Documentation index:** Point coding agents at `https://pglite.dev/llms.txt`.
+    
+-   **Package-level `AGENTS.md`:** `@electric-sql/pglite` ships a version-matched usage guide at `node_modules/@electric-sql/pglite/AGENTS.md`. Add a pointer to your project's `AGENTS.md` so agents load it automatically:
+    
+    \# PGlite
+    
+    Before changing PGlite code, read node\_modules/@electric-sql/pglite/AGENTS.md
+    (version-matched usage guide; includes moving to cloud Postgres).
+    
+
 How to build PGlite and contribute
 ----------------------------------
 
@@ -169,7 +191,7 @@ And follow the instructions to create an appropriate changeset. Please ensure an
 Acknowledgments
 ---------------
 
-PGlite builds on the work of Stas Kelvich of Neon in this Postgres fork.
+PGlite builds on the work of Stas Kelvich of Neon in this Postgres fork, and continues to be maintained by the PGlite team at Neon (part of Databricks).
 
 Sponsors
 --------

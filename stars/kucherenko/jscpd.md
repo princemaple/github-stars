@@ -1,6 +1,6 @@
 ---
 project: jscpd
-stars: 6689
+stars: 6718
 description: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 url: https://github.com/kucherenko/jscpd
 ---
@@ -173,7 +173,7 @@ jscpd v5 is a Rust engine that ships as a self-contained binary — no runtime r
 -   **`--lsp`**: a language server over stdio. Clones, similar functions, semantic clones, dead code and complexity show up as diagnostics in the files you edit and follow the text as you type, each analysis with a switch of its own (see Editors below)
 -   **AI reporter** — token-efficient output for LLM pipelines (~79% fewer tokens than console)
 -   **Prebuilt for 8 platforms** — macOS arm64/x64, Linux arm64/x64 (glibc and musl), Windows arm64/x64
--   **`--workers`** — control parallelism for file tokenization and detection (default: all CPU cores)
+-   **`--workers`** — control parallelism for file tokenization and detection (default: the CPUs jscpd may use, a container CPU limit included on Linux)
 -   **Config discovery** — `.jscpd.json`, `.config/jscpd.json`, or the `jscpd` key in `package.json`
 -   **Symbolic links are skipped unless `--follow-symlinks`** — v4 followed them by default. With the flag, a file reached through a link is reported by the path it was found at, and a file reachable through several paths is counted once
 -   **Quiet in pipelines** — tips and sponsor lines print only on an interactive terminal; `--no-tips`, `CI` or `JSCPD_NO_TIPS` switch them off everywhere

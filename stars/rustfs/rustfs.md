@@ -1,6 +1,6 @@
 ---
 project: rustfs
-stars: 37201
+stars: 37405
 description: RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.
 url: https://github.com/rustfs/rustfs
 ---
@@ -308,6 +308,15 @@ docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/log
 
 # Using specific version
 docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
+
+Official release images published with the current release pipeline are signed by digest with Cosign keyless signing and carry SLSA provenance and CycloneDX SBOM attestations. Verify the exact image digest from the release notes before deploying:
+
+IMAGE="docker.io/rustfs/rustfs@sha256:<index-digest>"
+IMAGE\_IDENTITY="https://github.com/rustfs/rustfs/.github/workflows/release-publish.yml@refs/heads/main"
+cosign verify --certificate-identity "$IMAGE\_IDENTITY" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAGE\_IDENTITY"
+
+See release verification for provenance, SBOM and release asset verification commands.
 
 If you use podman instead of docker, you can install the RustFS with the below command
 

@@ -1,6 +1,6 @@
 ---
 project: PIME
-stars: 1548
+stars: 1550
 description: Develop input methods for Windows easily with Python and node.js
 url: https://github.com/EasyIME/PIME
 ---
@@ -122,6 +122,13 @@ Uninstall
 -   Open Settings > Apps > Installed apps, select PIME and choose Uninstall, or run `Uninstall.exe` from the install folder.
 -   The uninstaller unregisters the text service and removes the installed files. Files still in use are removed after a reboot.
 -   Do not unregister the DLLs with `regsvr32`.
+
+Code Signing
+============
+
+Free code signing for PIME releases is provided by SignPath.io, using a certificate from the SignPath Foundation.
+
+Release binaries (`PIMELauncher.exe`, `PIMETextService.dll`, `PIMETextService_arm64.dll`, and the NSIS installer) are built and signed automatically via GitHub Actions under the `release-signing` policy, with manual maintainer approval required for releases.
 
 Bug Report
 ==========

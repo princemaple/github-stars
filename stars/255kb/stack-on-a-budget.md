@@ -1,6 +1,6 @@
 ---
 project: stack-on-a-budget
-stars: 12503
+stars: 12504
 description: A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com
 url: https://github.com/255kb/stack-on-a-budget
 ---
@@ -144,6 +144,7 @@ Table of Contents
     -   Metabase
 -   **Dependency management**
     -   Dependabot
+    -   Ravenstash
 -   **DNS hosting**
     -   Linkora
     -   LuaDNS
@@ -176,6 +177,8 @@ Table of Contents
     -   CurlShot
     -   Filestack
     -   PDFSpark
+    -   Transcrisper
+    -   VideoTranslator
 -   **Logging**
     -   Application Insights
     -   Bugfender
@@ -191,6 +194,7 @@ Table of Contents
     -   CloudAMQP
     -   Google Cloud Pub/Sub
 -   **Misc**
+    -   A7s Analytics (A7s.ai)
     -   AllRatesToday
     -   APIVerve
     -   Argonaut
@@ -200,8 +204,10 @@ Table of Contents
     -   Fair Value Calculator
     -   FingerprintJS Pro
     -   Free LLM API Hub
+    -   FTL
     -   FXMacroData
     -   Geocodio
+    -   Hookdeck
     -   Indexed
     -   IndieAPIs
     -   ipapi.is
@@ -212,6 +218,7 @@ Table of Contents
     -   Svix
     -   Taskade
     -   Tivrin
+    -   Zumpo
 -   **Mobile analytics**
     -   Amazon Mobile Analytics
     -   Countly Analytics
@@ -229,6 +236,7 @@ Table of Contents
     -   Honeybadger.io
     -   Keptick
     -   Librato
+    -   Mailpassed
     -   MonitorMonk
     -   New Relic
     -   NoCert
@@ -253,6 +261,7 @@ Table of Contents
 -   **Security**
     -   IPASIS
     -   Snyk
+    -   Trustgate
     -   Vetto
 -   **Serverless app hosting**
     -   Catalyst AppSail
@@ -294,6 +303,7 @@ Table of Contents
 -   **Web Scraping**
     -   Apify
     -   Crawlbase
+    -   FanOwl
     -   Firecrawl
     -   Groundsocial
     -   Keenable
@@ -310,6 +320,8 @@ Table of Contents
     -   Checkbot
     -   CiteReady
     -   Growth Radar
+    -   QuantaScan
+    -   QuorumProof Domain Security Audit
     -   RatedWithAI
     -   SearchVitals
     -   Vaneform

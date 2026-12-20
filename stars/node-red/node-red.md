@@ -1,6 +1,6 @@
 ---
 project: node-red
-stars: 23974
+stars: 23994
 description: Low-code programming for event-driven applications
 url: https://github.com/node-red/node-red
 ---
@@ -18,7 +18,7 @@ Quick Start
 
 Check out https://nodered.org/docs/getting-started/ for full instructions on getting started.
 
-1.  `sudo npm install -g --unsafe-perm node-red`
+1.  `sudo npm install -g node-red`
 2.  `node-red`
 3.  Open http://localhost:1880
 

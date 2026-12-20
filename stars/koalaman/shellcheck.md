@@ -1,6 +1,6 @@
 ---
 project: shellcheck
-stars: 40455
+stars: 40500
 description: ShellCheck, a static analysis tool for shell scripts
 url: https://github.com/koalaman/shellcheck
 ---

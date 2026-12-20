@@ -1,6 +1,6 @@
 ---
 project: nushell
-stars: 41309
+stars: 41327
 description: A new type of shell
 url: https://github.com/nushell/nushell
 ---

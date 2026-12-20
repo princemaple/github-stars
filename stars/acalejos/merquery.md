@@ -1,6 +1,6 @@
 ---
 project: merquery
-stars: 247
+stars: 245
 description: Interactive HTTP Client for Livebook w/ power-ups
 url: https://github.com/acalejos/merquery
 ---

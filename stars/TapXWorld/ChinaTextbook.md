@@ -1,6 +1,6 @@
 ---
 project: ChinaTextbook
-stars: 85783
+stars: 86004
 description: 所有小初高、大学PDF教材。
 url: https://github.com/TapXWorld/ChinaTextbook
 ---

@@ -1,6 +1,6 @@
 ---
 project: rgbaster.js
-stars: 1738
+stars: 1737
 description: 🎨 A simple library for extracting dominant colors from images.
 url: https://github.com/briangonzalez/rgbaster.js
 ---

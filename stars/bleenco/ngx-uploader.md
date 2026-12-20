@@ -1,6 +1,6 @@
 ---
 project: ngx-uploader
-stars: 751
+stars: 750
 description: Angular File Uploader
 url: https://github.com/bleenco/ngx-uploader
 ---

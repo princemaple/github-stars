@@ -1,120 +1,99 @@
 ---
 project: dify
-stars: 162954
+stars: 163356
 description: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
 url: https://github.com/langgenius/dify
 ---
 
-Dify Cloud · Self-hosting · Documentation · Dify edition overview
+Build AI agents and workflows with Dify
+=======================================
 
-Dify is an open-source LLM app development platform. Its intuitive interface combines AI workflow, RAG pipeline, agent capabilities, model management, observability features (including Opik, Langfuse, and Arize Phoenix) and more, letting you quickly go from prototype to production. Here's a list of the core features:
+Use Dify’s open-source visual editor to connect models, tools, and data. Publish a web app or API.
+
+**Try Dify Cloud** · **Self-host with Docker** · Documentation
+
+**English** · 繁體中文 · 简体中文 · 日本語 · Español · Français · 한국어 · العربية · Türkçe · Tiếng Việt  
+Deutsch · Italiano · Português (Brasil) · Slovenščina · বাংলা · हिन्दी · Bahasa Indonesia · tlhIngan Hol
 
 Quick start
 -----------
 
-> Before installing Dify, make sure your machine meets the following minimum system requirements:
-> 
-> -   CPU >= 2 Core
-> -   RAM >= 4 GiB
+Turn a document into social posts with your first workflow on Dify Cloud or your own server.
 
-  
+What you can build
+------------------
 
-The easiest way to start the Dify server is through Docker Compose. Install Docker with a running daemon, Docker Compose v2.35.0 or later, and OpenSSL.
+Workflows · Agents · Knowledge & RAG · Chatflows · Models · Publishing
 
-For a new deployment, run the following commands from the repository root. For an existing deployment, preserve your `.env` and follow the upgrade guidance.
+### Automate tasks with workflows
+
+Turn a support ticket into a draft reply. Route each request by topic and pause for a teammate to review the draft. Run workflows on a schedule or trigger them with a webhook. Workflow guide
+
+### Connect agents to tools
+
+Ask an agent to compare travel options and save a report. Give it skills and connect MCP servers or your own APIs. It can run commands and work with files in its sandbox. Run the agent as a chat app or as a step in a workflow. Dify Agent · Dify Marketplace
+
+### Answer questions from your documents (RAG)
+
+Build a support assistant that answers questions using your manuals. Import files or web pages, choose how to split and index them, then test which passages a search returns. Knowledge guide
+
+### Keep context across chat messages
+
+Build a chatflow that remembers details across messages. A customer can look up an order, then ask “When will it arrive?” without repeating the order number. Chatflow guide
+
+### Compare models and prompts
+
+Test a translation prompt with different models. Use variables for the text and target language, then compare translations from hosted models and models you run yourself. Model providers
+
+### Publish and monitor your app
+
+-   Publish a web app, embed a chatbot on your site, or call a workflow through the API.
+-   Use run logs to spot slow steps and check token usage. Trace requests with Opik, Langfuse, or Arize Phoenix.
+
+Self-host with Docker Compose
+-----------------------------
+
+You need at least 2 CPU cores and 4 GiB of RAM, a running Docker daemon, Docker Compose v2.35.0 or later, and OpenSSL.
+
+For a **new installation**, run these commands from the repository root. If you're upgrading, keep your existing `.env` and follow the upgrade guide.
 
 cd docker
 cp .env.example .env
 openssl rand -hex 32
 
-Open `.env` and set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` to the generated value. Keep the default `COMPOSE_PROFILES` value for the bundled services. Service defaults load automatically; no additional configuration files are required.
-
-From the same `docker` directory, start the services:
+Set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env` to the generated value. Keep the default `COMPOSE_PROFILES` for the bundled services. From the same `docker` directory, start the services and check their status.
 
 docker compose up -d
 docker compose ps --all
 
-Once the services are running, open http://localhost/install to complete the initial setup. The one-time `init_permissions` service is expected to exit with code `0`.
+Once the services are ready, open http://localhost/install to finish setup. The one-time `init_permissions` service should exit with code `0`.
 
-For optional settings and service overrides, see the Docker deployment guide.
+Docker configuration · Troubleshooting · Advanced setup · Run from source
 
-### Seeking help
+Run Dify Community Edition on your own infrastructure with Docker Compose. For SSO, role-based access, and dedicated support, see Dify Enterprise.
 
-Please refer to our FAQ if you encounter problems setting up Dify. Reach out to the community and us if you are still having issues.
+Community and support
+---------------------
 
-> If you'd like to contribute to Dify or do additional development, refer to our guide to deploying from source code
+Ask questions and share your apps in GitHub Discussions or on Discord. Report reproducible bugs in GitHub Issues.
 
-Key features
-------------
+Try Dify Cloud without managing a server. Compare plans or contact Cloud support.
 
-**1\. Workflow**: Build and test powerful AI workflows on a visual canvas, leveraging all the following features and beyond.
+Release notes · Dify.ai · Dify Marketplace
 
-**2\. Comprehensive model support**: Seamless integration with hundreds of proprietary / open-source LLMs from dozens of inference providers and self-hosted solutions, covering GPT, Mistral, Llama3, and any OpenAI API-compatible models. A full list of supported model providers can be found here.
-
-**3\. Prompt IDE**: Intuitive interface for crafting prompts, comparing model performance, and adding additional features such as text-to-speech to a chat-based app.
-
-**4\. RAG Pipeline**: Extensive RAG capabilities that cover everything from document ingestion to retrieval, with out-of-box support for text extraction from PDFs, PPTs, and other common document formats.
-
-**5\. Agent**: Autonomous agents with a sandbox of their own: they run commands, install software, and handle files to get open-ended tasks done. Describe the agent you want and it builds itself. Give it skills, connect tools from Dify Marketplace, MCP servers, or your own APIs, and put it to work as a chat app or as a step in any workflow.
-
-**6\. LLMOps**: Monitor and analyze application logs and performance over time. You could continuously improve prompts, datasets, and models based on production data and annotations.
-
-**7\. Backend-as-a-Service**: All of Dify's offerings come with corresponding APIs, so you could effortlessly integrate Dify into your own business logic.
-
-Using Dify
-----------
-
--   **Cloud  
-    **We host Dify Cloud so you can try Dify without managing a server. See the pricing page for current plans and usage allowances. If you run into issues, contact our Cloud support team.
-    
--   **Self-hosting Dify Community Edition  
-    **Quickly get Dify running in your environment with this starter guide. Use our documentation for further references and more in-depth instructions.
-    
--   **Dify Enterprise  
-    **For organizations requiring self-hosting, SSO, RBAC Security and Enterprise Support SLAs, please fill out this form to speak to a solution representative.  
-    
-
-Staying ahead
--------------
-
-Star Dify on GitHub and be instantly notified of new releases.
-
-Advanced Setup
---------------
-
-For custom configuration, observability, and deployment options, see Advanced Setup.
+        
 
 Contributing
 ------------
 
-Dify welcomes contributions of all kinds:
+Read the contribution guide and browse good first issues. To add or update a translation, see the internationalization guide.
 
--   **Code**: Read the Contribution Guide, then browse good first issues.
--   **Ideas and feedback**: Start or join a GitHub Discussion.
--   **Translations**: Follow the internationalization guide to add or update a locale.
--   **Community**: Share the apps you build, help other users, and spread the word about Dify.
+Security
+--------
 
-### Contributors
-
-Community & contact
--------------------
-
-Choose the channel that best fits your question:
-
--   GitHub Discussions: Get help, share feedback, and propose ideas.
--   GitHub Issues: Report reproducible bugs and track engineering work. Read the Contribution Guide before opening one.
--   Discord: Chat in real time, share your apps, and connect with other Dify users.
--   X: Follow Dify for release news and project updates.
-
-Star History
-------------
-
-Security disclosure
--------------------
-
-Report vulnerabilities privately through GitHub Security Advisories, following our security policy. Do not disclose them in public issues, discussions, or pull requests.
+Report vulnerabilities privately through GitHub Security Advisories. Follow our security policy and keep the details out of public issues, discussions, and pull requests.
 
 License
 -------
 
-This repository is licensed under the Dify Open Source License, based on Apache 2.0 with additional conditions.
+The Dify Open Source License is based on Apache 2.0 with additional conditions.

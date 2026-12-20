@@ -1,6 +1,6 @@
 ---
 project: algo
-stars: 30510
+stars: 30532
 description: Set up a personal VPN in the cloud
 url: https://github.com/trailofbits/algo
 ---

@@ -1,6 +1,6 @@
 ---
 project: Pake
-stars: 64418
+stars: 64600
 description: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 url: https://github.com/tw93/Pake
 ---
@@ -161,7 +161,7 @@ F11
 
 Toggle native window fullscreen
 
-Double-click the title bar to toggle fullscreen. On Windows and Linux, `--hide-window-decorations` gives a frameless window with a top drag region. On Mac, swipe to go back or forward and drag the title bar to move the window, and the menu bar has navigation, zoom and window controls.
+On macOS, a title-bar double-click follows your system setting. On Windows and Linux, `--hide-window-decorations` gives a frameless window with a top drag region. On Mac, swipe to go back or forward and drag the title bar to move the window, and the menu bar has navigation, zoom and window controls.
 
 Command-Line Packaging
 ----------------------

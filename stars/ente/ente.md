@@ -1,6 +1,6 @@
 ---
 project: ente
-stars: 31038
+stars: 31185
 description: 💚 End-to-end encrypted cloud for everything.
 url: https://github.com/ente/ente
 ---

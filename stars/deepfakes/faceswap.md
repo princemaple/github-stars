@@ -1,6 +1,6 @@
 ---
 project: faceswap
-stars: 57655
+stars: 57648
 description: Deepfakes Software For All
 url: https://github.com/deepfakes/faceswap
 ---

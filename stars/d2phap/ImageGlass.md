@@ -1,6 +1,6 @@
 ---
 project: ImageGlass
-stars: 15258
+stars: 15346
 description: 🏞 A fast, open-source, modern image viewer for 90+ formats – including WEBP, GIF, SVG, AVIF, JXL, HEIC and more – built for smooth browsing across Windows, macOS, and Linux.
 url: https://github.com/d2phap/ImageGlass
 ---
@@ -55,36 +55,45 @@ Primarily a photo viewer, ImageGlass offers a wide array of features geared towa
 -   Color management and basic HDR support
 -   Different cursor-precise zoom modes with flexible image interpolations
 -   Different window modes: Frameless, Window Fit, Full screen
--   Built-in Tools: Rotate, Flip, Crop, Resize, Color Picker, Frame Navigation, Lossless compression...
+-   Advanced printing with multiframes and layout support
+-   Built-in Tools: Rotate, Flip, Crop, Resize, Color Picker, Frame Navigation, Lossless compression, Projector...
 -   EXIF metadata viewing through the ExifGlass tool
 -   Touch gestures for zoom and pan
 -   Themes, layouts, and custom hotkeys
 -   Custom action binding for toolbar, mouse...
 -   Plugins and external tools support via ImageGlass.SDK
 -   Managed deployment with preset app config, admin-locked settings, and feature lock, for all platforms and packages (Available for Pro only)
--   Windows: Explorer sort order support
+-   Windows: Follow sort order of Windows Explorer, Directory Opus and Tablacus
 -   Windows: Custom file type icon pack (Not available for Store release)
 
 👉 Visit https://imageglass.org/docs/features to explore all features of ImageGlass.
 
   
 
-Plugins & Tools
----------------
+Plugins & Tools (https://imageglass.org/plugins)
+------------------------------------------------
 
 Extend ImageGlass with codec plugins that open more image formats, and with tools that work alongside it.
 
 Plugin
 
-Author
-
 Description
 
 Platforms
 
-AVIF Codec
+JPEG XL Codec
 
-aplefull
+A jxl-rs plugin for ImageGlass
+
+Windows, macOS, Linux
+
+TLG Codec
+
+A native TLG5/TLG6 image decoder plugin, enabling direct viewing of Kirikiri TLG images (`.tlg`, `.tlg5`, `.tlg6`)
+
+Windows
+
+AVIF Codec
 
 Opens still and animated `.avif` files, using libavif, dav1d and libyuv
 
@@ -92,15 +101,11 @@ Windows, macOS, Linux
 
 WIC Codec
 
-d2phap
-
 Brings the Windows Imaging Component in as a native codec, including JPEG XR (`.jxr`, `.hdp`, `.wdp`)
 
 Windows
 
 APNG Codec
-
-d2phap
 
 Plays animated `.apng` files
 
@@ -108,15 +113,11 @@ Windows, macOS, Linux
 
 ITHMB Codec
 
-B67687
-
 Decodes `.ithmb` thumbnail files using Ithmb-Codec
 
 Windows, macOS, Linux
 
 Tool
-
-Author
 
 Description
 
@@ -124,15 +125,11 @@ Platforms
 
 ExifGlass
 
-d2phap
-
-Reads the camera settings, lens, location, and color profile in any photo
+Reads, edits the AI prompts, camera settings, location, and color profile in any photo
 
 Windows, macOS, Linux
 
 FewerPhotos
-
-d2phap
 
 Cleans up the photo folders you already have: duplicates, blurry shots, and sorting by date
 
@@ -145,16 +142,9 @@ Windows, macOS
 System Requirements
 -------------------
 
-**Version 10**
-
 -   Windows 10/11 x64 or arm64, version 1809 (build 17763) or later
 -   macOS 14+, Apple Silicon arm64
 -   Linux Desktop X11 x64: Ubuntu 20.04+, Linux Mint 20+, Debian 11+, Fedora 30+, RHEL/Alma/Rocky 9+,...
-
-**Version 9**
-
--   Windows 10/11 x64 or arm64, version 1809 (build 17763) or later
--   Optional: WebView2 Runtime 64-bit v119.0.2151 or later
 
   
 
@@ -169,11 +159,6 @@ The `develop` branch contains the latest commits, while the `prod` branch holds 
 -   VS Code for macOS, Linux build
 -   Run a task from VS Code to build, publish, or pack the app
     -   Note: for debug builds, copy the contents of `source/__assets/__app/` into the build output folder, beside the ImageGlass executable, before launching it.
-
-**Version 9**: Located in `v9` folder
-
--   Visual Studio 2026 on Windows 11
--   VS Code for `WebUI`
 
   
 

@@ -1,6 +1,6 @@
 ---
 project: supabase
-stars: 115927
+stars: 116206
 description: The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.
 url: https://github.com/supabase/supabase
 ---

@@ -1,6 +1,6 @@
 ---
 project: ultralytics
-stars: 64219
+stars: 64383
 description: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking
 url: https://github.com/ultralytics/ultralytics
 ---
@@ -81,6 +81,9 @@ Ultralytics supports a wide range of YOLO models, from early versions like YOLOv
 
   
   
+
+Latency is the average time per image. The ± value shows how much it varies between runs (one standard deviation, 1σ). We timed single images after warmup on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an RTX PRO 6000 (TensorRT 11.5 FP16), excluding preprocessing and external postprocessing such as NMS.
+
 Detection (COCO)
 
 Explore the Detection Docs for usage examples. These models are trained on the COCO dataset, featuring 80 object classes.
@@ -95,12 +98,10 @@ mAPval50-95
 mAPval50-95  
 (e2e)
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -117,9 +118,9 @@ YOLO26n
 
 40.1
 
-38.9 ± 0.7
+5.49 ± 0.03
 
-1.7 ± 0.0
+0.447 ± 0.001
 
 2.4
 
@@ -133,9 +134,9 @@ YOLO26s
 
 47.8
 
-87.2 ± 0.9
+15.83 ± 0.06
 
-2.5 ± 0.0
+0.592 ± 0.001
 
 9.5
 
@@ -149,9 +150,9 @@ YOLO26m
 
 52.5
 
-220.0 ± 1.4
+47.82 ± 0.11
 
-4.7 ± 0.1
+0.924 ± 0.009
 
 20.4
 
@@ -165,9 +166,9 @@ YOLO26l
 
 54.4
 
-286.2 ± 2.0
+59.54 ± 0.17
 
-6.2 ± 0.2
+1.251 ± 0.012
 
 24.8
 
@@ -181,9 +182,9 @@ YOLO26x
 
 56.9
 
-525.8 ± 4.0
+125.82 ± 0.19
 
-11.8 ± 0.2
+1.859 ± 0.022
 
 55.7
 
@@ -191,7 +192,6 @@ YOLO26x
 
 -   **mAPval** values refer to single-model single-scale performance on the COCO val2017 dataset. See YOLO Performance Metrics for details.  
     Reproduce with `yolo detect val data=coco.yaml device=0`. Add `nms=False` to reproduce the e2e column.
--   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Segmentation (COCO)
 
@@ -202,18 +202,14 @@ Model
 size  
 (pixels)
 
-mAPbox50-95  
-(e2e)
+mAPbox50-95
 
-mAPmask50-95  
-(e2e)
+mAPmask50-95
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -226,13 +222,13 @@ YOLO26n-seg
 
 640
 
-39.6
+40.6
 
-33.9
+34.3
 
-53.3 ± 0.5
+8.92 ± 0.24
 
-2.1 ± 0.0
+0.506 ± 0.001
 
 2.7
 
@@ -242,13 +238,13 @@ YOLO26s-seg
 
 640
 
-47.3
+48.2
 
-40.0
+40.4
 
-118.4 ± 0.9
+26.06 ± 0.16
 
-3.3 ± 0.0
+0.669 ± 0.001
 
 10.4
 
@@ -258,13 +254,13 @@ YOLO26m-seg
 
 640
 
-52.5
+53.1
 
-44.1
+44.3
 
-328.2 ± 2.4
+81.33 ± 0.10
 
-6.7 ± 0.1
+1.170 ± 0.023
 
 23.6
 
@@ -274,13 +270,13 @@ YOLO26l-seg
 
 640
 
-54.4
+55.2
 
-45.5
+45.9
 
-387.0 ± 3.7
+92.02 ± 0.36
 
-8.0 ± 0.1
+1.511 ± 0.014
 
 28.0
 
@@ -290,21 +286,20 @@ YOLO26x-seg
 
 640
 
-56.5
+57.2
 
-47.0
+47.3
 
-787.0 ± 6.8
+197.15 ± 0.39
 
-16.4 ± 0.1
+2.274 ± 0.030
 
 62.8
 
 314.0
 
 -   **mAPval** values are for single-model single-scale on the COCO val2017 dataset. See YOLO Performance Metrics for details.  
-    Reproduce with `yolo segment val data=coco.yaml device=0 nms=False`
--   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
+    Reproduce with `yolo segment val data=coco.yaml device=0`
 
 Semantic Segmentation (Cityscapes)
 
@@ -317,8 +312,10 @@ size
 
 mIoUval
 
-Speed  
-RTX3090 PyTorch  
+CPU latency  
+(ms)
+
+GPU latency  
 (ms)
 
 params  
@@ -333,7 +330,9 @@ YOLO26n-sem
 
 78.3
 
-4.4 ± 0.0
+52.33 ± 0.13
+
+0.672 ± 0.006
 
 1.6
 
@@ -345,7 +344,9 @@ YOLO26s-sem
 
 80.8
 
-8.4 ± 0.0
+112.10 ± 0.16
+
+1.041 ± 0.014
 
 6.5
 
@@ -357,7 +358,9 @@ YOLO26m-sem
 
 82.0
 
-19.9 ± 0.1
+267.82 ± 0.61
+
+1.929 ± 0.020
 
 14.3
 
@@ -369,7 +372,9 @@ YOLO26l-sem
 
 82.9
 
-26.5 ± 0.1
+332.82 ± 0.60
+
+2.567 ± 0.003
 
 17.8
 
@@ -381,7 +386,9 @@ YOLO26x-sem
 
 83.6
 
-48.9 ± 0.2
+695.97 ± 1.52
+
+5.004 ± 0.073
 
 40.1
 
@@ -389,8 +396,6 @@ YOLO26x-sem
 
 -   **mIoUval** values are for single-model single-scale on the Cityscapes validation set.  
     Reproduce with `yolo semantic val data=cityscapes.yaml device=0 imgsz=2048`
--   **Speed** metrics are averaged over Cityscapes validation images using an RTX3090 instance.  
-    Reproduce with `yolo semantic val data=cityscapes.yaml batch=1 device=0|cpu imgsz=2048`
 
 Depth Estimation (NYU Depth V2)
 
@@ -407,12 +412,10 @@ abs\_relNYU
 
 rmseNYU
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -431,9 +434,9 @@ YOLO26n-depth
 
 0.414
 
-272.0 ± 27.2
+31.70 ± 0.07
 
-2.7 ± 0.1
+0.589 ± 0.001
 
 6.3
 
@@ -449,9 +452,9 @@ YOLO26s-depth
 
 0.399
 
-393.7 ± 13.1
+45.31 ± 1.42
 
-3.8 ± 0.0
+0.713 ± 0.001
 
 13.2
 
@@ -467,9 +470,9 @@ YOLO26m-depth
 
 0.364
 
-621.5 ± 49.7
+91.81 ± 0.14
 
-6.0 ± 0.1
+0.987 ± 0.001
 
 23.3
 
@@ -485,9 +488,9 @@ YOLO26l-depth
 
 0.351
 
-821.9 ± 50.7
+107.12 ± 0.29
 
-7.7 ± 0.1
+1.348 ± 0.019
 
 27.7
 
@@ -503,20 +506,24 @@ YOLO26x-depth
 
 0.344
 
-1240.9 ± 73.3
+199.62 ± 0.88
 
-13.6 ± 0.2
+2.165 ± 0.003
 
 57.0
 
 301.7
 
 -   **δNYU1** is the fraction of pixels where the predicted depth is within a factor of 1.25 of the ground truth, on the NYU Depth V2 Eigen test split (654 images) with multi-scale + horizontal-flip TTA and log-least-squares alignment.
+    
 -   Single-scale accuracy without TTA is reproducible with `yolo depth val model=yolo26n-depth.pt data=nyu-depth.yaml imgsz=768 device=0` (substitute `model=` for each size), which uses median (scale-only) alignment and scores lower: δ1 0.783 (n), 0.793 (s), 0.840 (m), 0.853 (l), 0.860 (x).
+    
 -   **abs\_rel** is the mean absolute relative error between predicted and ground-truth depth values.
+    
 -   **rmse** is the root mean squared error in meters.
--   **Speed** is inference-only latency (pre/post-processing excluded) at `imgsz=768`, `batch=1`, reported as mean ± std over timed runs after warmup. **CPU ONNX** is ONNX Runtime fp32 on a 32-core Intel Xeon (Skylake); **T4 TensorRT10** is TensorRT fp16 on a Tesla T4.
+    
 -   **params** and **FLOPs** are measured at 768×768, the training resolution of the released weights.
+    
 
 Classification (ImageNet)
 
@@ -533,12 +540,10 @@ top1
 acc  
 top5
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -555,9 +560,9 @@ YOLO26n-cls
 
 90.1
 
-5.0 ± 0.3
+0.53 ± 0.01
 
-1.1 ± 0.0
+0.166 ± 0.000
 
 2.8
 
@@ -571,9 +576,9 @@ YOLO26s-cls
 
 92.9
 
-7.9 ± 0.2
+1.21 ± 0.05
 
-1.3 ± 0.0
+0.197 ± 0.001
 
 6.7
 
@@ -587,9 +592,9 @@ YOLO26m-cls
 
 94.2
 
-17.2 ± 0.4
+3.15 ± 0.01
 
-2.0 ± 0.0
+0.265 ± 0.000
 
 11.6
 
@@ -603,9 +608,9 @@ YOLO26l-cls
 
 94.6
 
-23.2 ± 0.3
+4.46 ± 0.13
 
-2.8 ± 0.0
+0.400 ± 0.001
 
 14.1
 
@@ -619,9 +624,9 @@ YOLO26x-cls
 
 95.0
 
-41.4 ± 0.9
+9.52 ± 0.02
 
-3.8 ± 0.0
+0.504 ± 0.001
 
 29.6
 
@@ -629,7 +634,6 @@ YOLO26x-cls
 
 -   **acc** values represent model accuracy on the ImageNet dataset validation set.  
     Reproduce with `yolo classify val data=path/to/ImageNet device=0`
--   **Speed** metrics are averaged over ImageNet val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
 
 Pose (COCO)
 
@@ -640,18 +644,14 @@ Model
 size  
 (pixels)
 
-mAPpose50-95  
-(e2e)
+mAPpose50-95
 
-mAPpose50  
-(e2e)
+mAPpose50
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -664,13 +664,13 @@ YOLO26n-pose
 
 640
 
-57.2
+56.9
 
-83.3
+83.1
 
-40.3 ± 0.5
+7.16 ± 0.23
 
-1.8 ± 0.0
+0.448 ± 0.001
 
 2.9
 
@@ -680,13 +680,13 @@ YOLO26s-pose
 
 640
 
-63.0
+62.9
 
-86.6
+86.7
 
-85.3 ± 0.9
+17.67 ± 0.11
 
-2.7 ± 0.0
+0.591 ± 0.004
 
 10.4
 
@@ -700,9 +700,9 @@ YOLO26m-pose
 
 89.6
 
-218.0 ± 1.5
+48.92 ± 1.66
 
-5.0 ± 0.1
+0.964 ± 0.007
 
 21.5
 
@@ -712,13 +712,13 @@ YOLO26l-pose
 
 640
 
-70.4
+70.3
 
-90.5
+90.6
 
-275.4 ± 2.4
+61.87 ± 0.16
 
-6.5 ± 0.1
+1.298 ± 0.002
 
 25.9
 
@@ -728,21 +728,20 @@ YOLO26x-pose
 
 640
 
-71.6
+71.7
 
-91.6
+91.0
 
-565.4 ± 3.0
+129.20 ± 0.75
 
-12.2 ± 0.2
+1.926 ± 0.015
 
 57.6
 
 202.3
 
 -   **mAPval** values are for single-model single-scale on the COCO Keypoints val2017 dataset. See YOLO Performance Metrics for details.  
-    Reproduce with `yolo pose val data=coco-pose.yaml device=0 nms=False`
--   **Speed** metrics are averaged over COCO val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
+    Reproduce with `yolo pose val data=coco-pose.yaml device=0`
 
 Oriented Bounding Boxes (DOTAv1)
 
@@ -753,18 +752,14 @@ Model
 size  
 (pixels)
 
-mAPtest50-95  
-(e2e)
+mAPval50-95
 
-mAPtest50  
-(e2e)
+mAPval50
 
-Speed  
-CPU ONNX  
+CPU latency  
 (ms)
 
-Speed  
-T4 TensorRT10  
+GPU latency  
 (ms)
 
 params  
@@ -777,13 +772,13 @@ YOLO26n-obb
 
 1024
 
-52.4
+34.6
 
-78.9
+57.2
 
-97.7 ± 0.9
+14.58 ± 0.03
 
-2.8 ± 0.0
+0.549 ± 0.003
 
 2.4
 
@@ -793,13 +788,13 @@ YOLO26s-obb
 
 1024
 
-54.8
+38.3
 
-80.9
+61.5
 
-218.0 ± 1.4
+50.11 ± 0.15
 
-4.9 ± 0.1
+0.884 ± 0.009
 
 9.8
 
@@ -809,13 +804,13 @@ YOLO26m-obb
 
 1024
 
-55.3
+40.8
 
-81.0
+65.1
 
-579.2 ± 3.8
+141.56 ± 0.25
 
-10.2 ± 0.3
+1.498 ± 0.002
 
 21.2
 
@@ -825,13 +820,13 @@ YOLO26l-obb
 
 1024
 
-56.2
+41.4
 
-81.6
+65.3
 
-735.6 ± 3.1
+172.68 ± 0.21
 
-13.0 ± 0.2
+2.014 ± 0.029
 
 25.6
 
@@ -841,21 +836,19 @@ YOLO26x-obb
 
 1024
 
-56.7
+42.7
 
-81.7
+67.2
 
-1485.7 ± 11.5
+370.94 ± 0.96
 
-30.5 ± 0.9
+3.397 ± 0.003
 
 57.6
 
 520.1
 
--   **mAPtest** values are for single-model multiscale performance on the DOTAv1 test set.  
-    Reproduce by `yolo obb val data=DOTAv1.yaml device=0 split=test nms=False save_json=True` and submit merged results to the DOTA evaluation server.
--   **Speed** metrics are averaged over DOTAv1 val images with ONNX on CPU and TensorRT10 on an NVIDIA T4 GPU.
+-   **mAP** uses the 458 original DOTAv1 validation images at a single scale of 1024 px with default NMS. These scores are not directly comparable to multiscale test results.
 
 🧩 Integrations
 ---------------

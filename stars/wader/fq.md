@@ -1,6 +1,6 @@
 ---
 project: fq
-stars: 10660
+stars: 10664
 description: fq - jq for binary formats. Tool, language and decoders for working with binary formats.
 url: https://github.com/wader/fq
 ---

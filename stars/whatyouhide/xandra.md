@@ -1,6 +1,6 @@
 ---
 project: xandra
-stars: 431
+stars: 430
 description: Fast, simple, and robust Cassandra/ScyllaDB driver for Elixir.
 url: https://github.com/whatyouhide/xandra
 ---

@@ -1,6 +1,6 @@
 ---
 project: cs-video-courses
-stars: 85167
+stars: 85213
 description: List of Computer Science courses with video lectures.
 url: https://github.com/Developer-Y/cs-video-courses
 ---
@@ -192,15 +192,12 @@ Courses
 -   CS 270. Combinatorial Algorithms and Data Structures, Spring 2021 (Youtube)
 -   CMU 15 850 Advanced Algorithms spring 2023, by Anupam Gupta
 -   UC Berkeley CS 294-165 Sketching Algorithms fall 2020, by Jelani Nelson (Youtube)
--   UIUC CS 498 ABD / CS 598 CSC Algorithms for Big Data fall 2020, by Chandra Chekuri
 -   Algorithms for Data Science spring 2021, by Anil Maheshwari
 -   CMU 15 859 Algorithms for Big Data fall 2020, by David Woodruff
 -   CO 642 Graph Theory - University of Waterloo
--   COMS W4241 Numerical Algorithms spring 2006, by Henryk Wozniakowski - Columbia
 -   Bonn Algorithms and Uncertainty summer 2021, by Thomas Kesselheim
 -   Harvard Information Theory 2022, by Gregory Falkovich
 -   Math 510 - Linear Programming and Network Flows - Colorado State University
--   LINFO 2266 Advanced Algorithms for Optimization 2021, by Pierre Schaus - UCLouvain
 -   MIT 6.5210 / 6.854 / 18.415 Advanced Algorithms Fall 2013, 2020, 2021, 2022, by David Karger (Spring 2016, by Ankur Moitra)
 -   CMU 10 801 Advanced Optimization and Randomized Algorithms spring 2014, by Suvrit Sra and Alex Smola
 -   Purdue CS 381 Fundamental Algorithms, by Kent Quanrud (Spring 2022)
@@ -281,7 +278,6 @@ Courses
     -   Distributed Algorithms, https://canvas.instructure.com/courses/902299
     -   CSEP 552 - PMP Distributed Systems, Spring 2013 - University of Washington (Videos)
     -   CSE 490H - Scalable Systems: Design, Implementation and Use of Large Scale Clusters, Autumn 2008 - University of Washington (Videos)
-    -   MOOC - Cloud Computing Concepts - UIUC
     -   Distributed Systems (Prof. Pallab Dasgupta)
     -   EdX KTHx ID2203 Reliable Distributed Algorithms
     -   Distributed Data Management - Technische Universität Braunschweig, Germany
@@ -383,12 +379,10 @@ Courses
     -   Parallel Programming Concepts (WT 2012/13) - HPI University of Potsdam
     -   UIUC ECE 408 / CS 408 Applied Parallel Programming fall 2022, by Wen-mei Hwu, Sanjay Patel (Spring 2018)
     -   UIUC ECE 508 / CS 508 Manycore Parallel Algorithms spring 2019, by Wen-mei Hwu
-    -   UIUC CS 420 / ECE 492 / CSE 402 Introduction to Parallel Programming for Scientists and Engineers fall 2015, by Sanjay Kale
     -   Stanford CME 213 Introduction to Parallel Computing using MPI, openMP, and CUDA winter 2020, by Eric Darve
     -   KAIST CS431: Concurrent Programming
 -   #### **Mobile Application Development**
     
-    -   MOOC Programming Mobile Applications for Android Handheld Systems - University of Maryland
     -   CS 193p - Developing Applications for iOS, Stanford University
     -   CS S-76 Building Mobile Applications - Harvard
     -   CS 251 (2015): Intermediate Software Design
@@ -490,7 +484,6 @@ Courses
     -   Pattern Analysis (2018) - FAU (Class 2017) (Class 2016) (Class 2015) (Class 2009)
     -   Pattern Recognition (2020-2021) - FAU (Class 2012-2013)
     -   Beyond the Patterns (2020-2021) - FAU
-    -   Python and machine learning - Stanford Crowd Course Initiative
     -   MOOC - Machine Learning Part 1a - Udacity/Georgia Tech (Part 1b Part 2 Part 3)
     -   Pattern Recognition Class (2012)- Universität Heidelberg
     -   Introduction to Machine Learning and Pattern Recognition - CBCSL OSU
@@ -683,7 +676,6 @@ Courses
     -   Reinforcement Learning Course at KTH (FDD3359 - 2022)
     -   Reinforcement Learning Course at ASU, Spring 2022
     -   CS 4789/5789: Introduction to Reinforcement Learning - Cornell
-    -   S20/IE613 - Online (Machine) Learning/ Bandit Algorithms
     -   Reinforcement Learning - Fall 2021 chandar-lab
     -   CMU 10 703 Deep Reinforcement Learning & Control fall 2022, by Katerina Fragkiadaki
     -   ECE524 Foundations of Reinforcement Learning at Princeton University, Spring 2024
@@ -772,6 +764,7 @@ Courses
     -   Introduction to Large Language Models (LLMs), IIT Delhi
     -   CMU 10423 S24: Generative AI Videos
     -   CMU 10799 S26: Diffusion & Flow Matching
+    -   CMU 11768 F26: AI Agents (YouTube)
     -   6.S183: A Practical Introduction to Diffusion Models - MIT (YouTube, 2025 lectures)
     -   The Principles of Diffusion Models - Vizuara
     -   Building LLMs from scratch - Vizuara
@@ -911,12 +904,12 @@ Courses
 -   ECE/CS 438 - Communication Networks, Fall 2020 - UIUC
 -   Computer Networks - IIT Kharagpur
 -   Introduction to Data Communications 2013, Steven Gordon - Thammasat University, Thailand
--   Introduction to Complex Networks - RIT
 -   Computer Networks and Internet Protocol - IIT Kharagpur
 -   Structural Analysis and Visualization of Networks
 -   Columbia ELEN E4703 Wireless Communications spring 2006, by Angel Lozano
 -   Columbia COMS W4119 Computer Networks fall 2004, by Vishal Misra
 -   Columbia ELEN E4710 An Introduction to Network Engineering fall 2004, by Dan Rubenstein (Videos)
+-   Mobile Communications - Freie Universität Berlin (Videos - 2020)
 -   Data Communication - IIT Kharagpur
 -   Error Correcting Codes - IISC Bangalore
 -   Information Theory and Coding - IIT Bombay
@@ -992,12 +985,7 @@ Courses
     -   Causal Inference Course - Brady Neal
     -   Causal Inference -- Online Lectures (M.Sc/PhD Level)
     -   Machine Learning & Causal Inference: A Short Course
-    -   Causal Inference Jonas Peters
-    -   UIUC ECE 534 Random Processes fall 2020 - Ilan Shomorony
-    -   ISyE 320 Simulation and Probabilistic Modeling spring 2022, by Qiaomin Xie - University of Wisconsin-Madison
     -   Cambridge Principles of Statistics 2020, by Alberto J. Coca
-    -   UC Berkeley STAT 150 Stochastic Processes spring 2021, by Brett Kolesnik
-    -   UIUC Math 564 Applied Stochastic Processes fall 2016, by Kay Kirkpatrick
     -   CS/ECE 561 - Probability and Info Theory in Machine Learning
     -   UCLA Stats 10 Introduction to Statistical Reasoning summer 2022, by Miles Chen
     -   UCLA Stats 101C Statistical Models and Data Mining summer 2022, by Miles Chen
@@ -1050,10 +1038,6 @@ Courses
 -   Large-Scale Convex Optimization: Algorithms & Analyses via Monotone Operators by Ernest Ryu and Wotao Yin
 -   An Overview of Variational Analysis 2021 by Tyrrell Rockafellar
 -   UW AMATH 584 Applied Linear Algebra & Numerical Analysis by Nathan Kutz
--   UW AMATH 584 Applied Linear Algebra & Introductory Numerical Analysis fall 2005, by Loyce Adams
--   Stanford CME 206 Introduction to Numerical Methods for Engineering spring 2005, by Charbel Farhat
--   Stanford CME 200 Linear Algebra with Application to Engineering Computations autumn 2004, by Margot Gerritsen
--   Stanford CME 302 Numerical Linear Algebra autumn 2007, by Gene Golub
 -   TUe Numerical Linear Algebra 2021, by Martijn Anthonissen
 -   Numerical Linear Algebra fall 2018, by Jaegul Choo
 -   MIT 6.S955 Applied Numerical Algorithms fall 2023, by Justin Solomon
@@ -1120,7 +1104,6 @@ Courses
 -   Theory of Computation - Fall 2011 UC Davis
 -   TDA555 Introduction to Functional Programming - Chalmers University of Technology (Lectures - YouTube)
 -   Ryan O'Donnell Theoretical Computer Science Talks
--   Philip Wadler Haskell lecture recordings
 -   Functional Programming (2021) - University of Nottingham
 -   Functional Programming - University of Edinburgh - 2016-17
 -   MOOC - Functional Programming Principles in Scala by Martin Odersky
@@ -1158,8 +1141,6 @@ Courses
 -   OCaml Programming: Correct + Efficient + Beautiful
 -   Columbia IEOR E4004 Introduction to Operations Research: Deterministic Models summer 2005, by Jay Sethuraman
 -   Columbia IEOR E4106 Introduction to Operations Research: Stochastic Models spring 2005, by Ward Whitt
--   Columbia ELEN E6711 Stochastic Models in Information Systems fall 2005, by Yuliy Barsyhnikov
--   Columbia ELEN E6717 Information Theory fall 2003, by Vittorio Castelli
 -   University of Washington EE514A/EE515A - Information Theory I/II fall 2013, by Jeff Bilmes
 -   CMU 15 150 Principles of Functional Programming summer 2023, by Brandon Wu
 -   CMU 21 738 Extremal Combinatorics spring 2020, by Po-Shen Loh
@@ -1228,7 +1209,6 @@ Courses
 -   **Computer Organization**
     -   How Computers Work - Aduni
     -   CS 61C - Machine Structures, UC Berkeley Spring 2015
-    -   6.004 - Computation Structures Spring 2013, MIT
     -   CS/ECE 3810 Computer Organization, Fall 2015, , University of Utah (YouTube)
     -   Digital Computer Organization - IIT Kharagpur
     -   Computer Organization - IIT Madras
@@ -1253,6 +1233,7 @@ Courses
 -   **Parallel Computer Architecture**
     -   15-418 - Parallel Computer Architecture and Programming, CMU (Lecture Videos)
     -   CS 267 Applications of Parallel Computers, Spring 18 - UC Berkeley (YouTube-Spring 18) (Notes-Spring 16) (YouTube-Spring 16)
+    -   CS149 - Parallel Computing - Fall 2023 - Kayvon Fatahalian and Kunle Olukotun - Stanford University (Stanford Online | YouTube)
     -   MOOC - Heterogeneous Parallel Programming - Coursera
     -   ECE 498AL - Programming Massively Parallel Processors
     -   ECE 1756 - Reconfigurable Computing and FPGA Architecture - University of Toronto - Fall 2020 (YouTube-Fall 2022)
@@ -1273,14 +1254,10 @@ Courses
 -   Design of Digital Circuits - ETH Zürich - Spring 2019
 -   Onur Mutlu @ TU Wien 2019 - Memory Systems
 -   Memory Systems Course - Technion, Summer 2018
--   UC Berkeley EECS16A Designing Information Devices and Systems I summer 2020, by Grace Kuo, Panos Zarkos, Urmita Sikder
--   UC Berkeley EECS 16B Designing Information Devices and Systems II fall 2020, by Seth Sanders, Miki Lustig
 -   EE 503 - Statistical Signal Processing and Modeling - Fall 2020 - METU (YouTube)
 -   ELEN E4810 - DIGITAL SIGNAL PROCESSING - Fall 2013 - Columbia
 -   ELEN E4896 - MUSIC SIGNAL PROCESSING - Spring 2016 - Columbia
--   Columbia ELEN E6820 Speech and Audio Processing spring 2006, by Dan Ellis
 -   CMU 11 751 / 18 781 Speech Recognition and Understanding fall 2023, by Shinji Watanabe (Fall 2022)
--   CMU 11 492 Speech Processing fall 2021, by Alan W. Black
 
 * * *
 
@@ -1401,13 +1378,11 @@ Courses
 
 ### Computational Physics
 
--   Statistics and Machine Learning for Astronomy
 -   Astronomical data analysis using Python 2021 - NRC IUCAA
 -   SPARC Workshop on Machine Learning in Solar Physics and Space Weather - CESSI IISER Kolkata
 -   Data-Driven Methods and Machine Learning in Atmospheric Sciences - IISC
 -   Computational Astrophysics - AstroTwinCoLo, 2015
 -   Astroinformatics 2019 Conference - Caltech
--   Space Science with Python - Astroniz
 -   EE 210 Applied Electromagnetic Theory, UC Berkeley Videos - Fa 2025
 -   Computational Physics Course in Python, Rutgers 2021
 -   Landau Computational Physics Course

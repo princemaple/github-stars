@@ -1,6 +1,6 @@
 ---
 project: glicol
-stars: 3029
+stars: 3033
 description: Graph-oriented live coding language and music/audio DSP library written in Rust
 url: https://github.com/chaosprint/glicol
 ---

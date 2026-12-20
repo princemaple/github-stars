@@ -1,6 +1,6 @@
 ---
 project: Clash
-stars: 348
+stars: 349
 description: null
 url: https://github.com/ClashConnectRules/Clash
 ---

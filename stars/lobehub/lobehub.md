@@ -1,6 +1,6 @@
 ---
 project: lobehub
-stars: 86632
+stars: 86781
 description: 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.
 url: https://github.com/lobehub/lobehub
 ---
@@ -216,7 +216,7 @@ Setup guides for 40+ providers, inference platforms and local models
 
 Self-Hosting
 
-Docker Compose, Vercel and other deployment platforms
+Docker Compose and other deployment platforms
 
 Environment Variables
 
@@ -247,10 +247,6 @@ Then open http://localhost:3210. Ports, LAN and domain modes, and upgrades are c
 
 ### `B` One-click deploy
 
-Vercel needs a PostgreSQL database, S3-compatible storage and a few secrets before you deploy. The 📘 Vercel guide walks through each one.
-
-Deploy with Vercel
-
 Deploy with Zeabur
 
 Deploy with Sealos
@@ -269,7 +265,7 @@ Or clone it for local development:
 $ git clone https://github.com/lobehub/lobehub.git
 $ cd lobehub
 $ pnpm install
-$ bun run dev       # Full-stack (Next.js + Vite SPA)
+$ bun run dev       # Full-stack (Hono server + Vite SPA)
 $ bun run dev:spa   # SPA frontend only (port 9876)
 
 > **Debug Proxy**: After running `dev:spa`, the terminal prints a proxy URL like `https://app.lobehub.com/_dangerous_local_dev_proxy?debug-host=http%3A%2F%2Flocalhost%3A9876`. Open it to develop locally against the production backend with HMR — a development convenience, not a place to verify a change.

@@ -16,15 +16,10 @@ Note
 
 PG Back Web is becoming **UFO Backup**! The new name reflects a future where the project expands beyond PostgreSQL, making powerful backups simple and accessible for everyone
 
-Curious about the roadmap or want to shape the project's future? Join the community to discuss ideas and influence decisions, everyone's input is welcome!
-
 Sponsors
 --------
 
 Thank you to the following sponsors for supporting PG Back Web! Your contributions help keep the project running and growing! 🚀
-
-  
-Become a sponsor
 
   
 FetchGoat - Simplifying Logistics
@@ -45,7 +40,7 @@ Features
 -   📅 **Scheduled backups**: Set it and forget it. PG Back Web takes care of the rest.
 -   📈 **Backup monitoring**: Visualize the status of your backups with execution logs.
 -   📤 **Instant download & restore**: Restore and download your backups when you need them, directly from the web interface.
--   🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, and 18.
+-   🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, 18, and 19.
 -   📁 **Local & S3 storage**: Store backups locally or add as many S3 buckets as you want for greater flexibility.
 -   ❤️‍🩹 **Health checks**: Automatically check the health of your databases and destinations.
 -   🔔 **Webhooks**: Get notified when a backup finishes, failed, health check fails, or other events.
@@ -108,8 +103,20 @@ You only need to configure the following environment variables:
     
 -   `PBW_PATH_PREFIX`: Optional. Path prefix for the application URL. Use this when you want to serve the application under a subpath (e.g., `/pgbackweb`). Must start with `/` and not end with `/`. Default is empty.
     
+-   `PBW_TRUSTED_PROXIES`: Optional. Comma-separated trusted proxy IPs or CIDRs (IPv4/IPv6), e.g. `172.20.0.10,10.50.0.0/24`. Enables client IP detection via `X-Forwarded-For`. Empty by default: forwarded headers are ignored and clients behind the same proxy share a login rate limit. Only trust proxies you control.
+    
+-   `PBW_WEBHOOK_ALLOWED_CIDRS`: Optional. Comma-separated IPs or CIDRs (IPv4/IPv6) that webhooks can reach besides public addresses, e.g. `10.50.0.25,172.20.0.0/24`. Empty by default. Only allow networks you control.
+    
 -   `TZ`: Optional. Your timezone. Default is `UTC`. This impacts logging, backup filenames and default timezone in the web interface.
     
+
+Webhooks
+--------
+
+-   Webhooks can only reach public addresses by default. To send them to a service on your own network, add its IP or CIDR to `PBW_WEBHOOK_ALLOWED_CIDRS`.
+-   Webhooks connect directly to their destination and ignore `HTTP_PROXY` and `HTTPS_PROXY`.
+-   Up to 64 KiB of each response body is saved; longer bodies are cut off. Responses with more than 32 KiB of headers are rejected.
+-   If a webhook can't be delivered, the reason is written to the logs.
 
 Screenshot
 ----------
@@ -129,29 +136,6 @@ Next steps
 In this link you can see a list of features that have been confirmed for future updates:
 
 Next steps ⏭️
-
-Become a Sponsor
-----------------
-
-🙏 Thank you to the incredible sponsors for supporting this project! Your contributions help keep PG Back Web running and growing. If you'd like to join and become a sponsor, please visit the sponsorship page and be part of something great! 🚀
-
-### 🥇 Gold Sponsors
-
-  
-Become a gold sponsor
-
-  
-FetchGoat - Simplifying Logistics
-
-### 🥈 Silver Sponsors
-
-  
-Become a silver sponsor
-
-### 🥉 Bronze Sponsors
-
-  
-Become a bronze sponsor
 
 Join the Community
 ------------------

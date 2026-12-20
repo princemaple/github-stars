@@ -1,6 +1,6 @@
 ---
 project: expert
-stars: 2071
+stars: 2073
 description: Official Elixir Language Server Protocol implementation
 url: https://github.com/expert-lsp/expert
 ---

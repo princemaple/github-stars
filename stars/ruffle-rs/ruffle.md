@@ -1,6 +1,6 @@
 ---
 project: ruffle
-stars: 19085
+stars: 19113
 description: A Flash Player emulator written in Rust
 url: https://github.com/ruffle-rs/ruffle
 ---

@@ -1,6 +1,6 @@
 ---
 project: engine
-stars: 17480
+stars: 17539
 description: Open-source web graphics engine built on WebGPU and WebGL2
 url: https://github.com/playcanvas/engine
 ---

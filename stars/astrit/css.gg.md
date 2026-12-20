@@ -1,6 +1,6 @@
 ---
 project: css.gg
-stars: 10059
+stars: 10061
 description: 700+ Pure CSS, SVG & Figma UI Icons, 6000+ glyphs, patterns, colors and layouts.
 url: https://github.com/astrit/css.gg
 ---

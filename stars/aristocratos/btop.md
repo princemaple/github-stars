@@ -1,6 +1,6 @@
 ---
 project: btop
-stars: 35729
+stars: 35786
 description: A monitor of resources
 url: https://github.com/aristocratos/btop
 ---
@@ -401,7 +401,7 @@ Installation
     
 -   **NetBSD**
     
-     pkg\_add btop
+     pkgin install btop
     
 
 **Binary release on Homebrew (macOS (x86\_64 & ARM64) / Linux (x86\_64))**

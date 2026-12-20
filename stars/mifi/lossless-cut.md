@@ -1,6 +1,6 @@
 ---
 project: lossless-cut
-stars: 47013
+stars: 47300
 description: The swiss army knife of lossless video/audio editing
 url: https://github.com/mifi/lossless-cut
 ---

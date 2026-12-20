@@ -1,6 +1,6 @@
 ---
 project: idb-keyval
-stars: 3263
+stars: 3262
 description: A super-simple-small promise-based keyval store implemented with IndexedDB
 url: https://github.com/jakearchibald/idb-keyval
 ---

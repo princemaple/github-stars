@@ -1,6 +1,6 @@
 ---
 project: SwitchHosts
-stars: 27550
+stars: 27575
 description: Switch hosts quickly!
 url: https://github.com/oldj/SwitchHosts
 ---
@@ -18,7 +18,7 @@ SwitchHosts
 
 Manage and switch hosts files with ease. Built with Tauri and React.
 
-Homepage · 简体中文 · 繁體中文 · Polski · Türkçe
+Homepage · 简体中文 · 繁體中文 · Polski · Türkçe · العربية
 
 Features
 --------

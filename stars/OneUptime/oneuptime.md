@@ -1,6 +1,6 @@
 ---
 project: oneuptime
-stars: 7888
+stars: 7900
 description: Complete open-source monitoring and observability platform.
 url: https://github.com/OneUptime/oneuptime
 ---

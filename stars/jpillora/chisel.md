@@ -1,6 +1,6 @@
 ---
 project: chisel
-stars: 16890
+stars: 16905
 description: A fast TCP/UDP tunnel over HTTP
 url: https://github.com/jpillora/chisel
 ---
@@ -59,6 +59,8 @@ The package is maintained by the Fedora community. If you encounter issues relat
 sudo dnf -y install chisel
 
 ### Source
+
+Chisel 1.13.1 requires Go 1.26 or newer. Use the latest patch release of Go so the installed binary includes current security fixes.
 
 $ go install github.com/jpillora/chisel@latest
 
@@ -630,6 +632,10 @@ Changelog
     -   `go install` builds report their real version; sessions and failed logins are logged at info level
     -   release binaries are built with Go 1.27.0; `x/crypto/ssh` is updated to v0.55.0 to address GO-2026-6303
     -   releases now ship ko-built, scratch-based multi-arch images with CA roots to GHCR and Docker Hub; releasing is two-stage — tagging builds a draft GitHub release plus version-tagged images, and publishing the draft promotes the Docker `latest` / `X` / `X.Y` tags
+-   `1.13` - Add SOCKS5 UDP ASSOCIATE in both directions
+    -   upgrade both peers and use `udpsocks` or `R:udpsocks` for TCP and UDP on the same port. Existing `socks` remotes stay TCP-only
+    -   reverse UDP replies are limited to known peers, with a cap and idle expiry on peer entries
+    -   `1.13.1` updates Go, `x/crypto` and `x/net` for security fixes
 
 ### Upgrading to 1.12
 

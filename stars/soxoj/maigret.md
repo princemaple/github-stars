@@ -1,6 +1,6 @@
 ---
 project: maigret
-stars: 41916
+stars: 42080
 description: 🕵️‍♂️ Collect a dossier on a person by username from 6K websites
 url: https://github.com/soxoj/maigret
 ---

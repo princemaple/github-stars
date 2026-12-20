@@ -1,6 +1,6 @@
 ---
 project: mox
-stars: 6001
+stars: 6010
 description: modern full-featured open source secure mail server for low-maintenance self-hosted email
 url: https://github.com/mjl-/mox
 ---

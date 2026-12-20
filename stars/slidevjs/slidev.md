@@ -1,6 +1,6 @@
 ---
 project: slidev
-stars: 49836
+stars: 49884
 description: Presentation Slides for Developers
 url: https://github.com/slidevjs/slidev
 ---
@@ -44,7 +44,7 @@ sli.dev/new
 
 ### Init Project Locally
 
-Install Node.js >= 22.12.0 and run the following command:
+The Slidev CLI requires Node.js >= 22.22.0. To create a project, run:
 
 npm init slidev
 

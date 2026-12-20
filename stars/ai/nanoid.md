@@ -1,6 +1,6 @@
 ---
 project: nanoid
-stars: 27150
+stars: 27149
 description: A tiny (118 bytes), secure, URL-friendly, unique string ID generator for JavaScript
 url: https://github.com/ai/nanoid
 ---
@@ -25,7 +25,7 @@ model.id \= nanoid() //=> "V1StGXR8\_Z5jdHi6B-myT"
 
 * * *
 
-  Nano ID is built by **Evil Martians**, an American design and engineering consultancy for **developer tools, AI, and cybersecurity startups**.
+  Nano ID is built by **Evil Martians**, an American design and engineering consultancy for startups. Evil Martians do FDE for Decagon, help bolt.new scale, and run LLM benchmarks for the Rails Foundation.
 
 * * *
 

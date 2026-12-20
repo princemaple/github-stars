@@ -1,6 +1,6 @@
 ---
 project: kepler.gl
-stars: 12143
+stars: 12158
 description: Kepler.gl is a powerful open source geospatial analysis tool for large-scale data sets.
 url: https://github.com/keplergl/kepler.gl
 ---
@@ -31,9 +31,7 @@ Links
 AI assistants and MCP
 ---------------------
 
-Use Codex, Claude Code, or another MCP client to control a live kepler.gl map: load data, configure layers, apply filters, manage bookmarks, and play camera tours. The client connects through a local MCP bridge to an open map tab.
-
-Follow the MCP setup guide for a local checkout, including Codex configuration and connecting the browser. You can also install the kepler.gl skills for guidance on working with the app or creating maps with the Python package.
+Install the map plugins in Codex or Claude Code. Ask for an interactive HTML map of a CSV or GeoJSON file with **kepler.gl**, or open an editable browser session with **kepler.gl Live**. For a local development checkout, follow the MCP setup guide.
 
 Env
 ---

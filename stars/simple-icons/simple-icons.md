@@ -1,6 +1,6 @@
 ---
 project: simple-icons
-stars: 26355
+stars: 26377
 description: SVG icons for popular brands
 url: https://github.com/simple-icons/simple-icons
 ---

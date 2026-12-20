@@ -1,6 +1,6 @@
 ---
 project: crush
-stars: 29641
+stars: 29780
 description: Glamourous agentic coding for all 💘
 url: https://github.com/charmbracelet/crush
 ---
@@ -73,7 +73,7 @@ Everything else lives at crush.charm.land:
 -   Providers: API keys, custom providers, Bedrock, Vertex AI, and local models
 -   Integrations: MCPs, LSPs, skills, and hooks
 -   Plugins: add providers and tools with a Bash script
--   Advanced: sessions, logging, metrics, and provider updates
+-   Advanced: sessions, logging, metrics, provider updates, and secret redaction
 -   Server: client/server mode and its HTTP API
 -   Reference: CLI and environment variables
 
@@ -83,7 +83,7 @@ Crush also ships with a builtin skill for configuring itself, so most of the tim
 
 Is there a provider you’d like to see in Crush? Is there an existing model that needs an update?
 
-Crush’s default model listing is managed in Catwalk, a community-supported, open source repository of Crush-compatible models, and you’re welcome to contribute.
+Crush’s default model listing is managed in Catwalk, a community-supported, open source repository of Crush-compatible models, and you’re welcome to contribute. You can browse the catalog online on catwalk.charm.land.
 
 Contributing
 ------------

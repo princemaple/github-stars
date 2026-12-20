@@ -1,6 +1,6 @@
 ---
 project: gpu.js
-stars: 15542
+stars: 15547
 description: GPU Accelerated JavaScript
 url: https://github.com/gpujs/gpu.js
 ---

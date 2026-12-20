@@ -1,6 +1,6 @@
 ---
 project: Motrix
-stars: 59563
+stars: 59846
 description: A full-featured download manager.
 url: https://github.com/agalwood/Motrix
 ---
@@ -24,10 +24,10 @@ The same core powers two ways to run Motrix:
 -   **Desktop app:** Runs on macOS, Windows, and Linux
 -   **Headless server:** Runs without a desktop environment, either directly on Node.js or in Docker, and includes a web UI for NAS devices and home servers
 
-Motrix 2.5.2
+Motrix 2.7.1
 ------------
 
-Improves Windows engine startup diagnostics and recovery, refreshes stale aria2 DNS entries after network changes, and checks video tools before showing media previews. Video setup and quality/subtitle preferences are easier to find on Desktop and Server. Download v2.5.2 from GitHub Releases and read the full release notes.
+Adds direct filename editing and numbered batch rename previews when creating downloads, fixes the macOS login window preference, and delivers security hardening for plugin FFmpeg sandboxing, HTTP headers, filenames, and bare-Node server path defaults. Updates Electron to 45.8.1, `@motrix/mdxp` to 0.10.1, and compatible dependencies. Download v2.7.1 from GitHub Releases and read the full release notes.
 
 Back up your existing Motrix profile and downloads before upgrading. The bundled engine upgrades its SQLite database to schema 6 and keeps a pre-upgrade backup; older engines cannot open schema 6. Keep that backup if you may need to downgrade. The desktop Migration Assistant imports selected v1 tasks as paused records and preserves the original files. Resuming downloads requires a separate explicit action. Windows in-place BitTorrent activation requires a supported local NTFS volume and explicit authorization. See the migration guide for supported volumes, file permissions, and recovery. Keep the original v1 profile.
 
@@ -219,11 +219,11 @@ You can also install it from Settings → Integration → Command-line tools in 
 
 ### Headless server with Docker
 
-Tagged releases publish a multi-architecture Server image to Docker Hub and GHCR. Stable releases also update `2.3`, `2`, `stable`, and `latest` after runtime verification; beta releases publish only their immutable version tag. The included `compose.yaml` keeps Server state separate from downloaded resources:
+Tagged releases publish a multi-architecture Server image to Docker Hub and GHCR. Stable releases also update `2.7`, `2`, `stable`, and `latest` after runtime verification; beta releases publish only their immutable version tag. The included `compose.yaml` keeps Server state separate from downloaded resources:
 
 mkdir -p motrix-data downloads
 sudo chown 1000:1000 motrix-data downloads
-export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.5.2'
+export MOTRIX\_IMAGE='docker.io/motrixapp/motrix-server:2.7.1'
 export MOTRIX\_PUBLIC\_URL='http://nas.example.lan:8080'
 docker compose pull server
 docker compose up -d --wait
@@ -235,7 +235,7 @@ If the Web approval URL is temporarily unavailable, an SSH operator can list and
 docker compose exec server motrix-admin pairing pending
 docker compose exec server motrix-admin pairing approve ABCD-EFGH
 
-Remote CLI and agent clients pair through the device-code flow. Browser extensions can pair with the headless Server when `MOTRIX_REMOTE_EXTENSION_ENABLED=true` and `MOTRIX_REMOTE_EXTENSION_PUBLIC_URL` is the WS/WSS address entered in the Extension. HTTPS remains the default operator requirement. A direct trusted-LAN HTTP operator additionally requires `MOTRIX_ALLOW_INSECURE_OPERATOR_HTTP=true` and produces a startup warning; never enable it on the Internet or an untrusted LAN. Internet access requires a TLS reverse proxy and firewall rules around the origin ports. See the Docker Server deployment guide for ownership setup, Docker Hub/GHCR image and tag selection, DSM 7 and fnOS installation, ports, diagnostics, and backup/upgrade instructions.
+Remote CLI and agent clients pair through the device-code flow. Browser extensions can pair with the headless Server when `MOTRIX_REMOTE_EXTENSION_ENABLED=true` and `MOTRIX_REMOTE_EXTENSION_PUBLIC_URL` is the WS/WSS address entered in the Extension. HTTPS remains the default operator requirement. A direct trusted-LAN HTTP operator additionally requires `MOTRIX_ALLOW_INSECURE_OPERATOR_HTTP=true` and produces a startup warning; never enable it on the Internet or an untrusted LAN. Internet access requires a TLS reverse proxy and firewall rules around the origin ports. See the Docker Server deployment guide for ownership setup, Docker Hub/GHCR image and tag selection, DSM 7 and fnOS installation, ports, diagnostics, and backup/upgrade instructions. When running the headless Server directly on Node.js (`pnpm start:server`), leaving `MOTRIX_ALLOWED_SAVE_DIRS` unset confines downloads and server directory access to `MOTRIX_DEFAULT_SAVE_DIR` (or the configured default save directory); set `MOTRIX_ALLOWED_SAVE_DIRS` to a path-delimiter-separated list of absolute directories to authorize additional roots.
 
 🛠 Development
 --------------

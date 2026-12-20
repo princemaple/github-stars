@@ -1,6 +1,6 @@
 ---
 project: nebulex
-stars: 1402
+stars: 1404
 description: In-memory and distributed caching toolkit for Elixir.
 url: https://github.com/elixir-nebulex/nebulex
 ---

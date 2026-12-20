@@ -1,6 +1,6 @@
 ---
 project: tinyauth
-stars: 8594
+stars: 8622
 description: The tiniest OpenID Certified™ authorization and authentication server you have ever seen.
 url: https://github.com/tinyauthapp/tinyauth
 ---
@@ -74,7 +74,7 @@ A huge thank you to selfh.st for their generous donation to Tinyauth.
 
 * * *
 
-                              
+                                    
 
 ### Companies and Organizations
 

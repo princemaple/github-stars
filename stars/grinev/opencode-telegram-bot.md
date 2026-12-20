@@ -1,6 +1,6 @@
 ---
 project: opencode-telegram-bot
-stars: 1404
+stars: 1408
 description: OpenCode mobile client via Telegram: run and monitor AI coding tasks from your phone while everything runs locally on your machine. OpenCode V2 support.
 url: https://github.com/grinev/opencode-telegram-bot
 ---
@@ -149,6 +149,10 @@ Description
 `/status`
 
 Bot version, server health, current project, session, and model info
+
+`/usage`
+
+Show current OpenCode Go usage limits and reset times (V2 only)
 
 `/new`
 
@@ -524,9 +528,25 @@ No
 
 `10`
 
+`PROJECT_FOLDERS_INCLUDE`
+
+Comma-separated folder trees to include; also the starting roots for `/open`
+
+No
+
+_(unrestricted)_
+
+`PROJECT_FOLDERS_EXCLUDE`
+
+Comma-separated folder trees to exclude; exclusions win over inclusions
+
+No
+
+_(none)_
+
 `PROJECTS_EXCLUDED_PATHS`
 
-Comma-separated absolute paths matched exactly: hide projects from `/projects` and sessions in those directories from `/recent` and background notices
+Deprecated: exact exclusions for `/projects`, `/recent` and background notices when `PROJECT_FOLDERS_EXCLUDE` is absent
 
 No
 
@@ -534,7 +554,7 @@ _(none)_
 
 `OPEN_BROWSER_ROOTS`
 
-Comma-separated paths `/open` is allowed to browse (supports `~`)
+Deprecated: comma-separated starting roots for `/open` only when `PROJECT_FOLDERS_INCLUDE` is empty or absent
 
 No
 
@@ -756,6 +776,14 @@ No
 
 provider-specific
 
+`TTS_RESPONSE_FORMAT`
+
+OpenAI-compatible only: request `mp3` or `wav` (mono or stereo PCM16, 8–192 kHz, encoded to MP3 by the bot). Audio responses are limited to 32 MiB.
+
+No
+
+`mp3`
+
 `GOOGLE_APPLICATION_CREDENTIALS`
 
 Path to a Google Cloud service account JSON key file for `TTS_PROVIDER=google`
@@ -790,6 +818,14 @@ off; `3100` in Docker
 
 > **Keep your `.env` file private.** It contains your bot token. Never commit it to version control.
 
+#### Project folder filters
+
+The inclusion and exclusion lists apply to `/open`, `/projects`, `/sessions`, `/recent`, `/worktree` and background-session notices. Each entry matches the folder itself and its descendants. Use absolute paths or `~` for the bot process's home; relative entries stop startup. When the bot and OpenCode see different filesystems (including Docker or a remote server), use absolute paths as seen by OpenCode. The desktop `/open` browser still scans the bot's local filesystem.
+
+With an inclusion list, `/open` starts at those folders; otherwise it starts at `OPEN_BROWSER_ROOTS` or the bot's home. Excluded roots are not replaced with fallbacks. The fallback roots do not restrict other commands or notices. Existing selections and live replies, questions and permissions in a followed session continue normally, but opening an ineligible folder again or creating a session there is blocked. Scheduled runs and their own replies are unaffected.
+
+No migration is required for an existing `.env`. Leave `PROJECT_FOLDERS_EXCLUDE` unset to retain the old exact-match exclusions. Move entries from `PROJECTS_EXCLUDED_PATHS` to `PROJECT_FOLDERS_EXCLUDE` only if you also want to exclude their descendants on all covered surfaces; `PROJECT_FOLDERS_EXCLUDE=` explicitly turns off the legacy exclusions. Move `OPEN_BROWSER_ROOTS` entries to `PROJECT_FOLDERS_INCLUDE` only if you want those roots to restrict all covered surfaces, not just `/open`.
+
 Logs are written to `./logs` when running from sources and to the runtime config directory `logs/` folder in `installed` mode. Log rotation depends on runtime mode: `sources` creates one file per bot launch, while `installed` appends to one file per day. Old log files are removed according to `LOG_RETENTION`.
 
 ### Runtime Settings
@@ -801,6 +837,7 @@ Runtime preferences are changed from `/settings` and stored in `settings.json`:
 -   Thinking content display: available only in Full
 -   Assistant run footer display
 -   Notifications from other sessions: on by default, across projects and worktrees. Only confirmed root sessions send background notices about replies, questions and permissions. Detached manual compaction can still report success for a child session. Off silences these notices without stopping tracking; pending questions and permissions stay answerable from a TUI or Desktop.
+-   Startup and connection notices: on by default. Turn off to stop the "🟢 Bot started", "🔌 Connected/reconnected", and automatic reconnect session-restore messages after a restart or reconnect; the bottom keyboard still updates on the next bot message.
 -   Diff file attachments: available only in Full; files in the assistant reply are unaffected
 -   Response streaming mode: `edit` (default), `draft (experimental)`, or `off`. With `off`, each completed assistant reply is sent in full as soon as it is ready, without a preview and without waiting for the turn to end. Thinking, progress and interactive prompts are unaffected. A mode change applies to the next reply.
 -   Audio replies: `off`, `all`, or `auto` when TTS is configured
@@ -994,6 +1031,8 @@ Official container images are published to GitHub Container Registry at `ghcr.io
 docker pull ghcr.io/grinev/opencode-telegram-bot:latest
 
 To use a specific published release, replace `latest` with its version number (without the `v` prefix). Release candidates use their exact version tag, such as `0.27.0-rc.1`, and do not update `latest`. The Docker Compose commands below build the image locally instead of using the published image.
+
+WAV-to-MP3 conversion uses the LAME encoder through `@breezystack/lamejs` (LGPL-3.0). The image includes its notice, the GPL and LGPL texts, and the exact encoder source under `/app/licenses/lamejs/`.
 
 **Linux** (OpenCode on the host at `127.0.0.1:4096`):
 

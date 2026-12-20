@@ -1,6 +1,6 @@
 ---
 project: databasus
-stars: 9428
+stars: 9465
 description: PostgreSQL backup tool with Point-In-Time-Recovery and restore verification
 url: https://github.com/databasus/databasus
 ---
@@ -276,6 +276,14 @@ Before each release, Databasus runs automated checks to reduce the risk of vulne
 In addition to these release checks, Databasus is regularly audited by penetration testers and AI security tools. Report vulnerabilities privately using SECURITY.md; security reports take priority.
 
 Fixed vulnerabilities are published as advisories, with CVEs where assigned, on the repository's Security page. A public advisory history shows a reliable product that is actively maintained and hardened by real-world use. Every advisory on that page is a hole that was found and closed before attackers got to it. Unaudited tools have nothing to publish, which does not mean they have nothing to fix: nobody has looked yet.
+
+### S3 Object Lock requirements
+
+Set days only on a bucket with Object Lock enabled and no default retention. Databasus verifies irreversible COMPLIANCE on each version from upload initiation. Leave days empty to inherit bucket rules without checking a minimum until removal. Pause uploads and connection tests and let pending writes finish before changing defaults. A change between inspection and creation can override the intended protection.
+
+Allow configuration and retention reads, retention writes and version reads. Cleanup also needs version listing, deletion and legal hold checks. If you set a minimum number of days and Databasus cannot tell whether S3 stored the object, the write fails and cleanup stays pending. With days empty, Databasus can retry after a lost response and succeed. Test files can remain after a lost response, under protection or when a replaceable file cannot be deleted safely. Remove them after expiry.
+
+Before upgrading, reconcile all files and pending deletions with the current destination. Earlier changes cannot be reconstructed and matching versions in the wrong bucket could be permanently deleted. Migration records the current destination for existing files and pending deletions with no address history.
 
 * * *
 

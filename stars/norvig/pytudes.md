@@ -1,6 +1,6 @@
 ---
 project: pytudes
-stars: 24453
+stars: 24463
 description: Python programs, usually short, of considerable difficulty, to perfect particular skills.
 url: https://github.com/norvig/pytudes
 ---
@@ -28,7 +28,7 @@ Click a title to see a notebook on GitHub, or click the icon next to it to run i
 
 ### 🆕 New in 2026
 
--   Advent of Code | Strachey's 1966 CPL Checkers Program | xkcd #173: Optimal Movie Seating | Approximating Pi with a Fraction | Integer Palindromes | Largest prime factor | Provably Shortest Portmantout Word | Truncatable Primes
+-   Advent of Code | Advent of Code AI Edition | Strachey's 1966 CPL Checkers Program | xkcd #173: Optimal Movie Seating | Approximating Pi with a Fraction | Integer Palindromes | Largest prime factor | Provably Shortest Portmantout Word | Truncatable Primes
 -   **Project Euler:** by me | by Claude Fable | by Claude Opus | by Kimi
 
 ### 🤖 Large Language Models
@@ -47,7 +47,7 @@ Click a title to see a notebook on GitHub, or click the icon next to it to run i
 ### 🎄 Advent of Code (Problems from adventofcode.com)
 
 -   **By year:** 2016 | 2017 | 2018 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
--   **Extras:** 2025: solved by AI LLMs | Utility functions (2022)
+-   **Extras:** AI Edition (2025) | AI Edition (2026) | Utility functions (2022)
 
 ### 🌉 Project Euler (Problems from projecteuler.net)
 

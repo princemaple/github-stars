@@ -1,6 +1,6 @@
 ---
 project: release-drafter
-stars: 3957
+stars: 3958
 description: Drafts your next release notes as pull requests are merged into master. 
 url: https://github.com/release-drafter/release-drafter
 ---
@@ -1265,7 +1265,7 @@ A non-exhaustive list of the projects and organizations using Release Drafter li
 Contributing
 ------------
 
-See CONTRIBUTING.md for contribution instructions.
+See CONTRIBUTING.md for contribution instructions. First-time and returning contributors must complete human self-review before publishing their changes. Use the pull request checklist to confirm policy agreement and self-review; no separate bot acknowledgement comment is required.
 
 After installing dependencies, run `vp hooks enable` once per clone to enable pre-commit checks. With the local CLI, use `npm exec -- vp hooks enable`.
 

@@ -1,6 +1,6 @@
 ---
 project: browser
-stars: 43157
+stars: 43525
 description: Lightpanda: the headless browser designed for AI and automation
 url: https://github.com/lightpanda-io/browser
 ---
@@ -54,65 +54,27 @@ npx skills add lightpanda-io/agent-skill
 
 ### Install
 
-**Package Managers**
+On Linux or macOS, or Windows through WSL2, install the latest release:
 
-Latest nightly from Homebrew:
+curl -fsSL https://pkg.lightpanda.io/install.sh | bash
 
-brew install lightpanda-io/browser/lightpanda
+Or install the nightly build, or pin a release with `bash -s <version>`:
 
-Latest nightly from Arch Linux User Repository:
+curl -fsSL https://pkg.lightpanda.io/install.sh | bash -s nightly
 
-yay -S lightpanda-nightly-bin
+Other ways to install Lightpanda:
 
-**Download from the nightly builds**
+-   Homebrew
+-   Debian/Ubuntu (APT)
+-   Arch Linux (AUR)
+-   Nix
+-   npm, for Node.js projects
+-   pip, for Python projects
+-   Docker
+-   Binaries on GitHub: the latest release or the nightly build
+-   Build from sources
 
-You can download the last binary from the nightly builds for Linux and MacOS for both x86\_64 and aarch64.
-
-_For Linux_
-
-curl -L -o lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86\_64-linux && \\
-chmod a+x ./lightpanda
-
-Verify the binary before running anything:
-
-./lightpanda version
-
-Linux aarch64 is also available
-
-If you use **Nix**, you can run Lightpanda directly from the flake without downloading a binary:
-
-nix run github:lightpanda-io/browser -- --help
-
-Or pin it as an input in your own flake:
-
-{
-  inputs.lightpanda.url \= "github:lightpanda-io/browser";
-}
-
-> **Note:** The Linux release binaries are linked against glibc. On musl-based Linux distributions (Alpine, etc.) the binary fails with `cannot execute: required file not found` because the glibc dynamic linker is missing. Use a glibc-based base image: the current release binaries need glibc **2.35** (`x86_64`) or **2.38** (`arm64`), so `debian:bookworm-slim` (2.36) is fine on `x86_64` but too old for `arm64` — use `FROM ubuntu:24.04`, `FROM debian:trixie-slim`, or `FROM debian:forky-slim` there — or build from sources.
-> 
-> **Android / Termux:** there is no native Android build. The Linux aarch64 binary needs the glibc loader (`/lib/ld-linux-aarch64.so.1`), which Android's Bionic libc does not provide, so it fails with the same `cannot execute: required file not found` error.
-
-_For MacOS_
-
-curl -L -o lightpanda https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-aarch64-macos && \\
-chmod a+x ./lightpanda
-
-MacOS x86\_64 is also available
-
-_For Windows + WSL2_
-
-Lightpanda has no native Windows binary. Install it inside WSL following the Linux steps above.
-
-WSL not installed? Run `wsl --install` from an administrator shell, restart, then open `wsl`. See Microsoft's WSL install guide for details.
-
-Your automation client (Puppeteer, Playwright, etc.) can run either inside WSL or on the Windows host. WSL forwards `localhost:9222` automatically.
-
-**Install from Docker**
-
-Lightpanda provides official Docker images for both Linux amd64 and arm64 architectures. The following command fetches the Docker image and starts a new container exposing Lightpanda's CDP server on port `9222`.
-
-docker run -d --name lightpanda -p 127.0.0.1:9222:9222 lightpanda/browser:latest
+See the system requirements.
 
 ### Dump a URL
 
@@ -341,7 +303,7 @@ TEST\_FILTER="WebApi: #selector\_all" make test   # Filter main + subtest (separ
 TEST\_VERBOSE=true make test
 TEST\_FAIL\_FIRST=true make test
 METRICS=true make test                          # Capture allocation/duration metrics as JSON
-TEST\_JOBS=1 make test                           # Run in one process (default: up to 4, or 1 when filtered)
+TEST\_JOBS=1 make test                           # Run in one process (default: one per CPU up to 16, or 1 when filtered)
 
 ### End to end tests
 

@@ -1,6 +1,6 @@
 ---
 project: Termix
-stars: 16235
+stars: 16296
 description: Self-hosted, plugin-based server management.
 url: https://github.com/Termix-SSH/Termix
 ---

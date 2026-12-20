@@ -1,6 +1,6 @@
 ---
 project: dragonfly
-stars: 32096
+stars: 32055
 description: A modern replacement for Redis and Memcached
 url: https://github.com/dragonflydb/dragonfly
 ---

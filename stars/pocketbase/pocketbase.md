@@ -1,6 +1,6 @@
 ---
 project: pocketbase
-stars: 61534
+stars: 61554
 description: Open Source realtime backend in 1 file
 url: https://github.com/pocketbase/pocketbase
 ---

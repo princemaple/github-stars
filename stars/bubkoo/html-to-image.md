@@ -1,6 +1,6 @@
 ---
 project: html-to-image
-stars: 7282
+stars: 7283
 description: ✂️ Generates an image from a DOM node using HTML5 canvas and SVG.
 url: https://github.com/bubkoo/html-to-image
 ---
@@ -34,6 +34,7 @@ All the top level functions accept a DOM node and rendering options, and return 
 -   toJpeg
 -   toBlob
 -   toCanvas
+-   capture.toCanvas region
 -   toPixelData
 
 ### Reuse and customization (v2 branch)
@@ -233,6 +234,29 @@ htmlToImage
   .then(function (canvas) {
     document.body.appendChild(canvas);
   });
+
+#### capture.toCanvas region
+
+For a large frozen snapshot, request one canvas at a time using CSS coordinates within the capture. The returned canvas is independently writable; the source DOM and `capture.toSvg()` stay unchanged:
+
+const capture \= await renderer.capture(document.getElementById('my-node'))
+try {
+  for (let y \= 0; y < capture.height; y += 2048) {
+    const canvas \= await capture.toCanvas({
+      region: {
+        x: 0,
+        y,
+        width: capture.width,
+        height: Math.min(2048, capture.height \- y),
+      },
+    })
+    await consume(canvas)
+  }
+} finally {
+  capture.dispose()
+}
+
+Region coordinates are in CSS pixels. Output pixels are rounded outward to the requested bounds and use the capture's canvas dimensions and pixel ratio. Regions outside the capture, non-finite values, and empty regions reject with a `RangeError`. On a plain stack of opaque rows that fits a canvas dimension, each requested tile is painted without decoding the full image. Other shapes use the same frozen raster as `toCanvas()` and require a full-size raster to be within the browser's canvas limit; otherwise they reject before rendering.
 
 #### toPixelData
 
@@ -445,6 +469,8 @@ Things to watch out for
 
 Contributing
 ------------
+
+For usage questions, ask in GitHub Discussions Q&A.
 
 Please let us know how can we help. Do check out issues for bug reports or suggestions first.
 

@@ -1,6 +1,6 @@
 ---
 project: Data-Science-For-Beginners
-stars: 38330
+stars: 38444
 description: 10 Weeks, 20 Lessons, Data Science for All!
 url: https://github.com/microsoft/Data-Science-For-Beginners
 ---
@@ -78,11 +78,11 @@ Getting Started
 1.  Check the Installation Guide to set up your environment
 2.  Use the Study Guide to plan your route and the Usage Guide for practical workflows
 3.  Start with Lesson 1 and work through sequentially
-4.  Join our Discord community for support
+4.  Ask course or setup questions in the dedicated Discord channel
 
 ### 👩‍🏫 For Teachers
 
-> **Teachers**: we have included some suggestions on how to use this curriculum. We'd love your feedback in our discussion forum!
+> **Teachers**: we have included some suggestions on how to use this curriculum. We'd love your feedback in the dedicated Discord channel!
 
 Meet the Team
 -------------
@@ -451,7 +451,7 @@ Getting Help
 
 **Encountering issues?** Check our Troubleshooting Guide for solutions to common problems.
 
-For course questions, use the repository's Discussions. For a reproducible lesson or sample defect, open an issue with the lesson, steps and environment versions; do not include credentials or private data.
+For course or setup questions, ask in the dedicated Discord channel. For a reproducible lesson or sample defect, open an issue with the lesson, steps and environment versions; do not include credentials or private data.
 
 This curriculum focuses on data science and classical machine learning. If you want a separate introduction to generative AI and Microsoft Foundry, continue with Generative AI for Beginners. The following community links are optional resources for that extension:
 

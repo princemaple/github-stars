@@ -1,6 +1,6 @@
 ---
 project: components
-stars: 25055
+stars: 25053
 description: Component infrastructure and Material Design components for Angular
 url: https://github.com/angular/components
 ---

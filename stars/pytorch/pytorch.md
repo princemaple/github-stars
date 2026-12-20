@@ -1,6 +1,6 @@
 ---
 project: pytorch
-stars: 105955
+stars: 106188
 description: Tensors and Dynamic neural networks in Python with strong GPU acceleration
 url: https://github.com/pytorch/pytorch
 ---
@@ -180,7 +180,7 @@ If you want to compile with CUDA support, select a supported version of CUDA fro
 
 Note: You could refer to the cuDNN Support Matrix for cuDNN versions with the various supported CUDA, CUDA driver, and NVIDIA hardware.
 
-If you want to disable CUDA support, export the environment variable `USE_CUDA=0`. Other potentially useful environment variables are documented in `cmake/EnvVarForwarding.cmake`. If CUDA is installed in a non-standard location, set PATH so that the nvcc you want to use can be found (e.g., `export PATH=/usr/local/cuda-12.8/bin:$PATH`).
+If you want to disable CUDA support, export the environment variable `USE_CUDA=0`. Other potentially useful environment variables are documented in the Build environment variable reference in CONTRIBUTING.md. If CUDA is installed in a non-standard location, set PATH so that the nvcc you want to use can be found (e.g., `export PATH=/usr/local/cuda-12.8/bin:$PATH`).
 
 If you are building for NVIDIA's Jetson platforms (Jetson Nano, TX1, TX2, AGX Xavier), Instructions to install PyTorch for Jetson Nano are available here
 
@@ -193,7 +193,7 @@ If you want to compile with ROCm support, install
 
 By default the build system expects ROCm to be installed in `/opt/rocm`. If ROCm is installed in a different directory, the `ROCM_PATH` environment variable must be set to the ROCm installation directory. The build system automatically detects the AMD GPU architecture. Optionally, the AMD GPU architecture can be explicitly set with the `PYTORCH_ROCM_ARCH` environment variable AMD GPU architecture
 
-If you want to disable ROCm support, export the environment variable `USE_ROCM=0`. Other potentially useful environment variables are documented in `cmake/EnvVarForwarding.cmake`.
+If you want to disable ROCm support, export the environment variable `USE_ROCM=0`. Other potentially useful environment variables are documented in the Build environment variable reference in CONTRIBUTING.md.
 
 ##### Intel GPU Support
 
@@ -202,7 +202,7 @@ If you want to compile with Intel GPU support, follow these
 -   PyTorch Prerequisites for Intel GPUs instructions.
 -   Intel GPU is supported for Linux and Windows.
 
-If you want to disable Intel GPU support, export the environment variable `USE_XPU=0`. Other potentially useful environment variables are documented in `cmake/EnvVarForwarding.cmake`.
+If you want to disable Intel GPU support, export the environment variable `USE_XPU=0`. Other potentially useful environment variables are documented in the Build environment variable reference in CONTRIBUTING.md.
 
 #### Get the PyTorch Source
 
@@ -325,7 +325,7 @@ python -m pip install --no-build-isolation -v -e .
 
 ##### Adjust Build Options (Optional)
 
-You can adjust the configuration of CMake variables through environment variables, which the build forwards to CMake (see `cmake/EnvVarForwarding.cmake` for the full list). For example, pointing the build at a specific Conda prefix, CuDNN, or BLAS:
+You can adjust the configuration of CMake variables through environment variables, which the build forwards to CMake (see the Build environment variable reference in CONTRIBUTING.md for the full list). For example, pointing the build at a specific Conda prefix, CuDNN, or BLAS:
 
 On Linux
 
@@ -353,12 +353,12 @@ Please note that PyTorch uses shared memory to share data between processes, so 
 
 **NOTE:** Must be built with a Docker version >= 23.0
 
-The Dockerfile is supplied to build images with CUDA 12.6 support and cuDNN v9. You can pass `PYTHON_VERSION=x.y` make variable to specify which Python version is to be used by Miniconda, or leave it unset to use the default, as the Dockerfile uses system Python.
+The Dockerfile is supplied to build images with CUDA 13.2 support and cuDNN v9. You can pass `PYTHON_VERSION=x.y` make variable to specify which Python version is to be used by Miniconda, or leave it unset to use the default, as the Dockerfile uses system Python.
 
 make -f docker.Makefile
 # images are tagged as docker.io/${your\_docker\_username}/pytorch
 
-You can also pass the `CMAKE_VARS="..."` environment variable to specify additional CMake variables to be passed to CMake during the build. See `cmake/EnvVarForwarding.cmake` for the list of available variables.
+You can also pass the `CMAKE_VARS="..."` environment variable to specify additional CMake variables to be passed to CMake during the build. See the Build environment variable reference in CONTRIBUTING.md for the list of available variables.
 
 make -f docker.Makefile
 

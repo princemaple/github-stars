@@ -1,6 +1,6 @@
 ---
 project: pgroll
-stars: 6643
+stars: 6649
 description: PostgreSQL zero-downtime migrations made easy
 url: https://github.com/xataio/pgroll
 ---

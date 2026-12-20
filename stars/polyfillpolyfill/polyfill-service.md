@@ -1,6 +1,6 @@
 ---
 project: polyfill-service
-stars: 7127
+stars: 7126
 description: Automatic polyfill service.
 url: https://github.com/polyfillpolyfill/polyfill-service
 ---

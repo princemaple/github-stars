@@ -1,6 +1,6 @@
 ---
 project: bumblebee
-stars: 1679
+stars: 1681
 description: Pre-trained Neural Network models in Axon (+ 🤗 Models integration)
 url: https://github.com/elixir-nx/bumblebee
 ---

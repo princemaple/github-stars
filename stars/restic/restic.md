@@ -1,6 +1,6 @@
 ---
 project: restic
-stars: 37900
+stars: 37989
 description: Fast, secure, efficient backup program
 url: https://github.com/restic/restic
 ---

@@ -1,6 +1,6 @@
 ---
 project: memories
-stars: 3897
+stars: 3905
 description: Fast, modern and advanced photo management suite. Runs as a Nextcloud app.
 url: https://github.com/pulsejet/memories
 ---

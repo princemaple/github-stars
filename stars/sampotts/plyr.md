@@ -1,6 +1,6 @@
 ---
 project: plyr
-stars: 29961
+stars: 29954
 description: Deprecated in favour of Video.js 10; security updates only. Simple HTML5, YouTube and Vimeo player.
 url: https://github.com/sampotts/plyr
 ---

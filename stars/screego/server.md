@@ -1,6 +1,6 @@
 ---
 project: server
-stars: 10768
+stars: 10765
 description: screen sharing for developers https://screego.net/
 url: https://github.com/screego/server
 ---

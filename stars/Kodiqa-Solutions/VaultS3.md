@@ -1,6 +1,6 @@
 ---
 project: VaultS3
-stars: 1749
+stars: 1752
 description: Lightweight, S3-compatible object storage server with built-in web dashboard. Single binary, low memory, encryption at rest.
 url: https://github.com/Kodiqa-Solutions/VaultS3
 ---
@@ -42,7 +42,7 @@ Garage
 
 GitHub stars³
 
-1.7k
+1.8k
 
 61k¹
 
@@ -50,7 +50,7 @@ GitHub stars³
 
 37k
 
-36k
+37k
 
 5k
 
@@ -112,7 +112,7 @@ Components to run
 
 > ¹ MinIO removed the admin console from its Community Edition in 2025 and archived the open-source repository in February 2026, so its star count reflects a project that is no longer developed in the open. Full management now requires the paid AIStor product. ² Measured August 2026 on one host, all six idle with no traffic, Docker working set after a 110 second settle, second reading taken to confirm the figures had stopped moving. **Memory under load is higher for every one of them**: VaultS3 peaks around 185 MiB writing 64 MiB objects at concurrency 16. Reproduce it with `docker stats --no-stream`.
 
-> ³ Star counts read from each project's repository on 7 December 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
+> ³ Star counts read from each project's repository on 15 December 2026, checked automatically every week. Garage is developed on its own Forgejo instance, so its figure comes from the official GitHub mirror at `deuxfleurs-org/garage`.
 
 ### When to pick something else
 
@@ -191,9 +191,9 @@ docker exec vaults3 vaults3-cli key create alice --bucket my-bucket   # prints t
 
 Prefer a package or a plain binary? Every release ships `.deb`, `.rpm` and `.apk` packages, static binaries for Linux, macOS and Windows, a `checksums.txt` signed with the project's release key, an SPDX SBOM per platform, and a Sigstore provenance bundle you can verify offline:
 
-sudo apt install ./vaults3\_5.0.17\_amd64.deb
+sudo apt install ./vaults3\_5.0.18\_amd64.deb
 sudo systemctl enable --now vaults3
-gh attestation verify vaults3\_5.0.17\_amd64.deb --repo Kodiqa-Solutions/VaultS3
+gh attestation verify vaults3\_5.0.18\_amd64.deb --repo Kodiqa-Solutions/VaultS3
 
 Building from source is `make build`. Kubernetes is a Helm chart (`helm install vaults3 oci://ghcr.io/kodiqa-solutions/charts/vaults3`) or a single manifest. Unraid has a template, and on any NAS whose folders are owned by root, `PUID`/`PGID` let the container take them over. All of it, plus the disk layout to use in production, is in the **installation guide**.
 

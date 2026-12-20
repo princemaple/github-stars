@@ -1,6 +1,6 @@
 ---
 project: opendataloader-pdf
-stars: 30452
+stars: 30631
 description: PDF Parser for AI-ready data. Open-source.
 url: https://github.com/opendataloader-project/opendataloader-pdf
 ---
@@ -724,7 +724,7 @@ Web display with styling
 
 **Annotated PDF**
 
-Visual debugging — see detected structures (sample)
+Visual debugging — see detected structures
 
 **Text**
 
@@ -1023,6 +1023,7 @@ MPL 2.0 requires file-level copyleft, which often triggers legal review before e
 Documentation
 -------------
 
+-   Website
 -   Quick Start (Python)
 -   Quick Start (Node.js)
 -   Quick Start (Java)

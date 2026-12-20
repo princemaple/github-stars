@@ -1,6 +1,6 @@
 ---
 project: mlightcad
-stars: 1346
+stars: 1368
 description: The world’s first fully web-based DXF/DWG viewer and editor that runs entirely in the browser — no backend server required.
 url: https://github.com/mlightcad/mlightcad
 ---
@@ -212,6 +212,7 @@ New to MLightCAD? The **User Guide** provides step-by-step instructions for the 
 -   **Select**: Left-click on entities
 -   **Zoom in/out**: Scroll mouse wheel up/down
 -   **Pan**: Hold middle mouse button and drag
+-   **Temporary 3D orbit**: Hold `Shift` + middle mouse button and drag (model space)
 -   **Erase**: Select entities and press `Del` key
 
 ### Pad/Mobile Browser Operations

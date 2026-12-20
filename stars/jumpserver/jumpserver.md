@@ -1,12 +1,14 @@
 ---
 project: jumpserver
-stars: 32129
+stars: 32157
 description: JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more.
 url: https://github.com/jumpserver/jumpserver
 ---
 
 An open-source PAM platform (Bastion Host)
 ------------------------------------------
+
+Fully self-hosted. Works offline. No runtime telemetry.
 
 English · 中文(简体) · 中文(繁體) · 日本語 · Português (Brasil) · Español · Français · Русский · 한국어 · Tiếng Việt
 
@@ -38,6 +40,38 @@ Open `https://<jumpserver-host>/` in your browser, replacing `<jumpserver-host>`
 
 Screenshots
 -----------
+
+  
+Dashboard
+
+  
+Asset management
+
+  
+AI assistant
+
+  
+Remote desktop (RDP)
+
+**More screenshots**  
+
+  
+SSH connection
+
+  
+Terminal AI prompt
+
+  
+KoKo TUI asset browser
+
+  
+KoKo TUI session manager
+
+  
+KoKo classic home screen
+
+  
+KoKo classic asset list
 
 Components
 ----------

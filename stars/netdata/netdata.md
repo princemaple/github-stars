@@ -1,6 +1,6 @@
 ---
 project: netdata
-stars: 81887
+stars: 81956
 description: Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations
 url: https://github.com/netdata/netdata
 ---

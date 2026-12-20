@@ -1,6 +1,6 @@
 ---
 project: livescript
-stars: 147
+stars: 146
 description: 1 part Phoenix Livereload, 1 part Livebook. All for .exs scripts
 url: https://github.com/thmsmlr/livescript
 ---

@@ -1,6 +1,6 @@
 ---
 project: flubber
-stars: 7040
+stars: 7049
 description: Tools for smoother shape animations.
 url: https://github.com/veltman/flubber
 ---

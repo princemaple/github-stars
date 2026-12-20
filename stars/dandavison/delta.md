@@ -1,7 +1,7 @@
 ---
 project: delta
-stars: 33104
-description: A syntax-highlighting interface for git, diff, blame, and grep/ripgrep
+stars: 33094
+description: An interface for git, diff, blame, grep/ripgrep, and local code review
 url: https://github.com/dandavison/delta
 ---
 
@@ -42,12 +42,18 @@ The TUI is experimental: unlike delta itself, the TUI will for the time being ma
 
 See below for videos.
 
-A complete tui config with ideas for making it look nice
+**A complete tui config with ideas for making it look nice**
 
 \[pager\]
     diff \= delta tui
     show \= delta tui
     log \= delta tui
+    status \= delta tui
+    blame \= delta tui
+
+\[sequence\]
+    # Edit \`git rebase -i\` todo lists in delta tui.
+    editor \= delta tui sequence-editor
 
 # Everything below is optional: suggestions to show what is available.
 
@@ -71,10 +77,8 @@ A complete tui config with ideas for making it look nice
     log-args \= \--date=relative
     log-args \= \--pretty=commit-format
     show-args \= \--pretty=commit-format-full
-    # Head each file with its \`git diff --stat\` row.
-    file-header \= stat
-    # Open every patch with its files folded.
-    start-folded \= true
+    # Show a folded file as delta's file header, rather than its diffstat row.
+    # file-folded-style = file-style
     # A view of your own; use H to bind features, views, and commands to keys.
     view \= ignore-whitespace {command} \-w
 

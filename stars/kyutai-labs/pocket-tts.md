@@ -1,6 +1,6 @@
 ---
 project: pocket-tts
-stars: 10589
+stars: 10685
 description: A TTS that fits in your CPU (and pocket)
 url: https://github.com/kyutai-labs/pocket-tts
 ---
@@ -37,6 +37,7 @@ Tech reports
 -   Pocket TTS: a high-quality TTS with voice cloning that runs on CPU (January 2026)
 -   Building a Pocket TTS with a drifting objective (September 2026)
 -   The tiny TTS was actually 10x too big (October 2026)
+-   Reinforcement learning without knowing the log probability (December 2026)
 
 Trying it from the website, without installing anything
 -------------------------------------------------------
@@ -412,6 +413,8 @@ Projects using Pocket TTS
 -   Outmake by @DaneBentley - Free Mac app for running open models on the Mac itself. Pocket TTS is one of its built-in voices, run on device through the MLX port (mlx-community/pocket-tts) with no Python.
 -   Animama by @raymond-van - Open-source AI companion desktop app (macOS, Windows) with a 3D VRM avatar. Pocket TTS is its free built-in voice, running on device, with optional voice cloning.
 -   AndroidPockeTTS by @bioluminesceme - Android TTS app. Comes with the 15 Kyutai voices built in. It reads EPUB, DOCX and TXT documents (with chapter detection) and is fully offline. Uses the Pocket TTS Rust runtime on your phone's CPU, with an option in settings for older hardware. The app code is fully AI-generated.
+-   Edgi by @a8nova - Free Android app that runs Pocket TTS fully offline on the phone's GPU, no cloud and no account, next to other on-device models (chat, speech to text, music). Pocket TTS runs on adreno-llms, an open-source C++/OpenCL port (FlowLM backbone, flow-matching denoiser and Mimi decoder) tuned for Qualcomm Adreno GPUs and bit-exact against the fp32 reference.
+-   Sophia // Super 8 by @lucky-edgelord - A fully offline talking-head chat app styled like a Super 8 projector. Pocket TTS runs in the browser through ONNX Runtime Web, with lip-synced video and a tiny local language model.
 
 Prohibited use
 --------------
